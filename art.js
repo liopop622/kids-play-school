@@ -6,8 +6,7 @@
    약속 (engine이 쓰는 것):
      ART.bus(cls)    → 빵빵이 SVG (viewBox 0 0 164 128). 클래스 .bus .mouth .mouth-o .eyes .iris .brows .wheel
                        입 기준점 136px 80px, 눈 기준점 128px 47px (아래 ART.css에 들어 있어요).
-     ART.scene(name) → 배경 SVG 속 내용 (viewBox 0 0 400 800). 그린 것: day town night space party book
-                       zoo·farm·sea는 아직 day/book으로, road는 town으로 대신 보여줘요.
+     ART.scene(name) → 배경 SVG 속 내용 (viewBox 0 0 400 800). 그린 것: day town night space party book zoo farm sea (road는 town과 같은 그림)
      ART.pic(id)     → 그림 SVG 문자열 (class="art", viewBox 0 0 100 100, 정사각형) 또는 null.
      ART.ids         → 그림 id 목록 (id: 대체 이모지)
      ART.rocket, ART.flame(n 0~3), ART.curtain, ART.ground → 로켓 게임·창문 가림막용 큰 그림
@@ -320,6 +319,47 @@ const SCN={
   ${[[20,470,90,'#ffcf6b','#ff9f43'],[118,440,80,'#9fd7ff','#5aa9ef'],[206,480,86,'#ffb3c8','#ff7eb6'],[300,450,100,'#b9e6a0','#6cc35d']].map(([x,y,w,c,r])=>`<rect x="${x}" y="${y}" width="${w}" height="${800-y}" rx="10" fill="${c}"/><rect x="${x-4}" y="${y-10}" width="${w+8}" height="16" rx="8" fill="${r}"/>`+Array.from({length:6},(_,rr)=>Array.from({length:Math.floor((w-10)/26)},(_,k)=>`<rect x="${x+12+k*26}" y="${y+22+rr*34}" width="16" height="20" rx="5" fill="#fffbe8"/><rect x="${x+12+k*26}" y="${y+22+rr*34}" width="16" height="6" rx="3" fill="${r}" opacity=".5"/>`).join('')).join('')).join('')}
   <rect y="640" width="400" height="160" fill="#efe4cf"/>${Array.from({length:10},(_,i)=>`<rect x="${i*44}" y="640" width="2" height="160" fill="#e0d2b6"/>`).join('')}
   ${tree(40,640,1.2)}${tree(370,632,1.1)}${bush(200,646,1,'#5cbf58','#48a64a')}${flowers(10,654,30,3)}`,
+ zoo:()=>`<defs>${sky('zk','#5fc4ff','#a9e2ff','#ecfaff')}${glow('zg','#fff1a0')}</defs>
+  <rect width="400" height="800" fill="url(#zk)"/><circle cx="80" cy="110" r="120" fill="url(#zg)"/><circle cx="80" cy="110" r="40" fill="#ffd23f"/>
+  ${cloud(220,120,0,.9)}${cloud(-10,250,1,.6)}
+  <path d="M0 380Q70 300 150 350Q220 280 300 340Q350 300 400 330V800H0Z" fill="#cde9c9"/>
+  ${[[60,330],[330,320]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-3 0Q2-40-2-70H4Q8-40 4 0Z" fill="#a0723f"/>${[-60,-20,20,60,100,140].map(a=>`<path d="M1-70q${Math.cos(a*Math.PI/180)*34} ${Math.sin(a*Math.PI/180)*14-10} ${Math.cos(a*Math.PI/180)*46} ${Math.sin(a*Math.PI/180)*30+6}" stroke="#3fae58" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>`).join('')}
+  <path d="M0 440Q110 390 210 430T400 410V800H0Z" fill="#a6dc84"/>
+  <g transform="translate(200 452)"><rect x="-70" y="-70" width="16" height="74" rx="6" fill="#c98a4a"/><rect x="54" y="-70" width="16" height="74" rx="6" fill="#c98a4a"/>
+   <path d="M-80-70Q0-120 80-70V-54Q0-100-80-54Z" fill="#ff8a3d"/><circle cx="0" cy="-92" r="13" fill="#ffd23f"/>${['#ff6b6b','#6cc6ff','#6fd88a'].map((c,i)=>`<path d="M${-46+i*46}-70v-16l10 5z" fill="${c}"/>`).join('')}</g>
+  <path d="M0 540Q130 480 260 530T400 510V800H0Z" fill="#86cf68"/>${tufts(14,545,80,'#9be287',3)}
+  <path d="M0 560H400" stroke="#d9b98a" stroke-width="5"/>${Array.from({length:21},(_,i)=>`<rect x="${i*20-2}" y="532" width="9" height="40" rx="4" fill="#e2c493"/>`).join('')}
+  <ellipse cx="300" cy="640" rx="80" ry="22" fill="#7fd0ff"/><ellipse cx="290" cy="636" rx="30" ry="5" fill="#fff" opacity=".6"/>
+  <path d="M30 650Q60 610 100 640Q120 600 150 650Z" fill="#b8b0c8"/><path d="M40 650Q70 626 96 646" stroke="#9a91ad" stroke-width="3" fill="none"/>
+  <path d="M0 680Q140 640 260 676T400 660V800H0Z" fill="#63c25a"/>${flowers(22,690,100,4)}
+  <path d="M150 800C160 750 230 730 210 680" stroke="#f0dcb0" stroke-width="46" fill="none" stroke-linecap="round"/>
+  ${bush(30,720,1.3,'#4cae4c','#3c963f')}${bush(380,730,1.2,'#4cae4c','#3c963f')}${tree(340,800,1.4,'#45b057','#37964a')}`,
+ farm:()=>`<defs>${sky('fk','#68c8ff','#b5e7ff','#f3fcff')}</defs>
+  <rect width="400" height="800" fill="url(#fk)"/><circle cx="320" cy="110" r="38" fill="#ffd23f"/><circle cx="320" cy="110" r="56" fill="#ffd23f" opacity=".25"/>
+  ${cloud(40,130,0,.9)}${cloud(200,220,1,.65)}
+  <path d="M0 380Q100 320 200 360T400 340V800H0Z" fill="#cfe9a8"/>
+  ${Array.from({length:6},(_,i)=>`<path d="M${-40+i*80} 800L${120+i*30} 370" stroke="#bfe08e" stroke-width="16" opacity=".7"/>`).join('')}
+  <g transform="translate(110 470)"><rect x="-58" y="-70" width="116" height="84" rx="6" fill="#e2483d"/><path d="M-68-66L0-122L68-66Z" fill="#b8322a"/><path d="M-62-70L0-118L62-70" stroke="#fff" stroke-width="5" fill="none"/>
+   <rect x="-22" y="-34" width="44" height="48" fill="#a92c24"/><path d="M-22-34L22 14M22-34L-22 14" stroke="#fff" stroke-width="5"/><rect x="-14" y="-96" width="28" height="18" rx="3" fill="#fff4c2"/></g>
+  <g transform="translate(215 470)"><rect x="-20" y="-110" width="40" height="124" rx="6" fill="#c9d3e6"/><path d="M-20-110Q0-140 20-110Z" fill="#9aa6c2"/><path d="M-20-80H20M-20-50H20M-20-20H20" stroke="#aeb9d1" stroke-width="3"/></g>
+  <path d="M0 520Q140 470 270 512T400 500V800H0Z" fill="#9ad670"/>
+  <path d="M0 560H400M0 590H400" stroke="#c98a4a" stroke-width="6"/>${Array.from({length:14},(_,i)=>`<rect x="${i*30}" y="540" width="9" height="64" rx="3" fill="#d89a5a"/>`).join('')}
+  ${[[300,600],[350,620]].map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="30" ry="22" fill="#f3c65a"/><path d="M-24-6Q0 0 24-6M-26 6Q0 12 26 6" stroke="#d9a33a" stroke-width="3" fill="none"/></g>`).join('')}
+  <path d="M0 640Q140 600 260 636T400 620V800H0Z" fill="#74c75c"/>${tufts(20,650,140,'#8fd876',5)}
+  ${[[40,690],[80,712],[350,700]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 0V40" stroke="#4c9a3a" stroke-width="4"/>${Array.from({length:10},(_,k)=>`<ellipse cx="${Math.cos(k*.63)*12}" cy="${Math.sin(k*.63)*12}" rx="7" ry="4" transform="rotate(${k*36} ${Math.cos(k*.63)*12} ${Math.sin(k*.63)*12})" fill="#ffd23f"/>`).join('')}<circle r="8" fill="#8a5a2e"/></g>`).join('')}
+  ${flowers(14,720,70,6)}`,
+ sea:()=>`<defs>${sky('ek','#58c0ff','#a8e2ff','#f0fbff')}<linearGradient id="ew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa8ef"/><stop offset="1" stop-color="#1f7fd0"/></linearGradient></defs>
+  <rect width="400" height="800" fill="url(#ek)"/><circle cx="300" cy="130" r="44" fill="#ffd23f"/><circle cx="300" cy="130" r="64" fill="#ffd23f" opacity=".22"/>
+  ${cloud(50,140,0,.85)}${cloud(220,240,1,.6)}
+  ${[[90,280],[130,300]].map(([x,y])=>`<path d="M${x} ${y}q8-8 16 0q8-8 16 0" stroke="#3b2340" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}
+  <rect y="380" width="400" height="420" fill="url(#ew)"/>
+  <g transform="translate(300 372)"><path d="M-30 0H30L22 12H-22Z" fill="#ff6b4a"/><path d="M0 0V-46" stroke="#3b2340" stroke-width="3"/><path d="M2-44L26-6H2Z" fill="#fff"/></g>
+  ${Array.from({length:7},(_,r)=>`<path d="M-20 ${410+r*34}${Array.from({length:9},(_,i)=>`q12 -10 24 0t24 0`).join('')}" stroke="#fff" stroke-width="3" fill="none" opacity="${.55-r*.05}"/>`).join('')}
+  <path d="M0 620Q100 590 200 610T400 600V800H0Z" fill="#7fd0ff" opacity=".6"/>
+  <path d="M0 650Q120 620 240 646T400 636V800H0Z" fill="#ffe3a8"/><path d="M0 650Q120 620 240 646T400 636" stroke="#fff" stroke-width="6" fill="none"/>
+  <g transform="translate(90 720)"><path d="M0 0V-70" stroke="#3b2340" stroke-width="4"/><path d="M-50-60Q0-110 50-60Z" fill="#ff6b6b"/><path d="M-50-60Q-25-80 0-60Q25-80 50-60" fill="#fff" opacity=".9"/></g>
+  ${[[230,700,'#ff86b8'],[300,740,'#fff'],[360,690,'#ffb43a']].map(([x,y,c])=>`<path d="M${x} ${y}l-10 10h20z" fill="${c}"/><path d="M${x-10} ${y+10}q10 8 20 0" fill="${c}"/>`).join('')}
+  <circle cx="180" cy="760" r="18" fill="#ff6b4a"/><path d="M162 760h36M180 742v36" stroke="#fff" stroke-width="4"/>`,
  night:()=>`<defs>${sky('nk','#0f1446','#2c2f7c','#5a4aa0')}${glow('mg','#fff6c8')}</defs>
   <rect width="400" height="800" fill="url(#nk)"/><circle cx="308" cy="128" r="120" fill="url(#mg)"/><path d="M318 72A56 56 0 1 0 360 168A44 44 0 1 1 318 72Z" fill="#fff1a8"/>
   ${Array.from({length:46},(_,i)=>`<circle class="tw" style="animation-delay:${(i%7)*.4}s" cx="${(i*83)%400}" cy="${(i*47)%420}" r="${1+(i%3)*.7}" fill="#fff"/>`).join('')}
@@ -370,7 +410,7 @@ const EXTRA={
 const picExtra=id=>EXTRA[id]?`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${EXTRA[id]}</svg>`:null;
 
 const picId=id=>{if(EXTRA[id])return picExtra(id);const k=KEY[id];if(!k)return null;const s=pic(k);return s&&s.startsWith('<svg')?s:null};
-const SCENE_ALIAS={road:'town',zoo:'day',farm:'day',sea:'book'};
+const SCENE_ALIAS={road:'town'};
 return {ids,bus:BUS,scene:n=>(SCN[n]||SCN[SCENE_ALIAS[n]]||SCN.day)(),pic:picId,
   rocket:typeof ROCKETBIG!=='undefined'?ROCKETBIG:'',flame:n=>typeof FLAME!=='undefined'?FLAME(n):'',
   curtain:typeof CURTAIN!=='undefined'?CURTAIN:'',ground:typeof GROUNDSVG!=='undefined'?GROUNDSVG:''};
