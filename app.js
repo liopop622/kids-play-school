@@ -193,7 +193,7 @@ function worldMap(w){
   const P=w.places,cur=P.findIndex((r,i)=>isOpen(w,i)&&!done.includes(r));
   app.innerHTML=head('home')+`<main class="map">
    <ol class="trail">${P.map((r,i)=>{const o=isOpen(w,i),d=done.includes(r);
-     return `<li class="${i%2?'r':'l'}"><button class="node ${o?G[i%G.length]:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${r}">
+     return `<li class="${i%2?'r':'l'}"><button class="node ${o?G[i%G.length]:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${STORIES[r].name||r}">
        <span class="dot">${o?actorArt(STORIES[r].ic||'star'):(ART.pic('lock')||'🔒')}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
        </button>${i===cur?`<span class="here">${hostArt()}</span>`:''}</li>`}).join('')}</ol>
   </main>`;
@@ -222,7 +222,7 @@ function place(list,{add=false}={}){
     if(!el){el=document.createElement('button');el.className='actor';el.dataset.k=k;el.innerHTML='<span class="mv"><span class="fl"></span></span>';
       const c='in-'+(a.in||'pop');el.classList.add(c);el.addEventListener('animationend',()=>el.classList.remove(c),{once:true});L.appendChild(el)}
     if(el.dataset.id!==a.id){el.dataset.id=a.id;el.querySelector('.fl').innerHTML=actorArt(a.id)}
-    el.setAttribute('aria-label',nm(a.id,'ko'));
+    el.setAttribute('aria-label',a.id==='host'?(worldOf(route)?.hostName||'빵빵이'):nm(a.id,'ko'));
     el.style.left=a.x+'%';el.style.top=a.y+'%';el.style.setProperty('--s',a.s||28);
     el.classList.toggle('flip',!!a.flip);
   });

@@ -41,7 +41,7 @@ const B=(x=18,y=72,o={})=>Object.assign({id:'host',x,y,s:40},o); // 그 세계�
 window.STORIES={
 
 /* 1. 선물 배달 — 똑똑! 누구네 집일까? (한글 낱말) */
-'ko-find':{ic:'gift',bg:'day',music:'game',lang:'ko',
+'ko-find':{name:'선물 배달',ic:'gift',bg:'day',music:'game',lang:'ko',
  pages:[
   {a:[B(50,66,{in:'left',s:52})],s:['빵빵! 안녕, 나는 꼬마 버스 빵빵이야.','오늘은 동물 친구들한테 선물을 배달하는 날이야. 같이 가자!']},
   {a:[B(22,74),{id:'house',k:'h',x:66,y:52,s:46},{id:'door',k:'c',x:66,y:60,s:20}],
@@ -61,7 +61,7 @@ window.STORIES={
  end:'선물 배달 끝! 도와줘서 고마워!'},
 
 /* 2. 밤의 농장 — 무슨 소리지? (소리 흉내말) */
-'ko-sound':{ic:'moon',bg:'night',music:'night',lang:'ko',
+'ko-sound':{name:'밤의 농장',ic:'moon',bg:'night',music:'night',lang:'ko',
  pages:[
   {a:[B(50,70,{in:'left',s:48})],s:['깜깜한 밤, 빵빵이가 농장에 왔어요.','어? 어디선가 소리가 들려요. 쉿! 잘 들어봐.']},
   {a:[B(18,76,{s:34}),{id:'bush',k:'c',x:62,y:62,s:44}],
@@ -77,7 +77,7 @@ window.STORIES={
  end:'밤의 농장 친구들을 다 찾았어요!'},
 
 /* 3. 동물원 소풍 */
-'book-zoo':{ic:'lion',bg:'zoo',music:'book',lang:'ko',
+'book-zoo':{name:'동물원 소풍',ic:'lion',bg:'zoo',music:'book',lang:'ko',
  pages:[
   {a:[B(50,70,{in:'left',s:50})],s:['빵빵! 빵빵이가 동물원으로 소풍을 왔어요.']},
   {a:[B(18,78,{s:30}),{id:'lion',x:62,y:60,s:48,in:'right'}],s:['어흥! 커다란 사자가 있어요.',{t:'talk',w:'사자',k:'lion'}]},
@@ -91,7 +91,7 @@ window.STORIES={
  end:'동물원 소풍 끝! 재미있었어요?'},
 
 /* 4. 빵빵 정류장 — 누가 탔을까? */
-'ko-ride':{ic:'taxi',bg:'road',music:'game',lang:'ko',
+'ko-ride':{name:'빵빵 정류장',ic:'taxi',bg:'road',music:'game',lang:'ko',
  pages:[
   {a:[B(50,62,{in:'left',s:48})],s:['여기는 빵빵 정류장! 차들이 하나씩 와요.','누가 탔는지 같이 볼까?']},
   {a:[{id:'taxi',k:'v',x:52,y:66,s:60,in:'right'},{id:'window',k:'c',x:44,y:52,s:20,in:'right'}],
@@ -107,7 +107,7 @@ window.STORIES={
  end:'친구들이 다 모였어요!'},
 
 /* 5. 토끼 생일파티 — 하나씩 세기 */
-'num-count':{ic:'cake',bg:'party',music:'party',lang:'ko',
+'num-count':{name:'토끼 생일파티',ic:'cake',bg:'party',music:'party',lang:'ko',
  pages:[
   {a:[B(30,72,{in:'left',s:40}),{id:'rabbit',x:72,y:62,s:34,in:'right'}],s:['오늘은 토끼의 생일이에요!','로봇 삐삐가 파티 준비를 도와줘요. 같이 세어볼까?']},
   {a:[{id:'rabbit',x:80,y:72,s:24}],s:['풍선을 달아요. 풍선이 몇 개일까? 하나씩 눌러 봐!',{t:'count',id:'balloon',n:{5:3,10:5},unit:'개'}]},
@@ -118,7 +118,7 @@ window.STORIES={
  end:'생일 축하해요! 정말 잘 셌어요!'},
 
 /* 6. 영어 나라 여행 — Find it! */
-'en-find':{ic:'fish',bg:'sea',music:'game',lang:'en',
+'en-find':{name:'바다 친구 찾기',ic:'fish',bg:'sea',music:'game',lang:'en',
  pages:[
   {a:[B(50,62,{in:'left',s:50})],s:['안녕! 나는 돌고래 돌돌이야. 여기는 영어 바다!','바다 친구들은 영어로 말해요. 잘 듣고 찾아줘!']},
   {a:[B(20,74,{s:32}),{id:'boat',x:70,y:56,s:32,in:'right'}],
@@ -135,7 +135,7 @@ window.STORIES={
  end:'영어 바다 여행 성공!'},
 
 /* 7. 영어 농장 그림책 */
-'book-farm':{ic:'cow',bg:'farm',music:'book',lang:'en',
+'book-farm':{name:'섬 농장',ic:'cow',bg:'farm',music:'book',lang:'en',
  pages:[
   {a:[B(50,70,{in:'left',s:48})],s:['돌돌이가 바닷가 섬 농장에 왔어요! 농장 친구들 이름을 영어로 배워볼까?']},
   {a:[B(18,78,{s:30}),{id:'cow',x:62,y:60,s:44,in:'right'}],s:[['ko','음메~ 소는 영어로'],['en','cow!'],{t:'talk',w:'cow',lang:'en',k:'cow'}]},
@@ -148,7 +148,7 @@ window.STORIES={
  end:'영어 농장 끝! 재미있었어요?'},
 
 /* 8. 영어 정류장 — Who is in? */
-'en-ride':{ic:'bus',bg:'road',music:'game',lang:'en',
+'en-ride':{name:'바닷가 정류장',ic:'bus',bg:'road',music:'game',lang:'en',
  pages:[
   {a:[B(50,62,{in:'left',s:48})],s:['바닷가 정류장이에요. 창문을 두드리면 친구가 영어로 인사해요.']},
   {a:[{id:'bus',k:'v',x:52,y:66,s:60,in:'right'},{id:'window',k:'c',x:42,y:50,s:20,in:'right'}],
@@ -164,7 +164,7 @@ window.STORIES={
  end:'Everyone is here!'},
 
 /* 9. 우주 여행 — fly 세 번이면 부스터 발사! */
-'rocket':{ic:'rocket',bg:'space',music:'space',lang:'en',
+'rocket':{name:'우주 여행',ic:'rocket',bg:'space',music:'space',lang:'en',
  pages:[
   {a:[B(30,74,{in:'left',s:38}),{id:'rocket',k:'r',x:66,y:64,s:40}],s:['돌돌이가 우주에 가고 싶대요!','로켓에게 영어로 크게 세 번 외치면 부스터가 하나씩 켜져요.']},
   {a:[{id:'rocket',k:'r',x:50,y:66,s:44},{id:'moon',k:'m',x:78,y:16,s:22}],
@@ -178,7 +178,7 @@ window.STORIES={
 ,
 
 /* 10. 별 줍기 — 로봇 삐삐와 별 세기 */
-'num-stars':{ic:'star',bg:'space',music:'space',lang:'ko',
+'num-stars':{name:'별 줍기',ic:'star',bg:'space',music:'space',lang:'ko',
  pages:[
   {a:[B(50,66,{in:'drop',s:44})],s:['삐빅! 나는 로봇 삐삐야.','우주에 반짝반짝 별이 떨어졌어. 같이 주워 볼까?']},
   {a:[B(18,80,{s:28})],s:['별이 몇 개일까? 하나씩 눌러 봐!',{t:'count',id:'star',n:{5:2,10:4},unit:'개'}]},
@@ -192,7 +192,7 @@ window.STORIES={
  end:'별 줍기 성공! 정말 잘 셌어요!'},
 
 /* 11. 비행접시 손님 — 외계인 친구 세기 */
-'num-ufo':{ic:'ufo',bg:'space',music:'space',lang:'ko',
+'num-ufo':{name:'비행접시 손님',ic:'ufo',bg:'space',music:'space',lang:'ko',
  pages:[
   {a:[B(26,74,{s:36}),{id:'ufo',k:'u',x:66,y:30,s:40,in:'right'}],s:['어? 저기 비행접시가 왔어요!','누가 타고 왔을까? 비행접시를 눌러 봐!',{t:'tap',k:'u',line:'삐리삐리! 외계인 친구들이야!'}]},
   {a:[B(18,80,{s:28}),{id:'ufo',k:'u',x:50,y:20,s:30}],s:['외계인 친구는 몇 명일까? 하나씩 눌러 봐!',{t:'count',id:'alien',n:{5:3,10:5},unit:'명',row:52}]},
