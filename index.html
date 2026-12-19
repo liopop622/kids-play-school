@@ -102,6 +102,7 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 14px 18px;gap:14px}
 .boost{display:flex;gap:10px;justify-content:center}
 .boost i{width:64px;height:30px;border-radius:15px;background:var(--card);font-style:normal;display:grid;place-items:center;font-size:18px}
 .boost i.on{background:var(--ko);color:#fff}
+.meter{height:12px;border-radius:6px;background:var(--card);overflow:hidden;max-width:420px;width:100%;margin:0 auto}.meter i{display:block;height:100%;width:0;background:var(--soft);transition:width .08s}.meter i.on{background:var(--ok)}
 .hear{font-size:20px;color:var(--soft);text-align:center;min-height:1.4em}
 .b-big{max-width:none;height:96px;font-size:28px;gap:10px;display:flex;align-items:center;justify-content:center}
 .b-big.live{animation:glow 1s infinite alternate}
@@ -444,30 +445,40 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!ovLock)listen.clos
 
 /* ---------- ears: keep listening, count each time the child speaks ---------- */
 const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
-  start(lang,cb){this.stop();this.on=true;this.cb=cb;
-    if(claudeDict){this.mode='dict';try{claudeDict.start().catch(e=>{if(/not_granted/.test(e?.code||e?.message||''))claudeDict=null;if(this.on&&this.mode==='dict')this.next(lang)})}catch{this.next(lang)}cb.state('listen');return}
-    this.next(lang,true)},
-  next(lang,first){ // native recognition, then loudness, then taps
-    if(srOK){this.mode='sr';try{const r=new SR();this.rec=r;r.lang=lang==='en'?'en-US':'ko-KR';r.continuous=true;r.interimResults=false;
-        r.onresult=e=>{const res=e.results[e.results.length-1];if(res&&res.isFinal)this.heard(res[0].transcript)};
-        r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(e.error)){srOK=false;this.rec=null;if(this.on)this.loud()}};
-        r.onend=()=>{if(this.on&&this.mode==='sr'&&this.rec===r){try{r.start()}catch{}}};
-        r.start();this.cb.state('listen');return}catch{srOK=false}}
+  start(lang,cb){this.stop();this.on=true;this.cb=cb;this.lang=lang;
+    // iPhone: the audio engine must be woken inside the tap itself
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}
+    if(claudeDict){this.mode='dict';try{claudeDict.start().catch(e=>{if(/not_granted/.test(e?.code||e?.message||''))claudeDict=null;if(this.on&&this.mode==='dict')this.loud()})}catch{this.loud();return}cb.state('listen');return}
     this.loud()},
+  sr(){ // speech recognition as a second try
+    const lang=this.lang;
+    if(srOK){this.mode='sr';try{const r=new SR();this.rec=r;r.lang=lang==='en'?'en-US':'ko-KR';r.continuous=false;r.interimResults=true;let got='';
+        r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join(' ')};
+        r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(e.error)){srOK=false;this.rec=null;if(this.on)this.tap()}};
+        r.onend=()=>{if(got)this.heard(got);got='';if(this.on&&this.mode==='sr'&&this.rec===r){try{r.start()}catch{}}};
+        r.start();this.cb.state('listen');return}catch{srOK=false}}
+    this.tap()},
   loud(){this.mode='loud';const md=navigator.mediaDevices;
-    if(!md?.getUserMedia){this.tap();return}
-    md.getUserMedia({audio:true}).then(st=>{if(!this.on){st.getTracks().forEach(t=>t.stop());return}
-      this.stream=st;ac=ac||new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
-      const buf=new Float32Array(an.fftSize);let loudFor=0,quiet=99,last=performance.now();
-      const loop=t=>{if(!this.on||this.mode!=='loud')return;an.getFloatTimeDomainData(buf);let r=0;for(const v of buf)r+=v*v;r=Math.sqrt(r/buf.length);const dt=t-last;last=t;
-        if(r>.06){loudFor+=dt;quiet=0}else{quiet+=dt;if(quiet>450&&loudFor>250){this.heard('');}if(quiet>450)loudFor=0}
+    if(!md?.getUserMedia){this.sr();return}
+    md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}}).then(st=>{if(!this.on){st.getTracks().forEach(t=>t.stop());return}
+      this.stream=st;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}
+      const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);this.src=src;
+      const buf=new Float32Array(an.fftSize);let loudFor=0,quiet=999,last=performance.now(),floor=.01,cool=0;
+      const loop=t=>{if(!this.on||this.mode!=='loud')return;an.getFloatTimeDomainData(buf);let r=0;for(const v of buf)r+=v*v;r=Math.sqrt(r/buf.length);const dt=Math.min(100,t-last);last=t;
+        const talking=SS&&SS.speaking;
+        const th=Math.max(.02,floor*3);
+        if(!talking&&r<th)floor=floor*.98+r*.02;
+        this.cb.level&&this.cb.level(Math.min(1,r/(th*2)),r>th&&!talking);
+        if(talking||cool>0){cool=Math.max(0,cool-dt);loudFor=0;if(talking)cool=500}
+        else if(r>th){loudFor+=dt;quiet=0}
+        else{quiet+=dt;if(quiet>350&&loudFor>180){this.heard('');cool=600}if(quiet>350)loudFor=0}
         this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop);this.cb.state('listen')})
-     .catch(()=>this.tap())},
+     .catch(()=>{if(this.on)this.sr()})},
   tap(){this.mode='tap';this.cb.state('tap')},
   heard(t){if(this.on&&this.cb)this.cb.say(t||'')},
   dictIdle(){if(this.on&&this.mode==='dict'){try{claudeDict.start().catch(()=>{})}catch{}}},
   stop(){this.on=false;cancelAnimationFrame(this.raf);try{this.rec&&this.rec.abort()}catch{}this.rec=null;
-    if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}
+    try{this.src&&this.src.disconnect()}catch{}this.src=null;if(this.stream){this.stream.getTracks().forEach(t=>t.stop());this.stream=null}
     if(this.mode==='dict'){try{claudeDict&&claudeDict.stop().catch(()=>{})}catch{}}this.mode=null}
 };
 
@@ -480,7 +491,7 @@ function rocket(){
      <div class="ship" id="ship"><span class="r">🚀</span><span class="fl" id="fl"></span></div></div>
    <div class="word"><span id="wpic"></span><span id="wtxt"></span><button class="ib" id="rep" aria-label="다시 듣기" style="background:var(--en);color:#fff">${ICON.spk}</button></div>
    <div class="boost" id="boost"><i>1단</i><i>2단</i><i>3단</i></div>
-   <div class="hear" id="hear"></div>
+   <div class="meter"><i id="lvl"></i></div><div class="hear" id="hear"></div>
    <button class="big c-ok b-big" id="talk">${ICON.mic}<span id="talkL">눌러서 말하기</span></button></main>`;
   const W=()=>ROCKET[lv];
   const setup=()=>{n=0;busy=false;const w=W();$('#space').classList.remove('go');$('#ship').classList.remove('shake');$('#fl').innerHTML='';
@@ -500,7 +511,7 @@ function rocket(){
   $('#talk').onclick=()=>{if(busy)return;
     if(ears.on&&ears.mode==='tap'){boost('');return}
     if(ears.on){ears.stop();talkUI('idle');return}
-    hush();ears.start('en',{say:t=>boost(t),state:m=>talkUI(m)})};
+    hush();ears.start('en',{say:t=>boost(t),state:m=>talkUI(m),level:(v,on)=>{const l=$('#lvl');if(l){l.style.width=Math.round(v*100)+'%';l.classList.toggle('on',on)}}})};
   $('#rep').onclick=()=>speak(W()[0],'en');
   const ep=episode({scene:'🚌 🚀 🌙',line:'빵빵이가 우주에 가고 싶대요! 로켓 버튼을 누르고 영어로 크게 세 번 외치면 부스터가 하나씩 켜져요. 같이 우주로 가볼까?',
     end:'🚀 🌍 🎉',endLine:'우주 여행 성공! 빵빵이가 지구로 돌아왔어요. 최고의 우주 비행사!'},()=>{lv=0;setup()});
