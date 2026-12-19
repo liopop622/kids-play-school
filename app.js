@@ -158,15 +158,15 @@ let bgNow='';
 function setBg(k){if(k===bgNow)return;bgNow=k;$('#bg').innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${ART.scene(k)}</svg>`}
 
 const PLACES=[
- {r:'ko-find',ic:'🎁',name:'선물 배달',g:'g-blue'},
- {r:'ko-sound',ic:'🌙',name:'밤의 농장',g:'g-purple'},
- {r:'book-zoo',ic:'🦁',name:'동물원 소풍',g:'g-orange'},
- {r:'ko-ride',ic:'🚏',name:'빵빵 정류장',g:'g-green'},
- {r:'num-count',ic:'🎂',name:'토끼 생일파티',g:'g-pink'},
- {r:'en-find',ic:'✈️',name:'영어 나라 여행',g:'g-blue'},
- {r:'book-farm',ic:'🐮',name:'영어 농장',g:'g-orange'},
- {r:'en-ride',ic:'🚌',name:'영어 정류장',g:'g-green'},
- {r:'rocket',ic:'🚀',name:'우주 여행',g:'g-night'}];
+ {r:'ko-find',ic:'gift',name:'선물 배달',g:'g-blue'},
+ {r:'ko-sound',ic:'moon',name:'밤의 농장',g:'g-purple'},
+ {r:'book-zoo',ic:'lion',name:'동물원 소풍',g:'g-orange'},
+ {r:'ko-ride',ic:'bus',name:'빵빵 정류장',g:'g-green'},
+ {r:'num-count',ic:'cake',name:'토끼 생일파티',g:'g-pink'},
+ {r:'en-find',ic:'plane',name:'영어 나라 여행',g:'g-blue'},
+ {r:'book-farm',ic:'cow',name:'영어 농장',g:'g-orange'},
+ {r:'en-ride',ic:'train',name:'영어 정류장',g:'g-green'},
+ {r:'rocket',ic:'rocket',name:'우주 여행',g:'g-night'}];
 let done=store.get('done',[]);
 const isOpen=i=>cfg.all||i===0||done.includes(PLACES[i-1].r)||done.includes(PLACES[i].r);
 function markDone(r){if(!done.includes(r)){done.push(r);store.set('done',done)}}
@@ -187,7 +187,7 @@ function home(){
   app.innerHTML=head(false)+`<main class="map">
    <ol class="trail">${PLACES.map((p,i)=>{const o=isOpen(i),d=done.includes(p.r);
      return `<li class="${i%2?'r':'l'}"><button class="node ${o?p.g:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${p.name}">
-       <span class="dot">${o?p.ic:'🔒'}${d?'<b class="ok">⭐</b>':''}</span>
+       <span class="dot">${o?actorArt(p.ic):(ART.pic('lock')||'🔒')}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
        </button>${i===cur?`<span class="here">${BUS()}</span>`:''}</li>`}).join('')}</ol>
   </main>`;
   $('.trail').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.place;
@@ -344,7 +344,7 @@ const STEP={
 };
 function boost(el,n){if(!el)return;tone([392+n*130],.18,'sawtooth');
   el.classList.add('shake');el.style.top=(parseFloat(el.style.top)-3)+'%';
-  let f=el.querySelector('.flm');if(!f){f=document.createElement('span');f.className='flm';el.appendChild(f)}f.textContent='🔥'.repeat(n)}
+  let f=el.querySelector('.flm');if(!f){f=document.createElement('span');f.className='flm';el.appendChild(f)}const svg=ART.flame&&ART.flame(n);if(svg){f.innerHTML=svg;f.classList.add('svg')}else f.textContent='🔥'.repeat(n)}
 async function launch(el){if(!el)return;
   tone([262,330,392,523,659],.15,'triangle');el.classList.add('launch');el.style.top='-45%';
   await wait(1900);chk();el.classList.remove('launch','shake');el.querySelector('.flm')?.remove()}
