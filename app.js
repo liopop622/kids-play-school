@@ -181,7 +181,7 @@ function head(back){
 /* ---------- 메인 메뉴: 세계 고르기 ---------- */
 function menu(){
   app.innerHTML=head(false)+`<main class="worlds">${WORLDS.map(w=>{const n=w.places.filter(r=>done.includes(r)).length;
-    return `<button class="world ${w.g}" data-w="${w.id}" aria-label="${w.name}"><span class="wh">${hostArt(w.host)}</span>
+    return `<button class="world ${w.g}" data-w="${w.id}" aria-label="${w.name}"><span class="wh">${hostArt(w.host)}</span><span class="wl">${ART.title?.(w.id)||w.label}</span>
      <span class="wst">${w.places.map(r=>`<i class="${done.includes(r)?'on':''}"></i>`).join('')}</span></button>`}).join('')}</main>`;
   $('.worlds').onclick=e=>{const b=e.target.closest('.world');if(!b)return;tick();go('w-'+b.dataset.w)};
   say([['ko','어느 나라로 갈까?'],['ko','빵빵 마을, 영어 바다, 숫자 우주!']]);

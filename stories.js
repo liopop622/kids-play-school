@@ -29,11 +29,11 @@ window.WORDS={ // id: [한국어, 영어]
 
 /* 세계: 메인 메뉴에서 골라 들어가요. 세계마다 주인공(host)과 배경·음악이 달라요 */
 window.WORLDS=[
- {id:'ko',name:'빵빵 마을',host:'bus',hostName:'빵빵이',bg:'day',music:'map',g:'g-orange',ic:'bus',
+ {id:'ko',label:'한글 모험',name:'빵빵 마을',host:'bus',hostName:'빵빵이',bg:'day',music:'map',g:'g-orange',ic:'bus',
   hello:'빵빵 마을에 왔어요! 나는 빵빵이야. 어디로 갈까?',places:['ko-find','ko-sound','book-zoo','ko-ride']},
- {id:'en',name:'영어 바다',host:'dolphin',hostName:'돌돌이',bg:'sea',music:'book',g:'g-blue',ic:'dolphin',
+ {id:'en',label:'영어 모험',name:'영어 바다',host:'dolphin',hostName:'돌돌이',bg:'sea',music:'book',g:'g-blue',ic:'dolphin',
   hello:'영어 바다에 왔어요! 나는 돌고래 돌돌이야. Let\'s go!',places:['en-find','book-farm','en-ride','rocket']},
- {id:'num',name:'숫자 우주',host:'robot',hostName:'삐삐',bg:'space',music:'space',g:'g-night',ic:'robot',
+ {id:'num',label:'숫자 모험',name:'숫자 우주',host:'robot',hostName:'삐삐',bg:'space',music:'space',g:'g-night',ic:'robot',
   hello:'숫자 우주에 왔어요! 나는 로봇 삐삐야. 삐빅! 같이 세어볼까?',places:['num-stars','num-count','num-ufo']}];
 
 const B=(x=18,y=72,o={})=>Object.assign({id:'host',x,y,s:40},o); // 그 세계의 주인공 (한글 빵빵이, 영어 돌돌이, 숫자 삐삐)
