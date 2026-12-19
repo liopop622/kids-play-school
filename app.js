@@ -164,7 +164,7 @@ function markDone(r){if(!done.includes(r)){done.push(r);store.set('done',done)}}
 let host='bus';
 const EMO={dolphin:'🐬',robot:'🤖',alien:'👽',ufo:'🛸',whale:'🐳',crab:'🦀',octopus:'🐙',turtle:'🐢',planet:'🪐'}; // art.js에 그림이 생기기 전 대체
 const emo=id=>ART.ids[id]||EMO[id]||'❓';
-function hostArt(h=host){return h==='bus'?BUS():(ART.host?.(h)||ART.pic(h)||`<span class="emo">${emo(h)}</span>`)}
+function hostArt(h=host){return ART.host?.(h)||(h==='bus'?BUS():(ART.pic(h)||`<span class="emo">${emo(h)}</span>`))}
 function render(){
   const w=worldOf(route);host=w?w.host:'bus';
   music.play(route==='home'?'map':STORIES[route]?.music||w?.music||'game');
