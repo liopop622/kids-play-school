@@ -1,0 +1,390 @@
+/* app.js — 소리, 듣기, 이야기 엔진, 마을 지도, 부모 설정. 그림은 art.js, 이야기 내용은 stories.js */
+{
+const $=s=>document.querySelector(s);
+const ICON={
+home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 3.5 7 12l8.5 8.5 2.1-2.1L11.2 12l6.4-6.4z"/></svg>',
+next:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3.5 17 12l-8.5 8.5-2.1-2.1L12.8 12 6.4 5.6z"/></svg>',
+spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9z"/></svg>',
+gear:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>',
+again:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>',
+thumb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3a1.5 1.5 0 0 0-.5-1L13.1 1 6.6 7.6A2 2 0 0 0 6 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7.1a2 2 0 0 0 .2-.7z"/></svg>'
+};
+
+const BUS=c=>ART.bus(c);
+const NAT=["","하나","둘","셋","넷","다섯","여섯","일곱","여덟","아홉","열"];
+const NATC=["","한","두","세","네","다섯","여섯","일곱","여덟","아홉","열"];
+
+/* ---------- storage ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('kid.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('kid.'+k,JSON.stringify(v))}catch{}}};
+let stars=store.get('stars',0);
+const cfg=Object.assign({rate:'normal',max:5,sfx:true,all:false,bgm:true},store.get('cfg',{}));
+
+/* ---------- sound fx ---------- */
+let ac;
+function tone(freqs,dur=.14,type='sine'){
+  if(!cfg.sfx)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;const t=ac.currentTime+i*dur;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*1.7)})}catch{}
+}
+const ding=()=>tone([784,1047,1319],.12,'triangle');
+const boop=()=>tone([330,262],.16,'sine');
+const tick=()=>tone([660],.08,'triangle');
+
+/* ---------- background music (original tunes, made in code) ---------- */
+const TRACKS={
+ map:{bpm:116,vol:.5,parts:[{wave:'triangle',amp:.32,len:.8,notes:[[72,.5],[76,.5],[79,.5],[76,.5],[77,.5],[76,.5],[74,1],[72,.5],[74,.5],[76,.5],[72,.5],[74,1],[67,1],[72,.5],[76,.5],[79,.5],[81,.5],[79,.5],[77,.5],[76,1],[74,.5],[76,.5],[74,.5],[71,.5],[72,2]]},
+   {wave:'sine',amp:.4,len:.9,notes:[[48,1],[55,1],[53,1],[55,1],[48,1],[55,1],[50,1],[55,1],[48,1],[55,1],[53,1],[52,1],[50,1],[55,1],[48,2]]}]},
+ game:{bpm:104,vol:.45,parts:[{wave:'triangle',amp:.28,len:.75,notes:[[67,.5],[71,.5],[74,1],[71,.5],[72,.5],[74,1],[76,.5],[74,.5],[72,.5],[71,.5],[69,2],[67,.5],[69,.5],[71,1],[72,.5],[71,.5],[69,1],[67,.5],[66,.5],[67,1],[62,2]]},
+   {wave:'sine',amp:.38,len:.9,notes:[[43,1],[50,1],[48,1],[50,1],[45,1],[52,1],[50,2],[43,1],[50,1],[48,1],[52,1],[50,1],[45,1],[43,2]]}]},
+ night:{bpm:72,vol:.5,parts:[{wave:'sine',amp:.3,len:.9,notes:[[69,1],[72,1],[76,2],[74,1],[72,1],[71,2],[69,1],[71,1],[72,1],[67,1],[69,4]]},
+   {wave:'sine',amp:.32,len:1,notes:[[45,2],[52,2],[41,2],[48,2],[43,2],[50,2],[45,4]]}]},
+ space:{bpm:90,vol:.45,parts:[{wave:'sine',amp:.22,len:.5,notes:[[72,.5],[79,.5],[84,.5],[79,.5],[70,.5],[77,.5],[82,.5],[77,.5],[68,.5],[75,.5],[80,.5],[75,.5],[67,.5],[74,.5],[79,.5],[74,.5]]},
+   {wave:'triangle',amp:.3,len:1,notes:[[48,2],[46,2],[44,2],[43,2]]}]},
+ book:{bpm:84,vol:.45,parts:[{wave:'sine',amp:.26,len:.6,notes:[[76,1],[79,1],[84,1],[83,.5],[81,.5],[79,2],[77,1],[76,1],[74,1],[76,1],[72,4]]},
+   {wave:'triangle',amp:.26,len:.9,notes:[[48,2],[55,2],[53,2],[55,2],[50,2],[55,2],[48,4]]}]},
+ party:{bpm:126,vol:.45,parts:[{wave:'triangle',amp:.28,len:.7,notes:[[65,.5],[69,.5],[72,.5],[69,.5],[70,.5],[74,.5],[72,1],[69,.5],[72,.5],[77,.5],[76,.5],[74,.5],[72,.5],[69,1]]},
+   {wave:'sine',amp:.36,len:.9,notes:[[41,1],[48,1],[46,1],[48,1],[41,1],[45,1],[46,.5],[48,.5],[41,1]]}]}
+};
+const trackFor=r=>r==="home"?"map":(STORIES[r]?.music||"game");
+const music={cur:null,timer:0,g:null,v:[],
+  play(name){if(this.cur===name&&this.timer)return;this.stop();this.cur=name;if(!cfg.bgm||!TRACKS[name])return;this.timer=setInterval(()=>this.tick(),100)},
+  tick(){if(!ac||ac.state!=='running')return;const T=TRACKS[this.cur];if(!T)return;
+    if(!this.g){this.g=ac.createGain();this.g.gain.value=0;this.g.connect(ac.destination)}
+    const talking=document.body.classList.contains('talk')||(SS&&SS.speaking);
+    const target=(ears.on||document.hidden)?0:talking?.25:1;
+    this.g.gain.setTargetAtTime(target*T.vol,ac.currentTime,.15);
+    const spb=60/T.bpm,now=ac.currentTime;
+    if(!this.v.length)this.v=T.parts.map(()=>({i:0,t:now+.1}));
+    T.parts.forEach((part,k)=>{const st=this.v[k];if(st.t<now-.3)st.t=now+.05;
+      while(st.t<now+.4){const [m,b]=part.notes[st.i%part.notes.length];if(m)this.note(m,st.t,b*spb,part);st.t+=b*spb;st.i++}})},
+  note(m,t,d,part){const o=ac.createOscillator(),g=ac.createGain(),len=Math.max(.12,d*part.len);o.type=part.wave;o.frequency.value=440*2**((m-69)/12);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(part.amp,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g).connect(this.g);o.start(t);o.stop(t+len+.05)},
+  stop(){clearInterval(this.timer);this.timer=0;this.v=[];this.cur=null;
+    if(this.g&&ac){const g=this.g;g.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>{try{g.disconnect()}catch{}},600)}this.g=null}
+};
+
+/* ---------- speech out ---------- */
+const SS=window.speechSynthesis;
+let claudeTTS=null, claudeDict=null;
+function voiceFor(lang){if(!SS)return null;const vs=SS.getVoices();const pre=lang==='en'?'en':'ko';
+  return vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(pre==='en'?'en-us':'ko-kr'))||vs.find(v=>v.lang.toLowerCase().startsWith(pre))||null}
+if(SS){SS.getVoices();SS.onvoiceschanged=()=>SS.getVoices()}
+function speak(text,lang='ko'){
+  return new Promise(res=>{
+    const rate=(cfg.rate==='slow'?.7:.9)*(lang==='en'?.9:1);
+    const v=voiceFor(lang);
+    if(SS&&(v||!claudeTTS)){
+      try{SS.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ko-KR';if(v)u.voice=v;u.rate=rate;u.pitch=1.1;
+        let done=false;document.body.classList.add('talk');const fin=()=>{if(!done){done=true;document.body.classList.remove('talk');res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*260);SS.speak(u)}catch{res()}
+      return}
+    if(claudeTTS){document.body.classList.add('talk');const f=()=>{document.body.classList.remove('talk');res()};claudeTTS.speak(text,{language:lang,rate:rate}).then(f,f);return}
+    res()
+  })
+}
+async function say(parts){if(typeof parts==='string')return speak(parts);for(const [l,t] of parts){await speak(t,l)}}
+function hush(){try{SS&&SS.cancel()}catch{}try{claudeTTS&&claudeTTS.stop()}catch{}}
+
+/* ---------- capabilities (load later, never block) ---------- */
+try{window.claude?.use?.('tts').then(t=>{claudeTTS=t}).catch(()=>{})}catch{}
+try{window.claude?.use?.('dictation').then(d=>{claudeDict=d;if(!d)return;
+  d.onFinal(({text})=>{if(ears.on)ears.heard(text)});
+  d.onState(({state})=>{if(state==='idle'&&ears.on)ears.dictIdle()})}).catch(()=>{})}catch{}
+
+/* ---------- helpers ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const batchim=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0};
+const eul=w=>w+(batchim(w)?'을':'를');
+function addStar(n=1){stars+=n;store.set('stars',stars);const el=$('#starN');if(el)el.textContent=stars}
+function party(){const fx=$('#fx');for(let i=0;i<18;i++){const s=document.createElement('i');s.textContent=pick(['⭐','🌟','✨','🎉']);s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.4+'s';fx.appendChild(s);setTimeout(()=>s.remove(),2200)}}
+const norm=s=>(s||'').toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅣ]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function matches(heard,accept){const h=norm(heard);if(!h)return false;return accept.some(a=>{const t=norm(a);return h.includes(t)||lev(h,t)/Math.max(h.length,t.length)<=.4})}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let srOK=!!SR;
+/* ---------- ears: keep listening, count each time the child speaks ---------- */
+const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
+  start(lang,cb){this.stop();this.on=true;this.cb=cb;this.lang=lang;
+    // iPhone: the audio engine must be woken inside the tap itself
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}
+    if(claudeDict){this.mode='dict';try{claudeDict.start().catch(e=>{if(/not_granted/.test(e?.code||e?.message||''))claudeDict=null;if(this.on&&this.mode==='dict')this.loud()})}catch{this.loud();return}cb.state('listen');return}
+    this.loud()},
+  sr(){ // speech recognition as a second try
+    const lang=this.lang;
+    if(srOK){this.mode='sr';try{const r=new SR();this.rec=r;r.lang=lang==='en'?'en-US':'ko-KR';r.continuous=false;r.interimResults=true;let got='';
+        r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join(' ')};
+        r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(e.error)){srOK=false;this.rec=null;if(this.on)this.tap()}};
+        r.onend=()=>{if(got)this.heard(got);got='';if(this.on&&this.mode==='sr'&&this.rec===r){try{r.start()}catch{}}};
+        r.start();this.cb.state('listen');return}catch{srOK=false}}
+    this.tap()},
+  loud(){this.mode='loud';const md=navigator.mediaDevices;
+    if(!md?.getUserMedia){this.sr();return}
+    const live=this.stream&&this.stream.getTracks().some(t=>t.readyState==='live');
+    (live?Promise.resolve(this.stream):md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}})).then(st=>{this.stream=st;if(!this.on)return;
+      try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}
+      const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);this.src=src;
+      const buf=new Float32Array(an.fftSize);let loudFor=0,quiet=999,last=performance.now(),floor=.01,cool=0;
+      const loop=t=>{if(!this.on||this.mode!=='loud')return;an.getFloatTimeDomainData(buf);let r=0;for(const v of buf)r+=v*v;r=Math.sqrt(r/buf.length);const dt=Math.min(100,t-last);last=t;
+        const talking=SS&&SS.speaking;
+        const th=Math.max(.02,floor*3);
+        if(!talking&&r<th)floor=floor*.98+r*.02;
+        this.cb.level&&this.cb.level(Math.min(1,r/(th*2)),r>th&&!talking);
+        if(talking||cool>0){cool=Math.max(0,cool-dt);loudFor=0;if(talking)cool=500}
+        else if(r>th){loudFor+=dt;quiet=0}
+        else{quiet+=dt;if(quiet>350&&loudFor>180){this.heard('');cool=600}if(quiet>350)loudFor=0}
+        this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop);this.cb.state('listen')})
+     .catch(()=>{if(this.on)this.sr()})},
+  tap(){this.mode='tap';this.cb.state('tap')},
+  heard(t){if(this.on&&this.cb)this.cb.say(t||'')},
+  dictIdle(){if(this.on&&this.mode==='dict'){try{claudeDict.start().catch(()=>{})}catch{}}},
+  stop(){this.on=false;cancelAnimationFrame(this.raf);try{this.rec&&this.rec.abort()}catch{}this.rec=null;
+    try{this.src&&this.src.disconnect()}catch{}this.src=null;
+    if(this.mode==='dict'){try{claudeDict&&claudeDict.stop().catch(()=>{})}catch{}}this.mode=null}
+};
+
+/* ---------- routing ---------- */
+let route=store.get('route','home');if(route!=='home'&&!STORIES[route])route='home';
+const app=$('#app');
+let runId=0;
+function go(r){runId++;tapWait=null;hush();try{ears.stop()}catch{}closeScene();route=r;store.set('route',r);render();window.scrollTo(0,0)}
+document.addEventListener('pointerdown',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}},true);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tick();go(b.dataset.go)}});
+
+let bgNow='';
+function setBg(k){if(k===bgNow)return;bgNow=k;$('#bg').innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${ART.scene(k)}</svg>`}
+
+const PLACES=[
+ {r:'ko-find',ic:'gift',name:'선물 배달',g:'g-blue'},
+ {r:'ko-sound',ic:'moon',name:'밤의 농장',g:'g-purple'},
+ {r:'book-zoo',ic:'lion',name:'동물원 소풍',g:'g-orange'},
+ {r:'ko-ride',ic:'bus',name:'빵빵 정류장',g:'g-green'},
+ {r:'num-count',ic:'cake',name:'토끼 생일파티',g:'g-pink'},
+ {r:'en-find',ic:'plane',name:'영어 나라 여행',g:'g-blue'},
+ {r:'book-farm',ic:'cow',name:'영어 농장',g:'g-orange'},
+ {r:'en-ride',ic:'train',name:'영어 정류장',g:'g-green'},
+ {r:'rocket',ic:'rocket',name:'우주 여행',g:'g-night'}];
+let done=store.get('done',[]);
+const isOpen=i=>cfg.all||i===0||done.includes(PLACES[i-1].r)||done.includes(PLACES[i].r);
+function markDone(r){if(!done.includes(r)){done.push(r);store.set('done',done)}}
+function render(){
+  music.play(trackFor(route));
+  document.documentElement.style.setProperty('--accent','var(--'+(STORIES[route]?.lang==='en'?'en':route.startsWith('num')?'num':'ko')+')');
+  if(route==='home'){setBg('day');return home()}
+  play(route);
+}
+function head(back){
+  return `<header class="top">${back?`<button class="pill" data-go="home" aria-label="지도로">${ICON.home}</button>`:`<button class="pill" id="gear" aria-label="부모 설정 (길게 누르기)" style="opacity:.75">${ICON.gear}</button>`}
+  <div class="dots" id="dots"></div><div class="pill stars" aria-label="모은 별"><span>⭐</span><span id="starN">${stars}</span></div></header>`
+}
+
+/* ---------- 마을 지도 ---------- */
+function home(){
+  const cur=PLACES.findIndex((p,i)=>isOpen(i)&&!done.includes(p.r));
+  app.innerHTML=head(false)+`<main class="map">
+   <ol class="trail">${PLACES.map((p,i)=>{const o=isOpen(i),d=done.includes(p.r);
+     return `<li class="${i%2?'r':'l'}"><button class="node ${o?p.g:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${p.name}">
+       <span class="dot">${o?actorArt(p.ic):(ART.pic('lock')||'🔒')}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
+       </button>${i===cur?`<span class="here">${BUS()}</span>`:''}</li>`}).join('')}</ol>
+  </main>`;
+  $('.trail').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.place;
+    if(isOpen(i)){tick();go(PLACES[i].r)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();speak('앞에 있는 곳을 먼저 가봐요!')}};
+  document.querySelector('.node.cur')?.scrollIntoView({block:'center'});
+  speak('어디로 갈까? 반짝이는 곳을 눌러봐!');
+  bindGear();
+}
+
+/* =====================================================================
+   이야기 엔진 — 그림책처럼 장면이 흘러가고, 중간중간 아이가 눌러서/말해서 참여
+   ===================================================================== */
+const STOP=Symbol('stop');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let cur=null,tapWait=null;
+const chk=()=>{if(!cur||cur.my!==runId)throw STOP};
+const nm=(id,lang)=>(WORDS[id]||[id,id])[lang==='en'?1:0];
+const an=w=>/^[aeiou]/.test(w)?'an':'a';
+const actorEl=k=>$(`#stage .actor[data-k="${k}"]`);
+function actorArt(id){return id==='bus'?BUS():(ART.pic(id)||`<span class="emo">${ART.ids[id]||'❓'}</span>`)}
+function fx(el,name,ms=900){if(!el)return;el.classList.remove(name);void el.offsetWidth;el.classList.add(name);setTimeout(()=>el.classList.remove(name),ms)}
+
+function place(list,{add=false}={}){
+  const L=$('#stage'),keep=new Set();
+  list.forEach(a=>{const k=a.k||a.id;keep.add(k);let el=actorEl(k);
+    if(!el){el=document.createElement('button');el.className='actor';el.dataset.k=k;el.innerHTML='<span class="mv"><span class="fl"></span></span>';
+      const c='in-'+(a.in||'pop');el.classList.add(c);el.addEventListener('animationend',()=>el.classList.remove(c),{once:true});L.appendChild(el)}
+    if(el.dataset.id!==a.id){el.dataset.id=a.id;el.querySelector('.fl').innerHTML=actorArt(a.id)}
+    el.setAttribute('aria-label',nm(a.id,'ko'));
+    el.style.left=a.x+'%';el.style.top=a.y+'%';el.style.setProperty('--s',a.s||28);
+    el.classList.toggle('flip',!!a.flip);
+  });
+  if(!add)L.querySelectorAll('.actor').forEach(el=>{if(!keep.has(el.dataset.k)){el.dataset.k='_';el.classList.add('out');setTimeout(()=>el.remove(),600)}});
+}
+function line(st){const parts=typeof st==='string'?[['ko',st]]:st;cur.last=parts;return say(parts).then(chk)}
+
+function play(id){
+  const S=STORIES[id],my=++runId;
+  app.innerHTML=head(true)+`<div class="stage" id="stage"></div><div class="tray" id="tray"></div>
+   <div class="earbox" id="earbox"><div class="ear" id="ear">${BUS()}</div><div class="meter"><i id="lvl"></i></div></div>
+`;
+  $('#dots').insertAdjacentHTML('afterend',`<button class="pill rep" id="rep" aria-label="다시 듣기">${ICON.spk}</button>`);
+  $('#dots').innerHTML=S.pages.map(()=>'<i></i>').join('');
+  cur={id,S,my,last:null};tapWait=null;
+  $('#rep').onclick=()=>{if(cur.last)say(cur.last)};
+  $('#stage').onclick=e=>{if(tapWait)tapWait(e.target.closest('.actor'))};
+  page(0);
+}
+async function page(i){
+  const S=cur.S,P=S.pages[i];
+  try{
+    document.querySelectorAll('#dots i').forEach((d,n)=>d.classList.toggle('on',n<=i));
+    setBg(P.bg||S.bg);
+    const T=$('#tray');T.onclick=null;T.className='tray';T.innerHTML='';
+    place(P.a||[]);
+    await wait(650);chk();
+    let played=false;
+    for(const st of P.s){
+      chk();
+      if(typeof st==='string'||Array.isArray(st)){await line(st);continue}
+      if(['tap','pick','talk','count'].includes(st.t))played=true;
+      await STEP[st.t](st,S);
+    }
+    chk();
+    if(P.next||!played)await turnArrow();else await wait(800);
+    chk();
+    if(i+1<S.pages.length)page(i+1);else finish();
+  }catch(e){if(e!==STOP)console.error(e)}
+}
+function turnArrow(){
+  const T=$('#tray');T.className='tray show';T.innerHTML=`<button class="turn" aria-label="다음 장">${ICON.next}</button>`;
+  return new Promise(res=>{T.onclick=e=>{if(!e.target.closest('.turn'))return;T.onclick=null;tick();T.className='tray';res()}});
+}
+function finish(){
+  const {id,S}=cur;party();ding();addStar(3);markDone(id);
+  scene(S.end,[[ICON.again,'b-nav','처음부터',()=>{closeScene();play(id)}],[ICON.home,'c-ok','지도로',()=>{closeScene();go('home')}]]);
+  speak(S.end);
+}
+
+const STEP={
+  // 반짝이는 그림을 눌러요 (가림막이면 누가 나와요)
+  async tap(st){
+    const el=actorEl(st.k);if(!el)return;
+    el.classList.add('glow');
+    await new Promise(res=>{tapWait=t=>{if(t!==el)return;tapWait=null;res()}});
+    chk();el.classList.remove('glow');tick();
+    if(st.reveal){el.dataset.id=st.reveal;el.querySelector('.fl').innerHTML=actorArt(st.reveal);el.setAttribute('aria-label',nm(st.reveal,'ko'));
+      el.style.setProperty('--s',Math.max(+el.style.getPropertyValue('--s')||0,30));fx(el,'popin')}
+    else fx(el,'jump');
+    ding();
+    if(st.line)await line(st.line);
+  },
+  // 아래 그림 중 맞는 걸 골라요
+  async pick(st){
+    const lang=st.lang||'ko',T=$('#tray');
+    T.innerHTML=shuffle(st.opts).map(id=>`<button class="card" data-id="${id}" aria-label="${nm(id,lang)}">${actorArt(id)}</button>`).join('');
+    T.className='tray show';
+    await new Promise(res=>{T.onclick=e=>{const b=e.target.closest('.card');if(!b)return;const id=b.dataset.id;
+      if(id===st.ans){T.onclick=null;b.classList.add('good');T.classList.add('chosen');setTimeout(()=>T.querySelectorAll('.card:not(.good)').forEach(c=>c.remove()),420);ding();addStar();res()}
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();const w=nm(id,lang);
+        speak(lang==='en'?`That's ${an(w)} ${w}. Try again!`:`${w}${batchim(w)?'이에요':'예요'}. 다시 찾아볼까?`,lang)}}});
+    chk();
+    await line(lang==='en'?[['en',`Yes! ${nm(st.ans,'en')}!`]]:`딩동댕! ${nm(st.ans,'ko')}!`);
+  },
+  // 따라 말하기: 빵빵이가 "따라 말해봐!" 하고 바로 들어요 (times번, 7~8초 조용하면 넘어가요)
+  async talk(st){
+    const lang=st.lang||'ko',times=st.times||1,el=st.k?actorEl(st.k):null;
+    await line([['ko',times>1?'크게 세 번!':'따라 말해봐!'],[lang,st.w]]);
+    const box=$('#earbox'),ear=$('#ear'),T=$('#tray');
+    box.classList.add('show');ear.classList.add('live');
+    const ok=await new Promise(res=>{
+      let n=0,t=0,over=false;
+      const end=v=>{if(over)return;over=true;clearTimeout(t);ears.stop();tapWait=null;if(T.onclick===tapT)T.onclick=null;
+        box.classList.remove('show','glow');box.onclick=null;ear.classList.remove('live');el?.classList.remove('glow');res(v)};
+      const arm=()=>{clearTimeout(t);if(ears.mode!=='tap')t=setTimeout(()=>end(n>0),8000)};
+      const hit=()=>{if(over||cur?.my!==runId)return end(false);n++;
+        if(st.fx==='boost')boost(el,n);else{tick();fx(el||T.querySelector('.good'),'jump')}
+        if(n>=times)return end(true);
+        speak(n===1?'하나! 또 말해봐!':'둘! 한 번 더!');arm()};
+      const tapT=()=>{if(ears.mode==='tap')hit()};
+      tapWait=tapT;T.onclick=tapT;box.onclick=tapT;
+      ears.start(lang,{say:hit,
+        state:m=>{if(m==='tap'){clearTimeout(t);(el||T.querySelector('.good')||box).classList.add('glow')}},
+        level:(v,on)=>{const l=$('#lvl');if(l){l.style.width=Math.round(v*100)+'%';l.classList.toggle('on',on)}}});
+      arm();
+    });
+    chk();
+    if(ok){ding();party();addStar();
+      await line(st.fx==='boost'?[['ko','셋, 둘, 하나'],['en','Blast off!']]:lang==='en'?[['en','Great job!']]:pick(['잘했어!','최고야!','멋지다!']))}
+    else await line('괜찮아, 다음에 또 해보자!');
+  },
+  // 하나씩 눌러서 세고, 몇 개인지 말해요
+  async count(st){
+    const n=typeof st.n==='object'?(st.n[cfg.max]||st.n[5]):st.n;
+    const cols=n<=3?n:n<=6?3:4,rows=Math.ceil(n/cols),sz=Math.min(26,76/cols);
+    place(Array.from({length:n},(_,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols);
+      return {id:st.id,k:'n'+i,x:50+(c-(inRow-1)/2)*(84/cols),y:(st.row||44)+(r-(rows-1)/2)*sz*.9,s:sz,in:'drop'}}),{add:true});
+    await wait(500);chk();
+    const items=[...document.querySelectorAll('#stage .actor[data-k^="n"]')];items.forEach(e=>e.classList.add('glow'));
+    let c=0,last=Promise.resolve();
+    await new Promise(res=>{tapWait=el=>{if(!el||!items.includes(el)||el.classList.contains('done'))return;
+      c++;el.classList.remove('glow');el.classList.add('done');el.insertAdjacentHTML('beforeend',`<b class="num">${c}</b>`);tick();fx(el,'jump');
+      last=speak(NAT[c]);if(c===n){tapWait=null;res()}}});
+    await last;chk();await wait(300);
+    await line(`모두 ${NATC[n]} ${st.unit}!`);
+    await STEP.talk({w:`${NATC[n]} ${st.unit}`});
+  },
+  async act(st){
+    const els=st.k==='*'?[...document.querySelectorAll('#stage .actor')]:[actorEl(st.k)];
+    if(st.fx==='launch')return launch(els[0]);
+    els.forEach((e,i)=>setTimeout(()=>fx(e,st.fx),i*120));await wait(700);chk();
+  },
+  async move(st){place(st.a);await wait(800);chk()}
+};
+function boost(el,n){if(!el)return;tone([392+n*130],.18,'sawtooth');
+  el.classList.add('shake');el.style.top=(parseFloat(el.style.top)-3)+'%';
+  let f=el.querySelector('.flm');if(!f){f=document.createElement('span');f.className='flm';el.appendChild(f)}const svg=ART.flame&&ART.flame(n);if(svg){f.innerHTML=svg;f.classList.add('svg')}else f.textContent='🔥'.repeat(n)}
+async function launch(el){if(!el)return;
+  tone([262,330,392,523,659],.15,'triangle');el.classList.add('launch');el.style.top='-45%';
+  await wait(1900);chk();el.classList.remove('launch','shake');el.querySelector('.flm')?.remove()}
+
+/* ---------- 장면 끝 카드 ---------- */
+let ovLock=false;
+function scene(text,btns){
+  ovLock=true;$('#ov').classList.add('show');
+  $('#sheet').innerHTML=`<div class="sc">⭐ ⭐ ⭐</div><div class="hostbig">${BUS()}</div><div class="row">${btns.map((b,i)=>`<button class="big ${b[1]}" data-b="${i}" aria-label="${b[2]}">${b[0]}</button>`).join('')}</div>`;
+  $('#sheet').onclick=e=>{const x=e.target.closest('[data-b]');if(x){tick();btns[+x.dataset.b][3]()}};
+}
+function closeScene(){ovLock=false;$('#ov').classList.remove('show');$('#sheet').onclick=null}
+
+/* ---------- parent settings (long press the gear) ---------- */
+function bindGear(){
+  const g=$('#gear');let t;
+  const down=()=>{t=setTimeout(openSettings,900)},up=()=>clearTimeout(t);
+  g.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(x=>g.addEventListener(x,up));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSettings()}});
+}
+function openSettings(){
+  $('#ov').classList.add('show');
+  const seg=(key,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-k="${key}" data-v="${v}" class="${String(cfg[key])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
+  $('#sheet').innerHTML=`<div class="w">부모 설정</div><div class="set">
+   <h3>읽어주는 속도</h3>${seg('rate',[['slow','느리게'],['normal','보통']])}
+   <h3>숫자 세기 범위</h3>${seg('max',[[5,'1~5'],[10,'1~10']])}
+   <h3>지도</h3>${seg('all',[[false,'차례대로 열기'],[true,'모두 열기']])}
+   <h3>배경음악</h3>${seg('bgm',[[true,'켜기'],[false,'끄기']])}
+   <h3>효과음</h3>${seg('sfx',[[true,'켜기'],[false,'끄기']])}
+   <h3>모은 별</h3><div class="seg"><button id="reset">별 0개로 다시 시작</button></div>
+   <p class="note">따라 말하기: 말할 차례가 되면 빵빵이가 바로 들어요. 마이크를 쓸 수 없으면 반짝이는 그림을 누르면 돼요.</p>
+   <button class="big c-ok" id="sclose" style="max-width:none">닫기</button></div>`;
+  $('#sheet').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;let v=b.dataset.v;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;cfg[b.dataset.k]=v;store.set('cfg',cfg);if(b.dataset.k==='bgm'){music.stop();if(v)music.play(trackFor(route))}openSettings()};
+  $('#reset').onclick=()=>{stars=0;store.set('stars',0);const el=$('#starN');if(el)el.textContent=0};
+  $('#sclose').onclick=()=>{$('#ov').classList.remove('show');$('#sheet').onclick=null;if(route==='home')render()};
+}
+
+/* ---------- keep screen across page updates ---------- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({route}));
+const start=d=>{if(d&&d.route)route=d.route;render()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
