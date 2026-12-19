@@ -12,23 +12,25 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Jua&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff4cc,#201c3a);--card:light-dark(#ffffff,#2f2a52);--ink:light-dark(#2b1d0e,#fff6e0);--soft:light-dark(#7a6a52,#c9c1e6);
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1d1934);--card:light-dark(#ffffff,#2c2750);--ink:light-dark(#2a2140,#fff6e6);--soft:light-dark(#8a7d6b,#bdb5dc);--line:light-dark(#efe3cf,#3a3463);
 --ko:#ff6b35;--en:#2f7bff;--num:#ff3d8b;--sun:#ffc21a;--ok:#1fb86a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Jua,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Baloo 2",Jua,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--en);outline-offset:3px}
 #app{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px}
-header h1{flex:1;margin:0;font-size:clamp(22px,5vw,34px);font-weight:400;line-height:1.05;text-align:center}
-.ib{width:64px;height:64px;border-radius:22px;background:var(--card);display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.12)}
-.ib svg{width:34px;height:34px}
-.ib:active,.tile:active,.big:active,.pick:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
-.stars{min-width:64px;height:64px;padding:0 14px;border-radius:22px;background:var(--sun);color:#3a2600;display:flex;align-items:center;gap:6px;font-size:26px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+.top h1{flex:1;margin:0;font-size:clamp(20px,5vw,28px);font-weight:400;line-height:1.1;text-align:center;font-family:Jua,"Baloo 2",sans-serif}
+.pill{height:52px;min-width:52px;padding:0 16px;border-radius:26px;background:var(--card);display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:700;box-shadow:0 2px 0 var(--line),0 6px 16px rgba(60,40,10,.08)}
+.pill svg{width:26px;height:26px}
+.pill:active,.tile:active,.big:active,.pick:active,.node:active{transform:translateY(3px)}
+.ib{width:60px;height:60px;border-radius:20px;background:var(--card);display:grid;place-items:center;box-shadow:0 2px 0 var(--line),0 6px 16px rgba(60,40,10,.08)}
+.ib svg{width:32px;height:32px}
+.stars{color:#a86a00}
 main{flex:1;display:flex;flex-direction:column;padding:6px 14px 18px;gap:14px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));flex:1;align-content:center;max-width:1000px;width:100%;margin:0 auto}
 .home .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
@@ -116,6 +118,59 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 14px 18px;gap:14px}
 .acts .pick .e{font-size:clamp(52px,13vw,80px)}
 .dots2{display:flex;gap:6px;justify-content:center}
 .dots2 i{width:12px;height:12px;border-radius:6px;background:var(--soft);opacity:.35}.dots2 i.on{opacity:1;background:var(--ko)}
+/* ===== redesign ===== */
+.g-blue{background:linear-gradient(135deg,#5cc2f2,#1f8fd6)}.g-green{background:linear-gradient(135deg,#6fd88a,#2ea558)}
+.g-orange{background:linear-gradient(135deg,#ffbf4d,#f2801f)}.g-pink{background:linear-gradient(135deg,#ff86b8,#e0457f)}
+.g-purple{background:linear-gradient(135deg,#a395ff,#6a4fd6)}.g-night{background:linear-gradient(135deg,#4b45a8,#1c1850)}
+.bus{width:100%;height:auto;display:block;overflow:visible}
+.bus .mouth-o{display:none}
+.talk .bus .mouth{display:none}.talk .bus .mouth-o{display:block;animation:chat .22s infinite alternate;transform-origin:95px 43px}
+@keyframes chat{to{transform:scaleY(.35)}}
+.bus .eyes{animation:blink 4s infinite;transform-origin:95px 32px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mas{width:64px;flex:none;display:block}
+.prompt .mas{width:58px}
+/* map */
+.map{gap:10px;padding-bottom:90px}
+.sky{position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(#8fd3ff,#d7f0ff 70%);min-height:190px}
+.sky .sun{position:absolute;right:26px;top:20px;width:56px;height:56px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 12px rgba(255,210,63,.3)}
+.cloud{position:absolute;width:90px;height:30px;border-radius:30px;background:#fff;opacity:.95;animation:float 14s linear infinite}
+.cloud::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;left:16px;top:-20px}
+.cloud.c1{top:34px;left:-100px}.cloud.c2{top:80px;left:-100px;animation-delay:-7s;transform:scale(.7)}
+@keyframes float{to{left:110%}}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;border-radius:50%;background:#7dd36f}
+.hill::after{content:"";position:absolute;left:0;right:0;top:46px;height:18px;background:#b9a98f;border-radius:9px;opacity:.6}
+.drive{position:absolute;bottom:22px;width:150px;left:50%;margin-left:-75px;animation:roll 3s ease-in-out infinite alternate}
+@keyframes roll{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+.lead{margin:4px 0 0;text-align:center;font-family:Jua,sans-serif;font-size:22px;color:var(--soft)}
+.trail{list-style:none;margin:0 auto;padding:6px 0 0;width:100%;max-width:560px;position:relative}
+.trail::before{content:"";position:absolute;left:50%;top:30px;bottom:30px;width:14px;margin-left:-7px;border-radius:7px;background:repeating-linear-gradient(var(--line) 0 18px,transparent 18px 30px)}
+.trail li{display:flex;margin:0 0 14px}
+.trail li.l{justify-content:flex-start}.trail li.r{justify-content:flex-end}
+.node{position:relative;display:flex;align-items:center;gap:12px;width:min(88%,380px);padding:12px 16px 12px 12px;border-radius:30px;color:#fff;text-align:start;box-shadow:0 6px 0 rgba(0,0,0,.12),0 10px 24px rgba(60,40,10,.12)}
+.node .dot{position:relative;flex:none;width:72px;height:72px;border-radius:24px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:42px}
+.node .ok{position:absolute;right:-8px;top:-8px;font-size:26px}
+.node .lab{display:flex;flex-direction:column;line-height:1.15}
+.node strong{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(22px,5.6vw,28px)}
+.node small{font-size:16px;opacity:.9;font-weight:600}
+.node.lock{background:light-dark(#efe5d4,#38325e);color:var(--soft);box-shadow:none}
+.node.cur{outline:5px solid #ffd23f;outline-offset:3px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:scale(1.03)}}
+.node.bad{animation:shake .4s}
+/* game stage */
+main:has(#prog){background:linear-gradient(light-dark(#d7f0ff,#27225a) 0,var(--bg) 220px);border-radius:0}
+.prog{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.prog i{width:46px;height:46px;font-size:26px}
+.prog .cnt{font-weight:800;font-size:20px;color:var(--soft);margin-left:4px}
+.prompt{background:var(--card);border-radius:28px;padding:8px 10px;box-shadow:0 2px 0 var(--line),0 8px 20px rgba(60,40,10,.08);font-family:Jua,sans-serif}
+.prompt #ptext{flex:1;text-align:center}
+.pick{box-shadow:0 2px 0 var(--line),0 10px 24px rgba(60,40,10,.10);border-radius:30px}
+.pick.good{border-color:var(--ok);position:relative}
+.pick.good::after{content:"✔";position:absolute;top:8px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:24px}
+.field,.page,.road{box-shadow:0 2px 0 var(--line),0 10px 24px rgba(60,40,10,.10)}
+.sheet{box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.bub{border:3px solid var(--line)}
+.sc{letter-spacing:4px}
 /* mic overlay */
 .ov{position:fixed;inset:0;background:rgba(20,10,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .ov.show{display:flex}
@@ -163,6 +218,22 @@ again:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7a5
 thumb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3a1.5 1.5 0 0 0-.5-1L13.1 1 6.6 7.6A2 2 0 0 0 6 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7.1a2 2 0 0 0 .2-.7z"/></svg>'
 };
 
+/* ---------- 빵빵이 (drawn mascot) ---------- */
+const BUS=(cls='')=>`<svg class="bus ${cls}" viewBox="0 0 124 96" aria-hidden="true">
+ <ellipse cx="62" cy="90" rx="50" ry="5" fill="rgba(0,0,0,.12)"/>
+ <rect x="6" y="12" width="112" height="64" rx="20" fill="#ffb81c"/>
+ <rect x="6" y="54" width="112" height="10" fill="#ff8f1f"/>
+ <rect x="16" y="22" width="24" height="22" rx="7" fill="#cdeeff"/><rect x="46" y="22" width="24" height="22" rx="7" fill="#cdeeff"/>
+ <rect x="76" y="18" width="36" height="32" rx="10" fill="#fff"/>
+ <g class="eyes"><circle cx="88" cy="32" r="6" fill="#2a2140"/><circle cx="102" cy="32" r="6" fill="#2a2140"/><circle cx="90" cy="30" r="2" fill="#fff"/><circle cx="104" cy="30" r="2" fill="#fff"/></g>
+ <ellipse cx="84" cy="42" rx="4" ry="2.5" fill="#ff9db3"/><ellipse cx="107" cy="42" rx="4" ry="2.5" fill="#ff9db3"/>
+ <path class="mouth" d="M89 41 Q95 47 101 41" stroke="#2a2140" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <ellipse class="mouth-o" cx="95" cy="43" rx="4.5" ry="4" fill="#2a2140"/>
+ <circle cx="114" cy="62" r="4" fill="#fff4a8"/>
+ <g class="wheel"><circle cx="32" cy="76" r="12" fill="#2a2140"/><circle cx="32" cy="76" r="4.5" fill="#d9d4e8"/></g>
+ <g class="wheel"><circle cx="92" cy="76" r="12" fill="#2a2140"/><circle cx="92" cy="76" r="4.5" fill="#d9d4e8"/></g>
+</svg>`;
+
 /* ---------- content ---------- */
 const KOW=[['자동차','🚗'],['버스','🚌'],['기차','🚂'],['비행기','✈️'],['배','⛵'],['소방차','🚒'],['경찰차','🚓'],['구급차','🚑'],['트럭','🚚'],['자전거','🚲'],['헬리콥터','🚁'],['강아지','🐶'],['고양이','🐱'],['토끼','🐰'],['코끼리','🐘'],['기린','🦒'],['사자','🦁'],['호랑이','🐯'],['곰','🐻'],['돼지','🐷'],['오리','🦆'],['병아리','🐥'],['원숭이','🐵'],['물고기','🐟'],['사과','🍎'],['바나나','🍌'],['딸기','🍓'],['우유','🥛'],['공','⚽'],['꽃','🌸']];
 const SOUNDS=[['강아지','🐶','멍멍'],['고양이','🐱','야옹'],['오리','🦆','꽥꽥'],['돼지','🐷','꿀꿀'],['병아리','🐥','삐약삐약'],['소','🐮','음메'],['사자','🦁','어흥'],['자동차','🚗','빵빵'],['기차','🚂','칙칙폭폭'],['구급차','🚑','삐뽀삐뽀'],['개구리','🐸','개굴개굴'],['닭','🐔','꼬끼오']];
@@ -176,7 +247,7 @@ const COUNTOBJ=[['🚗','자동차','대'],['🚌','버스','대'],['🚒','소�
 /* ---------- storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('kid.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('kid.'+k,JSON.stringify(v))}catch{}}};
 let stars=store.get('stars',0);
-const cfg=Object.assign({rate:'normal',max:5,sfx:true},store.get('cfg',{}));
+const cfg=Object.assign({rate:'normal',max:5,sfx:true,all:false},store.get('cfg',{}));
 
 /* ---------- sound fx ---------- */
 let ac;
@@ -202,9 +273,9 @@ function speak(text,lang='ko'){
     const v=voiceFor(lang);
     if(SS&&(v||!claudeTTS)){
       try{SS.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ko-KR';if(v)u.voice=v;u.rate=rate;u.pitch=1.1;
-        let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*260);SS.speak(u)}catch{res()}
+        let done=false;document.body.classList.add('talk');const fin=()=>{if(!done){done=true;document.body.classList.remove('talk');res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*260);SS.speak(u)}catch{res()}
       return}
-    if(claudeTTS){claudeTTS.speak(text,{language:lang,rate:rate}).then(res,res);return}
+    if(claudeTTS){document.body.classList.add('talk');const f=()=>{document.body.classList.remove('talk');res()};claudeTTS.speak(text,{language:lang,rate:rate}).then(f,f);return}
     res()
   })
 }
@@ -229,48 +300,53 @@ function lev(a,b){const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let
 function matches(heard,accept){const h=norm(heard);if(!h)return false;return accept.some(a=>{const t=norm(a);return h.includes(t)||lev(h,t)/Math.max(h.length,t.length)<=.4})}
 
 /* ---------- routing ---------- */
-let route=store.get('route','home');
+let route=store.get('route','home');if(['ko','en','num','books'].includes(route))route='home';
 const app=$('#app');
 function go(r){hush();try{ears.stop()}catch{}if(typeof closeScene==='function')closeScene();route=r;store.set('route',r);render();window.scrollTo(0,0)}
 function head(title,back){
-  return `<header>${back?`<button class="ib" data-go="${back}" aria-label="뒤로">${ICON.back}</button>`:`<span style="width:64px"></span>`}
-  <h1>${title}</h1><div class="stars" aria-label="모은 별"><span>⭐</span><span id="starN">${stars}</span></div></header>`
+  return `<header class="top">${back?`<button class="pill" data-go="${back}" aria-label="지도로">${ICON.home}</button>`:`<button class="pill" id="gear" aria-label="부모 설정 (길게 누르기)" style="opacity:.75">${ICON.gear}</button>`}
+  <h1>${title}</h1><div class="pill stars" aria-label="모은 별"><span>⭐</span><span id="starN">${stars}</span></div></header>`
 }
 app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tick();go(b.dataset.go)}});
 
-const MENUS={
-  ko:{title:'한글',color:'ko',items:[['ko-find','🔍 🚗','그림 찾기'],['ko-sound','🐶 빵빵','소리 맞히기'],['ko-ride','🚌 ❓','누가 탔을까?']]},
-  books:{title:'그림책',color:'sun',items:[['book-zoo','🦁 🐘','동물원 소풍'],['book-farm','🐮 🐷','농장 친구들 (영어)']]},
-  en:{title:'영어',color:'en',items:[['en-find','🔍 🦁','Find it!'],['en-ride','🚗 ❓','Who is in?']]}
-};
 const NAMES={'ko-find':'그림 찾기','ko-sound':'소리 맞히기','ko-ride':'누가 탔을까?','en-find':'Find it!','en-ride':'Who is in?','num-count':'하나씩 세기','rocket':'로켓 발사','book-zoo':'동물원 소풍','book-farm':'농장 친구들'};
 
+const PLACES=[
+ {r:'ko-find',ic:'🎁',name:'선물 배달',sub:'한글 · 그림 찾기',g:'g-blue'},
+ {r:'ko-sound',ic:'🌙',name:'밤의 농장',sub:'한글 · 소리 맞히기',g:'g-purple'},
+ {r:'book-zoo',ic:'🦁',name:'동물원 소풍',sub:'그림책',g:'g-orange'},
+ {r:'ko-ride',ic:'🚏',name:'빵빵 정류장',sub:'한글 · 누가 탔을까',g:'g-green'},
+ {r:'num-count',ic:'🎂',name:'토끼 생일파티',sub:'숫자 · 하나씩 세기',g:'g-pink'},
+ {r:'en-find',ic:'✈️',name:'영어 나라 여행',sub:'영어 · Find it',g:'g-blue'},
+ {r:'book-farm',ic:'🐮',name:'영어 농장',sub:'그림책 · 영어',g:'g-orange'},
+ {r:'en-ride',ic:'🚌',name:'영어 정류장',sub:'영어 · Who is in?',g:'g-green'},
+ {r:'rocket',ic:'🚀',name:'우주 여행',sub:'영어 · 말하면 발사!',g:'g-night'}];
+let done=store.get('done',[]);
+const isOpen=i=>cfg.all||i===0||done.includes(PLACES[i-1].r)||done.includes(PLACES[i].r);
+function markDone(r){if(!done.includes(r)){done.push(r);store.set('done',done)}}
 function render(){
   document.documentElement.style.setProperty('--accent','var(--'+(route.startsWith('en')?'en':route.startsWith('num')?'num':'ko')+')');
   if(route==='home')return home();
-  if(MENUS[route])return menu(route);
   ({'ko-find':()=>find('ko'),'en-find':()=>find('en'),'ko-sound':()=>find('sound'),'ko-ride':()=>ride('ko'),'en-ride':()=>ride('en'),'num-count':()=>count(),'rocket':()=>rocket(),'book-zoo':()=>book('book-zoo'),'book-farm':()=>book('book-farm')}[route]||home)();
 }
 
 function home(){
-  app.innerHTML=head('놀이학교',null)+`<main class="home">
-  <div class="hero" aria-hidden="true"><span>🚗</span><span>🐶</span><span>🐰</span></div>
-  <div class="grid">
-   <button class="tile c-ko" data-go="ko"><span class="v">가나다</span><span class="l">한글</span></button>
-   <button class="tile c-en" data-go="en"><span class="v">ABC</span><span class="l">영어</span></button>
-   <button class="tile c-num" data-go="num-count"><span class="v">123</span><span class="l">숫자</span></button>
-   <button class="tile c-sky" data-go="rocket"><span class="v">🚀</span><span class="l">로켓 발사</span></button>
-   <button class="tile c-sun" data-go="books"><span class="v">📖</span><span class="l">그림책</span></button>
-  </div></main><button class="gear" id="gear" aria-label="부모 설정 (길게 누르기)">${ICON.gear}</button>`;
+  const cur=PLACES.findIndex((p,i)=>isOpen(i)&&!done.includes(p.r));
+  app.innerHTML=head('빵빵이 마을',null)+`<main class="map">
+   <div class="sky hero"><div class="cloud c1"></div><div class="cloud c2"></div><div class="sun"></div><div class="hill"></div><div class="drive">${BUS()}</div></div>
+   <p class="lead">빵빵이랑 마을을 한 곳씩 여행해요</p>
+   <ol class="trail">${PLACES.map((p,i)=>{const o=isOpen(i),d=done.includes(p.r);
+     return `<li class="${i%2?'r':'l'}"><button class="node ${o?p.g:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${p.name}">
+       <span class="dot">${o?p.ic:'🔒'}${d?'<b class="ok">⭐</b>':''}</span>
+       <span class="lab"><strong>${p.name}</strong><small>${o?p.sub:'앞 장소를 먼저 가요'}</small></span></button></li>`}).join('')}</ol>
+  </main>`;
+  $('.trail').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.place;
+    if(isOpen(i)){tick();go(PLACES[i].r)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();speak('앞에 있는 곳을 먼저 가봐요!')}};
+  document.querySelector('.node.cur')?.scrollIntoView({block:'center'});
   bindGear();
 }
-function menu(k){
-  const m=MENUS[k];
-  app.innerHTML=head(m.title,'home')+`<main><div class="grid">${m.items.map(([r,v,l])=>`<button class="tile c-${m.color}" data-go="${r}"><span class="v">${v}</span><span class="l">${l}</span></button>`).join('')}</div></main>`;
-  speak(m.title);
-}
 // speak names when entering a sub-screen
-const back=r=>r.startsWith('ko')?'ko':r.startsWith('en')?'en':r.startsWith('book')?'books':'home';
+const back=r=>'home';
 
 /* ---------- stories ---------- */
 const STORY={
@@ -290,18 +366,18 @@ const STORY={
 let ovLock=false;
 function scene(sc,line,btns){
   ovLock=true;$('#ov').classList.add('show');
-  $('#sheet').innerHTML=`<div class="sc">${sc}</div><div class="bub"><span>🚌</span><p>${line}</p></div><div class="row">${btns.map((b,i)=>`<button class="big ${b[1]}" data-b="${i}" aria-label="${b[2]}">${b[0]}</button>`).join('')}</div>`;
+  $('#sheet').innerHTML=`<div class="sc">${sc}</div><div class="bub"><span class="mas">${BUS()}</span><p>${line}</p></div><div class="row">${btns.map((b,i)=>`<button class="big ${b[1]}" data-b="${i}" aria-label="${b[2]}">${b[0]}</button>`).join('')}</div>`;
   $('#sheet').onclick=e=>{const x=e.target.closest('[data-b]');if(x){tick();btns[+x.dataset.b][3]()}};
 }
 function closeScene(){ovLock=false;$('#ov').classList.remove('show');$('#sheet').onclick=null}
 function episode(o,start,total=5){
   const st={got:0};
-  const fill=()=>{$('#prog').innerHTML=Array.from({length:total},(_,i)=>`<i>${st.items?.[i]||''}</i>`).join('')};
+  const fill=()=>{$('#prog').innerHTML=Array.from({length:total},(_,i)=>`<i>${st.items?.[i]||''}</i>`).join('')+`<span class="cnt">${st.got} / ${total}</span>`};
   const begin=()=>{st.got=0;st.items=[];fill();scene(o.scene,o.line,[[ICON.next,'c-ok','시작',()=>{closeScene();start()}]]);speak(o.line)};
   st.win=e=>{st.items.push(e);st.got++;fill();const slot=$('#prog').children[st.got-1];slot?.classList.add('on');
     if(st.got<total)return false;
-    setTimeout(()=>{party();ding();addStar(3);
-      scene(o.end,o.endLine,[[ICON.again,'b-nav','한 번 더',begin],[ICON.home,'c-ok','처음으로',()=>{closeScene();go(back(route))}]]);speak(o.endLine)},900);
+    const here=route;setTimeout(()=>{party();ding();addStar(3);markDone(here);
+      scene(o.end,o.endLine,[[ICON.again,'b-nav','한 번 더',begin],[ICON.home,'c-ok','지도로',()=>{closeScene();go('home')}]]);speak(o.endLine)},900);
     return true};
   begin();
   return st;
@@ -313,7 +389,7 @@ function find(kind){
   const lang=kind==='en'?'en':'ko';
   let target,busy=false,last;
   app.innerHTML=head(NAMES[route],back(route))+`<main><div class="prog" id="prog"></div>
-   <div class="prompt"><button class="ib" id="rep" aria-label="다시 듣기">${ICON.spk}</button><span class="mas">🚌</span><span id="ptext"></span><button class="ib pm" id="pm" aria-label="따라 말하기">${ICON.mic}</button></div>
+   <div class="prompt"><button class="ib" id="rep" aria-label="다시 듣기">${ICON.spk}</button><span class="mas">${BUS()}</span><span id="ptext"></span><button class="ib pm" id="pm" aria-label="따라 말하기">${ICON.mic}</button></div>
    <div class="picks" id="picks"></div></main>`;
   const ask=()=>{const say=kind==='en'?`Find the ${target.w}!`:kind==='sound'?`${target.s}! 누구 소리일까?`:`${eul(target.w)} 찾아봐!`;
     $('#ptext').textContent=kind==='sound'?`${target.s}!`:(kind==='en'?`Find the ${target.w}!`:`${eul(target.w)} 찾아봐!`);speak(say,lang)};
@@ -336,7 +412,7 @@ function ride(lang){
   let car,who,lastWho,open=false;
   const en=lang==='en';
   app.innerHTML=head(NAMES[route],back(route))+`<main><div class="prog" id="prog"></div>
-   <div class="prompt"><button class="ib" id="rep" aria-label="다시 듣기">${ICON.spk}</button><span class="mas">🚌</span><span id="ptext"></span></div>
+   <div class="prompt"><button class="ib" id="rep" aria-label="다시 듣기">${ICON.spk}</button><span class="mas">${BUS()}</span><span id="ptext"></span></div>
    <div class="field road" id="road"></div>
    <div class="bar" id="rbar"></div></main>`;
   const art=w=>/^[aeiou]/.test(w)?'an':'a';
@@ -368,7 +444,7 @@ function ride(lang){
 function count(){
   let n,obj,cnt,busy;
   app.innerHTML=head('하나씩 세기','home')+`<main><div class="prog" id="prog"></div>
-   <div class="prompt"><button class="ib" id="rep" aria-label="다시 듣기">${ICON.spk}</button><span class="mas">🚌</span><span id="ptext"></span></div>
+   <div class="prompt"><button class="ib" id="rep" aria-label="다시 듣기">${ICON.spk}</button><span class="mas">${BUS()}</span><span id="ptext"></span></div>
    <div class="field" id="field"></div>
    <div class="nums" id="nums"></div></main>`;
   const q=()=>`${obj[1]}${batchim(obj[1])?'이':'가'} 몇 ${obj[2]}일까?`;
@@ -538,7 +614,7 @@ const BOOKS={
 };
 function book(id){
   const B=BOOKS[id];let i=0;
-  app.innerHTML=head(NAMES[id],'books')+`<main><div class="dots2" id="dots">${B.pages.map(()=>'<i></i>').join('')}</div>
+  app.innerHTML=head(NAMES[id],'home')+`<main><div class="dots2" id="dots">${B.pages.map(()=>'<i></i>').join('')}</div>
    <div class="page" id="page"></div>
    <div class="bar"><button class="big b-nav" id="bp" aria-label="이전 쪽">${ICON.back}</button><button class="big b-say" id="bs" aria-label="다시 읽기" style="background:var(--ko)">${ICON.spk}</button><button class="big b-nav" id="bn" aria-label="다음 쪽">${ICON.next}</button></div></main>`;
   const read=()=>say(B.pages[i].say||B.pages[i].t);
@@ -551,7 +627,7 @@ function book(id){
     read()};
   $('#bs').onclick=read;$('#bp').onclick=()=>show(i-1);
   $('#bn').onclick=()=>{if(i<B.pages.length-1){tick();show(i+1);return}
-    party();addStar(3);scene(B.end,'끝! 재미있었어요? 다른 이야기도 읽어볼까?',[[ICON.again,'b-nav','처음부터',()=>{closeScene();show(0)}],[ICON.home,'c-ok','책장으로',()=>{closeScene();go('books')}]]);speak('끝! 재미있었어요? 다른 이야기도 읽어볼까?')};
+    party();addStar(3);markDone(id);scene(B.end,'끝! 재미있었어요? 다른 이야기도 읽어볼까?',[[ICON.again,'b-nav','처음부터',()=>{closeScene();show(0)}],[ICON.home,'c-ok','지도로',()=>{closeScene();go('home')}]]);speak('끝! 재미있었어요? 다른 이야기도 읽어볼까?')};
   show(0);
 }
 
@@ -568,13 +644,14 @@ function openSettings(){
   $('#sheet').innerHTML=`<div class="w">부모 설정</div><div class="set">
    <h3>읽어주는 속도</h3>${seg('rate',[['slow','느리게'],['normal','보통']])}
    <h3>숫자 세기 범위</h3>${seg('max',[[5,'1~5'],[10,'1~10']])}
+   <h3>지도</h3>${seg('all',[[false,'차례대로 열기'],[true,'모두 열기']])}
    <h3>효과음</h3>${seg('sfx',[[true,'켜기'],[false,'끄기']])}
    <h3>모은 별</h3><div class="seg"><button id="reset">별 0개로 다시 시작</button></div>
    <p class="note">발음 연습: 컴퓨터 크롬과 Claude 데스크톱 앱에서는 말소리를 알아들어요. 아이폰·아이패드에서는 “따라 말해봐!” 뒤에 어른이 👍를 눌러 칭찬해 주세요.</p>
    <button class="big c-ok" id="sclose" style="max-width:none">닫기</button></div>`;
   $('#sheet').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;let v=b.dataset.v;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;cfg[b.dataset.k]=v;store.set('cfg',cfg);openSettings()};
   $('#reset').onclick=()=>{stars=0;store.set('stars',0);const el=$('#starN');if(el)el.textContent=0};
-  $('#sclose').onclick=()=>{$('#ov').classList.remove('show');$('#sheet').onclick=null};
+  $('#sclose').onclick=()=>{$('#ov').classList.remove('show');$('#sheet').onclick=null;if(route==='home')render()};
 }
 
 /* ---------- keep screen across page updates ---------- */
