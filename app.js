@@ -48,7 +48,6 @@ const TRACKS={
  party:{bpm:126,vol:.45,parts:[{wave:'triangle',amp:.28,len:.7,notes:[[65,.5],[69,.5],[72,.5],[69,.5],[70,.5],[74,.5],[72,1],[69,.5],[72,.5],[77,.5],[76,.5],[74,.5],[72,.5],[69,1]]},
    {wave:'sine',amp:.36,len:.9,notes:[[41,1],[48,1],[46,1],[48,1],[41,1],[45,1],[46,.5],[48,.5],[41,1]]}]}
 };
-const trackFor=r=>r==="home"?"map":(STORIES[r]?.music||"game");
 const music={cur:null,timer:0,g:null,v:[],
   play(name){if(this.cur===name&&this.timer)return;this.stop();this.cur=name;if(!cfg.bgm||!TRACKS[name])return;this.timer=setInterval(()=>this.tick(),100)},
   tick(){if(!ac||ac.state!=='running')return;const T=TRACKS[this.cur];if(!T)return;
@@ -147,7 +146,7 @@ const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
 };
 
 /* ---------- routing ---------- */
-let route=store.get('route','home');if(route!=='home'&&!STORIES[route])route='home';
+let route=store.get('route','home');if(route!=='home'&&!STORIES[route]&&!WORLDS.some(w=>route==='w-'+w.id))route='home';
 const app=$('#app');
 let runId=0;
 function go(r){runId++;tapWait=null;hush();try{ears.stop()}catch{}closeScene();route=r;store.set('route',r);render();window.scrollTo(0,0)}
@@ -157,44 +156,51 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tic
 let bgNow='';
 function setBg(k){if(k===bgNow)return;bgNow=k;$('#bg').innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${ART.scene(k)}</svg>`}
 
-const PLACES=[
- {r:'ko-find',ic:'gift',name:'선물 배달',g:'g-blue'},
- {r:'ko-sound',ic:'moon',name:'밤의 농장',g:'g-purple'},
- {r:'book-zoo',ic:'lion',name:'동물원 소풍',g:'g-orange'},
- {r:'ko-ride',ic:'bus',name:'빵빵 정류장',g:'g-green'},
- {r:'num-count',ic:'cake',name:'토끼 생일파티',g:'g-pink'},
- {r:'en-find',ic:'plane',name:'영어 나라 여행',g:'g-blue'},
- {r:'book-farm',ic:'cow',name:'영어 농장',g:'g-orange'},
- {r:'en-ride',ic:'train',name:'영어 정류장',g:'g-green'},
- {r:'rocket',ic:'rocket',name:'우주 여행',g:'g-night'}];
+const G=['g-blue','g-purple','g-orange','g-green','g-pink'];
+const worldOf=r=>WORLDS.find(w=>r===w.id||r==='w-'+w.id||w.places.includes(r));
 let done=store.get('done',[]);
-const isOpen=i=>cfg.all||i===0||done.includes(PLACES[i-1].r)||done.includes(PLACES[i].r);
+const isOpen=(w,i)=>cfg.all||i===0||done.includes(w.places[i-1])||done.includes(w.places[i]);
 function markDone(r){if(!done.includes(r)){done.push(r);store.set('done',done)}}
+let host='bus';
+const EMO={dolphin:'🐬',robot:'🤖',alien:'👽',ufo:'🛸',whale:'🐳',crab:'🦀',octopus:'🐙',turtle:'🐢',planet:'🪐'}; // art.js에 그림이 생기기 전 대체
+const emo=id=>ART.ids[id]||EMO[id]||'❓';
+function hostArt(h=host){return ART.host?.(h)||(h==='bus'?BUS():(ART.pic(h)||`<span class="emo">${emo(h)}</span>`))}
 function render(){
-  music.play(trackFor(route));
-  document.documentElement.style.setProperty('--accent','var(--'+(STORIES[route]?.lang==='en'?'en':route.startsWith('num')?'num':'ko')+')');
-  if(route==='home'){setBg('day');return home()}
+  const w=worldOf(route);host=w?w.host:'bus';
+  music.play(route==='home'?'map':STORIES[route]?.music||w?.music||'game');
+  document.documentElement.style.setProperty('--accent','var(--'+(w?.id||'ko')+')');
+  if(route==='home'){setBg('menu');return menu()}
+  if(route.startsWith('w-')){setBg(w.bg);return worldMap(w)}
   play(route);
 }
 function head(back){
-  return `<header class="top">${back?`<button class="pill" data-go="home" aria-label="지도로">${ICON.home}</button>`:`<button class="pill" id="gear" aria-label="부모 설정 (길게 누르기)" style="opacity:.75">${ICON.gear}</button>`}
+  return `<header class="top">${back?`<button class="pill" data-go="${back}" aria-label="뒤로">${ICON.home}</button>`:`<button class="pill" id="gear" aria-label="부모 설정 (길게 누르기)" style="opacity:.75">${ICON.gear}</button>`}
   <div class="dots" id="dots"></div><div class="pill stars" aria-label="모은 별"><span>⭐</span><span id="starN">${stars}</span></div></header>`
 }
 
-/* ---------- 마을 지도 ---------- */
-function home(){
-  const cur=PLACES.findIndex((p,i)=>isOpen(i)&&!done.includes(p.r));
-  app.innerHTML=head(false)+`<main class="map">
-   <ol class="trail">${PLACES.map((p,i)=>{const o=isOpen(i),d=done.includes(p.r);
-     return `<li class="${i%2?'r':'l'}"><button class="node ${o?p.g:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${p.name}">
-       <span class="dot">${o?actorArt(p.ic):(ART.pic('lock')||'🔒')}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
-       </button>${i===cur?`<span class="here">${BUS()}</span>`:''}</li>`}).join('')}</ol>
+/* ---------- 메인 메뉴: 세계 고르기 ---------- */
+function menu(){
+  app.innerHTML=head(false)+`<main class="worlds">${WORLDS.map(w=>{const n=w.places.filter(r=>done.includes(r)).length;
+    return `<button class="world ${w.g}" data-w="${w.id}" aria-label="${w.name}"><span class="wh">${hostArt(w.host)}</span>
+     <span class="wst">${w.places.map(r=>`<i class="${done.includes(r)?'on':''}"></i>`).join('')}</span></button>`}).join('')}</main>`;
+  $('.worlds').onclick=e=>{const b=e.target.closest('.world');if(!b)return;tick();go('w-'+b.dataset.w)};
+  say([['ko','어느 나라로 갈까?'],['ko','빵빵 마을, 영어 바다, 숫자 우주!']]);
+  bindGear();
+}
+
+/* ---------- 세계 지도 ---------- */
+function worldMap(w){
+  const P=w.places,cur=P.findIndex((r,i)=>isOpen(w,i)&&!done.includes(r));
+  app.innerHTML=head('home')+`<main class="map">
+   <ol class="trail">${P.map((r,i)=>{const o=isOpen(w,i),d=done.includes(r);
+     return `<li class="${i%2?'r':'l'}"><button class="node ${o?G[i%G.length]:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${STORIES[r].name||r}">
+       <span class="dot">${o?actorArt(STORIES[r].ic||'star'):(ART.pic('lock')||'🔒')}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
+       </button>${i===cur?`<span class="here">${hostArt()}</span>`:''}</li>`}).join('')}</ol>
   </main>`;
   $('.trail').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.place;
-    if(isOpen(i)){tick();go(PLACES[i].r)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();speak('앞에 있는 곳을 먼저 가봐요!')}};
+    if(isOpen(w,i)){tick();go(P[i])}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();speak('앞에 있는 곳을 먼저 가봐요!')}};
   document.querySelector('.node.cur')?.scrollIntoView({block:'center'});
-  speak('어디로 갈까? 반짝이는 곳을 눌러봐!');
-  bindGear();
+  speak(cur<0?w.hello:w.hello.replace('어디로 갈까?','')+' 반짝이는 곳을 눌러봐!');
 }
 
 /* =====================================================================
@@ -207,7 +213,7 @@ const chk=()=>{if(!cur||cur.my!==runId)throw STOP};
 const nm=(id,lang)=>(WORDS[id]||[id,id])[lang==='en'?1:0];
 const an=w=>/^[aeiou]/.test(w)?'an':'a';
 const actorEl=k=>$(`#stage .actor[data-k="${k}"]`);
-function actorArt(id){return id==='bus'?BUS():(ART.pic(id)||`<span class="emo">${ART.ids[id]||'❓'}</span>`)}
+function actorArt(id){return id==='host'?hostArt():id==='bus'&&host==='bus'?BUS():/^n\d+$/.test(id)?`<span class="digit">${id.slice(1)}</span>`:(ART.pic(id)||`<span class="emo">${emo(id)}</span>`)}
 function fx(el,name,ms=900){if(!el)return;el.classList.remove(name);void el.offsetWidth;el.classList.add(name);setTimeout(()=>el.classList.remove(name),ms)}
 
 function place(list,{add=false}={}){
@@ -216,7 +222,7 @@ function place(list,{add=false}={}){
     if(!el){el=document.createElement('button');el.className='actor';el.dataset.k=k;el.innerHTML='<span class="mv"><span class="fl"></span></span>';
       const c='in-'+(a.in||'pop');el.classList.add(c);el.addEventListener('animationend',()=>el.classList.remove(c),{once:true});L.appendChild(el)}
     if(el.dataset.id!==a.id){el.dataset.id=a.id;el.querySelector('.fl').innerHTML=actorArt(a.id)}
-    el.setAttribute('aria-label',nm(a.id,'ko'));
+    el.setAttribute('aria-label',a.id==='host'?(worldOf(route)?.hostName||'빵빵이'):nm(a.id,'ko'));
     el.style.left=a.x+'%';el.style.top=a.y+'%';el.style.setProperty('--s',a.s||28);
     el.classList.toggle('flip',!!a.flip);
   });
@@ -226,8 +232,8 @@ function line(st){const parts=typeof st==='string'?[['ko',st]]:st;cur.last=parts
 
 function play(id){
   const S=STORIES[id],my=++runId;
-  app.innerHTML=head(true)+`<div class="stage" id="stage"></div><div class="tray" id="tray"></div>
-   <div class="earbox" id="earbox"><div class="ear" id="ear">${BUS()}</div><div class="meter"><i id="lvl"></i></div></div>
+  app.innerHTML=head('w-'+worldOf(id).id)+`<div class="stage" id="stage"></div><div class="tray" id="tray"></div>
+   <div class="earbox" id="earbox"><div class="ear" id="ear">${hostArt()}</div><div class="meter"><i id="lvl"></i></div></div>
 `;
   $('#dots').insertAdjacentHTML('afterend',`<button class="pill rep" id="rep" aria-label="다시 듣기">${ICON.spk}</button>`);
   $('#dots').innerHTML=S.pages.map(()=>'<i></i>').join('');
@@ -263,7 +269,7 @@ function turnArrow(){
 }
 function finish(){
   const {id,S}=cur;party();ding();addStar(3);markDone(id);
-  scene(S.end,[[ICON.again,'b-nav','처음부터',()=>{closeScene();play(id)}],[ICON.home,'c-ok','지도로',()=>{closeScene();go('home')}]]);
+  scene(S.end,[[ICON.again,'b-nav','처음부터',()=>{closeScene();play(id)}],[ICON.home,'c-ok','지도로',()=>{closeScene();go('w-'+worldOf(id).id)}]]);
   speak(S.end);
 }
 
@@ -353,7 +359,7 @@ async function launch(el){if(!el)return;
 let ovLock=false;
 function scene(text,btns){
   ovLock=true;$('#ov').classList.add('show');
-  $('#sheet').innerHTML=`<div class="sc">⭐ ⭐ ⭐</div><div class="hostbig">${BUS()}</div><div class="row">${btns.map((b,i)=>`<button class="big ${b[1]}" data-b="${i}" aria-label="${b[2]}">${b[0]}</button>`).join('')}</div>`;
+  $('#sheet').innerHTML=`<div class="sc">⭐ ⭐ ⭐</div><div class="hostbig">${hostArt()}</div><div class="row">${btns.map((b,i)=>`<button class="big ${b[1]}" data-b="${i}" aria-label="${b[2]}">${b[0]}</button>`).join('')}</div>`;
   $('#sheet').onclick=e=>{const x=e.target.closest('[data-b]');if(x){tick();btns[+x.dataset.b][3]()}};
 }
 function closeScene(){ovLock=false;$('#ov').classList.remove('show');$('#sheet').onclick=null}
@@ -377,9 +383,9 @@ function openSettings(){
    <h3>모은 별</h3><div class="seg"><button id="reset">별 0개로 다시 시작</button></div>
    <p class="note">따라 말하기: 말할 차례가 되면 빵빵이가 바로 들어요. 마이크를 쓸 수 없으면 반짝이는 그림을 누르면 돼요.</p>
    <button class="big c-ok" id="sclose" style="max-width:none">닫기</button></div>`;
-  $('#sheet').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;let v=b.dataset.v;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;cfg[b.dataset.k]=v;store.set('cfg',cfg);if(b.dataset.k==='bgm'){music.stop();if(v)music.play(trackFor(route))}openSettings()};
+  $('#sheet').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;let v=b.dataset.v;v=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;cfg[b.dataset.k]=v;store.set('cfg',cfg);if(b.dataset.k==='bgm'){music.stop();if(v)render()}openSettings()};
   $('#reset').onclick=()=>{stars=0;store.set('stars',0);const el=$('#starN');if(el)el.textContent=0};
-  $('#sclose').onclick=()=>{$('#ov').classList.remove('show');$('#sheet').onclick=null;if(route==='home')render()};
+  $('#sclose').onclick=()=>{$('#ov').classList.remove('show');$('#sheet').onclick=null;if(!STORIES[route])render()};
 }
 
 /* ---------- keep screen across page updates ---------- */
