@@ -107,7 +107,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let srOK=!!SR;
 /* ---------- ears: keep listening, count each time the child speaks ---------- */
 const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
-  start(lang,cb){this.stop();this.on=true;this.cb=cb;this.lang=lang;
+  start(lang,cb){this.stop();this.on=true;this.reopen=0;this.cb=cb;this.lang=lang;
     // iPhone: the audio engine must be woken inside the tap itself
     try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}
     if(claudeDict){this.mode='dict';try{claudeDict.start().catch(e=>{if(/not_granted/.test(e?.code||e?.message||''))claudeDict=null;if(this.on&&this.mode==='dict')this.loud()})}catch{this.loud();return}cb.state('listen');return}
@@ -120,15 +120,29 @@ const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
         r.onend=()=>{if(got)this.heard(got);got='';if(this.on&&this.mode==='sr'&&this.rec===r){try{r.start()}catch{}}};
         r.start();this.cb.state('listen');return}catch{srOK=false}}
     this.tap()},
+  // iPhone: speaking (TTS) while the mic is open can mute the mic track or put the audio engine
+  // into 'interrupted', and speechSynthesis.speaking can stay true after speech ends. So:
+  // take a fresh mic each turn, release it after, use our own 'talk' flag, and re-open the mic
+  // if it goes silent (all zeros) or muted after the narrator speaks.
   loud(){this.mode='loud';const md=navigator.mediaDevices;
     if(!md?.getUserMedia){this.sr();return}
-    const live=this.stream&&this.stream.getTracks().some(t=>t.readyState==='live');
-    (live?Promise.resolve(this.stream):md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}})).then(st=>{this.stream=st;if(!this.on)return;
+    const gen=this.gen=(this.gen||0)+1;
+    this.drop();
+    md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}}).then(st=>{
+      if(!this.on||this.mode!=='loud'||this.gen!==gen){st.getTracks().forEach(t=>t.stop());return}
+      this.stream=st;
       try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}
       const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);this.src=src;
-      const buf=new Float32Array(an.fftSize);let loudFor=0,quiet=999,last=performance.now(),floor=.01,cool=0;
-      const loop=t=>{if(!this.on||this.mode!=='loud')return;an.getFloatTimeDomainData(buf);let r=0;for(const v of buf)r+=v*v;r=Math.sqrt(r/buf.length);const dt=Math.min(100,t-last);last=t;
-        const talking=SS&&SS.speaking;
+      const trk=st.getAudioTracks()[0];
+      const buf=new Float32Array(an.fftSize);let loudFor=0,quiet=999,last=performance.now(),floor=.01,cool=0,dead=0,wake=0;
+      const loop=t=>{if(!this.on||this.mode!=='loud'||this.gen!==gen)return;const dt=Math.min(100,t-last);last=t;
+        const talking=document.body.classList.contains('talk');
+        if(ac.state!=='running'){wake-=dt;if(wake<=0){wake=500;try{ac.resume()}catch{}}}
+        an.getFloatTimeDomainData(buf);let r=0,pk=0;for(const v of buf){r+=v*v;const a=v<0?-v:v;if(a>pk)pk=a}r=Math.sqrt(r/buf.length);
+        // a live mic is never perfectly silent: zeros or a muted/ended track mean the mic was cut off
+        if(!talking&&(pk===0||!trk||trk.muted||trk.readyState!=='live'))dead+=dt;else dead=0;
+        if(!talking&&r>Math.max(.02,floor*3))this.reopen=0; // real sound came through: the mic works, refill retries
+        if(dead>1200&&this.reopen<6){this.reopen++;this.loud();return}
         const th=Math.max(.02,floor*3);
         if(!talking&&r<th)floor=floor*.98+r*.02;
         this.cb.level&&this.cb.level(Math.min(1,r/(th*2)),r>th&&!talking);
@@ -136,12 +150,14 @@ const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
         else if(r>th){loudFor+=dt;quiet=0}
         else{quiet+=dt;if(quiet>350&&loudFor>180){this.heard('');cool=600}if(quiet>350)loudFor=0}
         this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop);this.cb.state('listen')})
-     .catch(()=>{if(this.on)this.sr()})},
+     .catch(()=>{if(this.on&&this.gen===gen)this.sr()})},
+  drop(){cancelAnimationFrame(this.raf);try{this.src&&this.src.disconnect()}catch{}this.src=null;
+    try{this.stream&&this.stream.getTracks().forEach(t=>t.stop())}catch{}this.stream=null},
   tap(){this.mode='tap';this.cb.state('tap')},
   heard(t){if(this.on&&this.cb)this.cb.say(t||'')},
   dictIdle(){if(this.on&&this.mode==='dict'){try{claudeDict.start().catch(()=>{})}catch{}}},
-  stop(){this.on=false;cancelAnimationFrame(this.raf);try{this.rec&&this.rec.abort()}catch{}this.rec=null;
-    try{this.src&&this.src.disconnect()}catch{}this.src=null;
+  stop(){this.on=false;this.gen=(this.gen||0)+1;try{this.rec&&this.rec.abort()}catch{}this.rec=null;
+    this.drop();
     if(this.mode==='dict'){try{claudeDict&&claudeDict.stop().catch(()=>{})}catch{}}this.mode=null}
 };
 
