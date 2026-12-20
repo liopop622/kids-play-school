@@ -16,7 +16,7 @@ const batchim=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&
 const out=new Map();let nar='ko';
 const NL=()=>nar==='en'?'en':'ko', TX=(ko,en)=>nar==='en'?en:ko;
 const add=(lang,text)=>{if(text&&typeof text==='string'){const key=vkey(nar,lang,text);out.set(key,{nar,lang,text,key})}};
-const addLine=st=>{if(typeof st==='string')add(NL(),st);else if(Array.isArray(st))st.forEach(([l,t])=>add(l,t))};
+const addLine=st=>{if(typeof st==='string')add(NL(),st);else if(Array.isArray(st))(typeof st[0]==='string'?[st]:st).forEach(([l,t])=>add(l,t))};
 // 첫 화면(세계 고르기)은 빵빵이(ko)
 nar='ko';addLine([['ko','어느 나라로 갈까?'],['ko','빵빵 마을, 영어 바다, 숫자 우주!']]);
 for(const w of WORLDS){nar=w.id;

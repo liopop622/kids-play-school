@@ -277,7 +277,7 @@ function place(list,{add=false}={}){
   });
   if(!add)L.querySelectorAll('.actor').forEach(el=>{if(!keep.has(el.dataset.k)){el.dataset.k='_';el.classList.add('out');setTimeout(()=>el.remove(),600)}});
 }
-function line(st){const parts=typeof st==='string'?[[NL(),st]]:st;cur.last=parts;return say(parts).then(chk)}
+function line(st){const parts=typeof st==='string'?[[NL(),st]]:typeof st[0]==='string'?[st]:st; /* ['en','문장'] 한 쌍도 받아요 */cur.last=parts;return say(parts).then(chk)}
 
 function play(id){
   const S=STORIES[id],my=++runId;
