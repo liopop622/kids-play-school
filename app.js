@@ -65,26 +65,58 @@ const music={cur:null,timer:0,g:null,v:[],
     if(this.g&&ac){const g=this.g;g.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>{try{g.disconnect()}catch{}},600)}this.g=null}
 };
 
-/* ---------- speech out ---------- */
+/* ---------- speech out ----------
+   1) voice/ 폴더에 미리 만든 자연스러운 음성 파일이 있으면 그걸 틀어요 (voice/index.json 목록, 파일 이름 = vkey(lang,text))
+   2) 없으면 기기 음성 중 가장 좋은 것(Premium·Enhanced·Google 등)으로 읽어요
+   3) 그것도 없으면 Claude 음성 */
 const SS=window.speechSynthesis;
 let claudeTTS=null, claudeDict=null;
-function voiceFor(lang){if(!SS)return null;const vs=SS.getVoices();const pre=lang==='en'?'en':'ko';
-  return vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(pre==='en'?'en-us':'ko-kr'))||vs.find(v=>v.lang.toLowerCase().startsWith(pre))||null}
+// 나레이터 = 지금 세계(ko 빵빵 마을, en 영어 바다, num 숫자 우주). 세계마다 목소리가 달라요. 영어 바다는 영어로만 읽어요.
+let nar='ko';
+const NL=()=>nar==='en'?'en':'ko';
+const TX=(ko,en)=>nar==='en'?en:ko;
+const vkey=(nar,lang,text)=>{let h=0x811c9dc5;const s=nar+'|'+lang+'|'+text;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return nar+'-'+lang+'-'+h.toString(16).padStart(8,'0')};
+const VP={have:null,ext:'mp3',buf:new Map(),src:null,gen:0,
+  load(){fetch('voice/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys){this.ext=j.ext||'mp3';this.have=new Set(j.keys)}}).catch(()=>{})},
+  has(k){return !!(this.have&&this.have.has(k))},
+  get(k){if(!this.buf.has(k))this.buf.set(k,fetch(`voice/${k}.${this.ext}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+      .then(d=>new Promise((ok,no)=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.decodeAudioData(d,ok,no)})).catch(e=>{this.buf.delete(k);throw e}));
+    return this.buf.get(k)},
+  async play(k){const g=++this.gen;const b=await this.get(k);if(ac.state!=='running')await ac.resume().catch(()=>{});
+    if(g!==this.gen)return; // 기다리는 동안 멈춤(hush)이나 다른 말이 끼어들면 틀지 않아요
+    if(ac.state!=='running')throw 0;
+    this.stop();this.gen=g;return new Promise(res=>{const s=ac.createBufferSource();s.buffer=b;s.playbackRate.value=cfg.rate==='slow'?.85:1;s.connect(ac.destination);
+      s.onended=()=>{if(this.src===s)this.src=null;res()};this.src=s;s.start()})},
+  stop(){this.gen++;const s=this.src;this.src=null;if(s){try{s.onended&&s.onended()}catch{}try{s.stop()}catch{}}}};
+VP.load();
+const vScore=v=>{const n=(v.name+' '+v.voiceURI).toLowerCase();return (/premium|프리미엄/.test(n)?40:0)+(/enhanced|고품질|향상/.test(n)?30:0)+(/neural|natural|online/.test(n)?25:0)+(/google/.test(n)?15:0)+(/yuna|유나|samantha|ava|zoe|nicky/.test(n)?5:0)+(v.localService===false?3:0)};
+// 기기 음성: 좋은 순으로 줄 세운 뒤, 숫자 우주(삐삐)는 두 번째 목소리를 써서 빵빵이와 다르게 들리게 해요
+function voiceFor(lang){if(!SS)return null;const vs=SS.getVoices();const pre=lang==='en'?'en-us':'ko-kr';
+  const c=vs.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(pre));const pool=(c.length?c:vs.filter(v=>v.lang.toLowerCase().startsWith(pre.slice(0,2)))).sort((a,b)=>vScore(b)-vScore(a));
+  const alt=nar==='num'&&lang==='ko'&&pool[1]&&vScore(pool[1])>=vScore(pool[0])-10?pool[1]:null;
+  return alt||pool[0]||null}
+const PITCH={ko:1.05,en:1.1,num:1.25};
 if(SS){SS.getVoices();SS.onvoiceschanged=()=>SS.getVoices()}
-function speak(text,lang='ko'){
+function ttsSpeak(text,lang,res){
+  const rate=(cfg.rate==='slow'?.75:.95)*(lang==='en'?.9:1);
+  const v=voiceFor(lang);
+  if(SS&&(v||!claudeTTS)){
+    try{SS.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ko-KR';if(v)u.voice=v;u.rate=rate;u.pitch=PITCH[nar]||1.05;
+      let done=false;document.body.classList.add('talk');const fin=()=>{if(!done){done=true;document.body.classList.remove('talk');res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*260);SS.speak(u)}catch{res()}
+    return}
+  if(claudeTTS){document.body.classList.add('talk');const f=()=>{document.body.classList.remove('talk');res()};claudeTTS.speak(text,{language:lang,rate:rate}).then(f,f);return}
+  res()
+}
+function speak(text,lang=NL()){
   return new Promise(res=>{
-    const rate=(cfg.rate==='slow'?.7:.9)*(lang==='en'?.9:1);
-    const v=voiceFor(lang);
-    if(SS&&(v||!claudeTTS)){
-      try{SS.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ko-KR';if(v)u.voice=v;u.rate=rate;u.pitch=1.1;
-        let done=false;document.body.classList.add('talk');const fin=()=>{if(!done){done=true;document.body.classList.remove('talk');res()}};u.onend=fin;u.onerror=fin;setTimeout(fin,600+text.length*260);SS.speak(u)}catch{res()}
-      return}
-    if(claudeTTS){document.body.classList.add('talk');const f=()=>{document.body.classList.remove('talk');res()};claudeTTS.speak(text,{language:lang,rate:rate}).then(f,f);return}
-    res()
+    const k=vkey(nar,lang,text);
+    if(VP.has(k)){try{SS&&SS.cancel()}catch{}document.body.classList.add('talk');
+      VP.play(k).then(()=>{document.body.classList.remove('talk');res()},()=>{document.body.classList.remove('talk');ttsSpeak(text,lang,res)});return}
+    VP.stop();ttsSpeak(text,lang,res)
   })
 }
 async function say(parts){if(typeof parts==='string')return speak(parts);for(const [l,t] of parts){await speak(t,l)}}
-function hush(){try{SS&&SS.cancel()}catch{}try{claudeTTS&&claudeTTS.stop()}catch{}}
+function hush(){VP.stop();try{SS&&SS.cancel()}catch{}try{claudeTTS&&claudeTTS.stop()}catch{}}
 
 /* ---------- capabilities (load later, never block) ---------- */
 try{window.claude?.use?.('tts').then(t=>{claudeTTS=t}).catch(()=>{})}catch{}
@@ -182,7 +214,7 @@ const EMO={dolphin:'🐬',robot:'🤖',alien:'👽',ufo:'🛸',whale:'🐳',crab
 const emo=id=>ART.ids[id]||EMO[id]||'❓';
 function hostArt(h=host){return ART.host?.(h)||(h==='bus'?BUS():(ART.pic(h)||`<span class="emo">${emo(h)}</span>`))}
 function render(){
-  const w=worldOf(route);host=w?w.host:'bus';
+  const w=worldOf(route);host=w?w.host:'bus';nar=w?w.id:'ko';
   music.play(route==='home'?'map':STORIES[route]?.music||w?.music||'game');
   document.documentElement.style.setProperty('--accent','var(--'+(w?.id||'ko')+')');
   if(route==='home'){setBg('menu');return menu()}
@@ -214,9 +246,9 @@ function worldMap(w){
        </button>${i===cur?`<span class="here">${hostArt()}</span>`:''}</li>`}).join('')}</ol>
   </main>`;
   $('.trail').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.place;
-    if(isOpen(w,i)){tick();go(P[i])}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();speak('앞에 있는 곳을 먼저 가봐요!')}};
+    if(isOpen(w,i)){tick();go(P[i])}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();speak(TX('앞에 있는 곳을 먼저 가봐요!','Let\'s go to the shiny place first!'))}};
   document.querySelector('.node.cur')?.scrollIntoView({block:'center'});
-  speak(cur<0?w.hello:w.hello.replace('어디로 갈까?','')+' 반짝이는 곳을 눌러봐!');
+  speak(cur<0?w.hello:w.go||w.hello);
 }
 
 /* =====================================================================
@@ -226,7 +258,8 @@ const STOP=Symbol('stop');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let cur=null,tapWait=null;
 const chk=()=>{if(!cur||cur.my!==runId)throw STOP};
-const nm=(id,lang)=>(WORDS[id]||[id,id])[lang==='en'?1:0];
+const NUMEN=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const nm=(id,lang)=>/^n\d+$/.test(id)?(lang==='en'?NUMEN:NAT)[+id.slice(1)]:(WORDS[id]||[id,id])[lang==='en'?1:0];
 const an=w=>/^[aeiou]/.test(w)?'an':'a';
 const actorEl=k=>$(`#stage .actor[data-k="${k}"]`);
 function actorArt(id){return id==='host'?hostArt():id==='bus'&&host==='bus'?BUS():/^n\d+$/.test(id)?`<span class="digit">${id.slice(1)}</span>`:(ART.pic(id)||`<span class="emo">${emo(id)}</span>`)}
@@ -244,7 +277,7 @@ function place(list,{add=false}={}){
   });
   if(!add)L.querySelectorAll('.actor').forEach(el=>{if(!keep.has(el.dataset.k)){el.dataset.k='_';el.classList.add('out');setTimeout(()=>el.remove(),600)}});
 }
-function line(st){const parts=typeof st==='string'?[['ko',st]]:st;cur.last=parts;return say(parts).then(chk)}
+function line(st){const parts=typeof st==='string'?[[NL(),st]]:st;cur.last=parts;return say(parts).then(chk)}
 
 function play(id){
   const S=STORIES[id],my=++runId;
@@ -304,7 +337,7 @@ const STEP={
   },
   // 아래 그림 중 맞는 걸 골라요
   async pick(st){
-    const lang=st.lang||'ko',T=$('#tray');
+    const lang=st.lang||NL(),T=$('#tray');
     T.innerHTML=shuffle(st.opts).map(id=>`<button class="card" data-id="${id}" aria-label="${nm(id,lang)}">${actorArt(id)}</button>`).join('');
     T.className='tray show';
     await new Promise(res=>{T.onclick=e=>{const b=e.target.closest('.card');if(!b)return;const id=b.dataset.id;
@@ -316,8 +349,8 @@ const STEP={
   },
   // 따라 말하기: 빵빵이가 "따라 말해봐!" 하고 바로 들어요 (times번, 7~8초 조용하면 넘어가요)
   async talk(st){
-    const lang=st.lang||'ko',times=st.times||1,el=st.k?actorEl(st.k):null;
-    await line([['ko',times>1?'크게 세 번!':'따라 말해봐!'],[lang,st.w]]);
+    const lang=st.lang||NL(),times=st.times||1,el=st.k?actorEl(st.k):null;
+    await line([[NL(),times>1?TX('크게 세 번!','Say it three times!'):TX('따라 말해봐!','Say it with me!')],[lang,st.w]]);
     const box=$('#earbox'),ear=$('#ear'),T=$('#tray');
     box.classList.add('show');ear.classList.add('live');
     const ok=await new Promise(res=>{
@@ -328,7 +361,7 @@ const STEP={
       const hit=()=>{if(over||cur?.my!==runId)return end(false);n++;
         if(st.fx==='boost')boost(el,n);else{tick();fx(el||T.querySelector('.good'),'jump')}
         if(n>=times)return end(true);
-        speak(n===1?'하나! 또 말해봐!':'둘! 한 번 더!');arm()};
+        speak(n===1?TX('하나! 또 말해봐!','One! Say it again!'):TX('둘! 한 번 더!','Two! One more time!'));arm()};
       const tapT=()=>{if(ears.mode==='tap')hit()};
       tapWait=tapT;T.onclick=tapT;box.onclick=tapT;
       ears.start(lang,{say:hit,
@@ -338,8 +371,8 @@ const STEP={
     });
     chk();
     if(ok){ding();party();addStar();
-      await line(st.fx==='boost'?[['ko','셋, 둘, 하나'],['en','Blast off!']]:lang==='en'?[['en','Great job!']]:pick(['잘했어!','최고야!','멋지다!']))}
-    else await line('괜찮아, 다음에 또 해보자!');
+      await line(st.fx==='boost'?[[NL(),TX('셋, 둘, 하나','Three, two, one!')],['en','Blast off!']]:lang==='en'?[['en','Great job!']]:pick(['잘했어!','최고야!','멋지다!']))}
+    else await line(TX('괜찮아, 다음에 또 해보자!','That\'s okay! Let\'s try again later!'));
   },
   // 하나씩 눌러서 세고, 몇 개인지 말해요
   async count(st){
