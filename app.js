@@ -252,7 +252,7 @@ function worldMap(w){
   app.innerHTML=head('home')+`<main class="map">
    <ol class="trail">${P.map((r,i)=>{const o=isOpen(w,i),d=done.includes(r);
      return `<li class="${i%2?'r':'l'}"><button class="node ${o?G[i%G.length]:'lock'} ${i===cur?'cur':''}" data-place="${i}" aria-label="${STORIES[r].name||r}">
-       <span class="dot">${o?actorArt(STORIES[r].ic||'star'):(ART.pic('lock')||'🔒')}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
+       <span class="dot">${actorArt(STORIES[r].ic||'star')}${o?'':`<b class="lk">${ART.pic('lock')||'🔒'}</b>`}${d?`<b class="ok">${ART.pic('star')||'⭐'}</b>`:''}</span>
        </button>${i===cur?`<span class="here">${hostArt()}</span>`:''}</li>`}).join('')}</ol>
   </main>`;
   $('.trail').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.place;

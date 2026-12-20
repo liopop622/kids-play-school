@@ -1372,11 +1372,11 @@ const block=(K,b,C,r=6,{front=1,top=1}={})=>(top?RP(b.top,K.pl(light(C,.3),.45,.
 const wsEyes=(K,b,C,x0,y0,x1,y1,er=[4.2,5.6],cls=1)=>`<g transform="${b.fM}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="7" fill="${shade(C,.22)}"/><rect x="${x0+2}" y="${y0+2}" width="${x1-x0-4}" height="${y1-y0-4}" rx="6" fill="${K.glass}"/><path d="M${x0+(x1-x0)*.62} ${y0+2}H${x0+(x1-x0)*.76}L${x0+(x1-x0)*.4} ${y1-2}H${x0+(x1-x0)*.26}Z" fill="#fff" opacity=".1"/></g>`+
   (cls?'<g class="eyes">':'<g>')+K.eye(...b.fmap(x0+(x1-x0)*.29,y0+(y1-y0)*.52),er[0]*.9,er[1]*.92,{look:[-.16,.1],line:.6})+K.eye(...b.fmap(x0+(x1-x0)*.72,y0+(y1-y0)*.54),er[0],er[1],{look:[-.18,.1],line:.6})+'</g>';
 /* grille smile + headlights + chrome bumper on a front face (local 0..100); y = top of mouth */
-const grin=(K,b,y=56,lamp='#fff6d2')=>`<g transform="${b.fM}">`+
-  `<rect x="5" y="${y-2}" width="16" height="13" rx="6" fill="${lamp}"/><rect x="5" y="${y-2}" width="16" height="13" rx="6" fill="${K.gSpec}"/>`+
-  `<rect x="79" y="${y-2}" width="16" height="13" rx="6" fill="${lamp}"/><rect x="79" y="${y-2}" width="16" height="13" rx="6" fill="${K.gSpec}"/>`+
-  `<path d="M30 ${y}Q50 ${y+4} 70 ${y}Q68 ${y+24} 50 ${y+24}Q32 ${y+24} 30 ${y}Z" fill="${MOUTH}"/><path d="M33 ${y+1.6}Q50 ${y+5} 67 ${y+1.6}L66.4 ${y+6}Q50 ${y+9} 33.6 ${y+6}Z" fill="#fff"/><path d="M39 ${y+19}Q50 ${y+11} 61 ${y+19}Q57 ${y+24} 50 ${y+24}Q43 ${y+24} 39 ${y+19}Z" fill="${TONGUE}"/>`+
-  `<rect x="-4" y="${y+25}" width="108" height="14" rx="6" fill="${K.chrome}"/></g>`;
+const grin=(K,b,y=56,lamp='#fff6d2',v=1)=>{const Y=k=>y+k*v;return `<g transform="${b.fM}">`+
+  `<rect x="5" y="${Y(-2)}" width="16" height="${13*v}" rx="6" fill="${lamp}"/><rect x="5" y="${Y(-2)}" width="16" height="${13*v}" rx="6" fill="${K.gSpec}"/>`+
+  `<rect x="79" y="${Y(-2)}" width="16" height="${13*v}" rx="6" fill="${lamp}"/><rect x="79" y="${Y(-2)}" width="16" height="${13*v}" rx="6" fill="${K.gSpec}"/>`+
+  `<path d="M30 ${y}Q50 ${Y(4)} 70 ${y}Q68 ${Y(24)} 50 ${Y(24)}Q32 ${Y(24)} 30 ${y}Z" fill="${MOUTH}"/><path d="M33 ${Y(1.6)}Q50 ${Y(5)} 67 ${Y(1.6)}L66.4 ${Y(6)}Q50 ${Y(9)} 33.6 ${Y(6)}Z" fill="#fff"/><path d="M39 ${Y(19)}Q50 ${Y(11)} 61 ${Y(19)}Q57 ${Y(24)} 50 ${Y(24)}Q43 ${Y(24)} 39 ${Y(19)}Z" fill="${TONGUE}"/>`+
+  `<rect x="-4" y="${Y(25)}" width="108" height="${14*v}" rx="6" fill="${K.chrome}"/></g>`};
 /* a small block on a roof (light bar / sign) */
 const roofBox=(K,Pr,l0,l1,w0,w1,h0,h1,C,r=2)=>block(K,box(Pr,l0,l1,w0,w1,h0,h1),C,r);
 
@@ -1403,7 +1403,7 @@ function ambulance(){const K=Kit('ambulance'),C='#f5f6fd',RD='#ef3b47';
     wsEyes(K,main,C,8,8,92,52,[3.8,5])+
     block(K,hood,C,6)+
     `<g transform="${hood.sM}"><rect x="-2" y="40" width="104" height="18" fill="${RD}"/></g>`+
-    grin(K,hood,30,'#fff2b8')+
+    grin(K,hood,10,'#fff2b8',2.2)+
     arch(w1[0],w1[1]+1.4,9.6,Lv)+arch(w2[0],w2[1]+1.4,9.6,Lv)+tyre(K,w1[0],w1[1]+1.4,8,RD,Lv)+tyre(K,w2[0],w2[1]+1.4,8,RD,Lv)+
     K.spec(...P(.6,.5,42),12,2,-8,.6));
 }
@@ -1526,7 +1526,12 @@ function bike(){const K=Kit('bike'),C='#36bf5c',d=[60,-10];
     K.ink('M40 52L36 40M30 38L40 40',3.4,'#5a5672')+K.form(`ellipse cx="29.6" cy="38" rx="3" ry="2"`,'#2b2a4a',{rim:0})+
     `<circle cx="48" cy="70" r="4" fill="${K.chrome}"/>`+K.ink('M48 70L54 76M51 77H57',2.2,'#5a5672')+
     `<path d="M70 58A13 13 0 0 1 86 66" fill="none" stroke="${C}" stroke-width="2.6" stroke-linecap="round"/>`+
-    `<ellipse cx="34.6" cy="44" rx="2.4" ry="2" fill="#fff6c2"/>`);
+    /* front basket with the bike's face */
+    K.form(`path d="M13 39H37L34.6 55C34.4 57 33 58 31 58H19C17 58 15.6 57 15.4 55Z"`,'#d9a066')+
+    K.ink('M14.6 45H35.6M15.2 51H35M21 39.6L21.6 57.6M29 39.6L28.4 57.6',.7,'#a8703f',.55)+
+    `<rect x="12" y="37" width="26" height="4.4" rx="2.2" fill="${K.m('#c08048')}"/>`+
+    `<g class="eyes">`+K.eye(20.4,46.4,3,3.8,{look:[-.16,.1],line:.45})+K.eye(29,46,3.3,4.1,{look:[-.18,.1],line:.45})+`</g>`+
+    `<g class="mouth">`+K.mouth(24.6,52.6,3.6,1.6)+`</g>`+K.blush(16.8,52,.5)+K.blush(32.4,51.6,.5));
 }
 
 /* HELICOPTER — yellow bubble helicopter: glass cockpit with eyes, tail boom, skids, rotor */
