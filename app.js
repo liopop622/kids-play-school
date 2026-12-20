@@ -293,7 +293,7 @@ function idle(){let t=0,n=0,dead=false;const my=runId;
       if(document.body.classList.contains('talk')){arm();return}
       if(n>=3)return;n++;if(cur&&cur.last)await say(cur.last);if(!dead&&my===runId)arm()},8000)};
   arm();return {poke:arm,stop(){dead=true;clearTimeout(t)}}}
-function line(st){const parts=typeof st==='string'?[[NL(),st]]:st;cur.last=parts;return say(parts).then(chk)}
+function line(st){const parts=typeof st==='string'?[[NL(),st]]:typeof st[0]==='string'?[st]:st; /* ['en','문장'] 한 쌍도 받아요 */cur.last=parts;return say(parts).then(chk)}
 
 function play(id){
   const S=STORIES[id],my=++runId;
