@@ -8,7 +8,7 @@
             x,y: 화면 위치 % (가운데 기준) / s: 크기(화면 짧은 쪽의 %) / in: left right drop pop
             같은 k가 다음 장면에도 있으면 사라지지 않고 걸어가듯 자리만 옮겨요.
      s    순서대로 일어나는 일
-            '문장'                       빵빵이가 한국어로 읽어줘요
+            '문장'                       그 세계 나레이터가 읽어줘요 (영어 바다는 영어, 나머지는 한국어)
             [['en','Hello!'],['ko','안녕']]  여러 언어 섞어 읽기
             {t:'tap', k, reveal?, line?}    반짝이는 걸 눌러요 (reveal: 눌러서 나오는 그림 id)
             {t:'pick', opts, ans, lang?}    아래 그림 중 맞는 걸 골라요
@@ -30,11 +30,11 @@ window.WORDS={ // id: [한국어, 영어]
 /* 세계: 메인 메뉴에서 골라 들어가요. 세계마다 주인공(host)과 배경·음악이 달라요 */
 window.WORLDS=[
  {id:'ko',label:'한글 모험',name:'빵빵 마을',host:'bus',hostName:'빵빵이',bg:'day',music:'map',g:'g-orange',ic:'bus',
-  hello:'빵빵 마을에 왔어요! 나는 빵빵이야. 어디로 갈까?',places:['ko-find','ko-sound','book-zoo','ko-ride']},
+  hello:'빵빵 마을에 왔어요! 나는 빵빵이야. 어디로 갈까?',go:'빵빵 마을에 왔어요! 나는 빵빵이야. 반짝이는 곳을 눌러봐!',places:['ko-find','ko-sound','book-zoo','ko-ride']},
  {id:'en',label:'영어 모험',name:'영어 바다',host:'dolphin',hostName:'돌돌이',bg:'sea',music:'book',g:'g-blue',ic:'dolphin',
-  hello:'영어 바다에 왔어요! 나는 돌고래 돌돌이야. Let\'s go!',places:['en-find','book-farm','en-ride','rocket']},
+  hello:'Welcome to the English Sea! I\'m Doldol the dolphin. Let\'s go!',go:'Welcome to the English Sea! I\'m Doldol the dolphin. Tap the shiny place!',places:['en-find','book-farm','en-ride','rocket']},
  {id:'num',label:'숫자 모험',name:'숫자 우주',host:'robot',hostName:'삐삐',bg:'space',music:'space',g:'g-night',ic:'robot',
-  hello:'숫자 우주에 왔어요! 나는 로봇 삐삐야. 삐빅! 같이 세어볼까?',places:['num-stars','num-count','num-ufo']}];
+  hello:'숫자 우주에 왔어요! 나는 로봇 삐삐야. 삐빅! 같이 세어볼까?',go:'숫자 우주에 왔어요! 나는 로봇 삐삐야. 삐빅! 반짝이는 곳을 눌러봐!',places:['num-stars','num-count','num-ufo']}];
 
 const B=(x=18,y=72,o={})=>Object.assign({id:'host',x,y,s:40},o); // 그 세계의 주인공 (한글 빵빵이, 영어 돌돌이, 숫자 삐삐)
 
@@ -120,37 +120,37 @@ window.STORIES={
 /* 6. 영어 나라 여행 — Find it! */
 'en-find':{name:'바다 친구 찾기',ic:'fish',bg:'sea',music:'game',lang:'en',
  pages:[
-  {a:[B(50,62,{in:'left',s:50})],s:['안녕! 나는 돌고래 돌돌이야. 여기는 영어 바다!','바다 친구들은 영어로 말해요. 잘 듣고 찾아줘!']},
+  {a:[B(50,62,{in:'left',s:50})],s:['Hi! I\'m Doldol the dolphin. This is the English Sea!','Listen carefully, and find my friends!']},
   {a:[B(20,74,{s:32}),{id:'boat',x:70,y:56,s:32,in:'right'}],
-   s:[['en','Where is the car?'],['ko','자동차를 찾아줘!'],{t:'pick',opts:['car','bike','train'],ans:'car',lang:'en'},{t:'talk',w:'car',lang:'en'}]},
+   s:['Where is the car?',{t:'pick',opts:['car','bike','train'],ans:'car',lang:'en'},{t:'talk',w:'car',lang:'en'}]},
   {a:[B(20,74,{s:32}),{id:'monkey',x:70,y:58,s:30,in:'right'}],
-   s:[['en','Find the dog!'],{t:'pick',opts:['cat','dog','pig'],ans:'dog',lang:'en'},{t:'talk',w:'dog',lang:'en'}]},
+   s:['Find the dog!',{t:'pick',opts:['cat','dog','pig'],ans:'dog',lang:'en'},{t:'talk',w:'dog',lang:'en'}]},
   {a:[B(20,74,{s:32}),{id:'fish',x:70,y:58,s:24,in:'right'}],
-   s:[['en','Find the fish!'],['ko','물고기가 어디 있지?'],{t:'pick',opts:['duck','fish','frog'],ans:'fish',lang:'en'},{t:'talk',w:'fish',lang:'en'}]},
+   s:['Find the fish! Where is the fish?',{t:'pick',opts:['duck','fish','frog'],ans:'fish',lang:'en'},{t:'talk',w:'fish',lang:'en'}]},
   {a:[B(20,74,{s:32})],
-   s:[['en','Find the apple!'],{t:'pick',opts:['banana','milk','apple'],ans:'apple',lang:'en'},{t:'talk',w:'apple',lang:'en'}]},
+   s:['Find the apple!',{t:'pick',opts:['banana','milk','apple'],ans:'apple',lang:'en'},{t:'talk',w:'apple',lang:'en'}]},
   {a:[B(20,74,{s:32}),{id:'whale',x:68,y:52,s:40,in:'right'}],
-   s:[['ko','풍덩! 바닷속 친구들이 놀러 왔어요.'],['en','Find the octopus!'],{t:'pick',opts:['crab','octopus','turtle'],ans:'octopus',lang:'en'},{t:'talk',w:'octopus',lang:'en'}]},
-  {a:[B(50,66,{s:46}),{id:'whale',x:22,y:42,s:24,in:'drop'},{id:'octopus',x:50,y:38,s:20,in:'drop'},{id:'crab',x:78,y:42,s:20,in:'drop'}],s:[['en','Great job!'],['ko','바다 친구들을 다 찾았어요!'],{t:'act',k:'*',fx:'jump'}]}],
- end:'영어 바다 여행 성공!'},
+   s:['Splash! Sea friends came to play.','Find the octopus!',{t:'pick',opts:['crab','octopus','turtle'],ans:'octopus',lang:'en'},{t:'talk',w:'octopus',lang:'en'}]},
+  {a:[B(50,66,{s:46}),{id:'whale',x:22,y:42,s:24,in:'drop'},{id:'octopus',x:50,y:38,s:20,in:'drop'},{id:'crab',x:78,y:42,s:20,in:'drop'}],s:['Great job!','You found all the sea friends!',{t:'act',k:'*',fx:'jump'}]}],
+ end:'Hooray! You did it!'},
 
 /* 7. 영어 농장 그림책 */
 'book-farm':{name:'섬 농장',ic:'cow',bg:'farm',music:'book',lang:'en',
  pages:[
-  {a:[B(50,70,{in:'left',s:48})],s:['돌돌이가 바닷가 섬 농장에 왔어요! 농장 친구들 이름을 영어로 배워볼까?']},
-  {a:[B(18,78,{s:30}),{id:'cow',x:62,y:60,s:44,in:'right'}],s:[['ko','음메~ 소는 영어로'],['en','cow!'],{t:'talk',w:'cow',lang:'en',k:'cow'}]},
-  {a:[B(18,78,{s:30})],s:[['ko','꿀꿀~ 돼지는'],['en','pig!'],['ko','pig를 찾아볼까?'],{t:'pick',opts:['chicken','pig','cow'],ans:'pig',lang:'en'},{t:'talk',w:'pig',lang:'en'}]},
+  {a:[B(50,70,{in:'left',s:48})],s:['Doldol came to a farm on an island! Let\'s meet the farm animals.']},
+  {a:[B(18,78,{s:30}),{id:'cow',x:62,y:60,s:44,in:'right'}],s:['Moo! This is a cow!',{t:'talk',w:'cow',lang:'en',k:'cow'}]},
+  {a:[B(18,78,{s:30})],s:['Oink oink! This is a pig!','Can you find the pig?',{t:'pick',opts:['chicken','pig','cow'],ans:'pig',lang:'en'},{t:'talk',w:'pig',lang:'en'}]},
   {a:[B(18,78,{s:30}),{id:'chicken',x:60,y:58,s:36,in:'drop'},{id:'egg',k:'e',x:76,y:70,s:12}],
-   s:[['ko','꼬끼오! 닭은'],['en','chicken.'],['ko','어? 알이 있네! 눌러 봐!'],{t:'tap',k:'e',reveal:'chick',line:'삐약! 병아리가 나왔어요!'},{t:'talk',w:'chicken',lang:'en',k:'chicken'}]},
-  {a:[B(18,78,{s:30}),{id:'horse',x:62,y:58,s:46,in:'right'}],s:[['ko','히힝~ 말은'],['en','horse!'],{t:'talk',w:'horse',lang:'en',k:'horse'}]},
-  {a:[B(18,78,{s:30})],s:[['ko','멍멍!'],['en','Where is the dog?'],{t:'pick',opts:['cat','horse','dog'],ans:'dog',lang:'en'},{t:'talk',w:'dog',lang:'en'}]},
-  {bg:'night',a:[B(50,70,{s:48})],s:[['en','Bye bye, farm!'],['ko','안녕, 농장 친구들!']]}],
- end:'영어 농장 끝! 재미있었어요?'},
+   s:['Cluck cluck! This is a chicken.','Oh, an egg! Tap it!',{t:'tap',k:'e',reveal:'chick',line:'Peep peep! A baby chick!'},{t:'talk',w:'chicken',lang:'en',k:'chicken'}]},
+  {a:[B(18,78,{s:30}),{id:'horse',x:62,y:58,s:46,in:'right'}],s:['Neigh! This is a horse!',{t:'talk',w:'horse',lang:'en',k:'horse'}]},
+  {a:[B(18,78,{s:30})],s:['Woof woof!','Where is the dog?',{t:'pick',opts:['cat','horse','dog'],ans:'dog',lang:'en'},{t:'talk',w:'dog',lang:'en'}]},
+  {bg:'night',a:[B(50,70,{s:48})],s:['Bye bye, farm!','Bye bye, friends!']}],
+ end:'The farm story is over. Was it fun?'},
 
 /* 8. 영어 정류장 — Who is in? */
 'en-ride':{name:'바닷가 정류장',ic:'bus',bg:'road',music:'game',lang:'en',
  pages:[
-  {a:[B(50,62,{in:'left',s:48})],s:['바닷가 정류장이에요. 창문을 두드리면 친구가 영어로 인사해요.']},
+  {a:[B(50,62,{in:'left',s:48})],s:['This is the bus stop by the sea.','Knock on the window, and a friend will say hello!']},
   {a:[{id:'bus',k:'v',x:52,y:66,s:60,in:'right'},{id:'window',k:'c',x:42,y:50,s:20,in:'right'}],
    s:[['en','Who is in the bus? Knock knock!'],{t:'tap',k:'c',reveal:'lion',line:[['en','It is a lion! Roar!']]},{t:'talk',w:'lion',lang:'en',k:'c'}]},
   {a:[{id:'truck',k:'v',x:52,y:66,s:60,in:'right'},{id:'window',k:'c',x:40,y:52,s:20,in:'right'}],
@@ -160,21 +160,21 @@ window.STORIES={
   {a:[{id:'train',k:'v',x:52,y:66,s:62,in:'right'},{id:'window',k:'c',x:44,y:52,s:20,in:'right'}],
    s:[['en','Who is in the train? Knock knock!'],{t:'tap',k:'c',reveal:'elephant',line:[['en','It is an elephant!']]},{t:'talk',w:'elephant',lang:'en',k:'c'}]},
   {a:[B(50,64,{s:50}),{id:'lion',x:20,y:40,s:18,in:'drop'},{id:'pig',x:40,y:36,s:18,in:'drop'},{id:'duck',x:60,y:36,s:18,in:'drop'},{id:'elephant',x:80,y:40,s:18,in:'drop'}],
-   s:[['en','Everyone is here!'],['ko','모두 모였어요!'],{t:'act',k:'*',fx:'jump'}]}],
+   s:['Everyone is here! Hooray!',{t:'act',k:'*',fx:'jump'}]}],
  end:'Everyone is here!'},
 
 /* 9. 우주 여행 — fly 세 번이면 부스터 발사! */
 'rocket':{name:'우주 여행',ic:'rocket',bg:'space',music:'space',lang:'en',
  pages:[
-  {a:[B(30,74,{in:'left',s:38}),{id:'rocket',k:'r',x:66,y:64,s:40}],s:['돌돌이가 우주에 가고 싶대요!','로켓에게 영어로 크게 세 번 외치면 부스터가 하나씩 켜져요.']},
+  {a:[B(30,74,{in:'left',s:38}),{id:'rocket',k:'r',x:66,y:64,s:40}],s:['Doldol wants to go to space!','Shout three times, and the boosters turn on, one by one!']},
   {a:[{id:'rocket',k:'r',x:50,y:66,s:44},{id:'moon',k:'m',x:78,y:16,s:22}],
-   s:['달까지 날아가자! 크게 말해줘.',{t:'talk',w:'fly',lang:'en',times:3,k:'r',fx:'boost'},{t:'act',k:'r',fx:'launch'},'달에 도착했어요!']},
+   s:['Let\'s fly to the moon! Say it loud!',{t:'talk',w:'fly',lang:'en',times:3,k:'r',fx:'boost'},{t:'act',k:'r',fx:'launch'},'We are on the moon!']},
   {a:[{id:'rocket',k:'r',x:50,y:66,s:44},{id:'saturn',k:'m',x:22,y:18,s:26}],
-   s:['이번엔 토성까지 가자!',{t:'talk',w:'go',lang:'en',times:3,k:'r',fx:'boost'},{t:'act',k:'r',fx:'launch'},'토성에 도착! 고리가 빙글빙글!']},
+   s:['Now, let\'s go to Saturn!',{t:'talk',w:'go',lang:'en',times:3,k:'r',fx:'boost'},{t:'act',k:'r',fx:'launch'},'We are on Saturn! Look at the rings!']},
   {a:[{id:'rocket',k:'r',x:50,y:66,s:44},{id:'star',k:'m',x:76,y:16,s:20}],
-   s:['반짝반짝 별나라로 가자! 위로!',{t:'talk',w:'up',lang:'en',times:3,k:'r',fx:'boost'},{t:'act',k:'r',fx:'launch'},'별나라에 왔어요!']},
-  {a:[{id:'rocket',k:'r',x:50,y:62,s:44,in:'drop'},{id:'earth',x:50,y:22,s:30}],s:['이제 집으로! 지구로 돌아가요.']}],
- end:'우주 여행 성공! 최고의 우주 비행사!'}
+   s:['Let\'s go to the twinkly stars! Up, up!',{t:'talk',w:'up',lang:'en',times:3,k:'r',fx:'boost'},{t:'act',k:'r',fx:'launch'},'We are in star land!']},
+  {a:[{id:'rocket',k:'r',x:50,y:62,s:44,in:'drop'},{id:'earth',x:50,y:22,s:30}],s:['Now let\'s go home, back to Earth!']}],
+ end:'Space trip done! You are a super astronaut!'}
 ,
 
 /* 10. 별 줍기 — 로봇 삐삐와 별 세기 */
