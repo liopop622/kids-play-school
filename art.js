@@ -1,5 +1,6 @@
 /* =====================================================================
    art.js — 그림 전용 파일 (빵빵이, 배경 장면, 동물·탈것·물건 그림)
+   v5 "Toy CG" (2026-12): 진행자 셋 + 모든 동물·탈것 그림은 아래 A5 모듈 (온몸, 3/4 각도, 진짜 비율, 넘버블락스 눈). 물건·배경은 v4 그대로.
    스타일 v4 "Soft CG": 외곽선 없이 그라데이션으로 3D 입체감 (왼쪽 위 따뜻한 키 라이트, 아래 어두운 코어 그림자, 가장자리 차가운 림 라이트,
    부드러운 접지 그림자). 눈은 넘버블락스 느낌의 단순한 흰 타원 + 검은 타원 눈동자 (반짝이 없음).
    공용 그라데이션(#a4s 구, #a4v 세로, #a4x 가로, #a4edge 양끝, #a4o 그림자, #a4h 하이라이트, #a4e 흰자, #a4p 눈동자, #a4g 유리, #a4t 타이어, #a4m 금속,
@@ -448,106 +449,1152 @@ const MOUTHP=(x,y,w,h,c=MOUTH)=>`<path d="M${x-w} ${y}Q${x} ${y+h*1.9} ${x+w} ${
  `<path d="M${n1(x-w*.48)} ${n1(y+h*.95)}Q${x} ${n1(y+h*.62)} ${n1(x+w*.48)} ${n1(y+h*.95)}Q${x} ${n1(y+h*1.42)} ${n1(x-w*.48)} ${n1(y+h*.95)}Z" fill="${TONGUE}"/>`;
 const BROW=(x1,y1,x2,y2,lift=3,w=3.2,c='#3b2348')=>K(`M${x1} ${y1}Q${n1((x1+x2)/2)} ${n1((y1+y2)/2-lift)} ${x2} ${y2}`,w,c);
 
-/* 빵빵이 v4: a glossy golden-yellow toy bus, 3/4-feel side view facing right. Face sits on the painted body under the windscreen
-   (not in the window), so it reads as an original character. */
-const BUSB=(()=>{const Y='#ffb81c',OR='#ff7a1a',DY=DK(Y,.32);
- const body='M28 18H126C143 18 153 28 154 44L156 84C156 96 149 102 138 102H24C14 102 9 96 9 86V36C9 25 16 18 28 18Z';
- const skirt='M9 85H156L156 84V86C156 96 149 102 138 102H24C14 102 9 96 9 86Z';
- const wheel=x=>`<path d="M${x-19.5} 102.6A19.5 19.5 0 0 1 ${x+19.5} 102.6Z" fill="#3a1a0c" opacity=".42"/><path d="M${x-18} 102.6A18 18 0 0 1 ${x+18} 102.6" stroke="#ffd9a0" stroke-width="1.2" fill="none" opacity=".5"/>`+
-  `<g class="wheel"><circle cx="${x}" cy="104" r="15" fill="url(#a4t)"/><path d="M${x-12} 96A14 14 0 0 1 ${x+4} ${90.6}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".18" stroke-linecap="round"/>`+
-  `<circle cx="${x}" cy="104" r="8.2" fill="url(#a4m)"/><circle cx="${x}" cy="104" r="8.2" fill="none" stroke="#5d6188" stroke-width=".8" opacity=".7"/><circle cx="${x}" cy="104" r="4.2" fill="${Y}"/><circle cx="${x}" cy="104" r="4.2" fill="url(#a4s)"/>`+
-  [0,72,144,216,288].map(a=>`<circle cx="${n1(x+6.2*Math.cos(a*Math.PI/180))}" cy="${n1(104+6.2*Math.sin(a*Math.PI/180))}" r=".9" fill="#7a7ea6"/>`).join('')+`</g>`;
- const win=(x,y,w,h,r)=>`<rect x="${x-1.6}" y="${y-1.6}" width="${w+3.2}" height="${h+3.2}" rx="${r+1.6}" fill="${DY}" opacity=".55"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#a4g)"/>`+
-  `<path d="M${x+w*.35} ${y}H${x+w*.62}L${x+w*.12} ${y+h}H${x}V${y+h*.62}Z" fill="#fff" opacity=".2"/><path d="M${x+w*.72} ${y}H${x+w*.8}L${x+w*.34} ${y+h}H${x+w*.26}Z" fill="#fff" opacity=".12"/>`+
-  `<rect x="${x}" y="${y}" width="${w}" height="${n1(h*.16)}" rx="${r*.6}" fill="#0d0c2a" opacity=".22"/>`;
- return AO(84,118,78,9)+AO(42,117,24,5)+AO(118,117,24,5)+
- /* roof sign */
- `<rect x="58" y="10" width="34" height="11" rx="5.5" fill="${OR}"/><rect x="58" y="10" width="34" height="11" rx="5.5" fill="url(#a4v)"/><rect x="64" y="12.6" width="22" height="4.4" rx="2.2" fill="#fff3c8"/>`+SPEC(66,12.4,7,1.6)+
- /* mirror */
- K('M147 32L155 25',3,'#3a3360')+`<rect x="152" y="13" width="8" height="14" rx="4" fill="#3a3360"/><rect x="152" y="13" width="8" height="14" rx="4" fill="url(#a4v)"/>`+
- SP(body,Y)+`<path d="${body}" fill="url(#a4edge)"/>`+
- /* front turn plane + roof plane */
- `<path d="M145 24C151 30 153.6 37 154 44L156 84C156 92 154 97 150 100C151 94 151.4 88 151 84L149.4 44C149 36 147.6 29 145 24Z" fill="#7a3a00" opacity=".13"/>`+
- `<path d="M30 21.4H124C134 21.4 142 24 146.6 28.6" stroke="#fff6cf" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".75"/>`+SPEC(52,26,32,3.6,0,.9)+
- /* side windows + door */
- win(20,29,26,27,8)+win(52,29,26,27,8)+
- `<rect x="84" y="28" width="20" height="58" rx="6" fill="${DY}" opacity=".35"/><rect x="85.4" y="29.4" width="17.2" height="55.2" rx="5" fill="${Y}"/><rect x="85.4" y="29.4" width="17.2" height="55.2" rx="5" fill="url(#a4v)"/>`+
- win(88.6,33,10.8,22,3.6)+`<rect x="98" y="62" width="3.2" height="9" rx="1.6" fill="url(#a4m)"/>`+
- /* windscreen wraps the nose */
- `<path d="M112 22.4H134C142.4 22.4 147.6 27 149.4 33.6L151 42.6H113C110.6 42.6 109.6 41.4 109.6 39V25.4C109.6 23.6 110.6 22.4 112 22.4Z" fill="${DY}" opacity=".5"/>`+
- `<path d="M113.4 24H133.6C141 24 145.8 28 147.4 33.8L148.6 41H114C112.4 41 111.6 40 111.6 38.4V26C111.6 24.8 112.2 24 113.4 24Z" fill="url(#a4g)"/>`+
- `<path d="M124 24H132L118 41H112V35Z" fill="#fff" opacity=".2"/><path d="M137 24.6H140.6L128 41H124.6Z" fill="#fff" opacity=".12"/>`+
- /* skirt + chrome trim */
- SP(skirt,OR)+`<rect x="9" y="82.6" width="147" height="3.4" rx="1.7" fill="url(#a4m)"/>`+
- `<rect x="5" y="66" width="6" height="12" rx="3" fill="${P3.coral}"/><rect x="5" y="66" width="6" height="12" rx="3" fill="url(#a4s)"/>`+
- /* headlight */
- `<ellipse cx="151" cy="92.4" rx="11" ry="10" fill="url(#a4h)" opacity=".5"/><ellipse cx="151.4" cy="92.4" rx="4.2" ry="4.8" fill="#fff8d8"/><ellipse cx="150.6" cy="91.2" rx="2" ry="2.2" fill="#fff"/>`+
- /* face */
- BL(114,74,1.25)+BL(151,73,1)+
- `<g class="brows">${BROW(114.6,49.6,127.4,48.4,3.4,3.3)}${BROW(135.4,48,146.8,49.2,3.2,3.1)}</g>`+
- HEYES([[121.4,61.4,8.4,10.2],[141,60.6,7.4,9.6]],{g:[.2,.12]})+
- `<g class="mouth">${MOUTHP(132,74.4,8.6,4.2)}</g><ellipse class="mouth-o" cx="132" cy="77" rx="5.2" ry="4.8" fill="${MOUTH}"/>`+
- /* bumpers */
- `<rect x="128" y="98.4" width="32" height="7.4" rx="3.7" fill="url(#a4m)"/><rect x="4" y="96" width="12" height="7" rx="3.5" fill="url(#a4m)"/>`+
- wheel(42)+wheel(118)})();
-const BUS=(cls='')=>`<svg class="bus ${cls}" viewBox="0 0 164 128" aria-hidden="true">${BUSB}</svg>`;
+/* =====================================================================
+   v5 "Toy CG" characters (art5/new-characters.js, approved): full body, 3/4 view, real proportions, Numberblocks-like eyes.
+   Hosts 빵빵이·돌돌이·삐삐 + every animal and vehicle picture. Defs ids are "a5<pic>-…", deterministic, kept once in a hidden store.
+   ===================================================================== */
+const A5=(()=>{
+'use strict';
+const n=v=>+(+v).toFixed(2);
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return toHex(A.map((v,i)=>v+(B[i]-v)*t))};
+/* coloured shadow: darker AND warmer/more saturated (CG subsurface feel), never grey mud */
+const shade=(c,t)=>{const A=hex(c);return toHex([A[0]*(1-t*.72),A[1]*(1-t*1.02),A[2]*(1-t*.8)])};
+const light=(c,t)=>mix(c,'#fffaf2',t);
+const INK='#1f1a33',MOUTH='#5b1f35',TONGUE='#ff7b95';
 
-/* 돌돌이 v4: an original glossy dolphin leaping out of a little wave (both eyes visible). */
-const DOLB=(()=>{const C='#2f86f6',D=DK(C,.3),B='#d6f1ff';
- const bodyD='M22 70C38 50 66 34 98 33C122 32 140 41 147 55C149 60 153 62 159 64.6C164 67 163 74 157 76C151 78 146 78 141 79.6C120 87 92 90 70 86C50 82 33 77 22 70Z';
- const bellyD='M34 75.6C60 79 98 79 126 72.6C136 70.4 146 70.6 156 72.6C160 73.4 160.6 75 157 76C151 78 146 78 141 79.6C120 87 92 90 70 86C55 83 43 79.6 34 75.6Z';
- return AO(94,121,64,7)+
- `<g class="fin"><path d="M84 40C85 29 91 20 103 15C99 23 99 30 104 37Z" fill="${D}"/><path d="M84 40C85 29 91 20 103 15C99 23 99 30 104 37Z" fill="url(#a4s)"/></g>`+
- SS('M30 70C22 62 15 54 4 52C3 61 9 68 16 71C9 75 4 82 5 92C15 89 22 80 28 73Z',D)+
- `<path d="${bodyD}" fill="${C}"/><path d="${bellyD}" fill="${B}"/><path d="${bodyD}" fill="url(#a4v)"/><path d="${bodyD}" fill="url(#a4edge)"/>`+
- SPEC(84,42,30,4.6,-12,.9)+SPEC(152,63.6,5,1.8,14,.8)+
- `<path d="M56 86.6C84 92 116 90 140 82" stroke="#d6f1ff" stroke-width="1.8" fill="none" opacity=".6" stroke-linecap="round"/>`+
- SS('M88 80C84 92 76 98 64 99C69 92 73 86 76 80Z',D)+
- `<circle cx="104" cy="38.4" r="2" fill="${D}"/>`+BL(110,70,1.3)+BL(137,66,.9)+
- `<g class="brows">${BROW(105,41.6,117.4,40.2,3.2,3,'#123a7a')}${BROW(125.6,39.4,136,40.4,3,2.8,'#123a7a')}</g>`+
- HEYES([[111.6,54,8,9.8],[130.8,52.4,6.9,8.8]],{g:[.22,.1]})+
- `<g class="mouth"><path d="M138 70.4Q149 79.4 159.4 71.8Q149 74.2 138 70.4Z" fill="${MOUTH}"/><path d="M144.4 74.4Q149 73.6 153.4 74.6Q148.8 77.8 144.4 74.4Z" fill="${TONGUE}"/></g>`+
- `<ellipse class="mouth-o" cx="148" cy="74.4" rx="4.8" ry="4.2" fill="${MOUTH}"/>`+
- /* water: translucent volume, foam crest, glints */
- `<path d="M2 112C16 101 30 101 42 109C54 99 70 99 82 109C94 99 110 99 122 109C134 101 148 101 162 112V125H2Z" fill="#7fd2ff"/>`+
- `<path d="M2 112C16 101 30 101 42 109C54 99 70 99 82 109C94 99 110 99 122 109C134 101 148 101 162 112V125H2Z" fill="url(#a4v)"/>`+
- `<path d="M2 118C16 111 30 111 42 116C54 109 70 109 82 116C94 109 110 109 122 116C134 111 148 111 162 118V125H2Z" fill="#3aa4ee"/>`+
- `<path d="M2 118C16 111 30 111 42 116C54 109 70 109 82 116C94 109 110 109 122 116C134 111 148 111 162 118V125H2Z" fill="url(#a4v)"/>`+
- K('M8 108C18 103 30 102 40 107M50 104C60 100 72 100 80 104M92 104C102 100 112 100 120 104M132 106C142 102 152 103 158 107',2.6,'#fff',.9)+
- `<circle cx="22" cy="96" r="3.2" fill="#e9f8ff" opacity=".9"/><circle cx="21" cy="95" r="1.1" fill="#fff"/><circle cx="12" cy="86" r="2" fill="#e9f8ff" opacity=".8"/><circle cx="158" cy="97" r="2.6" fill="#e9f8ff" opacity=".85"/>`})();
-const DOL=(cls='')=>`<svg class="bus host host-dolphin ${cls}" viewBox="0 0 164 128" aria-hidden="true">${DOLB}</svg>`;
+/* shared defs store: every gradient/clip id is "a5<pic>-…" and deterministic, so the first time an id is seen its def is
+   put once into a hidden 0×0 <svg> at the top of <body> (not display:none — iOS Safari drops paint servers there).
+   Same pic many times on a page → one copy of its defs. Without a document (node) the defs stay inline. */
+const REG=(()=>{const seen=new Set();let store=null;
+  return defs=>{if(typeof document==='undefined'||!document.createElementNS)return defs.join('');
+    try{if(!store||!store.isConnected){const host=document.body||document.documentElement;
+        const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');
+        s.setAttribute('style','position:absolute;width:0;height:0;overflow:hidden;pointer-events:none');s.id='a5store';
+        store=document.createElementNS('http://www.w3.org/2000/svg','defs');s.appendChild(store);host.insertBefore(s,host.firstChild);seen.clear()}
+      let add='';for(const d of defs){const m=/id="([^"]+)"/.exec(d);if(!m||seen.has(m[1]))continue;seen.add(m[1]);add+=d}
+      if(add)store.insertAdjacentHTML('beforeend',add);return ''}catch(e){return defs.join('')}}})();
+/* ---------- per-picture kit: collects <defs>, hands out material fills ---------- */
+function Kit(name){
+  const P='a5'+name+'-',defs=[],seen={};let clip=0;
+  const add=(id,s)=>{if(!seen[id]){seen[id]=1;defs.push(s)}return `url(#${id})`};
+  const K={P,
+    /* round volume material: highlight upper-left, local colour, coloured core shadow, cool rim */
+    m(c,o={}){const id=P+'m'+c.slice(1)+(o.tag||'');const cx=o.cx??.4,cy=o.cy??.36,fx=o.fx??.3,fy=o.fy??.22,r=o.r??.74;
+      return add(id,`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}" fx="${fx}" fy="${fy}">`+
+        `<stop offset="0" stop-color="${light(c,.55)}"/><stop offset=".2" stop-color="${light(c,.22)}"/><stop offset=".48" stop-color="${c}"/>`+
+        `<stop offset=".78" stop-color="${shade(c,.2)}"/><stop offset=".93" stop-color="${shade(c,.34)}"/><stop offset="1" stop-color="${mix(shade(c,.2),'#b9d2ff',.4)}"/></radialGradient>`)},
+    /* cylinder (legs, necks, trunks): lit left, dark right edge, cool rim */
+    cyl(c,ang=0){const id=P+'c'+c.slice(1)+(ang?'r'+ang:'');
+      return add(id,`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"${ang?` gradientTransform="rotate(${ang} .5 .5)"`:''}>`+
+        `<stop offset="0" stop-color="${shade(c,.08)}"/><stop offset=".22" stop-color="${light(c,.3)}"/><stop offset=".5" stop-color="${c}"/>`+
+        `<stop offset=".84" stop-color="${shade(c,.3)}"/><stop offset="1" stop-color="${mix(shade(c,.24),'#b9d2ff',.35)}"/></linearGradient>`)},
+    /* flat plane with gentle falloff (vehicle panels): v = vertical, dir = light direction */
+    pl(c,top=.28,bot=.2,ang=0){const id=P+'p'+c.slice(1)+Math.round(top*100)+'_'+Math.round(bot*100)+'_'+ang;
+      return add(id,`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"${ang?` gradientTransform="rotate(${ang} .5 .5)"`:''}>`+
+        `<stop offset="0" stop-color="${light(c,top)}"/><stop offset=".45" stop-color="${c}"/><stop offset=".9" stop-color="${shade(c,bot)}"/><stop offset="1" stop-color="${shade(c,bot*1.3)}"/></linearGradient>`)},
+    get bounce(){return add(P+'bn',`<linearGradient id="${P}bn" x1="0" y1="0" x2="0" y2="1"><stop offset=".68" stop-color="#ffe7bf" stop-opacity="0"/><stop offset="1" stop-color="#ffe2b0" stop-opacity=".34"/></linearGradient>`)},
+    get rim(){return add(P+'rm',`<linearGradient id="${P}rm" x1="0" y1="0" x2="1" y2=".25"><stop offset=".8" stop-color="#d6e6ff" stop-opacity="0"/><stop offset=".97" stop-color="#d6e6ff" stop-opacity=".42"/><stop offset="1" stop-color="#d6e6ff" stop-opacity="0"/></linearGradient>`)},
+    get gSpec(){return add(P+'sp',`<radialGradient id="${P}sp"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`)},
+    get gAo(){return add(P+'ao',`<radialGradient id="${P}ao"><stop offset="0" stop-color="#2a1532" stop-opacity=".4"/><stop offset=".5" stop-color="#2a1532" stop-opacity=".16"/><stop offset="1" stop-color="#2a1532" stop-opacity="0"/></radialGradient>`)},
+    get gnd(){return add(P+'gd',`<radialGradient id="${P}gd"><stop offset="0" stop-color="#2b1d48" stop-opacity=".46"/><stop offset=".35" stop-color="#2b1d48" stop-opacity=".24"/><stop offset="1" stop-color="#2b1d48" stop-opacity="0"/></radialGradient>`)},
+    get gEye(){return add(P+'ew',`<radialGradient id="${P}ew" cx=".46" cy=".4" r=".66"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbfaff"/><stop offset=".88" stop-color="#e4e1f1"/><stop offset="1" stop-color="#cdc8e2"/></radialGradient>`)},
+    get gBlush(){return add(P+'bl',`<radialGradient id="${P}bl"><stop offset="0" stop-color="#ff5f86" stop-opacity=".38"/><stop offset="1" stop-color="#ff5f86" stop-opacity="0"/></radialGradient>`)},
+    get glass(){return add(P+'gl',`<linearGradient id="${P}gl" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset=".28" stop-color="#6f93d6"/><stop offset=".62" stop-color="#2f3f86"/><stop offset="1" stop-color="#1c2258"/></linearGradient>`)},
+    get chrome(){return add(P+'cr',`<linearGradient id="${P}cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#e3e6f4"/><stop offset=".55" stop-color="#9ea4c6"/><stop offset=".8" stop-color="#d8dcf0"/><stop offset="1" stop-color="#7d82a8"/></linearGradient>`)},
+    get tyre(){return add(P+'ty',`<radialGradient id="${P}ty" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#5a5672"/><stop offset=".62" stop-color="#36324c"/><stop offset=".86" stop-color="#211e33"/><stop offset="1" stop-color="#14121f"/></radialGradient>`)},
+    clipId(){return P+'k'+(clip++)},
+    def(s){defs.push(s)},
+    svg(body,vb='0 0 100 100',cls='art'){const d=REG(defs);return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${d?`<defs>${d}</defs>`:''}${body}</svg>`}
+  };
+  /* drawing helpers bound to this kit */
+  K.form=(el,c,o={})=>`<${el} fill="${K.m(c,o)}"/>`+(o.nb?'':`<${el} fill="${K.bounce}"/>`)+(o.rim===0?'':`<${el} fill="${K.rim}"/>`);
+  K.cylf=(el,c,ang)=>`<${el} fill="${K.cyl(c,ang)}"/><${el} fill="${K.bounce}"/>`;
+  K.spec=(x,y,rx,ry,r=0,o=.8)=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${K.gSpec}" opacity="${o}"${r?` transform="rotate(${r} ${n(x)} ${n(y)})"`:''}/>`;
+  K.ao=(x,y,rx,ry,o=1,r=0)=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${K.gAo}"${o<1?` opacity="${o}"`:''}${r?` transform="rotate(${r} ${n(x)} ${n(y)})"`:''}/>`;
+  K.ground=(x,y,rx,ry=4.6)=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx*1.25)}" ry="${n(ry*1.6)}" fill="${K.gnd}" opacity=".55"/><ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${K.gnd}"/>`;
+  K.blush=(x,y,s=1)=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(5*s)}" ry="${n(3.2*s)}" fill="${K.gBlush}"/>`;
+  K.ink=(d,w=1.8,c=INK,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o<1?` opacity="${o}"`:''}/>`;
+  /* Numberblocks-like eye: white oval, thin soft outline, one plain pupil; optional upper lid in skin colour.
+     look = pupil offset (fraction of radius), lid = 0..1 of eye height covered from the top */
+  K.eye=(x,y,rx,ry,{look=[-.18,.06],pk=.5,lid=0,skin=null,tilt=0,line=.75}={})=>{
+    let s=`<ellipse cx="${n(x+rx*.12)}" cy="${n(y+ry*.16)}" rx="${n(rx*1.1)}" ry="${n(ry*1.08)}" fill="${K.gAo}" opacity=".9"/>`+
+      `<g${tilt?` transform="rotate(${tilt} ${n(x)} ${n(y)})"`:''}><ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${K.gEye}" stroke="${INK}" stroke-opacity=".55" stroke-width="${line}"/>`+
+      `<ellipse class="iris" cx="${n(x+look[0]*rx)}" cy="${n(y+look[1]*ry)}" rx="${n(rx*pk)}" ry="${n(ry*pk*1.06)}" fill="${INK}"/>`;
+    if(lid&&skin){const id=K.clipId();K.def(`<clipPath id="${id}"><ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}"/></clipPath>`);
+      const ly=y-ry+2*ry*lid;
+      s+=`<g clip-path="url(#${id})"><path d="M${n(x-rx-1)} ${n(y-ry-1)}H${n(x+rx+1)}V${n(ly-1)}Q${n(x)} ${n(ly+ry*.35)} ${n(x-rx-1)} ${n(ly-1)}Z" fill="${K.m(skin)}"/></g>`+
+        K.ink(`M${n(x-rx*.96)} ${n(ly-ry*.06)}Q${n(x)} ${n(ly+ry*.34)} ${n(x+rx*.96)} ${n(ly-ry*.06)}`,line*.9,INK,.3)}
+    return s+'</g>'};
+  K.brow=(x1,y1,x2,y2,lift=2,w=1.8,c=INK)=>K.ink(`M${n(x1)} ${n(y1)}Q${n((x1+x2)/2)} ${n((y1+y2)/2-lift)} ${n(x2)} ${n(y2)}`,w,c,.85);
+  /* open happy mouth: dark, with tongue */
+  K.mouth=(x,y,w,h,tilt=0)=>{const id=K.clipId(),d=`M${n(x-w)} ${n(y)}Q${n(x)} ${n(y+h*2)} ${n(x+w)} ${n(y)}Q${n(x)} ${n(y+h*.45)} ${n(x-w)} ${n(y)}Z`;
+    K.def(`<clipPath id="${id}"><path d="${d}"/></clipPath>`);
+    return `<g${tilt?` transform="rotate(${tilt} ${n(x)} ${n(y)})"`:''}><path d="${d}" fill="${MOUTH}"/><g clip-path="url(#${id})"><ellipse cx="${n(x+w*.12)}" cy="${n(y+h*1.45)}" rx="${n(w*.6)}" ry="${n(h*.62)}" fill="${TONGUE}"/></g></g>`};
+  return K;
+}
 
-/* 삐삐 v4: an original glossy white-ceramic little robot with a dark glass face visor, lavender trims and a glowing antenna. */
-const ROBB=(()=>{const W='#f4f2ff',L2='#8a6cff',CO='#ff6f78',G='#7ff3ff';
- const arm=(d)=>K(d,8,'#b3b0d6')+K(d,8,'url(#a4v)')+K(d,2.4,'#fff',.45);
- return AO(82,121,46,6.5)+
- `<g class="ant">${K('M82 20V9',3.2,'#8f8bc0')}<circle cx="82" cy="7" r="10" fill="url(#a4h)" opacity=".6"/><circle class="led" cx="82" cy="7" r="5.2" fill="#ffc21f"/><circle cx="82" cy="7" r="5.2" fill="url(#a4s)"/></g>`+
- /* legs */
- `<rect x="63" y="104" width="13" height="14" rx="5" fill="${L2}"/><rect x="63" y="104" width="13" height="14" rx="5" fill="url(#a4v)"/><rect x="88" y="104" width="13" height="14" rx="5" fill="${L2}"/><rect x="88" y="104" width="13" height="14" rx="5" fill="url(#a4v)"/>`+
- /* arms */
- arm('M58 92C48 90 43 96 41 102')+O(38.5,104,6,6,CO)+SPEC(36.6,101.6,2.4,1.6)+arm('M106 92C116 88 121 82 123 76')+O(125,73,6,6,CO)+SPEC(123,70.6,2.4,1.6)+
- /* body */
- R(55,79,54,32,15,W)+SPEC(70,83,14,2.6)+`<rect x="66" y="87" width="32" height="15" rx="7.5" fill="#1d1b4a"/><rect x="66" y="87" width="32" height="15" rx="7.5" fill="url(#a4v)"/>`+
- [[74,P3.coral,''],[82,'#ffc21f',' class="led"'],[90,G,'']].map(([x,c,k])=>`<circle${k} cx="${x}" cy="94.6" r="3.2" fill="${c}"/><circle cx="${x}" cy="94.6" r="3.2" fill="url(#a4s)"/>`).join('')+
- AO(82,81,30,4,.8)+
- /* ear pods */
- R(27,39,15,26,7.5,CO)+R(122,39,15,26,7.5,CO)+SPEC(32,43,3,5)+SPEC(127,43,3,5)+
- /* head: white ceramic shell */
- R(37,17,90,68,29,W)+`<rect x="37" y="17" width="90" height="68" rx="29" fill="url(#a4s)" opacity=".6"/>`+SPEC(62,23,22,3.6,-3)+
- `<rect x="37" y="17" width="90" height="68" rx="29" fill="none" stroke="${L2}" stroke-width="1.4" opacity=".35"/>`+
- /* visor */
- `<rect x="46.6" y="27" width="70.8" height="47" rx="20" fill="#c9c4ea"/>`+
- `<rect x="48" y="28.4" width="68" height="44" rx="19" fill="#1a1846"/><rect x="48" y="28.4" width="68" height="44" rx="19" fill="url(#a4v)"/>`+
- `<path d="M60 29.6H76L60 52L49.6 50V44Q50 34 60 29.6Z" fill="#fff" opacity=".1"/>`+
- `<g class="brows">${BROW(59.6,40.4,72.6,40,3.2,2.8,G)}${BROW(91.4,40,104.4,40.4,3.2,2.8,G)}</g>`+
- HEYES([[66.6,53,7.4,8.8],[97.4,53,7.4,8.8]],{g:[.1,.1]})+BL(56,63.4,1)+BL(108,63.4,1)+
- `<g class="mouth">${MOUTHP(82,62.4,6.6,3.2,'#0c0b26')}<path d="M75.4 62.4Q82 68.4 88.6 62.4" stroke="${G}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/></g>`+
- `<ellipse class="mouth-o" cx="82" cy="65" rx="4.8" ry="4.2" fill="#0c0b26" stroke="${G}" stroke-width="1.4"/>`})();
-const ROB=(cls='')=>`<svg class="bus host host-robot ${cls}" viewBox="0 0 164 128" aria-hidden="true">${ROBB}</svg>`;
-K3.dolphin=`<g transform="translate(0 10) scale(.6098)">${DOLB.replace(/<ellipse class="mouth-o"[^>]*>/,'')}</g>`;
-K3.robot=`<g transform="translate(-12.3 3.5) scale(.76)">${ROBB.replace(/<ellipse class="mouth-o"[^>]*>/,'')}</g>`;
-const HOSTS={bus:c=>BUS('host host-bus '+(c||'')),dolphin:DOL,robot:ROB};
-const host=(id,cls)=>(HOSTS[id]||HOSTS.bus)(cls);
+/* ---------- vehicle projection: P(l,w,h) → screen point; plane(o,ax,ay) → matrix for a local 100×100 face ---------- */
+const Proj=(N,L,W)=>{
+  const P=(l,w,h=0)=>[N[0]+l*L[0]+w*W[0],N[1]+l*L[1]+w*W[1]-h];
+  const pts=a=>a.map(p=>n(p[0])+' '+n(p[1])).join(' ');
+  /* local (0..100, 0..100) → plane spanned from origin o along ax (local x) and ay (local y) */
+  const plane=(o,ax,ay)=>`matrix(${n(ax[0]/100)} ${n(ax[1]/100)} ${n(ay[0]/100)} ${n(ay[1]/100)} ${n(o[0])} ${n(o[1])})`;
+  const vec=(a,b)=>[b[0]-a[0],b[1]-a[1]];
+  return {P,pts,plane,vec};
+};
+/* polygon with rounded corners (fill + same-colour round-joined stroke) */
+const RP=(pts,fill,r=4,extra='')=>`<polygon points="${pts}" fill="${fill}" stroke="${fill}" stroke-width="${r}" stroke-linejoin="round"${extra}/>`;
+/* =================================================================== ANIMALS (viewBox 0 0 100 100, ground y≈90) */
+
+/* DOG — caramel puppy sitting, head turned to us, snout points left */
+function dog(){const K=Kit('dog'),C='#d98a45',CR='#fff1dd',EA='#8f4f2b',NO='#2a2033';
+  const torso='M33 52C27 63 28 81 34 89.5H70C80 89.5 83 79 78 69C73 58 59 48 46 47Z';
+  return K.svg(
+    K.ground(53,90,31,4.2)+
+    /* tail wagging up behind */
+    `<path d="M71 80C82 80 89 72 88 60" fill="none" stroke="${K.cyl(C,-30)}" stroke-width="6.5" stroke-linecap="round"/>`+K.spec(85,66,1.4,3,-20,.6)+
+    /* far front leg */
+    K.cylf(`rect x="46" y="60" width="8" height="29" rx="4"`,shade(C,.12))+K.form(`ellipse cx="50.5" cy="88.5" rx="5.6" ry="3"`,shade(CR,.1),{rim:0})+
+    K.form(`path d="${torso}"`,C)+
+    /* haunch */
+    K.ao(66,88,13,2.6,.7)+K.form(`ellipse cx="66" cy="75" rx="14.5" ry="13.5"`,C)+K.spec(61,67,5,3,-30,.55)+
+    K.form(`ellipse cx="59" cy="88.6" rx="9.6" ry="3.8"`,CR,{rim:0})+
+    /* chest bib */
+    `<ellipse cx="40.5" cy="64" rx="8.5" ry="12.5" fill="${K.m(CR)}"/>`+
+    /* near front leg */
+    K.ao(39,63,7,3,.6)+K.cylf(`rect x="34" y="62" width="9.4" height="27" rx="4.7"`,C)+K.form(`ellipse cx="38" cy="88.8" rx="6.8" ry="3.7"`,CR,{rim:0})+
+    K.ink('M36 88.2V90M39.4 88.2V90.2',.8,shade(CR,.45))+
+    /* neck AO under head */
+    K.ao(44,51,15,5,.9)+
+    /* far ear */
+    K.form(`path d="M30 23C20 24 17 38 21 47C24 51 30 46 32 38C33 32 33 27 30 23Z"`,EA)+
+    /* head */
+    K.form(`ellipse cx="44" cy="33" rx="18" ry="16"`,C)+K.spec(39,23,7,3.6,-20)+
+    /* muzzle */
+    K.ao(34,45,11,4,.55)+K.form(`ellipse cx="31" cy="40.5" rx="11.4" ry="8"`,CR,{rim:0})+
+    K.form(`ellipse cx="23.4" cy="36.8" rx="4.4" ry="3.3"`,NO,{nb:1,rim:0})+K.spec(22.4,35.6,1.8,1,-15,.7)+
+    K.ink('M26 39.6Q25.8 42.6 28.6 43.4',1.1,shade(CR,.5),.7)+
+    K.mouth(30.2,44,5.6,2.6,-8)+
+    /* near ear */
+    K.form(`path d="M53 19C64 20 68 34 63 46C60 51 54 49 53 41C52 34 52 26 53 19Z"`,EA)+K.spec(58,25,2,5,-10,.45)+
+    /* face */
+    K.eye(33.4,29.6,3.6,5,{look:[-.2,.05]})+K.eye(46.4,29.6,4.7,5.7,{look:[-.22,.05]})+
+    K.brow(30.6,22.4,35.4,21.6,1.2,1.4,shade(C,.45))+K.brow(43,21.6,49.4,22.4,1.4,1.5,shade(C,.45))+
+    K.blush(50.5,39,1));
+}
+
+/* CAT — blue-grey cat sitting upright, tail curled round the paws */
+function cat(){const K=Kit('cat'),C='#8e9cc4',W='#f6f4ff',PK='#ffaec2',ST=shade('#8e9cc4',.22);
+  return K.svg(
+    K.ground(52,90,27,4)+
+    /* tail behind, curling forward on the ground */
+    `<path d="M66 86C80 88 88 80 86 68C85 61 80 57 76 58" fill="none" stroke="${K.cyl(C,-60)}" stroke-width="6" stroke-linecap="round"/>`+
+    /* far front leg */
+    K.cylf(`rect x="48" y="62" width="7" height="27" rx="3.5"`,shade(C,.12))+K.form(`ellipse cx="51.5" cy="88.6" rx="4.8" ry="2.7"`,shade(W,.1),{rim:0})+
+    /* body */
+    K.form(`path d="M38 50C32 60 33 80 37 89.5H66C74 89.5 77 81 73 71C69 60 61 50 52 47Z"`,C)+
+    K.ao(64,88.6,11,2.4,.7)+K.form(`ellipse cx="64" cy="77" rx="11.5" ry="12.5"`,C)+K.spec(60,69,4,2.6,-30,.5)+
+    K.ink('M66 69Q71 71 72.6 76M64.6 74Q68.6 75.4 70 80',1.8,ST,.55)+
+    K.form(`ellipse cx="58" cy="88.6" rx="7.6" ry="3.2"`,W,{rim:0})+
+    `<ellipse cx="44" cy="63" rx="7.4" ry="11" fill="${K.m(W)}"/>`+
+    /* near front leg */
+    K.ao(41,62,6,3,.6)+K.cylf(`rect x="37" y="61" width="8" height="28" rx="4"`,C)+K.form(`ellipse cx="40.6" cy="88.8" rx="5.8" ry="3.3"`,W,{rim:0})+
+    K.ao(46,49,14,4.4,.9)+
+    /* ears (far first) */
+    K.form(`path d="M31 29L28.6 9.6C28.4 7.8 30 7.2 31.2 8.2L43 19.6Z"`,C)+`<path d="M32.4 25L31 13L39.6 20.6Z" fill="${K.m(PK)}"/>`+
+    /* head: wider, flatter, cheeks */
+    K.form(`path d="M30 33C30 22 38 17 47 17C57 17 64 23 64 32C64 42 57 48 47 48C37 48 30 43 30 33Z"`,C)+K.spec(41,22,7,3,-15)+
+    K.ink('M44 18.4V22.6M48.4 18.4L47.6 22.6M40 19.6L41.2 23.2',1.6,ST,.7)+
+    K.form(`path d="M51 19.6L60.6 8C61.6 6.8 63.2 7.4 63.2 9L63.4 27Z"`,C)+`<path d="M54.6 18.4L61 10.8L61.2 22.6Z" fill="${K.m(PK)}"/>`+
+    /* muzzle: short */
+    K.form(`ellipse cx="35.4" cy="40.6" rx="5.2" ry="4"`,W,{rim:0})+K.form(`ellipse cx="42.4" cy="41" rx="5.4" ry="4.2"`,W,{rim:0})+
+    `<path d="M36.8 36.4H41.6C42 36.4 42.2 36.9 41.9 37.2L39.7 39.4C39.4 39.7 39 39.7 38.7 39.4L36.5 37.2C36.2 36.9 36.4 36.4 36.8 36.4Z" fill="#ff7f9c"/>`+
+    K.mouth(39,41.2,3.4,1.6)+
+    K.ink('M30.6 39.6L22 37.6M30.6 42L22.4 43.4M47.6 39.8L55.4 38M47.6 42L55 43.6',.8,'#5a5f80',.6)+
+    K.eye(35.4,31,3.5,4.8,{look:[-.18,.06],lid:.12,skin:C})+K.eye(46.8,31,4.4,5.4,{look:[-.2,.06],lid:.12,skin:C})+
+    K.blush(51.5,40,.9));
+}
+
+/* RABBIT — white rabbit sitting (loaf body, big hind foot, upright ears) */
+function rabbit(){const K=Kit('rabbit'),C='#f7f1ef',PK='#ffb2c6',NOSE='#ff7f9e';
+  return K.svg(
+    K.ground(54,90,30,4.2)+
+    K.form(`ellipse cx="44.5" cy="88.4" rx="4.6" ry="2.8"`,shade(C,.12),{rim:0})+
+    /* body loaf */
+    K.form(`path d="M34 66C34 56 44 52 56 52C72 52 82 62 82 74C82 84 76 89.6 66 89.6H42C35 89.6 34 80 34 66Z"`,C)+K.spec(56,57,9,3.4,-8,.7)+
+    K.ao(66,82,14,6,.45)+K.form(`ellipse cx="66" cy="76" rx="13" ry="11"`,C)+
+    /* fluffy tail */
+    K.form(`circle cx="83" cy="72" r="5.6"`,'#ffffff')+
+    /* hind foot */
+    K.form(`path d="M48 89.6C48 85.6 52 84.4 60 84.4C68 84.4 74 85.6 74 88C74 90 70 90.8 62 90.8H50C48.6 90.8 48 90.4 48 89.6Z"`,C,{rim:0})+
+    /* front paws */
+    K.ao(40,70,7,3,.5)+K.cylf(`rect x="36" y="70" width="7" height="19" rx="3.5"`,C)+K.form(`ellipse cx="39" cy="88.8" rx="5" ry="2.8"`,C,{rim:0})+
+    K.ao(40,60,13,4.4,.8)+
+    /* far ear (behind head) */
+    K.form(`path d="M34.6 36C29 26 27 12 30.4 6.6C33.4 2.4 38.6 8 40.6 18C41.6 24 41.4 30 40.4 35Z"`,shade(C,.06))+
+    `<path d="M35.4 30C32 22 31.6 13 33 10C34.6 8 37 13 38 20C38.6 25 38.4 28 37.6 31Z" fill="${K.m(PK)}"/>`+
+    /* head */
+    K.form(`ellipse cx="38" cy="47" rx="16" ry="14"`,C)+K.spec(33,38,6,3,-20,.8)+
+    /* near ear */
+    K.form(`path d="M41.4 35C42.6 22 47.4 8.6 53.2 6.4C58.4 4.6 58.4 13 55.4 21C53 27.6 49.6 32.4 47 36.4Z"`,C)+
+    `<path d="M44.6 31C46.2 22 49.4 13 52.6 11C55 10 55 14.8 53.2 20C51.6 24.6 49.6 28.4 47.6 31.6Z" fill="${K.m(PK)}"/>`+
+    /* muzzle puffs */
+    K.form(`ellipse cx="25.6" cy="51.6" rx="4.4" ry="3.6"`,'#ffffff',{rim:0})+K.form(`ellipse cx="31.6" cy="52" rx="4.6" ry="3.8"`,'#ffffff',{rim:0})+
+    `<ellipse cx="28.2" cy="48.4" rx="2.6" ry="1.8" fill="${NOSE}"/>`+K.spec(27.6,47.9,1,.6,0,.8)+
+    K.ink('M28.4 50.2V52.6',.9,'#b66c84',.8)+
+    `<rect x="27" y="54.4" width="3.2" height="3" rx=".8" fill="#fff" stroke="#c8bfd6" stroke-width=".4"/>`+
+    K.ink('M24.6 53.6Q28.4 56.6 32.4 53.6',1,INK,.75)+
+    K.eye(29,43.4,3.3,4.6,{look:[-.2,.08]})+K.eye(40.8,43.4,4.3,5.4,{look:[-.22,.08]})+
+    K.blush(45,52,1));
+}
+
+/* LION — standing on four legs, golden body, deep orange mane, tufted tail */
+function lion(){const K=Kit('lion'),C='#f3b23c',MA='#c9581f',CR='#fff0c6',NO='#5a2a1e';
+  let mane='';const cx=37,cy=41;for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=19.5;mane+=`<circle cx="${n(cx+r*Math.cos(a)*1.02)}" cy="${n(cy+r*Math.sin(a)*.96)}" r="7.4"/>`}
+  const maneId=K.P+'mane';K.def(`<radialGradient id="${maneId}" gradientUnits="userSpaceOnUse" cx="31" cy="33" r="30"><stop offset="0" stop-color="${light(MA,.3)}"/><stop offset=".45" stop-color="${MA}"/><stop offset=".85" stop-color="${shade(MA,.25)}"/><stop offset="1" stop-color="${shade(MA,.35)}"/></radialGradient>`);
+  return K.svg(
+    K.ground(56,90,35,4.2)+
+    /* tail */
+    `<path d="M85 64C93 64 95 54 91 45" fill="none" stroke="${K.cyl(C,-20)}" stroke-width="3.6" stroke-linecap="round"/>`+K.form(`ellipse cx="90.6" cy="42" rx="4.2" ry="5.6"`,MA)+
+    /* far legs */
+    K.cylf(`rect x="72.6" y="70" width="9.6" height="18" rx="4.6"`,shade(C,.16))+K.cylf(`rect x="45.6" y="70" width="9.6" height="18" rx="4.6"`,shade(C,.16))+
+    K.form(`ellipse cx="77.4" cy="87.6" rx="5.2" ry="2.8"`,shade(C,.1),{rim:0})+K.form(`ellipse cx="50.4" cy="87.8" rx="5.2" ry="2.8"`,shade(C,.1),{rim:0})+
+    /* body */
+    K.form(`path d="M35 62C35 54 43 50 56 50H72C83 50 88 56.6 88 65C88 74 82.6 80 74 80H46C39 80 35 72 35 62Z"`,C)+K.spec(62,54.6,12,2.8,-3,.65)+
+    `<path d="M44 77C54 80 68 80 80 76" fill="none" stroke="${CR}" stroke-width="3" opacity=".45" stroke-linecap="round"/>`+
+    /* near legs */
+    K.ao(70,73,8,3,.6)+K.cylf(`rect x="63.4" y="69" width="11.4" height="21" rx="5.4"`,C)+K.form(`ellipse cx="69" cy="89.4" rx="6.4" ry="3.4"`,light(C,.2),{rim:0})+
+    K.ink('M67.2 88.6V90.4M70.6 88.6V90.6',.8,shade(C,.4))+
+    /* mane */
+    `<g fill="url(#${maneId})">${mane}<circle cx="${cx}" cy="${cy}" r="20"/></g>`+
+    `<g fill="${K.bounce}">${mane}</g>`+
+    `<circle cx="${cx}" cy="${cy}" r="27" fill="none"/>`+
+    K.ao(38,44,17,16,.55)+
+    /* near front leg (in front of mane bottom) */
+    K.cylf(`rect x="35.4" y="66" width="11.4" height="24" rx="5.4"`,C)+K.form(`ellipse cx="41" cy="89.4" rx="6.6" ry="3.4"`,light(C,.2),{rim:0})+
+    K.ink('M39 88.6V90.4M42.6 88.6V90.6',.8,shade(C,.4))+
+    /* ears on mane */
+    K.form(`circle cx="47" cy="27" r="4.6"`,C)+`<circle cx="47" cy="27.4" r="2.2" fill="${shade(C,.3)}"/>`+K.form(`circle cx="26.6" cy="27.6" r="3.8"`,shade(C,.08))+
+    /* head */
+    K.form(`ellipse cx="36.6" cy="42" rx="14.6" ry="13.6"`,C)+K.spec(32,33.6,6,2.8,-20,.8)+
+    K.form(`ellipse cx="31.6" cy="49" rx="5.4" ry="4.4"`,CR,{rim:0})+K.form(`ellipse cx="38.8" cy="49.2" rx="5.6" ry="4.6"`,CR,{rim:0})+
+    `<path d="M32.2 44.2H38.2C38.8 44.2 39.1 44.9 38.7 45.3L35.9 48.1C35.5 48.5 34.9 48.5 34.5 48.1L31.7 45.3C31.3 44.9 31.6 44.2 32.2 44.2Z" fill="${NO}"/>`+
+    K.mouth(35.2,50,3.8,1.9)+
+    K.eye(30.2,38.6,3.2,4.4,{look:[-.18,.08]})+K.eye(41.2,38.6,4,5,{look:[-.2,.08]})+
+    K.brow(28,32.4,32.4,32,1.1,1.4,shade(C,.5))+K.brow(38.6,31.8,44,32.4,1.2,1.5,shade(C,.5))+
+    K.blush(46,46,.9));
+}
+
+/* ELEPHANT — standing, column legs, big ear, trunk raised in a happy curl */
+function elephant(){const K=Kit('elephant'),C='#8ea6d8',PK='#f6b9cc',NL='#f4efe6';
+  const trunk='M27 48C21 52 16 52 13.6 46C12 42 12.8 37.6 15.6 35.4C17.6 34 19.6 35.4 19 37.6C18.4 40 18.2 43 20 44.6C22 46 25 44.6 27 42Z';
+  return K.svg(
+    K.ground(56,90,35,4.2)+
+    /* tail */
+    K.ink('M89 62C92 66 92 70 90.4 73',1.6,shade(C,.3))+`<ellipse cx="90.2" cy="74" rx="1.6" ry="2.2" fill="${shade(C,.4)}"/>`+
+    /* far legs */
+    K.cylf(`rect x="48" y="64" width="11" height="24" rx="4.6"`,shade(C,.16))+K.cylf(`rect x="76" y="62" width="10" height="25" rx="4.4"`,shade(C,.16))+
+    /* body */
+    K.form(`path d="M38 56C40 43 54 36 70 37C84 38 92 48 91 60C90 72 82 76 72 76H48C40 76 37 66 38 56Z"`,C)+K.spec(66,42,12,3.4,-6,.65)+
+    /* near legs */
+    K.ao(73,70,9,3,.6)+K.cylf(`rect x="66" y="64" width="12.4" height="26" rx="5"`,C)+
+    K.form(`ellipse cx="72.2" cy="89.4" rx="7" ry="2.6"`,shade(C,.04),{rim:0})+`<path d="M67.4 88.2Q68.8 86 70.2 88.2ZM71.4 88.2Q72.8 86 74.2 88.2ZM75.2 88Q76.4 86.2 77.6 88Z" fill="${NL}"/>`+
+    K.cylf(`rect x="38" y="64" width="12.4" height="26" rx="5"`,C)+
+    K.form(`ellipse cx="44.2" cy="89.4" rx="7" ry="2.6"`,shade(C,.04),{rim:0})+`<path d="M39.4 88.2Q40.8 86 42.2 88.2ZM43.4 88.2Q44.8 86 46.2 88.2ZM47.2 88Q48.4 86.2 49.6 88Z" fill="${NL}"/>`+
+    /* head */
+    K.form(`ellipse cx="33" cy="42" rx="15.6" ry="15"`,C)+K.spec(28,32,6,3,-20,.8)+
+    /* trunk */
+    K.form(`path d="${trunk}"`,C,{cx:.7,cy:.3})+K.ink('M20.6 46.4Q19.4 48.2 17.8 48.4M23.8 46.6Q23.4 48.6 21.8 49.6',.8,shade(C,.35),.7)+
+    `<ellipse cx="16.4" cy="36" rx="2.2" ry="1.4" fill="${shade(C,.4)}" transform="rotate(-30 16.4 36)"/>`+
+    K.mouth(31,51,3.6,1.8,-6)+
+    /* near ear — big, covers the shoulder */
+    K.ao(50,50,10,12,.55)+
+    K.form(`path d="M41 30C50 22 64 26 64 40C64 54 56 60 48 58C44 57 42 52 43 46Z"`,C)+
+    `<path d="M45 33C51 28 59.6 31 59.6 40C59.6 50 54.6 54.4 49.6 53.6C47 53 46 50 46.4 46Z" fill="${K.m(PK)}"/>`+
+    K.eye(26.4,39,3.1,4.4,{look:[-.18,.06]})+K.eye(37,39.4,3.9,5,{look:[-.2,.06]})+
+    K.brow(24,33,28,32.4,1,1.3,shade(C,.45))+K.brow(34.4,32.6,39.6,33.4,1.2,1.4,shade(C,.45))+
+    K.blush(40,48,.9));
+}
+
+/* DUCK — yellow duck standing, long neck, flat orange bill, webbed feet */
+function duck(){const K=Kit('duck'),C='#ffd23f',OR='#ff8a1f';
+  const foot=(x,y,s=1,c=OR)=>`<path d="M${x} ${y-1}L${n(x-6*s)} ${n(y+2.2)}Q${x} ${n(y+3.8)} ${n(x+6*s)} ${n(y+2.2)}Z" fill="${K.m(c)}"/>`;
+  return K.svg(
+    K.ground(55,90,27,4)+
+    /* far leg + foot */
+    K.cylf(`rect x="57.4" y="76" width="3" height="12" rx="1.5"`,shade(OR,.15))+foot(59,88.4,.9,shade(OR,.12))+
+    /* body with tail up */
+    K.form(`path d="M31 68C31 58 41 53.6 54 54.6C64 55.4 72 53 80.4 46.6C83.6 53 83.6 62 79.6 69.6C73.6 79.6 62 83.4 50 83.4C38.6 83.4 31 77.6 31 68Z"`,C)+K.spec(52,58.6,10,3,-8,.7)+
+    /* wing */
+    K.ao(62,72,14,5,.45)+
+    K.form(`path d="M46 63C56 57 71 58 79 63C76 70 69 74 58 74C52 74 47.6 70 46 63Z"`,shade(C,.06))+
+    K.ink('M55 65.6Q63 64 71.4 66M57 69.6Q63.6 69 69 70',.9,shade(C,.32),.6)+
+    /* near leg */
+    K.cylf(`rect x="46" y="77" width="3.4" height="12" rx="1.7"`,OR)+foot(47.7,88.8,1.05)+
+    /* neck */
+    K.ao(42,62,9,4,.6)+K.form(`path d="M31.6 65C30 58 30 52 32 46H48C47.6 52 47.6 58 50.4 64Z"`,C,{rim:0})+
+    /* head */
+    K.form(`ellipse cx="40" cy="40" rx="13.8" ry="13"`,C)+K.spec(36,31.6,5.6,2.6,-20,.85)+
+    /* bill: flat, wide, two parts */
+    K.form(`path d="M30.6 42C24.6 40.2 17.4 40.2 14.8 42.4C13 44 14 46.2 16.6 46.6C21.4 47.2 26.4 46.8 31 45.6Z"`,OR,{rim:0})+
+    K.form(`path d="M30.8 46C25.4 48.2 20.4 49 17.6 48.6C16 48.4 16.2 47.2 17.4 46.8C21.6 47.1 26.4 46.6 31 45.4Z"`,shade(OR,.18),{rim:0})+
+    `<ellipse cx="20" cy="42.6" rx="1.2" ry=".6" fill="${shade(OR,.5)}"/>`+K.spec(20.6,42.2,4,.9,-6,.7)+
+    K.ink('M30.8 45.8Q33 46.6 34 45.4',.9,shade(OR,.45),.8)+
+    K.eye(32.4,36,3,4.3,{look:[-.2,.06]})+K.eye(43.2,36,3.9,4.9,{look:[-.22,.06]})+
+    K.blush(46,45,.85));
+}
+
+/* =================================================================== VEHICLES */
+
+/* tyre seen from the side plane (slightly squashed ellipse), hub in chrome */
+/* wheels and arches live on the side plane: a circle squashed along the side direction (d = side vector), so it tilts with the body */
+const sideM=(x,y,d,sq=.78)=>{const L=Math.hypot(d[0],d[1]),c=d[0]/L,s=d[1]/L;return `matrix(${n(c*sq)} ${n(s*sq)} 0 1 ${n(x)} ${n(y)})`};
+const tyre=(K,x,y,r,hub,d=[1,0],cls='wheel')=>`<g transform="${sideM(x,y,d)}"><g class="${cls}">`+
+  `<circle r="${n(r)}" fill="${K.tyre}"/>`+
+  `<circle r="${n(r*.92)}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="${n(r*.08)}"/>`+
+  `<circle r="${n(r*.56)}" fill="${K.chrome}"/>`+
+  `<circle r="${n(r*.3)}" fill="${K.m(hub)}"/>`+
+  `<circle cx="${n(-r*.1)}" cy="${n(-r*.12)}" r="${n(r*.1)}" fill="#fff" opacity=".55"/>`+
+  `<path d="M${n(-r*.8)} ${n(-r*.35)}Q${n(-r*.4)} ${n(-r*.95)} ${n(r*.2)} ${n(-r*.92)}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="${n(r*.12)}" stroke-linecap="round"/></g></g>`;
+/* dark wheel-arch cut (top half-circle on the side plane) */
+const arch=(x,y,r,d=[1,0],c='#2a1520')=>`<path transform="${sideM(x,y,d)}" d="M${n(-r)} 0A${n(r)} ${n(r)} 0 0 1 ${n(r)} 0Z" fill="${c}" opacity=".7"/>`;
+/* rounded vertical/horizontal edge: a thin band straddling an edge, lit in the middle */
+const bevel=(K,a,b,c,d,col,o=.55)=>{const id=K.clipId()+'b';K.def(`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="${o}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient>`);
+  return `<polygon points="${[a,b,c,d].map(p=>n(p[0])+' '+n(p[1])).join(' ')}" fill="url(#${id})"/>`};
+
+/* CAR — round red compact car, front-left 3/4, face: eyes in the windshield, smiling grille mouth */
+function carGen(name,C,o={}){const K=Kit(name),DC=shade(C,.3);
+  const {P,pts,plane,vec}=Proj([42,80],[52,-7],[-30,-8]);
+  const H=21,R=40;
+  const side=[P(0,0,3),P(1,0,3),P(1,0,H),P(0,0,H)];
+  const front=[P(0,1,3),P(0,0,3),P(0,0,H),P(0,1,H)];
+  const hood=[P(0,1,H),P(0,0,H),P(.34,0,H+2),P(.34,1,H+2)];
+  const ws=[P(.34,.92,H+2),P(.34,.08,H+2),P(.5,.14,R),P(.5,.86,R)];
+  const roof=[P(.5,.86,R),P(.5,.14,R),P(.88,.14,R),P(.88,.86,R)];
+  const sideCab=[P(.34,.08,H+2),P(.98,.08,H+1),P(.88,.14,R),P(.5,.14,R)];
+  const wsM=plane(P(.34,.92,H+2),vec(P(.34,.92,H+2),P(.34,.08,H+2)),vec(P(.34,.92,H+2),P(.5,.86,R)));
+  const frM=plane(P(0,1,H),vec(P(0,1,H),P(0,0,H)),vec(P(0,1,H),P(0,1,3)));
+  const sdM=plane(P(0,0,H),vec(P(0,0,H),P(1,0,H)),vec(P(0,0,H),P(0,0,3)));
+  const scM=plane(P(.34,.08,H+2),vec(P(.34,.08,H+2),P(.98,.08,H+2)),vec(P(.34,.08,H+2),P(.34,.08,R)));
+  const w1=P(.2,0,7),w2=P(.8,0,7),e1=P(.41,.67,H+10.6),e2=P(.41,.31,H+11);
+  return K.svg(
+    K.ground(52,82,44,5)+K.ao(w1[0],w1[1]+7,11,2.6)+K.ao(w2[0],w2[1]+7,11,2.6)+
+    RP(pts(side),K.pl(C,.1,.3),7)+
+    RP(pts(front),K.pl(light(C,.08),.25,.32),7)+
+    RP(pts(hood),K.pl(light(C,.2),.35,.1,-90),7)+
+    RP(pts(sideCab),K.pl(C,.25,.15),6)+
+    RP(pts(roof),K.pl(light(C,.25),.45,.08,-90),7)+
+    RP(pts(ws),shade(C,.12),4)+
+    bevel(K,P(0,.1,4),P(.04,0,4),P(.04,0,H-2),P(0,.1,H-2),C,.5)+
+    `<g transform="${scM}"><path d="M12 9H46V84H35Z" fill="${K.glass}" stroke="${DC}" stroke-width="1.4" stroke-linejoin="round"/><path d="M52 9H84L72 84H52Z" fill="${K.glass}" stroke="${DC}" stroke-width="1.4" stroke-linejoin="round"/>`+
+    `<path d="M22 9H30L44 60V84H40Z" fill="#fff" opacity=".18"/></g>`+
+    `<g transform="${wsM}"><path d="M5 6H95L91 90H9Z" fill="${K.glass}"/><path d="M62 6H76L42 90H30Z" fill="#fff" opacity=".1"/></g>`+
+    `<g class="eyes">`+K.eye(e1[0],e1[1],4.3,5.6,{look:[-.16,.1],line:.6})+K.eye(e2[0],e2[1],5.1,6.2,{look:[-.18,.1],line:.6})+`</g>`+
+    `<g transform="${frM}">`+
+      `<ellipse cx="14" cy="36" rx="8.4" ry="17" fill="#fff8dc"/><ellipse cx="13" cy="32" rx="6" ry="11" fill="${K.gSpec}"/>`+
+      `<ellipse cx="88" cy="36" rx="8.4" ry="17" fill="#fff8dc"/><ellipse cx="87" cy="32" rx="6" ry="11" fill="${K.gSpec}"/>`+
+      `<g class="mouth"><path d="M32 34Q51 38 70 34Q67 66 51 66Q35 66 32 34Z" fill="${MOUTH}"/><path d="M35 36Q51 40 67 36L66 43Q51 46 36 43Z" fill="#fff"/><path d="M40 58Q51 48 62 58Q57 66 51 66Q45 66 40 58Z" fill="${TONGUE}"/></g>`+
+      `<rect x="-3" y="80" width="106" height="22" rx="10" fill="${K.chrome}"/>`+
+    `</g>`+
+    `<g transform="${sdM}"><path d="M40 6V82M74 6V82" stroke="${DC}" stroke-width=".9" opacity=".6"/><rect x="62" y="20" width="8" height="5" rx="2.5" fill="${K.chrome}"/>`+(o.side?o.side(K,DC):'')+
+      `<rect x="-1" y="82" width="102" height="13" rx="6.5" fill="${K.chrome}" opacity=".9"/></g>`+
+    arch(w1[0],w1[1]+1.6,10.8,[52,-7])+arch(w2[0],w2[1]+1.6,10.6,[52,-7])+
+    tyre(K,w1[0],w1[1]+1.6,9,C,[52,-7])+tyre(K,w2[0],w2[1]+1.6,8.8,C,[52,-7])+
+    K.ink(`M${pts([P(0,.9,H-.6)])}L${pts([P(0,.06,H-.6)])}`,1.6,'#fff',.45)+
+    K.ink(`M${pts([P(.52,.84,R-.6)])}L${pts([P(.52,.16,R-.6)])}`,1.2,'#fff',.5)+
+    K.ink(`M${pts([P(.04,0,H-2)])}L${pts([P(.96,0,H-2)])}`,1.2,'#fff',.35)+
+    (o.roof?o.roof(K,P,pts,R,plane,vec):'')+K.spec(...P(.7,.5,R),9,2,-8,.75));
+}
+const car=()=>carGen('car','#ee3d45');
+
+/* BUS 빵빵이 — original sunny-yellow mini-bus with an orange belt stripe, front-left 3/4.
+   Eyes live in the windshield, the smile is the grille between the headlights; the route sign is the .brows group. */
+function busBody(K){const Y='#ffc21c',OR='#ff7419',DY=shade('#ffc21c',.3);
+  const {P,pts,plane,vec}=Proj([60,104],[98,-12],[-42,-10]);
+  const H=76;
+  const side=[P(0,0,0),P(1,0,0),P(1,0,H),P(0,0,H)];
+  const front=[P(0,1,0),P(0,0,0),P(0,0,H),P(0,1,H)];
+  const roof=[P(0,1,H),P(0,0,H),P(1,0,H),P(1,1,H)];
+  const frM=plane(P(0,1,H),vec(P(0,1,H),P(0,0,H)),vec(P(0,1,H),P(0,1,0)));
+  const sdM=plane(P(0,0,H),vec(P(0,0,H),P(1,0,H)),vec(P(0,0,H),P(0,0,0)));
+  const rfM=plane(P(0,1,H),vec(P(0,1,H),P(0,0,H)),vec(P(0,1,H),P(1,1,H)));
+  const map=(x,y)=>{const o=P(0,1,H),a=vec(P(0,1,H),P(0,0,H)),b=vec(P(0,1,H),P(0,1,0));return [o[0]+a[0]*x/100+b[0]*y/100,o[1]+a[1]*x/100+b[1]*y/100]};
+  const wA=P(.19,0,1),wB=P(.8,0,1),e1=map(29,34),e2=map(71,34.6);
+  const winS=(x,w)=>`<rect x="${x}" y="10" width="${w}" height="33" rx="3.4" fill="${K.glass}" stroke="${DY}" stroke-width="1.2"/><path d="M${x+w*.32} 10H${x+w*.58}L${x+w*.18} 43H${x}V31Z" fill="#fff" opacity=".16"/>`;
+  return (
+    K.ground(94,113,60,5.6)+K.ao(wA[0],wA[1]+12,16,3)+K.ao(wB[0],wB[1]+12,15,3)+
+    RP(pts(roof),K.pl(light(Y,.3),.5,.05,-90),10)+
+    RP(pts(side),K.pl(Y,.12,.32),10)+
+    RP(pts(front),K.pl(light(Y,.1),.32,.34),10)+
+    bevel(K,P(0,.08,3),P(.035,0,3),P(.035,0,H-3),P(0,.08,H-3),Y,.6)+
+    `<g transform="${rfM}"><rect x="18" y="28" width="64" height="20" rx="7" fill="${light(Y,.4)}" stroke="${shade(Y,.12)}" stroke-width="1.6"/><rect x="22" y="60" width="56" height="18" rx="6" fill="${light(Y,.4)}" stroke="${shade(Y,.12)}" stroke-width="1.6"/></g>`+
+    `<g transform="${sdM}">`+
+      `<rect x="3" y="8" width="15" height="72" rx="3" fill="${shade(Y,.16)}"/><rect x="4.4" y="10" width="12.2" height="34" rx="2.4" fill="${K.glass}"/><rect x="4.4" y="47" width="12.2" height="31" rx="2.4" fill="${K.glass}"/>`+
+      `<path d="M6 10H10L5 30V20Z" fill="#fff" opacity=".2"/>`+
+      winS(22,17)+winS(42,17)+winS(62,17)+winS(82,14)+
+      `<rect x="18" y="52" width="83" height="8" rx="3" fill="${OR}"/><rect x="18" y="52" width="83" height="8" rx="3" fill="${K.pl(OR,.3,.2)}"/>`+
+      `<rect x="-2" y="84" width="104" height="16" rx="6" fill="${OR}"/><rect x="-2" y="84" width="104" height="16" rx="6" fill="${K.pl(OR,.25,.3)}"/>`+
+      `<rect x="-2" y="83" width="104" height="2.6" rx="1.3" fill="${K.chrome}"/>`+
+    `</g>`+
+    arch(wA[0],wA[1]+3,14.6,[98,-12])+arch(wB[0],wB[1]+3,14.2,[98,-12])+
+    tyre(K,wA[0],wA[1]+3,12,Y,[98,-12])+tyre(K,wB[0],wB[1]+3,11.6,Y,[98,-12])+
+    `<g transform="${frM}">`+
+      `<g class="brows"><rect x="16" y="2.4" width="68" height="8.4" rx="3" fill="#2b2a4a"/><rect x="24" y="4.4" width="52" height="4.4" rx="2" fill="#ffe27a"/></g>`+
+      `<rect x="4" y="13" width="92" height="42" rx="8" fill="${shade(Y,.22)}"/><rect x="6" y="14.6" width="88" height="38.8" rx="7" fill="${K.glass}"/>`+
+      `<path d="M58 14.6H70L46 53.4H34Z" fill="#fff" opacity=".1"/>`+
+      `<rect x="-2" y="60" width="104" height="8" rx="3" fill="${OR}"/><rect x="-2" y="60" width="104" height="8" rx="3" fill="${K.pl(OR,.3,.25)}"/>`+
+      `<rect x="4" y="72" width="15" height="10" rx="5" fill="#fff6d2"/><rect x="4" y="72" width="15" height="10" rx="5" fill="${K.gSpec}"/>`+
+      `<rect x="81" y="72" width="15" height="10" rx="5" fill="#fff6d2"/><rect x="81" y="72" width="15" height="10" rx="5" fill="${K.gSpec}"/>`+
+      `<g class="mouth"><path d="M31 70.5Q50 73.5 69 70.5Q67 88 50 88Q33 88 31 70.5Z" fill="${MOUTH}"/><path d="M33.6 71.8Q50 74.4 66.4 71.8L65.8 75.2Q50 77.6 34.2 75.2Z" fill="#fff"/><path d="M40 84Q50 77.5 60 84Q56 88 50 88Q44 88 40 84Z" fill="${TONGUE}"/></g>`+
+      `<ellipse class="mouth-o" display="none" cx="50" cy="78" rx="7" ry="6" fill="${MOUTH}"/>`+
+      `<rect x="-4" y="88" width="108" height="10" rx="4.4" fill="${K.chrome}"/>`+
+    `</g>`+
+    `<g class="eyes">`+K.eye(e1[0],e1[1],7.6,10.4,{look:[-.14,.1],line:.9})+K.eye(e2[0],e2[1],8.8,11.2,{look:[-.16,.1],line:.9})+`</g>`+
+    K.blush(...map(11,64),1.3)+K.blush(...map(90,64),1.4)+
+    K.ink(`M${pts([P(.02,.96,H-.6)])}L${pts([P(.02,.04,H-.6)])}L${pts([P(.97,0,H-.6)])}`,2,'#fff',.6)+
+    K.spec(...P(.45,.5,H),28,3,-7,.6));
+}
+function bus(cls=''){const K=Kit('bus');return K.svg(busBody(K),'0 0 164 128','bus '+cls)}
+
+/* =================================================================== HOSTS (viewBox 0 0 164 128, same contract as bus)
+   Each host body is drawn by a builder taking a Kit, so the 164×128 host and the 100×100 pic share one drawing. */
+
+/* DOLPHIN 돌돌이 — chubby baby dolphin (big round melon, short stubby beak, small fins) leaping out of a little wave,
+   facing left 3/4. Signature: bright aqua with a cream belly and coral fin tips. */
+function dolphinBody(K){const C='#19c3d6',DK=shade('#19c3d6',.16),CR='#fff2dc',CO='#ff7b6b',WA='#33b8e6';
+  /* head + body: one chubby arc (melon top-left, back sweeping down-right to the tail stock) */
+  const body='M33 47C33 26 49 13 68 13C90 13 107 23 119 41C126 52 132 66 138.4 78.4C140.4 82 140 85.4 137 86.6C124 90 108 90 94 87.4C78 84 62 82 50 76.4C40 71 33 60 33 47Z';
+  const beak='M47 67C39 69.6 28.6 70 21 67.8C16 66.4 14.6 61.8 17.6 58.8C22 54.6 31 53 40 53.6Z';
+  const fid=K.clipId(),gid=K.P+'wt',fg=K.P+'fl',sg=K.P+'ws';
+  K.def(`<clipPath id="${fid}"><path d="${body}"/><path d="${beak}"/></clipPath>`);
+  K.def(`<linearGradient id="${K.P}fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f2fbff"/><stop offset="1" stop-color="#c4ecf6"/></linearGradient>`);
+  K.def(`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light(WA,.55)}"/><stop offset=".35" stop-color="${light(WA,.15)}"/><stop offset=".75" stop-color="${WA}"/><stop offset="1" stop-color="${shade(WA,.32)}"/></linearGradient>`);
+  K.def(`<radialGradient id="${sg}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="${light(WA,.7)}"/><stop offset=".6" stop-color="${light(WA,.35)}"/><stop offset="1" stop-color="${WA}"/></radialGradient>`);
+  K.def(`<linearGradient id="${fg}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(C,.1)}"/><stop offset=".45" stop-color="${C}"/><stop offset=".78" stop-color="${mix(C,CO,.75)}"/><stop offset="1" stop-color="${light(CO,.12)}"/></linearGradient>`);
+  const flukes='M133 82.6C138.6 80 143.4 75.6 147 69.4C148.6 66.6 151 65.6 153.6 66.4C155.4 67 155.6 68.8 154.4 70.6C151.2 75.8 147.4 81.4 145.6 86.8C148.6 91.2 150.4 96.6 150.6 102C150.6 104 149 105 147.2 104C142.6 101.4 138.6 96 136.4 90Z';
+  const drop=(x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 -4C1.6 -1.4 2.6 .4 2.6 1.6A2.6 2.6 0 0 1 -2.6 1.6C-2.6 .4 -1.6 -1.4 0 -4Z" fill="url(#${sg})"/><circle cx="-.9" cy=".7" r=".8" fill="#fff" opacity=".9"/></g>`;
+  /* little wave: a water pool seen from slightly above + a rolling crest with a smooth foam lip */
+  const pool='M24 110C24 103 52 99.4 92 99.4C132 99.4 160 103 160 110C160 117 132 121 92 121C52 121 24 117 24 110Z';
+  const crest='M52 105C62 103 72 95 84 90.6C98 85.6 114 88 124 94.4C130 98.4 137 100.6 146 100.6C140 106.4 126 109 108 109C86 109 66 108 52 105Z';
+  const foam='M80 92.4C90 86.4 104 85.4 115 89.4C121 91.6 125 94.6 130 97.4C134 99.4 139.6 100.6 145.6 100.6C143.4 102.4 140.4 103.2 137.6 102.8C136.2 104.8 133 105 131.4 103.4C129 105 125.6 104.2 124.6 102C121.6 102.6 119.4 101 119.4 98.8C116 98.8 114.4 96.6 115.2 94.8C110.6 92.6 104 91.8 97.4 92.4C95 94 91.4 94.4 88.8 93.4C86.6 94.6 83.4 94.4 80 92.4Z';
+  return K.ground(92,120,64,3.8)+
+    `<path d="${pool}" fill="url(#${gid})"/>`+
+    `<path d="M24 110C24 117 52 121 92 121C132 121 160 117 160 110" fill="none" stroke="${shade(WA,.35)}" stroke-width="1" opacity=".3"/>`+
+    `<ellipse cx="92" cy="104.4" rx="58" ry="4" fill="#fff" opacity=".12"/>`+
+    /* ripples where the dolphin left the water */
+    `<ellipse cx="112" cy="110" rx="30" ry="5.6" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/><ellipse cx="112" cy="110.6" rx="44" ry="8" fill="none" stroke="#fff" stroke-width=".9" opacity=".3"/>`+
+    /* shadow of the dolphin on the water */
+    `<ellipse cx="96" cy="108" rx="40" ry="4.4" fill="${shade(WA,.5)}" opacity=".28"/>`+
+    /* rolling crest + foam lip */
+    `<path d="${crest}" fill="url(#${sg})"/>`+`<path d="${crest}" fill="${K.rim}"/>`+
+    `<path d="${foam}" fill="url(#${K.P}fo)"/>`+K.spec(102,88.6,9,1.4,-4,.9)+
+    /* dorsal fin: curved, swept back */
+    K.form(`path d="M92 17C96 8 104 3 113 2.6C114.8 2.6 115.4 4 114.2 5C109.6 9 108.6 17.6 111.6 30Z"`,DK,{cx:.3,cy:.5})+
+    K.ink('M97 11.6Q104 5.4 112.4 4.2',1,'#fff',.4)+
+    /* flukes (far lobe up, near lobe down), coral tips */
+        /* head + body + beak: one material */
+    `<path d="${body}${beak}" fill="${K.m(C,{cx:.3,cy:.3,r:.98,tag:'b'})}"/>`+
+    `<g clip-path="url(#${fid})">`+
+      /* cream lower jaw, throat and belly */
+      `<path d="M8 63C20 65.4 32 65.2 41 63.4C48 69 58 74.4 72 77.4C92 81.6 114 82.4 140 81V112H8Z" fill="${K.m(CR,{cx:.3,cy:.1})}"/>`+
+      K.ink('M41 63.4C48 69 58 74.4 72 77.4C92 81.6 114 82.4 140 81',1.4,shade(C,.2),.25)+
+      `<path d="${body}" fill="${K.bounce}"/>`+
+      K.ao(134,85,7,4,.5)+
+    `</g>`+
+    /* flukes over the tail wrist */
+    `<path d="${flukes}" fill="url(#${fg})"/><path d="${flukes}" fill="${K.rim}"/>`+
+    K.ink('M139 81.4Q145.4 75.6 151.4 68.6M140.4 89.6Q144.6 96 148.4 102',1,'#fff',.45)+
+    /* near pectoral fin */
+    K.ao(70,79,8,3,.55,20)+
+    `<path d="M63 74.6C70 75.6 77.6 80 81.6 87.4C82.6 89.4 81.4 90.6 79.2 90C72 88.4 66 84 62 78.4Z" fill="url(#${fg})"/>`+
+    K.spec(70.4,79.6,4,1.1,28,.55)+
+    /* blowhole */
+    `<path d="M82.6 15.2Q85.6 17.4 88.6 15.8" fill="none" stroke="${shade(C,.45)}" stroke-width="1.5" stroke-linecap="round"/>`+
+    /* gloss */
+    K.spec(58,22,13,5,-22,.9)+K.spec(27,56.4,6,1.5,-8,.75)+K.spec(110,33,3,9,-40,.4)+
+    /* face */
+    `<g class="mouth">`+K.mouth(33.6,60.8,13.6,7.2,-6)+`</g>`+
+    `<g class="mouth-o" display="none"><ellipse cx="37" cy="64" rx="5.4" ry="4.8" fill="${MOUTH}"/><ellipse cx="37.6" cy="66.4" rx="3.2" ry="1.9" fill="${TONGUE}"/></g>`+
+    `<g class="eyes">`+K.eye(47.6,38,6.4,8.6,{look:[-.16,.1],line:.8})+K.eye(66.4,37.4,7.8,10,{look:[-.18,.1],line:.8})+`</g>`+
+    `<g class="brows">`+K.brow(43,26.6,51,25.8,1.4,1.6,shade(C,.5))+K.brow(61,24.4,71.6,25.6,1.6,1.7,shade(C,.5))+`</g>`+
+    K.blush(77.6,53,1.25)+K.blush(40,52,.75)+
+    /* splash */
+    drop(156,92,1,30)+drop(159,80,.7,25)+drop(131,104,.8,-15)+drop(64,98,.8,-25)+drop(56,92,.6,-30);
+}
+function dolphin(cls=''){const K=Kit('dolphin');return K.svg(dolphinBody(K),'0 0 164 128','bus host host-dolphin '+cls)}
+
+/* ROBOT 삐삐 — glossy white egg-shaped helper robot, hovering on a soft mint glow, facing left 3/4.
+   Black glass visor with glowing mint eyes (same big round eyes + one dark pupil as everyone else),
+   lavender ear pods + antenna tip, a coral heart light on the chest, small detached mitten arms. */
+function robotBody(K){const W='#f6f7fc',LV='#a88cf2',MI='#6ff0d2',CO='#ff7b6b',DG='#0e1230';
+  const id=s=>K.P+s;
+  K.def(`<radialGradient id="${id('wh')}" cx=".38" cy=".3" r=".78" fx=".3" fy=".2"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#fbfcff"/><stop offset=".56" stop-color="#e8ebf6"/><stop offset=".8" stop-color="#c6c9e0"/><stop offset=".93" stop-color="#a9a8cc"/><stop offset="1" stop-color="#c4d8ff"/></radialGradient>`);
+  K.def(`<radialGradient id="${id('vi')}" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="#262c5a"/><stop offset=".55" stop-color="#151a3a"/><stop offset="1" stop-color="#070918"/></radialGradient>`);
+  K.def(`<radialGradient id="${id('ey')}" cx=".45" cy=".4" r=".62"><stop offset="0" stop-color="#f4fffc"/><stop offset=".55" stop-color="#d4fff4"/><stop offset=".85" stop-color="${MI}"/><stop offset="1" stop-color="#3fd6b8"/></radialGradient>`);
+  K.def(`<radialGradient id="${id('gl')}"><stop offset="0" stop-color="${MI}" stop-opacity=".55"/><stop offset=".55" stop-color="${MI}" stop-opacity=".16"/><stop offset="1" stop-color="${MI}" stop-opacity="0"/></radialGradient>`);
+  K.def(`<radialGradient id="${id('hv')}"><stop offset="0" stop-color="#bafff0" stop-opacity=".75"/><stop offset=".4" stop-color="${MI}" stop-opacity=".3"/><stop offset="1" stop-color="${MI}" stop-opacity="0"/></radialGradient>`);
+  K.def(`<radialGradient id="${id('ht')}"><stop offset="0" stop-color="${CO}" stop-opacity=".6"/><stop offset="1" stop-color="${CO}" stop-opacity="0"/></radialGradient>`);
+  K.def(`<linearGradient id="${id('rf')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
+  const WH=`url(#${id('wh')})`,GL=`url(#${id('gl')})`,EY=`url(#${id('ey')})`;
+  const egg='M84 14C108 14 123 32 123 56C123 82 107 100 84 100C61 100 45 82 45 56C45 32 60 14 84 14Z';
+  const visor='M51 42C51 29 63 24 79 24C96 24 108 29 108 42C108 57 96 63.6 79 63.6C62 63.6 51 57 51 42Z';
+  const vc=K.clipId();K.def(`<clipPath id="${vc}"><path d="${visor}"/></clipPath>`);
+  /* glowing eye: soft halo, mint light lens, one dark pupil */
+  const geye=(x,y,rx,ry,look=[-.16,.08])=>`<ellipse cx="${x}" cy="${y}" rx="${n(rx*1.9)}" ry="${n(ry*1.7)}" fill="${GL}"/>`+
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${EY}"/>`+
+    `<ellipse class="iris" cx="${n(x+look[0]*rx)}" cy="${n(y+look[1]*ry)}" rx="${n(rx*.48)}" ry="${n(ry*.5)}" fill="${DG}"/>`+
+    `<circle cx="${n(x+look[0]*rx-rx*.16)}" cy="${n(y+look[1]*ry-ry*.2)}" r="${n(rx*.13)}" fill="#e9fffa" opacity=".9"/>`;
+  const arm=(x,y,rx,ry,r,far)=>`<g transform="rotate(${r} ${x} ${y})">`+
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${WH}"/>`+(far?`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#8a86b8" opacity=".16"/>`:'')+
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${K.rim}"/>`+
+    `<path d="M${n(x-rx*.92)} ${n(y-ry*.42)}Q${x} ${n(y-ry*.2)} ${n(x+rx*.92)} ${n(y-ry*.42)}" fill="none" stroke="${LV}" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`+
+    K.spec(x-rx*.35,y-ry*.55,rx*.3,ry*.28,0,.9)+`</g>`;
+  return K.ground(84,119,24,3.2)+
+    /* hover light on the floor */
+    `<ellipse cx="84" cy="114" rx="34" ry="8" fill="url(#${id('hv')})"/>`+
+    /* far arm: raised, waving */
+    arm(37,40,5.6,11.6,-32,1)+
+    /* far ear pod peeking */
+    `<ellipse cx="47.6" cy="47" rx="3.6" ry="8" fill="${K.m(shade(LV,.12))}"/>`+
+    /* antenna */
+    `<path d="M92 16C93 11 95.6 7.6 99 6" fill="none" stroke="#c9cbe0" stroke-width="2.2" stroke-linecap="round"/>`+
+    `<circle cx="100" cy="5.6" r="6" fill="${GL}" opacity=".0"/>`+
+    K.form(`circle cx="100.4" cy="5.6" r="3.6"`,LV)+`<circle cx="99.2" cy="4.4" r="1.1" fill="#fff" opacity=".9"/>`+
+    /* egg body */
+    `<path d="${egg}" fill="${WH}"/><path d="${egg}" fill="${K.bounce}"/><path d="${egg}" fill="${K.rim}"/>`+
+    /* seam between head shell and body (follows the egg's curvature) */
+    `<path d="M46.4 68C62 77.6 104 78.6 121.6 68" fill="none" stroke="#a9abcb" stroke-width="1.1" opacity=".7"/>`+
+    `<path d="M46.8 69.6C62 79 104 80 121.2 69.6" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"/>`+
+    /* near ear pod (on the side of the head, seen at an angle) */
+    K.ao(118.6,46,5,10,.5)+
+    `<ellipse cx="121.6" cy="45" rx="5.6" ry="10" fill="${K.m(LV)}"/><ellipse cx="122.6" cy="45" rx="3" ry="6.4" fill="${K.m(light(LV,.25),{tag:'i'})}"/>`+K.spec(120.6,40,1.4,3,0,.8)+
+    /* visor: black glass wrapped onto the head */
+    `<path d="${visor}" fill="none" stroke="#d7d9ea" stroke-width="3.2"/>`+
+    `<path d="${visor}" fill="url(#${id('vi')})"/>`+
+    `<g clip-path="url(#${vc})">`+
+      `<path d="M50 34C58 25 72 23.6 86 24.4C70 27 60 31 54 40Z" fill="url(#${id('rf')})" opacity=".55"/>`+
+      `<g class="eyes">`+geye(66,41.4,6.4,8.4,[-.14,.06])+geye(86,41,7.6,9.4,[-.16,.06])+`</g>`+
+      `<g class="brows">`+K.brow(61.4,29.6,69.6,29,1.4,1.5,MI)+K.brow(81,28.4,91.6,29.2,1.6,1.6,MI)+`</g>`+
+      `<g class="mouth"><ellipse cx="77" cy="56" rx="10" ry="5.4" fill="${GL}"/><path d="M70.4 53.2Q77 55 83.6 53.2Q82.6 59.4 77 59.4Q71.4 59.4 70.4 53.2Z" fill="${EY}"/></g>`+
+      `<g class="mouth-o" display="none"><ellipse cx="77" cy="56" rx="9" ry="6.4" fill="${GL}"/><ellipse cx="77" cy="56" rx="4.2" ry="3.8" fill="${EY}"/></g>`+
+      /* glass reflections */
+      `<path d="M96 26.4C102 28.4 106 33 106.4 39" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>`+
+    `</g>`+
+    `<path d="M57 27.6C62.4 25.4 69 24.6 75 24.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>`+
+    /* chest light: small glass panel with a coral heart */
+    `<rect x="70" y="80" width="18" height="11.4" rx="5" fill="url(#${id('vi')})" stroke="#d7d9ea" stroke-width="1.2" transform="rotate(-2 79 85.7)"/>`+
+    `<ellipse cx="79" cy="85.6" rx="7" ry="5" fill="url(#${id('ht')})"/>`+
+    `<path d="M79 89.2C75.4 86.8 74.2 85 74.2 83.6C74.2 82.2 75.4 81.4 76.6 81.4C77.6 81.4 78.4 82 79 82.8C79.6 82 80.4 81.4 81.4 81.4C82.6 81.4 83.8 82.2 83.8 83.6C83.8 85 82.6 86.8 79 89.2Z" fill="${light(CO,.2)}"/>`+
+    `<circle cx="77" cy="83.4" r=".8" fill="#fff" opacity=".85"/>`+
+    /* gloss */
+    K.spec(66,22,12,4.4,-22,.95)+K.spec(57,62,3,9,-16,.5)+K.spec(110,78,2.4,8,20,.3)+
+    /* hover ring under the shell */
+    `<ellipse cx="84" cy="99" rx="11" ry="2.6" fill="#b9fff0"/><ellipse cx="84" cy="101" rx="16" ry="5" fill="${GL}"/>`+
+    /* near arm: relaxed, floating beside the body */
+    K.ao(125,72,4,10,.35)+arm(131,72,6.6,13.4,14,0);
+}
+function robot(cls=''){const K=Kit('robot');return K.svg(robotBody(K),'0 0 164 128','bus host host-robot '+cls)}
+/* =================================================================== MORE ANIMALS (same Toy CG rules: 3/4 view, head left, ground y≈90) */
+
+/* shared: a standing four-legged body (far legs darker, near legs in front), feet as soft pads */
+const legs4=(K,C,F,xs,y,h,w,far)=>xs.map(x=>K.cylf(`rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(w/2)}"`,far?shade(C,.16):C)+
+  K.form(`ellipse cx="${n(x+w/2)}" cy="${n(y+h-.4)}" rx="${n(w*.56)}" ry="${n(w*.28)}"`,far?shade(F,.1):F,{rim:0})).join('');
+const clipTo=(K,d)=>{const id=K.clipId();K.def(`<clipPath id="${id}"><path d="${d}"/></clipPath>`);return `clip-path="url(#${id})"`};
+
+/* BEAR — chocolate brown bear on all fours, round ears, cream muzzle */
+function bear(){const K=Kit('bear'),C='#a8673d',CR='#f2d3a8',NO='#3a2230';
+  const body='M34 62C33 49 45 40 61 40C77 40 90 46 90 61C90 72 83 78 72 78H46C38 78 34 71 34 62Z';
+  return K.svg(K.ground(58,90,34,4.2)+
+    K.form(`circle cx="89" cy="55" r="4.4"`,C)+
+    legs4(K,C,shade(C,.05),[48,74],66,23,11,1)+
+    K.form(`path d="${body}"`,C)+K.spec(62,45,13,3,-5,.6)+
+    K.ao(70,75,9,3,.6)+legs4(K,C,light(C,.12),[64.6],65,25,12.6)+
+    K.ao(42,72,8,3,.5)+legs4(K,C,light(C,.12),[35.6],62,28,12.6)+
+    K.ink('M39 89V90.6M43 89V90.8M68 89V90.6M72 89V90.8',.8,shade(C,.45))+
+    K.form(`circle cx="23" cy="30.6" r="6"`,shade(C,.1))+`<circle cx="23" cy="31" r="3" fill="${shade(C,.35)}"/>`+
+    K.form(`circle cx="42.6" cy="28.6" r="6.6"`,C)+`<circle cx="42.8" cy="29" r="3.4" fill="${K.m(CR,{tag:'e'})}"/>`+
+    K.form(`ellipse cx="33" cy="43" rx="16" ry="14.6"`,C)+K.spec(29,33,6.4,3,-20,.8)+
+    K.ao(26,53,9,3,.5)+K.form(`ellipse cx="24.6" cy="49.6" rx="9.4" ry="7"`,CR,{rim:0})+
+    K.form(`ellipse cx="18.6" cy="46" rx="3.8" ry="2.8"`,NO,{nb:1,rim:0})+K.spec(17.8,45,1.5,.8,-10,.7)+
+    K.mouth(23.6,51.4,4.6,2.2,-6)+
+    K.eye(26.6,38.8,3.1,4.4,{look:[-.2,.06]})+K.eye(37.6,38.6,3.9,5,{look:[-.22,.06]})+
+    K.brow(24.4,32.6,28.6,32,1,1.3,shade(C,.5))+K.brow(35,31.8,40.4,32.6,1.2,1.4,shade(C,.5))+
+    K.blush(43,47,.9));
+}
+
+/* TIGER — orange tiger standing, dark stripes, white cheeks, striped tail */
+function tiger(){const K=Kit('tiger'),C='#f5891f',W='#fff6ea',ST='#2f1c2c';
+  const body='M35 62C35 54 43 50 56 50H72C83 50 88 56.6 88 65C88 74 82.6 80 74 80H46C39 80 35 72 35 62Z';
+  return K.svg(K.ground(57,90,35,4.2)+
+    `<path d="M85 64C93 64 96 54 92 44" fill="none" stroke="${K.cyl(C,-20)}" stroke-width="4" stroke-linecap="round"/>`+
+    K.ink('M88.4 62.6L92.2 61.4M91.4 56.2L95 56.6M91.6 50L94.8 51.6',1.6,ST,.85)+`<circle cx="92" cy="43.6" r="2.4" fill="${ST}"/>`+
+    legs4(K,C,W,[45.6,72.6],70,18,9.6,1)+
+    K.form(`path d="${body}"`,C)+K.spec(62,54.4,12,2.6,-3,.6)+
+    `<g ${clipTo(K,body)}>`+K.ink('M54 50Q51 57 55 63M63 50Q60 58 64 65M72 50Q69 58 73 66M81 52Q78 59 82 66',2.6,ST,.85)+
+      `<path d="M38 74C50 80 70 81 88 74V82H38Z" fill="${W}" opacity=".7"/></g>`+
+    K.ao(70,73,8,3,.6)+legs4(K,C,W,[63.4],69,21,11.4)+
+    K.ink('M64.4 74.6H70M64.4 79H69',1.6,ST,.7)+
+    K.ao(41,62,10,4,.5)+legs4(K,C,W,[35.4],64,26,11.4)+
+    K.ink('M36.4 72H42M36.4 77H41',1.6,ST,.7)+
+    K.form(`circle cx="24.6" cy="30.6" r="5.4"`,shade(C,.1))+`<circle cx="24.6" cy="31" r="2.6" fill="${W}"/>`+
+    K.form(`circle cx="44" cy="29.4" r="6"`,C)+`<circle cx="44" cy="29.8" r="3" fill="${W}"/>`+
+    K.form(`ellipse cx="34" cy="43" rx="16" ry="14.6"`,C)+K.spec(29,33,6,2.8,-20,.8)+
+    K.ink('M33 29.4L34 34.4M38.6 29.6L37.6 34.6M27.8 31L30 35',1.8,ST,.85)+
+    K.ink('M19 41.6L22.8 42.6M18.8 46L22.6 45.8M49.6 40.6L45.8 42M49.8 45L46 45.4',1.5,ST,.8)+
+    K.form(`ellipse cx="25.6" cy="50" rx="6" ry="4.6"`,W,{rim:0})+K.form(`ellipse cx="33.4" cy="50.4" rx="6.2" ry="4.8"`,W,{rim:0})+
+    `<path d="M25.4 45.4H31.4C32 45.4 32.3 46.1 31.9 46.5L29.1 49.3C28.7 49.7 28.1 49.7 27.7 49.3L24.9 46.5C24.5 46.1 24.8 45.4 25.4 45.4Z" fill="#ff7f9c"/>`+
+    K.mouth(28.6,51.4,4,2)+
+    K.eye(27.2,39.2,3.1,4.3,{look:[-.18,.08]})+K.eye(38.2,39,3.9,4.9,{look:[-.2,.08]})+
+    K.blush(44.6,49,.85));
+}
+
+/* PIG — pink pig standing, chubby round body, flat snout disc, curly tail */
+function pig(){const K=Kit('pig'),C='#ff9fb9',SN='#ffc1d1',DS=shade('#ff9fb9',.4);
+  const body='M30 63C30 49 44 42 61 42C78 42 90 50 90 63C90 74 80 80 67 80H44C35 80 30 73 30 63Z';
+  return K.svg(K.ground(58,90,33,4.2)+
+    K.ink('M89.4 58.6C94.6 56.4 96.2 61.6 93 63.2C90.2 64.6 89 60.8 92 59.2',2,shade(C,.12))+
+    legs4(K,C,DS,[46,74],72,16.6,9,1)+
+    K.form(`path d="${body}"`,C)+K.spec(62,47,13,3.2,-5,.65)+
+    K.ao(68,76,8,3,.6)+legs4(K,C,DS,[62],71,19,10)+
+    K.ao(40,74,8,3,.5)+legs4(K,C,DS,[35],70,20,10)+
+    K.form(`path d="M23 37C21 29 22 23 25 21C28 22 31 27 32 32Z"`,shade(C,.12))+
+    K.form(`ellipse cx="34" cy="48" rx="16" ry="14.6"`,C)+K.spec(30,38,6,2.8,-20,.8)+
+    K.ao(22,54,6,6,.5)+K.form(`ellipse cx="21.6" cy="51.4" rx="5.6" ry="6.8"`,SN,{rim:0})+
+    `<ellipse cx="20.2" cy="49.6" rx="1.3" ry="2.1" fill="${DS}"/><ellipse cx="23.8" cy="49.8" rx="1.3" ry="2.1" fill="${DS}"/>`+K.spec(20.6,47,2.4,1,-10,.6)+
+    K.mouth(31,57.4,4.4,2,-4)+
+    K.form(`path d="M38 36C40 28 46 25 51 26C50 32 47 38 42 41Z"`,C)+`<path d="M41 35C42.6 30.4 46 28.4 48.6 28.6C47.6 32.4 45.6 35.6 42.6 37.6Z" fill="${K.m(SN,{tag:'e'})}"/>`+
+    K.eye(26.6,43.4,3,4.2,{look:[-.2,.06]})+K.eye(37,43.2,3.8,4.8,{look:[-.22,.06]})+
+    K.brow(24.6,37.4,28.6,36.8,1,1.3,DS)+K.brow(34.6,36.6,39.8,37.4,1.2,1.4,DS)+
+    K.blush(44,52,.9));
+}
+
+/* COW — white cow with dark patches, pink muzzle, small horns, bell */
+function cow(){const K=Kit('cow'),C='#f8f5f0',PT='#2f2b3c',MU='#ffb3c1',HN='#f1dfb4';
+  const body='M35 58C35 50 43 46 56 46H74C84 46 89 52 89 61C89 71 83 77 74 77H46C39 77 35 68 35 58Z';
+  return K.svg(K.ground(58,90,35,4.2)+
+    K.ink('M88 54C92 58 92 66 90.6 72',1.4,shade(C,.3))+K.form(`ellipse cx="90.4" cy="73.4" rx="2" ry="3"`,PT,{rim:0})+
+    legs4(K,C,'#4a4152',[46,73],66,22,9.4,1)+
+    K.form(`path d="${body}"`,C)+
+    `<g ${clipTo(K,body)}><path d="M58 44C66 46 68 54 62 58C56 62 50 56 52 50C53 46 55 44 58 44ZM76 56C84 54 90 60 88 68C84 72 76 70 74 64C73 60 74 57 76 56ZM40 60C44 60 46 66 42 70C38 72 34 68 35 64Z" fill="${K.m(PT,{tag:'p'})}"/></g>`+
+    K.spec(64,50,11,2.6,-4,.6)+
+    `<ellipse cx="66" cy="76.4" rx="6" ry="3.4" fill="${K.m(MU)}"/>`+
+    K.ao(70,72,8,3,.5)+legs4(K,C,'#4a4152',[63.6],65,25,10.6)+
+    K.ao(42,64,9,4,.5)+legs4(K,C,'#4a4152',[36],62,28,10.6)+
+    K.form(`path d="M20 36C14 35 10 37 10 39.6C12 41.6 17 41.6 21.6 40Z"`,shade(C,.1))+
+    K.form(`path d="M26 28C24 23 25 19 28 18C28 21 29 24 31 26Z"`,HN,{rim:0})+K.form(`path d="M38 27C39 22 42 19 45 19C44 22 43 25 41 28Z"`,HN,{rim:0})+
+    K.form(`ellipse cx="32" cy="38" rx="13.6" ry="13"`,C)+K.spec(28,30,6,2.6,-20,.8)+
+    `<path d="M36 26C41 26 45 31 44 36C40 38 35 34 34 30Z" fill="${K.m(PT,{tag:'h'})}"/>`+
+    K.form(`path d="M44 34C50 32 54 34 55 36.4C53 38.6 48 38.6 44 37.4Z"`,C)+
+    K.ao(28,52,10,3,.5)+K.form(`ellipse cx="27.4" cy="47.6" rx="10.4" ry="7.2"`,MU,{rim:0})+
+    `<ellipse cx="22.6" cy="45.6" rx="1.6" ry="1.2" fill="${shade(MU,.55)}"/><ellipse cx="31" cy="45.4" rx="1.8" ry="1.3" fill="${shade(MU,.55)}"/>`+K.spec(25,43.6,4,1,-6,.6)+
+    K.mouth(27,50.2,4.6,2)+
+    K.ink('M32 56.4Q38 60 44 56.6',1.6,'#c0453a')+K.form(`path d="M36 58.6H42L43 64H35Z"`,'#ffc92e',{rim:0})+`<circle cx="39" cy="64.4" r="1.2" fill="#8a5a1a"/>`+
+    K.eye(26.2,35.6,3,4.2,{look:[-.18,.06]})+K.eye(36.6,35.4,3.8,4.8,{look:[-.2,.06]}));
+}
+
+/* HORSE — chestnut horse standing, long legs, arched neck, dark mane and tail */
+function horse(){const K=Kit('horse'),C='#b8693a',MN='#4a2a22',HF='#3b2a30',MU='#d99a6e';
+  const body='M44 50C44 42 54 38 66 38C80 38 89 43 89 51C89 59 83 64 72 64H55C48 64 44 58 44 50Z';
+  return K.svg(K.ground(60,90,32,4)+
+    `<path d="M88 46C95 50 96 62 93 74" fill="none" stroke="${MN}" stroke-width="5.4" stroke-linecap="round"/>`+K.ink('M89.6 49C94 53 94.6 62 92.4 70',1.2,'#fff',.2)+
+    [[53,58,29],[82,58,29]].map(([x,y,h])=>K.cylf(`rect x="${x}" y="${y}" width="6" height="${h}" rx="3"`,shade(C,.16))+`<rect x="${x-.6}" y="${y+h-3.6}" width="7.2" height="4" rx="1.6" fill="${HF}"/>`).join('')+
+    K.form(`path d="${body}"`,C)+K.spec(68,42,12,2.6,-4,.6)+
+    K.ao(76,60,6,3,.5)+[[46,56,33],[74,58,31]].map(([x,y,h])=>K.cylf(`rect x="${x}" y="${y}" width="7" height="${h}" rx="3.5"`,C)+`<rect x="${x-.6}" y="${y+h-4}" width="8.2" height="4.4" rx="1.8" fill="${HF}"/>`).join('')+
+    /* neck */
+    K.form(`path d="M45 52C42 42 37 32 32 22L44 15C49 26 54 36 60 45Z"`,C,{cx:.6,cy:.3})+
+    `<path d="M41 15C47 18 53 29 58 42" fill="none" stroke="${MN}" stroke-width="5" stroke-linecap="round"/>`+
+    /* ears */
+    K.form(`path d="M33.6 13L33 4.4C33 3.4 34.2 3 34.8 3.8L39 11Z"`,shade(C,.06))+K.form(`path d="M38.6 13.6L40.4 5.4C40.6 4.4 41.8 4.4 42.2 5.2L43.4 13.4Z"`,C)+
+    /* head: cranium + long muzzle reaching down-left */
+    K.form(`path d="M30 13C38 10 45 14 44 22C43.4 27 39 30 33 34C29 37 26 40 21.6 40C16.6 40 14 36.4 15.6 32C17.4 26 22 16 30 13Z"`,C)+K.spec(34,15.6,5,2.2,-25,.8)+
+    K.form(`ellipse cx="20.6" cy="35.8" rx="6.4" ry="5"`,MU,{rim:0})+`<ellipse cx="17.6" cy="33.6" rx="1.2" ry=".8" fill="${MN}"/>`+
+    K.mouth(21.6,38.6,3.4,1.5,-14)+
+    `<path d="M33 11C36 9 40 10 41 13C38 13.6 35.6 14.4 34 16.4Z" fill="${MN}"/>`+
+    K.eye(28,21.6,2.6,3.6,{look:[-.2,.06]})+K.eye(36.4,20.6,3.2,4.2,{look:[-.22,.06]})+
+    K.blush(39.6,27.6,.7));
+}
+
+/* GIRAFFE — tall giraffe, long neck rising up-left, brown patches, ossicones */
+function giraffe(){const K=Kit('giraffe'),C='#f7c443',SP='#c7672a',HF='#5a3a2a',MU='#ffe2a8';
+  const body='M50 52C50 45 57 42 66 42C77 42 86 45 86 53C86 60 79 63 70 63H58C53 63 50 58 50 52Z';
+  const neck='M50 54C45 44 39 32 33 22L43 15C48 27 55 38 63 46Z';
+  const spots='M58 44C62 44 63 48 60 50C57 51 55 48 56 46ZM68 46C72 45 74 49 71 52C68 53 66 50 66 48ZM78 46C82 46 84 50 81 52C78 53 76 51 76 49ZM61 54C65 53 67 57 64 60C61 61 59 58 59 56ZM73 55C76 55 78 58 75 61C72 61 71 58 71 57ZM45 40C48 39 50 42 48 45C46 46 44 44 44 42ZM40 30C43 29 45 32 43 35C41 36 39 34 39 32ZM51 47C53 47 54 49 53 51C51 52 50 50 50 49Z';
+  return K.svg(K.ground(64,90,26,3.8)+
+    K.ink('M85 50C88 54 88 60 87 64',1.2,shade(C,.3))+`<ellipse cx="87" cy="65.4" rx="1.6" ry="2.4" fill="${HF}"/>`+
+    [[56,56],[80,56]].map(([x,y])=>K.cylf(`rect x="${x}" y="${y}" width="5" height="32" rx="2.5"`,shade(C,.16))+`<rect x="${x-.4}" y="${y+28.6}" width="5.8" height="3.6" rx="1.4" fill="${HF}"/>`).join('')+
+    K.form(`path d="${neck}"`,C,{cx:.6,cy:.3})+K.form(`path d="${body}"`,C)+
+    `<g ${clipTo(K,body)}>`+`<path d="${spots}" fill="${K.m(SP,{tag:'s'})}"/></g>`+
+    `<g ${clipTo(K,neck)}>`+`<path d="${spots}" fill="${K.m(SP,{tag:'s'})}"/></g>`+
+    `<path d="M40 15C45 20 52 33 60 44" fill="none" stroke="${SP}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2.2 1.6"/>`+
+    K.spec(64,45,8,2,-4,.6)+
+    K.ao(70,60,6,3,.5)+[[51,56],[73,57]].map(([x,y])=>K.cylf(`rect x="${x}" y="${y}" width="5.8" height="${88-y}" rx="2.9"`,C)+`<rect x="${x-.5}" y="84.6" width="6.8" height="4" rx="1.6" fill="${HF}"/>`).join('')+
+    /* ossicones + ears */
+    K.ink('M32 10L31 3.6M38 10L39.4 3.8',2,SP)+`<circle cx="31" cy="3.2" r="2" fill="${K.m(HF)}"/><circle cx="39.6" cy="3.4" r="2" fill="${K.m(HF)}"/>`+
+    K.form(`path d="M41 13C45 11 48 11 49.6 12.6C48 14.6 45 15.4 42 15Z"`,shade(C,.06))+
+    /* head */
+    K.form(`path d="M27 9C35 6 43 9 43 16C43 21 38 24 31 26C26 27.6 21 28 18 26C15 24 15.4 20 18 17C20 13 23 10 27 9Z"`,C)+K.spec(31,10.6,5,2,-20,.8)+
+    K.form(`ellipse cx="20.6" cy="22.6" rx="6" ry="4.6"`,MU,{rim:0})+`<ellipse cx="17.4" cy="20.6" rx="1" ry=".7" fill="${HF}"/>`+
+    K.mouth(21.6,25,3.2,1.4,-10)+
+    K.eye(26.4,15.4,2.5,3.4,{look:[-.2,.06]})+K.eye(34.4,14.8,3.1,4,{look:[-.22,.06]})+
+    K.blush(39,20.4,.6));
+}
+
+/* MONKEY — brown monkey sitting, tan heart-shaped face, big ears, curly tail */
+function monkey(){const K=Kit('monkey'),C='#9b5a33',T='#f3c99a';
+  return K.svg(K.ground(56,90,26,4)+
+    `<path d="M68 84C84 88 92 76 88 64C86 57 79 56 78 62" fill="none" stroke="${K.cyl(C,-50)}" stroke-width="4.4" stroke-linecap="round"/>`+
+    K.form(`path d="M40 60C35 70 37 84 43 89.4H67C73 89.4 75 78 71 68C67 58 59 54 52 54Z"`,C)+
+    `<ellipse cx="52" cy="73" rx="9" ry="11.4" fill="${K.m(T,{tag:'b'})}"/>`+
+    K.ao(64,86,9,3,.6)+K.form(`ellipse cx="64" cy="80" rx="9" ry="8.4"`,C)+K.form(`ellipse cx="65.6" cy="88.6" rx="6" ry="2.8"`,T,{rim:0})+
+    K.form(`ellipse cx="44" cy="88.6" rx="6" ry="2.8"`,shade(T,.08),{rim:0})+
+    /* near arm resting on the knee */
+    `<path d="M66 60C70 66 70 74 62 78" fill="none" stroke="${K.cyl(C,30)}" stroke-width="6" stroke-linecap="round"/>`+K.form(`circle cx="61" cy="78.4" r="3.6"`,T,{rim:0})+
+    /* far arm raised, waving */
+    `<path d="M42 60C37 66 36 74 38 80" fill="none" stroke="${K.cyl(shade(C,.12),20)}" stroke-width="5.4" stroke-linecap="round"/>`+K.form(`circle cx="38.6" cy="81" r="3.4"`,shade(T,.06),{rim:0})+
+    K.ao(52,56,13,4,.8)+
+    K.form(`circle cx="31" cy="36" r="7"`,shade(C,.08))+`<circle cx="31.4" cy="36.4" r="4" fill="${K.m(T,{tag:'e'})}"/>`+
+    K.form(`circle cx="65" cy="35" r="7.4"`,C)+`<circle cx="64.6" cy="35.4" r="4.2" fill="${K.m(T,{tag:'e'})}"/>`+
+    K.form(`circle cx="47.6" cy="36" r="16"`,C)+K.spec(43,25,6,2.6,-20,.8)+
+    K.form(`path d="M45 30C41 25 33 27 34 37C35 47 40 52 46 52C52 52 58 47 59 38C60 28 50 25 45 30Z"`,T,{rim:0})+
+    `<ellipse cx="44.6" cy="42" rx="1" ry=".8" fill="${shade(C,.4)}"/><ellipse cx="48.6" cy="42" rx="1" ry=".8" fill="${shade(C,.4)}"/>`+
+    K.mouth(46.4,45.4,5.4,2.4)+
+    K.eye(40.4,35.4,3.1,4.2,{look:[-.16,.06]})+K.eye(51.6,35.2,3.7,4.7,{look:[-.18,.06]})+
+    K.ink('M44 22Q47 18 51 21',2,shade(C,.3))+K.blush(56.4,44,.8));
+}
+
+/* PENGUIN — navy penguin standing, white face and belly turned a little left, orange beak and feet */
+function penguin(){const K=Kit('penguin'),C='#26386e',W='#fbfbff',OR='#ff9a1f';
+  const body='M50 12C67 12 75 31 75 54C75 77 66 89 50 89C35 89 27 77 27 54C27 31 35 12 50 12Z';
+  return K.svg(K.ground(51,90,24,3.8)+
+    `<path d="M42 87L35 91.4Q42 93 48 91Z" fill="${K.m(OR)}"/>`+`<path d="M58 87L52 91.4Q58 93 65 91Z" fill="${K.m(shade(OR,.1))}"/>`+
+    K.form(`path d="M29 48C22 56 20 66 22 72C26 70 29 64 31 58Z"`,shade(C,.15))+
+    K.form(`path d="${body}"`,C,{cx:.5,cy:.3})+K.spec(58,20,7,3,-10,.5)+
+    `<g ${clipTo(K,body)}><path d="M44 28C34 28 30 42 31 58C32 76 38 88 48 88C58 88 63 76 63 60C63 46 61 36 58 30C54 25 48 25 44 28Z" fill="${K.m(W,{cx:.4,cy:.4})}"/>`+
+      `<path d="M35 23C38 18 44 17 47 21C50 17 57 18 59 24C58 30 54 32 50 31C47 33 37 32 35 23Z" fill="${C}"/></g>`+
+    `<ellipse cx="59" cy="34" rx="3" ry="4" fill="${K.m('#ffcf3f')}" opacity=".9"/>`+
+    K.form(`path d="M66 44C74 52 76 64 73 72C69 72 66 64 64 54Z"`,shade(C,.05))+
+    K.eye(41.6,33.4,3.6,4.8,{look:[-.18,.06]})+K.eye(53,33.4,4.4,5.4,{look:[-.2,.06]})+
+    K.form(`path d="M40 40C35 40.6 30 42 28 43.6C30.6 45.4 36 46 41 45.4C44 45 45.4 43.6 44.6 42C43.8 40.6 42 40 40 40Z"`,OR,{rim:0})+K.ink('M29 43.8Q36 44.4 43.6 43',.8,shade(OR,.4),.6)+
+    K.blush(35,48,.75)+K.blush(56,46,.85));
+}
+
+/* CHICKEN — white hen, red comb and wattle, tail feathers up, orange legs */
+function chicken(){const K=Kit('chicken'),C='#fbf6ee',RD='#f2463f',OR='#ffa21f';
+  const foot=(x,y,c)=>K.ink(`M${x} ${y-10}V${y}M${x-4} ${y+.6}L${x} ${y}L${x+3.6} ${y+.8}M${x} ${y}L${x-1} ${y+1.6}`,2,c);
+  return K.svg(K.ground(54,90,26,4)+
+    foot(57,89,shade(OR,.15))+
+    K.form(`path d="M66 50C68 40 74 32 82 30C86 34 87 42 84 50Z"`,shade(C,.1))+K.form(`path d="M70 52C74 42 82 38 89 40C90 46 86 54 80 58Z"`,shade(C,.05))+
+    K.form(`path d="M30 58C30 46 40 42 52 45C62 47 70 46 78 48C86 52 86 64 80 72C74 80 64 84 54 84C40 84 30 72 30 58Z"`,C)+K.spec(52,50,10,2.6,-6,.7)+
+    K.ao(62,68,13,5,.4)+K.form(`path d="M48 62C58 56 72 58 78 64C74 72 66 75 58 75C52 75 48 70 48 62Z"`,shade(C,.07))+
+    K.ink('M56 65Q64 63.6 72 66M58 70Q64 69.4 69 70.6',.9,shade(C,.3),.7)+
+    foot(46,89.4,OR)+
+    K.ao(40,52,8,3,.5)+
+    K.form(`circle cx="31" cy="22.4" r="4"`,RD)+K.form(`circle cx="37" cy="20.4" r="4.4"`,RD)+K.form(`circle cx="42.6" cy="23" r="3.6"`,RD)+
+    K.form(`path d="M26 40C26 30 31 25 38 25C45 25 49 31 48 38C47.6 44 46 50 47 56L33 58C30 52 26 47 26 40Z"`,C)+K.spec(34,28.6,5,2.2,-20,.85)+
+    K.form(`path d="M27 37.6L18.6 40.6L27.6 43Z"`,OR,{rim:0})+
+    K.form(`ellipse cx="27.6" cy="47" rx="2.8" ry="4"`,RD,{rim:0})+
+    K.eye(30,34,2.8,3.8,{look:[-.2,.06]})+K.eye(39.6,33.6,3.4,4.4,{look:[-.22,.06]})+
+    K.blush(43,41.6,.75));
+}
+
+/* CHICK — little round yellow chick, tuft on top */
+function chick(){const K=Kit('chick'),C='#ffd43f',OR='#ff9a1f';
+  return K.svg(K.ground(52,90,22,3.8)+
+    K.ink('M58 80V88.4M54.6 89.4L58 88L61.4 89.6',2,shade(OR,.15))+
+    K.form(`ellipse cx="56" cy="67" rx="21" ry="19"`,C)+K.spec(58,52,8,2.6,-8,.5)+
+    K.form(`path d="M62 62C70 60 78 64 79 70C74 74 66 74 61 70Z"`,shade(C,.07))+
+    K.ink('M48 80V89M44.4 90L48 88.6L51.6 90.2',2.2,OR)+
+    K.ao(44,58,12,4,.5)+
+    K.form(`circle cx="42" cy="44" r="16"`,C)+K.spec(37,35,6,2.6,-20,.85)+
+    K.ink('M41.6 28.6Q40 24.4 37.4 24.6M43.4 28.4Q44.6 24 47.6 24.4',2,shade(C,.1))+
+    K.form(`path d="M30 45L22 47.6L30.4 50.4Z"`,OR,{rim:0})+
+    K.eye(34.4,40.6,3,4.1,{look:[-.2,.06]})+K.eye(45,40.4,3.7,4.7,{look:[-.22,.06]})+
+    K.blush(51,49,.9)+K.blush(30,51,.6));
+}
+
+/* OWL — brown owl perched on a branch, cream face disc, ear tufts */
+function owl(){const K=Kit('owl'),C='#9a6a45',FD='#f6e2c2',BL='#e9cfa6',OR='#ffb020',BR='#7a4f33';
+  return K.svg(K.ground(52,92,30,3.2)+
+    `<path d="M10 82C30 80 60 80 92 76" fill="none" stroke="${K.cyl(BR,90)}" stroke-width="6.4" stroke-linecap="round"/>`+
+    K.form(`path d="M86 76C88 70 93 68 96 70C94 74 90 76 86 76Z"`,'#55b35f',{rim:0})+
+    K.form(`path d="M28 26L26 12C26 10 27.6 9.6 28.6 10.8L37 20Z"`,shade(C,.08))+K.form(`path d="M66 20L74 9.4C75 8.2 76.6 8.8 76.4 10.6L74 24Z"`,C)+
+    K.form(`path d="M50 16C66 16 76 28 76 48C76 68 66 80 50 80C34 80 25 68 25 48C25 28 34 16 50 16Z"`,C)+
+    `<path d="M50 46C60 46 66 54 66 64C66 74 59 79 50 79C41 79 35 74 35 64C35 54 40 46 50 46Z" fill="${K.m(BL,{tag:'b'})}"/>`+
+    K.ink('M42 58l2.4 2.4l2.4-2.4M51 57l2.4 2.4l2.4-2.4M46 66l2.4 2.4l2.4-2.4M55 66l2.4 2.4l2.4-2.4M41 73l2.4 2l2.4-2M50 73l2.4 2l2.4-2',1.1,shade(BL,.35),.8)+
+    K.form(`path d="M70 40C78 46 79 62 72 72C67 66 66 52 70 40Z"`,shade(C,.1))+
+    K.form(`circle cx="41.4" cy="38" r="10.4"`,FD,{rim:0})+K.form(`circle cx="59" cy="37.6" r="11.6"`,FD,{rim:0})+
+    K.eye(41.4,38,5.4,6.2,{look:[-.14,.06]})+K.eye(59,37.6,6.4,7,{look:[-.16,.06]})+
+    K.form(`path d="M47.6 44H53.4L50.6 51Z"`,OR,{rim:0})+
+    K.brow(34,27,46,28,1.6,1.8,shade(C,.35))+K.brow(52,27.4,66,26.4,1.8,1.8,shade(C,.35))+
+    [42,48,56].map(x=>K.ink(`M${x} 78.4V82.6`,2,OR)).join(''));
+}
+
+/* FROG — green frog sitting on a lily pad, eyes on top bumps, wide smile */
+function frog(){const K=Kit('frog'),C='#4fbf5a',BE='#d6f5b0',LP='#2f9a5a';
+  return K.svg(
+    `<path d="M10 84C10 78 30 74 52 74C74 74 94 78 94 84C94 90 74 93 52 93C30 93 10 90 10 84Z" fill="${K.m(LP,{cx:.4,cy:.2})}"/>`+
+    `<path d="M52 84L86 77.6C90 79 92 81 93 83Z" fill="${shade(LP,.3)}"/>`+K.spec(36,77.6,14,1.6,-2,.4)+
+    K.ao(52,84,30,5,.6)+
+    K.form(`ellipse cx="74" cy="76" rx="13" ry="9"`,shade(C,.08))+K.form(`path d="M70 84C76 82 84 82 88 84.6C84 86.6 76 86.6 70 85.6Z"`,shade(C,.12),{rim:0})+
+    K.form(`path d="M24 70C24 54 36 44 52 44C68 44 80 54 80 70C80 80 70 85 52 85C34 85 24 80 24 70Z"`,C)+
+    `<ellipse cx="46" cy="72" rx="16" ry="10" fill="${K.m(BE,{tag:'b'})}"/>`+
+    K.form(`circle cx="39" cy="45" r="9.4"`,C)+K.form(`circle cx="61" cy="44" r="10.6"`,C)+
+    K.eye(38.6,44,5.6,6.2,{look:[-.16,.08]})+K.eye(60.6,43,6.6,7.2,{look:[-.18,.08]})+
+    K.mouth(48,60,15,4.6,-3)+
+    K.ink('M44.6 54.6h.1M50.6 54.4h.1',2,shade(C,.5))+
+    K.blush(30,60,.9)+K.blush(68,58,1)+
+    K.form(`ellipse cx="34" cy="83.4" rx="6" ry="3"`,C,{rim:0})+K.form(`ellipse cx="56" cy="84" rx="6.4" ry="3.2"`,C,{rim:0})+K.ink('M31 84.6V85.6M34 84.8V86M37 84.6V85.6M53 85.2V86.2M56 85.4V86.6M59 85.2V86.2',.8,shade(C,.4))+
+    K.spec(48,49,8,2.4,-6,.7));
+}
+
+/* FISH — blue fish swimming left, yellow fins, bubbles */
+function fish(){const K=Kit('fish'),C='#2f8bff',FN='#ffb21f',BE='#cfe6ff';
+  const body='M12 52C20 36 40 30 58 33C70 35 79 42 84 50C79 57 71 64 58 67C40 71 20 67 12 52Z';
+  return K.svg(K.ground(50,92,28,2.6)+
+    K.form(`path d="M80 50L95 34C97.4 31.6 100 33 99.4 36.6L95 50L99.4 63.4C100 67 97.4 68.4 95 66Z"`,FN)+
+    K.form(`path d="M40 35C44 22 58 19 68 26C66 30 64 33 62 35Z"`,shade(FN,.05))+
+    K.form(`path d="M52 66C56 72 62 76 68 76C66 71 63 67 60 65Z"`,shade(FN,.12))+
+    K.form(`path d="${body}"`,C)+
+    `<g ${clipTo(K,body)}><path d="M10 56C30 62 50 64 86 54V72H10Z" fill="${K.m(BE,{cx:.3,cy:.1})}"/>`+
+      K.ink('M62 40Q66 50 62 60M70 42Q73 50 70 58',1.6,'#fff',.35)+`</g>`+
+    K.spec(42,38,12,3,-8,.8)+
+    K.form(`path d="M44 54C50 52 58 56 60 64C54 66 46 62 44 54Z"`,FN,{rim:0})+
+    K.eye(26,45.6,4,5.2,{look:[-.18,.06]})+K.eye(38,45,4.8,5.8,{look:[-.2,.06]})+
+    K.mouth(19,55,5,2.4,-8)+K.blush(36,56,.8)+
+    [[8,36,3],[4,26,2.2],[10,18,1.6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#bfe6ff" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width=".7" opacity=".8"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff"/>`).join(''));
+}
+
+/* WHALE — big blue whale resting at the surface, cream throat grooves, spout, tail flukes up */
+function whale(){const K=Kit('whale'),C='#3f74e0',BE='#e8f0ff',WA='#5cc3f5',pool='M2 80C2 74 26 70 52 70C78 70 98 74 98 80C98 86 78 90 52 90C26 90 2 86 2 80Z';
+  const body='M8 62C8 42 26 30 48 30C68 30 82 40 88 54C90 60 88 66 82 70C70 77 52 78 34 77C18 76 8 72 8 62Z';
+  return K.svg(
+    `<path d="M2 80C2 74 26 70 52 70C78 70 98 74 98 80C98 86 78 90 52 90C26 90 2 86 2 80Z" fill="${K.m(WA,{cx:.5,cy:.2,tag:'w'})}"/>`+
+    `<ellipse cx="50" cy="76" rx="44" ry="5" fill="#fff" opacity=".25"/>`+
+    /* spout */
+    `<path d="M38 30C37 22 34 16 28 12M39 30C40 21 44 15 50 11M38.6 30V14" fill="none" stroke="#bfe9ff" stroke-width="2.6" stroke-linecap="round"/>`+
+    [[27,11,2.6],[51,10,2.6],[38.6,12,2.8],[32,8,1.8],[45,7,1.8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d8f2ff"/>`).join('')+
+    K.form(`path d="M80 56C84 46 88 38 92 34C93 31 96 30 98 32C99 36 96 40 92 42C96 44 98 48 96 51C92 53 88 52 86 58Z"`,shade(C,.08))+
+    K.form(`path d="${body}"`,C,{cx:.3,cy:.25})+
+    `<g ${clipTo(K,body)}><path d="M6 60C20 64 40 66 60 66C72 66 82 64 90 60V82H6Z" fill="${K.m(BE,{cx:.3,cy:.1})}"/>`+
+      K.ink('M14 68Q36 72 60 70M20 73Q40 76 58 74',1,shade(BE,.25),.8)+`</g>`+
+    K.spec(36,36,14,4,-10,.85)+
+    `<path d="M36 30.6Q39 32.6 42 30.8" fill="none" stroke="${shade(C,.4)}" stroke-width="1.4" stroke-linecap="round"/>`+
+    K.form(`path d="M46 66C52 66 58 70 60 76C54 77 48 74 46 66Z"`,shade(C,.1))+
+    `<path ${clipTo(K,pool)} d="M2 82C14 80 22 84 34 82C46 80 54 84 66 82C78 80 86 84 98 82V92H2Z" fill="${WA}" opacity=".5"/>`+
+    K.eye(22,50,3.8,4.8,{look:[-.18,.06]})+K.eye(34,49.4,4.6,5.6,{look:[-.2,.06]})+
+    K.ink('M10 61Q20 64.6 30 61.6',1.8,shade(C,.5))+K.blush(40,58,.9));
+}
+
+/* CRAB — red crab on sand, eyes on stalks, big claws raised */
+function crab(){const K=Kit('crab'),C='#f0503f',SA='#f6dca6';
+  const claw=(x,y,s,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">`+
+    `<path d="M0 6C-7 6 -10 -2 -8 -9C-6 -14 0 -16 4 -14L1 -6L8 -9C9 -2 6 6 0 6Z" fill="${K.m(c,{cx:.35,cy:.3})}"/>`+
+    `<path d="M0 6C-7 6 -10 -2 -8 -9C-6 -14 0 -16 4 -14L1 -6L8 -9C9 -2 6 6 0 6Z" fill="${K.bounce}"/>`+
+    `<ellipse cx="-4" cy="-8" rx="2" ry="1.2" fill="#fff" opacity=".6"/></g>`;
+  return K.svg(
+    `<ellipse cx="50" cy="86" rx="44" ry="8" fill="${K.m(SA,{cx:.4,cy:.2,tag:'s'})}"/>`+K.ground(50,84,30,3.6)+
+    K.ink('M30 72L18 78L14 86M32 76L22 84L20 90M70 72L82 78L86 86M68 76L78 84L80 90',3.2,shade(C,.15))+
+    `<path d="M34 62L22 46M66 62L78 46" fill="none" stroke="${K.cyl(C)}" stroke-width="5" stroke-linecap="round"/>`+
+    claw(19,42,1.2,-20,C)+claw(81,40,1.3,20,C)+
+    K.ink('M44 60L42 42M57 60L59 41',2.4,shade(C,.08))+
+    K.form(`path d="M24 68C24 58 36 52 50 52C64 52 77 58 77 68C77 78 64 84 50 84C36 84 24 78 24 68Z"`,C)+
+    K.spec(44,57,12,2.6,-4,.8)+
+    K.eye(42,38,4.4,5.4,{look:[-.14,.08]})+K.eye(59,37,5,6,{look:[-.16,.08]})+
+    K.mouth(50,68,7,3.2)+K.blush(34,68,.8)+K.blush(66,68,.8)+
+    `<circle cx="36" cy="77" r="1.2" fill="${shade(C,.3)}"/><circle cx="64" cy="77" r="1.2" fill="${shade(C,.3)}"/>`);
+}
+
+/* OCTOPUS — violet octopus, round head, curling tentacles with suckers */
+function octopus(){const K=Kit('octopus'),C='#9a6cf0',SU='#f3d9ff';
+  const T=[['M34 60C26 68 22 78 14 80C10 81 8 78 11 76',1],['M42 64C40 76 36 84 28 88C25 89.6 23 87 26 85.6',0],['M52 66C53 78 52 86 46 91',0],['M60 64C64 76 68 84 76 87C79 88 80 85 77 84',0],['M68 60C76 66 82 74 90 74C93 74 94 71 91 70',1]];
+  return K.svg(K.ground(52,92,30,3.2)+
+    T.filter(t=>t[1]).map(t=>`<path d="${t[0]}" fill="none" stroke="${shade(C,.18)}" stroke-width="7.4" stroke-linecap="round"/>`).join('')+
+    K.form(`path d="M26 46C26 26 38 14 52 14C66 14 78 26 78 46C78 58 68 66 52 66C36 66 26 58 26 46Z"`,C,{cx:.36,cy:.3})+
+    T.filter(t=>!t[1]).map(t=>`<path d="${t[0]}" fill="none" stroke="${K.cyl(C)}" stroke-width="8" stroke-linecap="round"/>`).join('')+
+    [[41.2,74],[39,80],[53,76],[52.4,83],[62,74],[65,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="${SU}" opacity=".85"/>`).join('')+
+    `<circle cx="36" cy="28" r="2.4" fill="${light(C,.35)}"/><circle cx="67" cy="26" r="2" fill="${light(C,.35)}"/>`+
+    K.spec(42,24,10,4,-25,.85)+
+    K.eye(43,44,4.6,5.8,{look:[-.14,.08]})+K.eye(60,43.6,5.4,6.4,{look:[-.16,.08]})+
+    K.mouth(51.6,55,5,2.6)+K.blush(36,54,.85)+K.blush(68,53,.9));
+}
+
+/* TURTLE — green turtle walking left, domed shell with plates */
+function turtle(){const K=Kit('turtle'),C='#8fd47a',SH='#3fa56a',RM='#e3c77a';
+  const shell='M28 70C28 50 42 36 60 36C78 36 90 50 90 70Z';
+  return K.svg(K.ground(56,88,38,4)+
+    K.form(`ellipse cx="80" cy="80" rx="5" ry="7"`,shade(C,.15))+K.form(`ellipse cx="46" cy="80" rx="5" ry="7"`,shade(C,.15))+
+    K.form(`path d="M90 70L98 74L90 76Z"`,C,{rim:0})+
+    K.form(`path d="M34 66C28 60 22 54 17 52L26 44C30 50 36 56 42 60Z"`,C,{cx:.5,cy:.3})+
+    K.form(`ellipse cx="18" cy="46" rx="11" ry="9.6"`,C)+K.spec(15,40,4,2,-20,.85)+
+    K.eye(13.6,44,2.8,3.8,{look:[-.2,.06]})+K.eye(22.6,43.4,3.4,4.4,{look:[-.22,.06]})+
+    K.mouth(14.6,50.6,4,1.8,-8)+K.blush(26,49,.6)+
+    K.form(`path d="${shell}"`,SH,{cx:.4,cy:.25})+
+    `<g ${clipTo(K,shell)} fill="none" stroke="${light(SH,.35)}" stroke-width="2.4" stroke-linejoin="round">`+
+      `<path d="M50 44L60 40L70 44L70 56L60 60L50 56Z"/><path d="M50 56L40 62M70 56L80 62M60 60V72M50 44L40 42M70 44L80 42M60 40V30"/></g>`+
+    K.spec(50,44,10,3,-15,.8)+
+    K.form(`path d="M24 70C24 66 40 65 59 65C78 65 94 66 94 70C94 75 78 76.6 59 76.6C40 76.6 24 75 24 70Z"`,RM,{rim:0})+
+    K.ao(66,78,10,3,.5)+K.form(`ellipse cx="68" cy="81" rx="5.6" ry="7.4"`,C)+K.form(`ellipse cx="36" cy="81" rx="5.6" ry="7.4"`,C)+
+    K.ink('M34.6 87.4V88.6M38 87.4V88.6M66.6 87.4V88.6M70 87.4V88.6',.8,shade(C,.4)));
+}
+
+/* ALIEN — little green alien, big head, two antennae, purple space suit, waving */
+function alien(){const K=Kit('alien'),C='#74d86a',SU='#8a6cff',YE='#ffcf3a';
+  return K.svg(K.ground(52,90,20,3.6)+
+    K.form(`ellipse cx="45" cy="88" rx="5.6" ry="2.8"`,shade(SU,.2),{rim:0})+K.form(`ellipse cx="59" cy="88" rx="5.6" ry="2.8"`,shade(SU,.2),{rim:0})+
+    `<path d="M64 64C70 60 74 54 74 48" fill="none" stroke="${K.cyl(SU,-20)}" stroke-width="5.4" stroke-linecap="round"/>`+K.form(`circle cx="74" cy="46" r="3.6"`,C)+
+    K.form(`path d="M40 66C40 58 46 55 52 55C58 55 64 58 64 66V82C64 87 59 89 52 89C45 89 40 87 40 82Z"`,SU)+
+    `<path d="M52 66L53.6 69.4L57.2 69.8L54.6 72.2L55.2 75.8L52 74L48.8 75.8L49.4 72.2L46.8 69.8L50.4 69.4Z" fill="${YE}"/>`+
+    `<path d="M41 68C36 72 34 78 35 82" fill="none" stroke="${K.cyl(SU,20)}" stroke-width="5.4" stroke-linecap="round"/>`+K.form(`circle cx="35.4" cy="83" r="3.4"`,C)+
+    K.ao(52,56,13,3,.8)+
+    K.ink('M42 24L34 10M60 22L68 9',2.2,shade(C,.15))+K.form(`circle cx="33.4" cy="9" r="4"`,YE)+K.form(`circle cx="68.6" cy="8" r="4"`,YE)+
+    K.form(`ellipse cx="51" cy="38" rx="23" ry="19"`,C)+K.spec(44,26,9,3.4,-15,.85)+
+    `<circle cx="34" cy="34" r="1.8" fill="${light(C,.4)}"/><circle cx="68" cy="30" r="1.6" fill="${light(C,.4)}"/>`+
+    K.eye(42.6,38,5.8,7,{look:[-.14,.06]})+K.eye(58.6,37.6,6.6,7.6,{look:[-.16,.06]})+
+    K.mouth(50.6,48.6,5,2.4)+K.blush(34,46,.8)+K.blush(67,45,.85));
+}
+
+/* =================================================================== MORE VEHICLES */
+
+/* box faces of a block in a projection: near side (w0), front (l0), top (h1) + plane matrices and local→screen maps */
+const box=(Pr,l0,l1,w0,w1,h0,h1)=>{const {P,pts,plane,vec}=Pr;
+  const pm=(o,a,b)=>(x,y)=>[o[0]+a[0]*x/100+b[0]*y/100,o[1]+a[1]*x/100+b[1]*y/100];
+  const so=P(l0,w0,h1),sa=vec(so,P(l1,w0,h1)),sb=vec(so,P(l0,w0,h0));
+  const fo=P(l0,w1,h1),fa=vec(fo,P(l0,w0,h1)),fb=vec(fo,P(l0,w1,h0));
+  const tb=vec(fo,P(l1,w1,h1));
+  return {side:pts([P(l0,w0,h0),P(l1,w0,h0),P(l1,w0,h1),P(l0,w0,h1)]),
+    front:pts([P(l0,w1,h0),P(l0,w0,h0),P(l0,w0,h1),P(l0,w1,h1)]),
+    top:pts([P(l0,w1,h1),P(l0,w0,h1),P(l1,w0,h1),P(l1,w1,h1)]),
+    sM:plane(so,sa,sb),fM:plane(fo,fa,fb),tM:plane(fo,fa,tb),smap:pm(so,sa,sb),fmap:pm(fo,fa,fb)}};
+const block=(K,b,C,r=6,{front=1,top=1}={})=>(top?RP(b.top,K.pl(light(C,.3),.45,.06,-90),r):'')+RP(b.side,K.pl(C,.12,.32),r)+(front?RP(b.front,K.pl(light(C,.1),.3,.34),r):'');
+/* windshield + eyes on a front face (local box 0..100): glass rect, eyes in screen space so they stay round */
+const wsEyes=(K,b,C,x0,y0,x1,y1,er=[4.2,5.6],cls=1)=>`<g transform="${b.fM}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="7" fill="${shade(C,.22)}"/><rect x="${x0+2}" y="${y0+2}" width="${x1-x0-4}" height="${y1-y0-4}" rx="6" fill="${K.glass}"/><path d="M${x0+(x1-x0)*.62} ${y0+2}H${x0+(x1-x0)*.76}L${x0+(x1-x0)*.4} ${y1-2}H${x0+(x1-x0)*.26}Z" fill="#fff" opacity=".1"/></g>`+
+  (cls?'<g class="eyes">':'<g>')+K.eye(...b.fmap(x0+(x1-x0)*.29,y0+(y1-y0)*.52),er[0]*.9,er[1]*.92,{look:[-.16,.1],line:.6})+K.eye(...b.fmap(x0+(x1-x0)*.72,y0+(y1-y0)*.54),er[0],er[1],{look:[-.18,.1],line:.6})+'</g>';
+/* grille smile + headlights + chrome bumper on a front face (local 0..100); y = top of mouth */
+const grin=(K,b,y=56,lamp='#fff6d2')=>`<g transform="${b.fM}">`+
+  `<rect x="5" y="${y-2}" width="16" height="13" rx="6" fill="${lamp}"/><rect x="5" y="${y-2}" width="16" height="13" rx="6" fill="${K.gSpec}"/>`+
+  `<rect x="79" y="${y-2}" width="16" height="13" rx="6" fill="${lamp}"/><rect x="79" y="${y-2}" width="16" height="13" rx="6" fill="${K.gSpec}"/>`+
+  `<path d="M30 ${y}Q50 ${y+4} 70 ${y}Q68 ${y+24} 50 ${y+24}Q32 ${y+24} 30 ${y}Z" fill="${MOUTH}"/><path d="M33 ${y+1.6}Q50 ${y+5} 67 ${y+1.6}L66.4 ${y+6}Q50 ${y+9} 33.6 ${y+6}Z" fill="#fff"/><path d="M39 ${y+19}Q50 ${y+11} 61 ${y+19}Q57 ${y+24} 50 ${y+24}Q43 ${y+24} 39 ${y+19}Z" fill="${TONGUE}"/>`+
+  `<rect x="-4" y="${y+25}" width="108" height="14" rx="6" fill="${K.chrome}"/></g>`;
+/* a small block on a roof (light bar / sign) */
+const roofBox=(K,Pr,l0,l1,w0,w1,h0,h1,C,r=2)=>block(K,box(Pr,l0,l1,w0,w1,h0,h1),C,r);
+
+/* TAXI — yellow car with a roof sign and a checker band */
+const taxi=()=>carGen('taxi','#ffc21c',{
+  side:(K,DC)=>`<g>${Array.from({length:12},(_,i)=>`<rect x="${4+i*8}" y="${i%2?52:58}" width="8" height="6" fill="#2b2a4a" opacity=".85"/>`).join('')}</g>`,
+  roof:(K,P,pts,R,plane,vec)=>{const Pr={P,pts,plane,vec};const b=box(Pr,.6,.78,.3,.7,R,R+7);
+    return block(K,b,'#fff7dc',2)+`<g transform="${b.fM}"><rect x="12" y="22" width="76" height="56" rx="8" fill="#ff7a1a"/></g><g transform="${b.sM}"><rect x="8" y="22" width="84" height="56" rx="8" fill="#ff7a1a"/></g>`}});
+/* POLICE CAR — blue car with white doors and a red/blue light bar */
+const policeCar=()=>carGen('police','#2f5fd6',{
+  side:(K,DC)=>`<rect x="38" y="10" width="38" height="70" rx="5" fill="#f6f7ff"/><path d="M50 30L57 26L64 30V38C64 43 60 46 57 47C54 46 50 43 50 38Z" fill="#ffc21c"/>`,
+  roof:(K,P,pts,R,plane,vec)=>{const Pr={P,pts,plane,vec};return roofBox(K,Pr,.6,.8,.16,.5,R,R+5,'#ff4a4a')+roofBox(K,Pr,.6,.8,.5,.84,R,R+5,'#3f8cff')}});
+
+/* AMBULANCE — white van, red stripe and cross, light on the roof */
+function ambulance(){const K=Kit('ambulance'),C='#f5f6fd',RD='#ef3b47';
+  const Pr=Proj([36,82],[56,-8],[-28,-7]),{P}=Pr,Lv=[56,-8];
+  const hood=box(Pr,0,.22,0,1,3,19),main=box(Pr,.22,1,0,1,3,42);
+  const w1=P(.15,0,7.6),w2=P(.8,0,7.6);
+  return K.svg(K.ground(54,84,42,4.6)+K.ao(w1[0],w1[1]+7,10,2.4)+K.ao(w2[0],w2[1]+7,10,2.4)+
+    block(K,main,C,7)+roofBox(K,Pr,.3,.42,.25,.75,42,47,RD)+
+    `<g transform="${main.sM}"><rect x="0" y="62" width="100" height="10" fill="${RD}"/><rect x="0" y="62" width="100" height="10" fill="${K.pl(RD,.3,.2)}"/>`+
+      `<rect x="58" y="16" width="26" height="30" rx="4" fill="${K.glass}" opacity=".9"/>`+
+      `<path d="M28 18H36V26H44V34H36V42H28V34H20V26H28Z" fill="${RD}"/></g>`+
+    wsEyes(K,main,C,8,8,92,52,[3.8,5])+
+    block(K,hood,C,6)+
+    `<g transform="${hood.sM}"><rect x="-2" y="40" width="104" height="18" fill="${RD}"/></g>`+
+    grin(K,hood,30,'#fff2b8')+
+    arch(w1[0],w1[1]+1.4,9.6,Lv)+arch(w2[0],w2[1]+1.4,9.6,Lv)+tyre(K,w1[0],w1[1]+1.4,8,RD,Lv)+tyre(K,w2[0],w2[1]+1.4,8,RD,Lv)+
+    K.spec(...P(.6,.5,42),12,2,-8,.6));
+}
+
+/* FIRE TRUCK — red cab + long body with a ladder on top */
+function fireTruck(){const K=Kit('fire'),C='#e8323c',CH='#f2f3fb';
+  const Pr=Proj([28,80],[63,-9],[-22,-6]),{P,pts}=Pr,Lv=[66,-9];
+  const cab=box(Pr,0,.3,0,1,3,34),rear=box(Pr,.3,1,0,1,3,26);
+  const w1=P(.15,0,7),w2=P(.66,0,7),w3=P(.86,0,7);
+  const lad=box(Pr,.18,1.02,.2,.8,30,30);
+  return K.svg(K.ground(56,84,44,4.6)+[w1,w2,w3].map(w=>K.ao(w[0],w[1]+7,9,2.2)).join('')+
+    block(K,rear,C,6,{front:0})+
+    `<g transform="${rear.sM}"><rect x="0" y="56" width="100" height="9" fill="${CH}"/>`+[6,30,54,78].map(x=>`<rect x="${x}" y="12" width="18" height="36" rx="3" fill="${shade(C,.18)}"/><rect x="${x+2}" y="14" width="14" height="4" rx="2" fill="${K.chrome}"/>`).join('')+`</g>`+
+    /* ladder on supports */
+    K.ink(`M${pts([P(.3,.3,26)])}L${pts([P(.3,.3,30)])}M${pts([P(.9,.3,26)])}L${pts([P(.9,.3,30)])}`,2,'#9ea4c6')+
+    `<g transform="${lad.tM}"><rect x="0" y="-2" width="12" height="104" rx="5" fill="${K.chrome}"/><rect x="88" y="-2" width="12" height="104" rx="5" fill="${K.chrome}"/>`+
+      Array.from({length:9},(_,i)=>`<rect x="6" y="${6+i*11}" width="88" height="4" rx="2" fill="#c9cde4"/>`).join('')+`</g>`+
+    block(K,cab,C,6)+roofBox(K,Pr,.08,.2,.2,.8,34,38.6,'#ffb21f')+
+    `<g transform="${cab.sM}"><rect x="12" y="10" width="56" height="34" rx="5" fill="${K.glass}"/><rect x="-2" y="70" width="104" height="9" fill="${CH}"/></g>`+
+    wsEyes(K,cab,C,6,6,94,50,[3.8,5])+grin(K,cab,58,'#fff2b8')+
+    arch(w1[0],w1[1]+1.4,9.2,Lv)+arch(w2[0],w2[1]+1.4,9.2,Lv)+arch(w3[0],w3[1]+1.4,9.2,Lv)+
+    tyre(K,w1[0],w1[1]+1.4,7.6,C,Lv)+tyre(K,w2[0],w2[1]+1.4,7.6,C,Lv)+tyre(K,w3[0],w3[1]+1.4,7.6,C,Lv)+
+    K.spec(...P(.14,.5,34),6,1.6,-8,.6));
+}
+
+/* TRUCK — blue cab pulling a tall cream cargo box */
+function truck(){const K=Kit('truck'),C='#2f7de0',BX='#f4efe4',OR='#ff8a1f';
+  const Pr=Proj([26,80],[64,-9],[-22,-6]),{P}=Pr,Lv=[64,-9];
+  const cab=box(Pr,0,.32,0,1,3,32),cargo=box(Pr,.35,1,0,1,8,44);
+  const w1=P(.16,0,7),w2=P(.66,0,7),w3=P(.86,0,7);
+  return K.svg(K.ground(56,84,44,4.6)+[w1,w2,w3].map(w=>K.ao(w[0],w[1]+7,9,2.2)).join('')+
+    RP(box(Pr,.3,1,.1,.9,3,9).side,'#3a3650',3)+
+    block(K,cargo,BX,6)+
+    `<g transform="${cargo.sM}"><rect x="8" y="20" width="84" height="40" rx="10" fill="${OR}" opacity=".9"/><path d="M30 40H70M58 30L70 40L58 50" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`+
+    block(K,cab,C,6)+
+    `<g transform="${cab.sM}"><rect x="14" y="10" width="52" height="34" rx="5" fill="${K.glass}"/><rect x="72" y="52" width="10" height="4" rx="2" fill="${K.chrome}"/></g>`+
+    wsEyes(K,cab,C,6,6,94,50,[3.8,5])+grin(K,cab,58)+
+    arch(w1[0],w1[1]+1.4,9.2,Lv)+arch(w2[0],w2[1]+1.4,9.2,Lv)+arch(w3[0],w3[1]+1.4,9.2,Lv)+
+    tyre(K,w1[0],w1[1]+1.4,7.6,OR,Lv)+tyre(K,w2[0],w2[1]+1.4,7.6,OR,Lv)+tyre(K,w3[0],w3[1]+1.4,7.6,OR,Lv)+
+    K.spec(...P(.66,.5,44),14,2,-8,.6));
+}
+
+/* TRAIN — little red steam engine: round boiler front with the face, chimney, cab behind */
+function train(){const K=Kit('train'),C='#e8343f',NV='#2b3a7a',GD='#ffc21c';
+  const Pr=Proj([30,82],[57,-8],[-24,-7]),{P,pts,plane,vec}=Pr,Lv=[58,-8];
+  const base=box(Pr,-.04,1,0,1,4,12),cab=box(Pr,.6,1,0,1,12,46),roof=box(Pr,.56,1.04,-.06,1.06,46,50);
+  const bf=plane(P(0,.92,36),vec(P(0,.92,36),P(0,.08,36)),vec(P(0,.92,36),P(0,.92,10)));
+  const bmap=(x,y)=>{const o=P(0,.92,36),a=vec(o,P(0,.08,36)),b=vec(o,P(0,.92,10));return [o[0]+a[0]*x/100+b[0]*y/100,o[1]+a[1]*x/100+b[1]*y/100]};
+  const bs=box(Pr,0,.62,.08,.92,10,36);
+  const ch=P(.16,.5,36);
+  const w=[.14,.4,.8].map(l=>P(l,0,8));
+  return K.svg(K.ground(54,86,44,4.6)+w.map(p=>K.ao(p[0],p[1]+7,8,2.2)).join('')+
+    block(K,base,NV,4)+
+    block(K,cab,C,5,{front:1})+block(K,roof,NV,3)+
+    `<g transform="${cab.sM}"><rect x="18" y="10" width="64" height="40" rx="8" fill="${K.glass}"/><rect x="0" y="80" width="100" height="6" fill="${GD}"/></g>`+
+    /* boiler: side band + top, round front */
+    RP(bs.top,K.pl(light(C,.3),.4,.06,-90),10)+RP(bs.side,K.pl(C,.12,.36),10)+
+    `<g transform="${bs.sM}">${[22,52,82].map(x=>`<rect x="${x}" y="-4" width="5" height="108" fill="${GD}"/>`).join('')}</g>`+
+    /* chimney + dome */
+    `<path d="M${n(ch[0]-4)} ${n(ch[1]+2)}V${n(ch[1]-12)}H${n(ch[0]+4)}V${n(ch[1]+2)}Z" fill="${K.cyl(NV)}"/><ellipse cx="${n(ch[0])}" cy="${n(ch[1]-13)}" rx="6" ry="2.4" fill="${K.m(NV,{tag:'c'})}"/><ellipse cx="${n(ch[0])}" cy="${n(ch[1]-13.4)}" rx="4" ry="1.3" fill="#141024"/>`+
+    `<circle cx="${n(ch[0]+6)}" cy="${n(ch[1]-22)}" r="4" fill="#fff" opacity=".85"/><circle cx="${n(ch[0]+12)}" cy="${n(ch[1]-28)}" r="5.4" fill="#fff" opacity=".7"/><circle cx="${n(ch[0]+20)}" cy="${n(ch[1]-33)}" r="6.4" fill="#fff" opacity=".5"/>`+
+    K.form(`ellipse cx="${n(P(.4,.5,36)[0])}" cy="${n(P(.4,.5,36)[1]-2)}" rx="5" ry="3.6"`,GD,{rim:0})+
+    `<g transform="${bf}"><circle cx="50" cy="50" r="52" fill="${K.m(light(C,.08),{tag:'f'})}"/><circle cx="50" cy="50" r="52" fill="none" stroke="${GD}" stroke-width="6"/></g>`+
+    `<g class="eyes">`+K.eye(...bmap(30,40),3.6,4.8,{look:[-.16,.1],line:.6})+K.eye(...bmap(72,40),4.2,5.4,{look:[-.18,.1],line:.6})+`</g>`+
+    `<g transform="${bf}"><g class="mouth"><path d="M28 64Q50 68 72 64Q70 88 50 88Q30 88 28 64Z" fill="${MOUTH}"/><path d="M38 82Q50 74 62 82Q57 88 50 88Q43 88 38 82Z" fill="${TONGUE}"/></g></g>`+
+    `<g transform="${base.fM}"><rect x="-2" y="14" width="104" height="60" rx="6" fill="${GD}"/></g>`+
+    w.map((p,i)=>tyre(K,p[0],p[1]+1,i==2?8.4:6.6,GD,Lv)).join('')+
+    K.ink(`M${pts([w[0]])}L${pts([w[1]])}`,2,'#c9cde4')+
+    K.spec(...P(.3,.5,36),9,1.6,-8,.7));
+}
+
+/* PLANE — white jet with blue wings and tail, flying toward us-left; eyes in the cockpit window, smile under the nose */
+function plane(){const K=Kit('plane'),C='#f4f6fd',BL='#2f6fe0',CO='#ff5a4f';
+  const fus='M14 50C14 42 22 37 32 36L78 30C86 29 92 32 92 38C92 44 86 48 78 49L32 60C22 61 14 58 14 50Z';
+  return K.svg(K.ground(54,92,34,3)+
+    /* far wing + tail */
+    K.form(`path d="M54 34L66 14C67 12 70 12 70 14L64 36Z"`,shade(BL,.15))+
+    K.form(`path d="M80 32L88 12C89 10 92 10 92 13L91 34Z"`,BL)+K.form(`path d="M80 40L96 38C98 38 98 41 96 42L82 46Z"`,shade(BL,.1))+
+    K.form(`path d="${fus}"`,C,{cx:.3,cy:.25})+
+    `<g ${clipTo(K,fus)}><path d="M10 54C40 52 70 44 96 40V62H10Z" fill="${shade(C,.08)}" opacity=".7"/><path d="M10 53C40 51 70 43 96 39" fill="none" stroke="${CO}" stroke-width="2.6"/></g>`+
+    [44,52,60,68,76].map((x,i)=>`<ellipse cx="${x}" cy="${n(41.6-i*1.3)}" rx="2.2" ry="2.8" fill="${K.glass}"/>`).join('')+
+    K.spec(50,36,18,2.6,-9,.8)+
+    /* cockpit glass with eyes */
+    `<path d="M16 46C18 40 24 37.6 32 37C34 40 34 45 32 48C26 49 20 48.6 16 46Z" fill="${K.glass}"/>`+
+    `<g class="eyes">`+K.eye(21,43.6,3,3.8,{look:[-.16,.1],line:.5})+K.eye(28.4,42.8,3.4,4.2,{look:[-.18,.1],line:.5})+`</g>`+
+    `<g class="mouth">`+K.mouth(21.4,52.4,4.8,2.2,-6)+`</g>`+K.blush(32,52,.6)+
+    /* near wing sweeping toward us + engine */
+    K.form(`path d="M44 52L30 82C29 85 32 86 34 84L64 50Z"`,BL)+K.ink('M44 53L32 81',1.2,'#fff',.4)+
+    K.form(`ellipse cx="44" cy="64" rx="7" ry="4.4"`,'#d8dcef')+`<ellipse cx="38.6" cy="64.6" rx="2" ry="3.4" fill="#3a3650"/>`);
+}
+
+/* BOAT — little sailboat on a wave; coral hull with the face, white sail with a stripe */
+function boat(){const K=Kit('boat'),C='#ff5a4f',SL='#fbf8f2',WA='#4fb8f0';
+  const hull='M10 60H90C88 72 80 80 66 82H30C20 80 12 72 10 60Z';
+  return K.svg(
+    `<path d="M2 84C2 78 24 74 50 74C76 74 98 78 98 84C98 90 76 94 50 94C24 94 2 90 2 84Z" fill="${K.m(WA,{cx:.5,cy:.2,tag:'w'})}"/>`+
+    `<rect x="47.4" y="8" width="4" height="54" rx="2" fill="${K.cyl('#9a6a45')}"/>`+
+    `<path d="M51.4 10L60 13L51.4 16Z" fill="${CO2}"/>`+
+    K.form(`path d="M53 16C66 26 76 42 80 56H53Z"`,SL,{cx:.3,cy:.3})+`<path d="M53 40H74.4C76 44 77.6 48 78.6 52H53Z" fill="${C}" opacity=".9"/>`+
+    K.form(`path d="M46 20C38 30 30 44 26 56H46Z"`,shade(SL,.05),{cx:.6,cy:.3})+
+    `<path d="M10 60C10 57 30 55 50 55C70 55 90 57 90 60C90 63 70 64 50 64C30 64 10 63 10 60Z" fill="${K.m('#c78a52',{tag:'d'})}"/>`+
+    K.form(`path d="${hull}"`,C,{cx:.3,cy:.2})+`<path d="M12 66H88" stroke="#fff" stroke-width="2.4" opacity=".85"/>`+
+    `<g class="eyes">`+K.eye(30,70.6,3.4,4.2,{look:[-.16,.08]})+K.eye(42,70.6,3.8,4.6,{look:[-.18,.08]})+`</g>`+
+    `<g class="mouth">`+K.mouth(36,77,4.4,1.8)+`</g>`+K.blush(50,75,.7)+
+    K.spec(54,68,16,1.6,0,.6)+
+    `<path d="M4 86C14 82 22 88 32 84C42 80 50 88 60 84C70 80 78 88 88 84C92 83 96 84 98 85" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`);
+}
+const CO2='#ffc21c';
+
+/* BIKE — green bicycle in 3/4 (wheels on the side plane), brown saddle, no face */
+function bike(){const K=Kit('bike'),C='#36bf5c',d=[60,-10];
+  const wheel=(x,y)=>`<g transform="${sideM(x,y,d,.8)}"><circle r="15.6" fill="none" stroke="${K.tyre}" stroke-width="4.4"/><circle r="13.2" fill="none" stroke="#d8dcef" stroke-width=".8"/>`+
+    Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<path d="M0 0L${n(13*Math.cos(a))} ${n(13*Math.sin(a))}" stroke="#c9cde4" stroke-width=".7"/>`}).join('')+`<circle r="2.6" fill="${K.chrome}"/></g>`;
+  const A=[26,72],B=[76,64];
+  return K.svg(K.ground(51,84,38,3.6)+
+    wheel(...A)+wheel(...B)+
+    K.ink('M26 72L40 52L66 48L76 64M40 52L48 70L66 48M48 70L26 72',4.4,C)+K.ink('M40 52L48 70L66 48',1.4,'#fff',.35)+
+    K.ink('M66 48L62 38',3.6,shade(C,.15))+
+    K.form(`path d="M56 36C58 33 66 33 70 35C70 38 64 39 58 38.6Z"`,'#7a4a34')+
+    K.ink('M40 52L36 40M30 38L40 40',3.4,'#5a5672')+K.form(`ellipse cx="29.6" cy="38" rx="3" ry="2"`,'#2b2a4a',{rim:0})+
+    `<circle cx="48" cy="70" r="4" fill="${K.chrome}"/>`+K.ink('M48 70L54 76M51 77H57',2.2,'#5a5672')+
+    `<path d="M70 58A13 13 0 0 1 86 66" fill="none" stroke="${C}" stroke-width="2.6" stroke-linecap="round"/>`+
+    `<ellipse cx="34.6" cy="44" rx="2.4" ry="2" fill="#fff6c2"/>`);
+}
+
+/* HELICOPTER — yellow bubble helicopter: glass cockpit with eyes, tail boom, skids, rotor */
+function helicopter(){const K=Kit('heli'),C='#ffbf1f',DK2='#2b2a4a';
+  const body='M18 54C18 40 30 32 46 32C62 32 72 40 72 52C72 62 64 68 50 68H32C24 68 18 62 18 54Z';
+  return K.svg(K.ground(50,90,34,3.6)+
+    K.ink('M30 76L28 70M58 76L60 70M38 80L36 72M66 80L68 72',2.4,'#8a8eb0')+
+    K.ink('M18 76H66M26 80.4H74',3,DK2)+
+    K.form(`path d="M66 46L90 40C92 40 93 42 92 44L70 56Z"`,shade(C,.05))+
+    K.form(`path d="M88 42L92 30C93 28 96 29 95.6 31L94 44Z"`,shade(C,.12))+
+    `<g transform="translate(92 37)"><ellipse rx="7" ry="2" fill="#5a5672" opacity=".55" transform="rotate(70)"/><circle r="1.6" fill="${DK2}"/></g>`+
+    K.form(`path d="${body}"`,C)+K.spec(52,36,10,2.6,-6,.7)+
+    `<path d="M20 52C20 42 28 36 38 35C41 40 42 48 40 58C32 60 24 58 20 52Z" fill="${K.glass}"/><path d="M26 40C28 38 32 36.4 35 36.4L28 50Z" fill="#fff" opacity=".2"/>`+
+    `<g class="eyes">`+K.eye(26.6,46.4,3.4,4.4,{look:[-.16,.1],line:.5})+K.eye(35,45.6,3.8,4.8,{look:[-.18,.1],line:.5})+`</g>`+
+    `<g class="mouth">`+K.mouth(30.6,60.8,5,2.2,-4)+`</g>`+K.blush(44,60,.7)+
+    `<rect x="44" y="26" width="6" height="7" rx="2" fill="${K.cyl('#8a8eb0')}"/>`+
+    `<ellipse cx="47" cy="24.6" rx="44" ry="4.4" fill="#5a5672" opacity=".28"/>`+K.ink('M8 27L86 22',2.6,DK2)+`<ellipse cx="47" cy="24.6" rx="4.4" ry="2.4" fill="${K.m(DK2)}"/>`);
+}
+
+/* ROCKET — white rocket with coral nose and fins, big round window with the eyes, flame */
+function rocket(){const K=Kit('rocket'),C='#f6f7fd',CO='#ff5a4f',SK='#3d8bff';
+  const body='M50 6C64 16 70 34 68 70H32C30 34 36 16 50 6Z';
+  return K.svg(
+    `<path d="M40 74Q50 100 60 74Z" fill="#ffb21f"/><path d="M44 74Q50 90 56 74Z" fill="#fff4b0"/>`+
+    K.form(`path d="M34 54L20 70L22 82L35 74Z"`,shade(CO,.1))+
+    K.form(`path d="${body}"`,C,{cx:.36,cy:.3})+
+    `<g ${clipTo(K,body)}><path d="M30 6H70V28C62 24 38 24 30 28Z" fill="${K.m(CO,{tag:'n'})}"/><rect x="30" y="60" width="40" height="5" fill="${SK}"/></g>`+
+    K.form(`path d="M66 54L80 70L78 82L65 74Z"`,CO)+
+    K.form(`path d="M47 60L53 60L54 82C52 84 48 84 46 82Z"`,shade(CO,.05),{rim:0})+
+    `<rect x="36" y="68" width="28" height="6" rx="3" fill="${K.chrome}"/>`+
+    `<circle cx="50" cy="42" r="12" fill="${K.chrome}"/><circle cx="50" cy="42" r="10" fill="${K.glass}"/>`+
+    `<g class="eyes">`+K.eye(45.4,41.6,3.4,4.4,{look:[-.14,.1],line:.5})+K.eye(54.4,41.4,3.8,4.8,{look:[-.16,.1],line:.5})+`</g>`+
+    `<g class="mouth">`+K.mouth(50,55,4,1.8)+`</g>`+
+    K.spec(42,26,4,10,-10,.8));
+}
+
+/* UFO — violet saucer with lights, glass dome with the face, soft beam */
+function ufo(){const K=Kit('ufo'),C='#8a6cff',BM='#fff1a0';
+  K.def(`<linearGradient id="${K.P}bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BM}" stop-opacity=".7"/><stop offset="1" stop-color="${BM}" stop-opacity="0"/></linearGradient>`);
+  return K.svg(
+    `<path d="M38 64L22 94H78L62 64Z" fill="url(#${K.P}bm)"/>`+
+    `<path d="M28 50C28 30 38 22 50 22C62 22 72 30 72 50Z" fill="${K.glass}" opacity=".95"/>`+
+    `<g class="eyes">`+K.eye(43,34.6,4.2,5.2,{look:[-.14,.1],line:.6})+K.eye(56,34.2,4.6,5.6,{look:[-.16,.1],line:.6})+`</g>`+
+    `<g class="mouth">`+K.mouth(49.6,42.4,4,1.8)+`</g>`+
+    `<path d="M34 30C38 25 44 23.6 50 23.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>`+
+    K.form(`ellipse cx="50" cy="56" rx="44" ry="12"`,C,{cx:.4,cy:.25})+
+    `<ellipse cx="50" cy="50.6" rx="26" ry="4" fill="${light(C,.4)}"/>`+
+    `<ellipse cx="50" cy="64" rx="20" ry="4" fill="${shade(C,.3)}"/>`+
+    [14,30,50,70,86].map((x,i)=>`<circle cx="${x}" cy="${i%4?60.4:57.6}" r="3" fill="${['#ffcf3a','#ff86b8','#7fe7ff'][i%3]}"/><circle cx="${x-.9}" cy="${(i%4?60.4:57.6)-.9}" r="1" fill="#fff"/>`).join('')+
+    K.spec(36,50,14,2.4,-4,.6));
+}
+
+/* small bus picture: the same 빵빵이, framed for 100×100 */
+
+/* host pics (100×100, ground ≈ y90) */
+const hostPic=(name,build,t)=>()=>{const K=Kit(name+'pic');return K.svg(`<g transform="${t}">${build(K)}</g>`)};
+const dolphinPic=hostPic('dolphin',dolphinBody,'translate(-1.6 13.4) scale(.64)');
+const robotPic=hostPic('robot',robotBody,'translate(-4.6 4.4) scale(.72)');
+const busPic=hostPic('bus',busBody,'translate(.8 15) scale(.6)');
+const HOSTS={bus:c=>bus('host host-bus '+(c||'')),dolphin,robot};
+const PICS={dog,cat,rabbit,lion,elephant,duck,car,dolphin:dolphinPic,robot:robotPic,
+  bear,tiger,pig,cow,horse,giraffe,monkey,penguin,chicken,chick,owl,frog,fish,whale,crab,octopus,turtle,alien,
+  bus:busPic,taxi,'police-car':policeCar,'fire-truck':fireTruck,ambulance,truck,train,plane,boat,bike,helicopter,rocket,ufo};
+
+return {bus,host:(id,cls)=>(HOSTS[id]||HOSTS.bus)(cls),pic:id=>PICS[id]?PICS[id]():null,PICS};
+})();
+const BUS=(cls='')=>A5.bus(cls);
+const host=(id,cls)=>A5.host(id,cls);
 
 /* ---------- rocket game parts ---------- */
 const ROCKETBIG=`<svg class="rk" viewBox="0 0 100 140" aria-hidden="true">`+
@@ -767,8 +1814,6 @@ const EXTRA={
 };
 // v2 새 그림: 바다·우주 친구들 (dolphin robot alien ufo whale crab octopus turtle planet)
 Object.assign(EXTRA,{
- dolphin:`<g transform="translate(0 10) scale(.6098)">${DOLB.replace(/<ellipse class="mouth-o"[^>]*>/,'')}</g>`,
- robot:`<g transform="translate(-12.3 3.5) scale(.76)">${ROBB.replace(/<ellipse class="mouth-o"[^>]*>/,'')}</g>`,
  alien:GR(50,22)+L('M38 30L30 14',3.4,'#5fbf5a')+L('M62 30L70 14',3.4,'#5fbf5a')+F('circle cx="30" cy="13" r="5"','#ffc94a')+F('circle cx="70" cy="13" r="5"','#ffc94a')
   +V('rect x="34" y="64" width="32" height="26" rx="13"','#76cf66')+F('ellipse cx="50" cy="78" rx="7" ry="5"','#c6f2b8')
   +V('ellipse cx="50" cy="48" rx="31" ry="25"','#8fe07a')+F('ellipse cx="40" cy="48" rx="8" ry="9.5"','#fff')+F('ellipse cx="60" cy="48" rx="8" ry="9.5"','#fff')+EY(40.6,49.5,1.05)+EY(60.6,49.5,1.05)
@@ -798,7 +1843,7 @@ Object.assign(EXTRA,{
 const picExtra=id=>EXTRA[id]?`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${EXTRA[id]}</svg>`:null;
 
 const picK3=id=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${K3[id]}</svg>`;
-const picId=id=>{if(K3[id])return picK3(id);if(EXTRA[id])return picExtra(id);const k=KEY[id];if(!k)return null;const s=pic(k);return s&&s.startsWith('<svg')?s:null};
+const picId=id=>{const a5=A5.pic(id);if(a5)return a5;if(K3[id])return picK3(id);if(EXTRA[id])return picExtra(id);const k=KEY[id];if(!k)return null;const s=pic(k);return s&&s.startsWith('<svg')?s:null};
 /* ---------- ART.title: chunky extruded logo lettering drawn from rounded strokes (no fonts) ----------
    Each Hangul syllable is built in a 100 x 112 box from jamo strokes; drawn as: soft drop shadow -> dark rim/extrusion -> gradient face -> gloss. */
 const TJ={
