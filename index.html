@@ -370,6 +370,27 @@ body{color:var(--ink)}
 .tray .card.good{box-shadow:0 0 0 6px #bff3e6,inset 0 -6px 0 rgba(46,35,64,.08),0 14px 24px -12px rgba(46,35,64,.45)}
 .node:not(.lock){background-image:radial-gradient(100% 80% at 30% 10%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)!important;box-shadow:inset 0 -7px 0 rgba(0,0,0,.14),0 12px 22px -10px rgba(46,35,64,.45)!important}
 .world .wl{flex:1;min-width:0;display:flex;justify-content:center}.world .wl>svg{width:100%;height:auto;max-height:80px;transform:scale(1.25)}.world .wst{display:none}
+
+/* ===== 플레이테스트 반영: 시작 화면, 길게 눌러 나가기, 정답 힌트, 숫자 밑 점 ===== */
+#start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 20%,rgba(255,255,255,.75),rgba(255,255,255,.35));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:24px}
+#start .st-in{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+#start .st-host{width:min(52vmin,240px);animation:bob 3s ease-in-out infinite}#start .st-host>svg{width:100%;height:auto;display:block}
+#start .st-go{width:min(70vw,300px);height:120px;border-radius:999px;background:var(--ko);color:#fff;font:800 52px/1 Jua,"Baloo 2",sans-serif;letter-spacing:.04em;box-shadow:inset 0 -8px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.5),0 16px 30px -12px rgba(46,35,64,.55);animation:curpulse 2s ease-in-out infinite}
+#start .st-go:active{transform:translateY(3px) scale(.98)}
+#start.wait .st-go{opacity:.6;animation:none}
+#start p{margin:0;font-size:18px;line-height:1.5;color:var(--ink);opacity:.75}
+.pill.hold{position:relative;background:var(--sunc)!important}
+.pill.hold svg.hring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.pill.hold .hring circle{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:170;opacity:0}
+.pill.hold.pressing .hring circle{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.pill.nope{animation:wig6 .3s}
+.tray .card.glow{animation:hint 1s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,201,74,.9),0 14px 24px -12px rgba(46,35,64,.45)}50%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(255,201,74,.55),0 14px 24px -12px rgba(46,35,64,.45)}}
+.digit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%}
+.digit b{font-size:min(15vmin,84px);line-height:.85;font-weight:800}
+.digit .pips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 2%;width:100%}
+.digit .pips i{display:block;width:17%;aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.actor.wave .mv{animation:wave .65s ease-in-out;transform-origin:50% 90%}@keyframes wave{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 </style>
 </head>
 <body>
