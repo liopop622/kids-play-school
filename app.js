@@ -141,6 +141,7 @@ const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
         an.getFloatTimeDomainData(buf);let r=0,pk=0;for(const v of buf){r+=v*v;const a=v<0?-v:v;if(a>pk)pk=a}r=Math.sqrt(r/buf.length);
         // a live mic is never perfectly silent: zeros or a muted/ended track mean the mic was cut off
         if(!talking&&(pk===0||!trk||trk.muted||trk.readyState!=='live'))dead+=dt;else dead=0;
+        if(!talking&&r>Math.max(.02,floor*3))this.reopen=0; // real sound came through: the mic works, refill retries
         if(dead>1200&&this.reopen<6){this.reopen++;this.loud();return}
         const th=Math.max(.02,floor*3);
         if(!talking&&r<th)floor=floor*.98+r*.02;
