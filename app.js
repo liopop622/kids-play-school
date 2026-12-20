@@ -76,16 +76,18 @@ let nar='ko';
 const NL=()=>nar==='en'?'en':'ko';
 const TX=(ko,en)=>nar==='en'?en:ko;
 const vkey=(nar,lang,text)=>{let h=0x811c9dc5;const s=nar+'|'+lang+'|'+text;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return nar+'-'+lang+'-'+h.toString(16).padStart(8,'0')};
-const VP={have:null,ext:'mp3',buf:new Map(),src:null,
+const VP={have:null,ext:'mp3',buf:new Map(),src:null,gen:0,
   load(){fetch('voice/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys){this.ext=j.ext||'mp3';this.have=new Set(j.keys)}}).catch(()=>{})},
   has(k){return !!(this.have&&this.have.has(k))},
   get(k){if(!this.buf.has(k))this.buf.set(k,fetch(`voice/${k}.${this.ext}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
       .then(d=>new Promise((ok,no)=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.decodeAudioData(d,ok,no)})).catch(e=>{this.buf.delete(k);throw e}));
     return this.buf.get(k)},
-  async play(k){const b=await this.get(k);if(ac.state!=='running')await ac.resume().catch(()=>{});if(ac.state!=='running')throw 0;
-    this.stop();return new Promise(res=>{const s=ac.createBufferSource();s.buffer=b;s.playbackRate.value=cfg.rate==='slow'?.85:1;s.connect(ac.destination);
+  async play(k){const g=++this.gen;const b=await this.get(k);if(ac.state!=='running')await ac.resume().catch(()=>{});
+    if(g!==this.gen)return; // 기다리는 동안 멈춤(hush)이나 다른 말이 끼어들면 틀지 않아요
+    if(ac.state!=='running')throw 0;
+    this.stop();this.gen=g;return new Promise(res=>{const s=ac.createBufferSource();s.buffer=b;s.playbackRate.value=cfg.rate==='slow'?.85:1;s.connect(ac.destination);
       s.onended=()=>{if(this.src===s)this.src=null;res()};this.src=s;s.start()})},
-  stop(){const s=this.src;this.src=null;if(s){try{s.onended&&s.onended()}catch{}try{s.stop()}catch{}}}};
+  stop(){this.gen++;const s=this.src;this.src=null;if(s){try{s.onended&&s.onended()}catch{}try{s.stop()}catch{}}}};
 VP.load();
 const vScore=v=>{const n=(v.name+' '+v.voiceURI).toLowerCase();return (/premium|프리미엄/.test(n)?40:0)+(/enhanced|고품질|향상/.test(n)?30:0)+(/neural|natural|online/.test(n)?25:0)+(/google/.test(n)?15:0)+(/yuna|유나|samantha|ava|zoe|nicky/.test(n)?5:0)+(v.localService===false?3:0)};
 // 기기 음성: 좋은 순으로 줄 세운 뒤, 숫자 우주(삐삐)는 두 번째 목소리를 써서 빵빵이와 다르게 들리게 해요
@@ -110,7 +112,7 @@ function speak(text,lang=NL()){
     const k=vkey(nar,lang,text);
     if(VP.has(k)){try{SS&&SS.cancel()}catch{}document.body.classList.add('talk');
       VP.play(k).then(()=>{document.body.classList.remove('talk');res()},()=>{document.body.classList.remove('talk');ttsSpeak(text,lang,res)});return}
-    ttsSpeak(text,lang,res)
+    VP.stop();ttsSpeak(text,lang,res)
   })
 }
 async function say(parts){if(typeof parts==='string')return speak(parts);for(const [l,t] of parts){await speak(t,l)}}
