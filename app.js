@@ -157,6 +157,7 @@ const ears={on:false,mode:null,cb:null,rec:null,stream:null,raf:0,
   // take a fresh mic each turn, release it after, use our own 'talk' flag, and re-open the mic
   // if it goes silent (all zeros) or muted after the narrator speaks.
   loud(){this.mode='loud';const md=navigator.mediaDevices;
+    if(this.no){this.tap();return}
     if(!md?.getUserMedia){this.sr();return}
     const gen=this.gen=(this.gen||0)+1;
     this.drop();
@@ -200,6 +201,15 @@ let runId=0;
 function go(r){runId++;tapWait=null;hush();try{ears.stop()}catch{}closeScene();route=r;store.set('route',r);render();window.scrollTo(0,0)}
 document.addEventListener('pointerdown',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}},true);
 app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tick();go(b.dataset.go)}});
+// 이야기 중 집 버튼: 길게(0.9초) 눌러야 나가요. 짧게 누르면 살짝 흔들리기만 해요
+function bindHold(){
+  const b=$('#hold');if(!b)return;let t=0;
+  const up=()=>{clearTimeout(t);t=0;b.classList.remove('pressing')};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();up();b.classList.add('pressing');t=setTimeout(()=>{up();tick();go(b.dataset.hold)},900)});
+  ['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x,()=>{if(t){up();fx(b,'nope',400)}}));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(b.dataset.hold)}});
+}
 
 let bgNow='';
 function setBg(k){if(k===bgNow)return;bgNow=k;$('#bg').innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">${ART.scene(k)}</svg>`}
@@ -221,8 +231,8 @@ function render(){
   if(route.startsWith('w-')){setBg(w.bg);return worldMap(w)}
   play(route);
 }
-function head(back){
-  return `<header class="top">${back?`<button class="pill" data-go="${back}" aria-label="뒤로">${ICON.home}</button>`:`<button class="pill" id="gear" aria-label="부모 설정 (길게 누르기)" style="opacity:.75">${ICON.gear}</button>`}
+function head(back,hold){
+  return `<header class="top">${hold?`<button class="pill hold" id="hold" data-hold="${back}" aria-label="나가기 (길게 누르기)">${ICON.home}<svg class="hring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/></svg></button>`:back?`<button class="pill" data-go="${back}" aria-label="뒤로">${ICON.home}</button>`:`<button class="pill" id="gear" aria-label="부모 설정 (길게 누르기)" style="opacity:.75">${ICON.gear}</button>`}
   <div class="dots" id="dots"></div><div class="pill stars" aria-label="모은 별"><span>⭐</span><span id="starN">${stars}</span></div></header>`
 }
 
@@ -262,7 +272,7 @@ const NUMEN=['zero','one','two','three','four','five','six','seven','eight','nin
 const nm=(id,lang)=>/^n\d+$/.test(id)?(lang==='en'?NUMEN:NAT)[+id.slice(1)]:(WORDS[id]||[id,id])[lang==='en'?1:0];
 const an=w=>/^[aeiou]/.test(w)?'an':'a';
 const actorEl=k=>$(`#stage .actor[data-k="${k}"]`);
-function actorArt(id){return id==='host'?hostArt():id==='bus'&&host==='bus'?BUS():/^n\d+$/.test(id)?`<span class="digit">${id.slice(1)}</span>`:(ART.pic(id)||`<span class="emo">${emo(id)}</span>`)}
+function actorArt(id){return id==='host'?hostArt():id==='bus'&&host==='bus'?BUS():/^n\d+$/.test(id)?`<span class="digit"><b>${id.slice(1)}</b><span class="pips">${'<i></i>'.repeat(+id.slice(1))}</span></span>`:(ART.pic(id)||`<span class="emo">${emo(id)}</span>`)}
 function fx(el,name,ms=900){if(!el)return;el.classList.remove(name);void el.offsetWidth;el.classList.add(name);setTimeout(()=>el.classList.remove(name),ms)}
 
 function place(list,{add=false}={}){
@@ -277,24 +287,32 @@ function place(list,{add=false}={}){
   });
   if(!add)L.querySelectorAll('.actor').forEach(el=>{if(!keep.has(el.dataset.k)){el.dataset.k='_';el.classList.add('out');setTimeout(()=>el.remove(),600)}});
 }
+// 기다림: 아이가 8초 동안 아무것도 안 누르면 방금 한 안내를 다시 말해요 (세 번까지). 누를 때마다 poke()로 다시 8초
+function idle(){let t=0,n=0,dead=false;const my=runId;
+  const arm=()=>{clearTimeout(t);if(dead)return;t=setTimeout(async()=>{if(dead||my!==runId)return;
+      if(document.body.classList.contains('talk')){arm();return}
+      if(n>=3)return;n++;if(cur&&cur.last)await say(cur.last);if(!dead&&my===runId)arm()},8000)};
+  arm();return {poke:arm,stop(){dead=true;clearTimeout(t)}}}
 function line(st){const parts=typeof st==='string'?[[NL(),st]]:st;cur.last=parts;return say(parts).then(chk)}
 
 function play(id){
   const S=STORIES[id],my=++runId;
-  app.innerHTML=head('w-'+worldOf(id).id)+`<div class="stage" id="stage"></div><div class="tray" id="tray"></div>
+  app.innerHTML=head('w-'+worldOf(id).id,true)+`<div class="stage" id="stage"></div><div class="tray" id="tray"></div>
    <div class="earbox" id="earbox"><div class="ear" id="ear">${hostArt()}</div><div class="meter"><i id="lvl"></i></div></div>
 `;
   $('#dots').insertAdjacentHTML('afterend',`<button class="pill rep" id="rep" aria-label="다시 듣기">${ICON.spk}</button>`);
   $('#dots').innerHTML=S.pages.map(()=>'<i></i>').join('');
-  cur={id,S,my,last:null};tapWait=null;
+  cur={id,S,my,last:null};tapWait=null;bindHold();
   $('#rep').onclick=()=>{if(cur.last)say(cur.last)};
   $('#stage').onclick=e=>{if(tapWait)tapWait(e.target.closest('.actor'))};
-  page(0);
+  const at=store.get('pos',{})[id]|0;
+  page(at>0&&at<S.pages.length?at:0);
 }
+function savePos(id,i){const p=store.get('pos',{});if(i)p[id]=i;else delete p[id];store.set('pos',p)}
 async function page(i){
   const S=cur.S,P=S.pages[i];
   try{
-    document.querySelectorAll('#dots i').forEach((d,n)=>d.classList.toggle('on',n<=i));
+    document.querySelectorAll('#dots i').forEach((d,n)=>d.classList.toggle('on',n<=i));savePos(cur.id,i);
     setBg(P.bg||S.bg);
     const T=$('#tray');T.onclick=null;T.className='tray';T.innerHTML='';
     place(P.a||[]);
@@ -317,7 +335,7 @@ function turnArrow(){
   return new Promise(res=>{T.onclick=e=>{if(!e.target.closest('.turn'))return;T.onclick=null;tick();T.className='tray';res()}});
 }
 function finish(){
-  const {id,S}=cur;party();ding();addStar(3);markDone(id);
+  const {id,S}=cur;party();ding();addStar(3);markDone(id);savePos(id,0);
   scene(S.end,[[ICON.again,'b-nav','처음부터',()=>{closeScene();play(id)}],[ICON.home,'c-ok','지도로',()=>{closeScene();go('w-'+worldOf(id).id)}]]);
   speak(S.end);
 }
@@ -326,9 +344,9 @@ const STEP={
   // 반짝이는 그림을 눌러요 (가림막이면 누가 나와요)
   async tap(st){
     const el=actorEl(st.k);if(!el)return;
-    el.classList.add('glow');
-    await new Promise(res=>{tapWait=t=>{if(t!==el)return;tapWait=null;res()}});
-    chk();el.classList.remove('glow');tick();
+    el.classList.add('glow');const W=idle();
+    await new Promise(res=>{tapWait=t=>{if(t!==el){W.poke();return}tapWait=null;res()}});
+    W.stop();chk();el.classList.remove('glow');tick();
     if(st.reveal){el.dataset.id=st.reveal;el.querySelector('.fl').innerHTML=actorArt(st.reveal);el.setAttribute('aria-label',nm(st.reveal,'ko'));
       el.style.setProperty('--s',Math.max(+el.style.getPropertyValue('--s')||0,30));fx(el,'popin')}
     else fx(el,'jump');
@@ -339,10 +357,11 @@ const STEP={
   async pick(st){
     const lang=st.lang||NL(),T=$('#tray');
     T.innerHTML=shuffle(st.opts).map(id=>`<button class="card" data-id="${id}" aria-label="${nm(id,lang)}">${actorArt(id)}</button>`).join('');
-    T.className='tray show';
-    await new Promise(res=>{T.onclick=e=>{const b=e.target.closest('.card');if(!b)return;const id=b.dataset.id;
-      if(id===st.ans){T.onclick=null;b.classList.add('good');T.classList.add('chosen');setTimeout(()=>T.querySelectorAll('.card:not(.good)').forEach(c=>c.remove()),420);ding();addStar();res()}
+    T.className='tray show';const W=idle();let miss=0;
+    await new Promise(res=>{T.onclick=e=>{const b=e.target.closest('.card');if(!b)return;const id=b.dataset.id;W.poke();
+      if(id===st.ans){W.stop();T.onclick=null;T.querySelector('.card.glow')?.classList.remove('glow');b.classList.add('good');T.classList.add('chosen');setTimeout(()=>T.querySelectorAll('.card:not(.good)').forEach(c=>c.remove()),420);ding();addStar();res()}
       else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');boop();const w=nm(id,lang);
+        if(++miss>=2)T.querySelector(`.card[data-id="${st.ans}"]`)?.classList.add('glow'); // 두 번 틀리면 정답 카드가 반짝여요
         speak(lang==='en'?`That's ${an(w)} ${w}. Try again!`:`${w}${batchim(w)?'이에요':'예요'}. 다시 찾아볼까?`,lang)}}});
     chk();
     await line(lang==='en'?[['en',`Yes! ${nm(st.ans,'en')}!`]]:`딩동댕! ${nm(st.ans,'ko')}!`);
@@ -382,10 +401,10 @@ const STEP={
       return {id:st.id,k:'n'+i,x:50+(c-(inRow-1)/2)*(84/cols),y:(st.row||44)+(r-(rows-1)/2)*sz*.9,s:sz,in:'drop'}}),{add:true});
     await wait(500);chk();
     const items=[...document.querySelectorAll('#stage .actor[data-k^="n"]')];items.forEach(e=>e.classList.add('glow'));
-    let c=0,last=Promise.resolve();
-    await new Promise(res=>{tapWait=el=>{if(!el||!items.includes(el)||el.classList.contains('done'))return;
+    let c=0,last=Promise.resolve();const W=idle();
+    await new Promise(res=>{tapWait=el=>{W.poke();if(!el||!items.includes(el)||el.classList.contains('done'))return;
       c++;el.classList.remove('glow');el.classList.add('done');el.insertAdjacentHTML('beforeend',`<b class="num">${c}</b>`);tick();fx(el,'jump');
-      last=speak(NAT[c]);if(c===n){tapWait=null;res()}}});
+      last=speak(NAT[c]);if(c===n){W.stop();tapWait=null;res()}}});
     await last;chk();await wait(300);
     await line(`모두 ${NATC[n]} ${st.unit}!`);
     await STEP.talk({w:`${NATC[n]} ${st.unit}`});
@@ -393,6 +412,7 @@ const STEP={
   async act(st){
     const els=st.k==='*'?[...document.querySelectorAll('#stage .actor')]:[actorEl(st.k)];
     if(st.fx==='launch')return launch(els[0]);
+    if(st.fx==='wave')tone([880,1175],.1,'triangle');
     els.forEach((e,i)=>setTimeout(()=>fx(e,st.fx),i*120));await wait(700);chk();
   },
   async move(st){place(st.a);await wait(800);chk()}
@@ -440,6 +460,27 @@ function openSettings(){
 /* ---------- keep screen across page updates ---------- */
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({route}));
-const start=d=>{if(d&&d.route)route=d.route;render()};
+/* ---------- 시작 화면 ----------
+   아이폰은 화면을 한 번 누르기 전엔 소리를 막아요. 그래서 열 때마다 부모가 누르는 큰 "시작" 버튼을 두고,
+   그 한 번의 누름으로 소리를 깨우고 마이크 허락도 미리 받아요 (이야기 중간에 허락창이 뜨지 않게). */
+function startScreen(then){
+  const el=document.createElement('div');el.id='start';
+  el.innerHTML=`<div class="st-in"><div class="st-host">${hostArt('bus')}</div>
+    <button class="st-go" id="stGo">시작</button><p>부모님이 눌러 주세요<br>소리를 켜고 마이크를 허락해요</p></div>`;
+  document.body.appendChild(el);
+  const b=el.querySelector('#stGo');
+  b.onclick=async()=>{if(el.classList.contains('wait'))return;el.classList.add('wait');tick();
+    // 누른 그 순간에 소리 엔진과 읽어주기를 깨워요
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const sb=ac.createBufferSource();sb.buffer=ac.createBuffer(1,1,22050);sb.connect(ac.destination);sb.start()}catch{}
+    try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch{}
+    await askMic();
+    el.remove();then()};
+}
+async function askMic(){const md=navigator.mediaDevices;if(!md?.getUserMedia)return;
+  try{const st=await md.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}
+  catch(e){if(/NotAllowed|Security/.test(e?.name||''))ears.no=true}} // 허락 안 하면 따라 말하기는 그림 누르기로
+const start=d=>{if(d&&d.route){route=d.route;render();return} // 코드만 새로 고친 경우엔 그대로
+  if(STORIES[route])route='w-'+worldOf(route).id; // 다시 열면 지도부터 (이야기 자리는 기억해 둬요)
+  setBg(route==='home'?'menu':worldOf(route).bg);startScreen(render)};
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
