@@ -1,0 +1,8 @@
+장면1 story: 18.5초 (듣기 14.2초)
+장면2 count: 16.4초 (듣기 4.7초)
+장면3 count: 21.4초 (듣기 6.9초)
+장면4 count: 19.4초 (듣기 4.6초)
+장면5 say: 18.1초 (듣기 NaN초)
+장면6 story: 13.6초 (듣기 9.2초)
+판 길이(판 누름→완료 화면): 108.0초, 시작부터 끝 대사까지 120.3초
+소리 출처 { mp3: 41 } 반응 시간 start:110ms world:num:5ms region:num-1:20ms level:num-1-1:6ms prop:rocket:5ms next:367ms count:0:8ms count:1:6ms count:0:15ms count:1:8ms count:2:10ms num:3:18ms count:0:7ms count:1:8ms count:2:6ms count:3:9ms count:4:10ms prop:rocket:8ms next:361ms

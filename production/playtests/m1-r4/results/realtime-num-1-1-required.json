@@ -1,0 +1,337 @@
+{
+  "level": "num-1-1",
+  "path": "required",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 14157,
+      "ms": 18549
+    },
+    {
+      "i": 2,
+      "type": "count",
+      "listenMs": 4690,
+      "ms": 16412
+    },
+    {
+      "i": 3,
+      "type": "count",
+      "listenMs": 6892,
+      "ms": 21369
+    },
+    {
+      "i": 4,
+      "type": "count",
+      "listenMs": 4628,
+      "ms": 19447
+    },
+    {
+      "i": 5,
+      "type": "say",
+      "ms": 18116
+    },
+    {
+      "i": 6,
+      "type": "story",
+      "listenMs": 9215,
+      "ms": 13625
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 110
+    },
+    {
+      "label": "world:num",
+      "ms": 5
+    },
+    {
+      "label": "region:num-1",
+      "ms": 20
+    },
+    {
+      "label": "level:num-1-1",
+      "ms": 6
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 5
+    },
+    {
+      "label": "next",
+      "ms": 367
+    },
+    {
+      "label": "count:0",
+      "ms": 8
+    },
+    {
+      "label": "count:1",
+      "ms": 6
+    },
+    {
+      "label": "count:0",
+      "ms": 15
+    },
+    {
+      "label": "count:1",
+      "ms": 8
+    },
+    {
+      "label": "count:2",
+      "ms": 10
+    },
+    {
+      "label": "num:3",
+      "ms": 18
+    },
+    {
+      "label": "count:0",
+      "ms": 7
+    },
+    {
+      "label": "count:1",
+      "ms": 8
+    },
+    {
+      "label": "count:2",
+      "ms": 6
+    },
+    {
+      "label": "count:3",
+      "ms": 9
+    },
+    {
+      "label": "count:4",
+      "ms": 10
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 8
+    },
+    {
+      "label": "next",
+      "ms": 361
+    }
+  ],
+  "menuMs": 6288,
+  "levelMs": 108032,
+  "totalMs": 120329,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "로켓 발사대",
+      "source": "mp3",
+      "t": 4133
+    },
+    {
+      "text": "삐삐의 로켓 출발",
+      "source": "mp3",
+      "t": 6551
+    },
+    {
+      "text": "삐삐! 친구들과 로켓 타고 달에 가요.",
+      "source": "mp3",
+      "t": 8578
+    },
+    {
+      "text": "삐삐! 오늘은 로켓 타고 달에 가요. 친구들도 같이 가요! 몇 명이나 탈까요?",
+      "source": "mp3",
+      "t": 12131
+    },
+    {
+      "text": "다른 것도 눌러 볼까?",
+      "source": "mp3",
+      "t": 18661
+    },
+    {
+      "text": "삐삐! 내 로켓이에요. 멋지죠?",
+      "source": "mp3",
+      "t": 21536
+    },
+    {
+      "text": "꽥꽥! 오리들이 로켓에 타고 싶대요. 한 줄로 서 있어요.",
+      "source": "mp3",
+      "t": 25112
+    },
+    {
+      "text": "오리를 하나씩 눌러 세어 볼까?",
+      "source": "mp3",
+      "t": 29792
+    },
+    {
+      "text": "하나",
+      "source": "mp3",
+      "t": 31340
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 32456
+    },
+    {
+      "text": "삐삐! 오리 둘, 다 셌어요!",
+      "source": "mp3",
+      "t": 33646
+    },
+    {
+      "text": "하나, 둘. 오리가 로켓에 쏙쏙! 꽥꽥, 신나요!",
+      "source": "mp3",
+      "t": 36569
+    },
+    {
+      "text": "삐약삐약! 병아리들도 같이 가고 싶대요. 몇 마리나 왔을까요?",
+      "source": "mp3",
+      "t": 41547
+    },
+    {
+      "text": "병아리가 몇 마리일까?",
+      "source": "mp3",
+      "t": 46312
+    },
+    {
+      "text": "하나",
+      "source": "mp3",
+      "t": 49971
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 51088
+    },
+    {
+      "text": "셋",
+      "source": "mp3",
+      "t": 52207
+    },
+    {
+      "text": "셋",
+      "source": "mp3",
+      "t": 54843
+    },
+    {
+      "text": "맞았어요! 병아리 셋!",
+      "source": "mp3",
+      "t": 55825
+    },
+    {
+      "text": "하나, 둘, 셋. 병아리도 탔어요. 삐약삐약!",
+      "source": "mp3",
+      "t": 58119
+    },
+    {
+      "text": "어? 로켓이 날려면 별이 필요해요. 반짝이는 별을 모아요!",
+      "source": "mp3",
+      "t": 62924
+    },
+    {
+      "text": "별을 하나씩 눌러 로켓에 넣자!",
+      "source": "mp3",
+      "t": 67533
+    },
+    {
+      "text": "하나",
+      "source": "mp3",
+      "t": 69085
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 70201
+    },
+    {
+      "text": "셋",
+      "source": "mp3",
+      "t": 71313
+    },
+    {
+      "text": "넷",
+      "source": "mp3",
+      "t": 72434
+    },
+    {
+      "text": "다섯",
+      "source": "mp3",
+      "t": 73552
+    },
+    {
+      "text": "반짝반짝! 별 다섯, 꽉 찼어요!",
+      "source": "mp3",
+      "t": 74602
+    },
+    {
+      "text": "로켓에 불이 반짝 켜졌어요! 이제 날 수 있어요.",
+      "source": "mp3",
+      "t": 77959
+    },
+    {
+      "text": "모두 탔어요. 별도 가득 찼어요. 이제 같이 외쳐요!",
+      "source": "mp3",
+      "t": 82388
+    },
+    {
+      "text": "따라 말해 봐!",
+      "source": "mp3",
+      "t": 86601
+    },
+    {
+      "text": "발사!",
+      "source": "mp3",
+      "t": 87597
+    },
+    {
+      "text": "발사!",
+      "source": "mp3",
+      "t": 89340
+    },
+    {
+      "text": "발사!",
+      "source": "mp3",
+      "t": 91076
+    },
+    {
+      "text": "삐삐! 목소리가 우주까지 들려요!",
+      "source": "mp3",
+      "t": 92812
+    },
+    {
+      "text": "슝! 로켓이 하늘로 날아가요! 안녕, 지구!",
+      "source": "mp3",
+      "t": 95919
+    },
+    {
+      "text": "삐삐! 별 사이로 휘익, 달에 도착! 오리, 병아리, 별도 모두 같이 왔어요.",
+      "source": "mp3",
+      "t": 100522
+    },
+    {
+      "text": "다른 것도 눌러 볼까?",
+      "source": "mp3",
+      "t": 107678
+    },
+    {
+      "text": "슝슝! 우주를 날아요.",
+      "source": "mp3",
+      "t": 110571
+    },
+    {
+      "text": "오리 둘, 병아리 셋, 별 다섯. 달에 왔어요!",
+      "source": "mp3",
+      "t": 115233
+    }
+  ],
+  "sources": {
+    "mp3": 41
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "no url",
+  "video": "production/playtests/m1-r4/video/realtime-num-1-1-required-iphone-p.webm"
+}
