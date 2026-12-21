@@ -8,7 +8,7 @@ import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
 import * as mic from '../mic.js';
 import * as store from '../store.js';
-import { pic, host, scene as sceneArt, ground as groundOf, decorOffSupported } from '../artlib.js';
+import { pic, host, scene as sceneArt, ground as groundOf, decorOffSupported, busWindows } from '../artlib.js';
 import { level as loadLevel, world as getWorld, lines } from '../content.js';
 import { checkUnlocks, rating } from '../progress.js';
 import { T, wait, guard, Aborted } from '../timing.js';
@@ -69,7 +69,7 @@ export default {
     const L = lines(w.lang);
     if (w.lang === 'en') view.classList.add('lang-en');
     const say = (text) => guard(nav.say(w.id, text), signal);
-    const st = { tapped: new Set(), mistakes: 0, helped: 0, gained: 0, narrating: false, queued: null, mood: 'idle', sc: null, index: 0 };
+    const st = { riders: [], tapped: new Set(), mistakes: 0, helped: 0, gained: 0, narrating: false, queued: null, mood: 'idle', sc: null, index: 0 };
     const temp = new Set(); // 무대 밖(body)에 잠깐 붙인 날아가는 그림들
     const clearTemp = () => { temp.forEach((x) => x.remove()); temp.clear(); };
     signal.addEventListener('abort', clearTemp, { once: true });
@@ -93,7 +93,34 @@ export default {
       st.mood = m;
       hostEl.innerHTML = host(w.id, m);
       propsEl.querySelectorAll('.prop.is-host .inner').forEach((el) => { el.innerHTML = host(w.id, m); });
+      paintRiders();
     };
+    // 버스에 탄 친구(T-039): 창 칸마다 밝은 판 + 작은 얼굴. 장면이 바뀌어도 이어져요(st.riders). bus-full 은 그림에 이미 있어요.
+    function busIdOf(el) { const p = el.dataset?.pic; return p === 'host' ? w.id : p; }
+    function paintRiders() {
+      document.querySelectorAll('.riders').forEach((x) => { if (stage.contains(x)) x.remove(); });
+      const targets = [];
+      if (!hostEl.hidden) targets.push([hostEl, w.id]);
+      propsEl.querySelectorAll('.prop').forEach((el) => { if (!el.classList.contains('gone')) targets.push([el, busIdOf(el)]); });
+      for (const [el, id] of targets) {
+        if (id === 'bus-full') continue;
+        const wins = busWindows(id);
+        if (!wins.length || !st.riders.length) continue;
+        const layer = h('div', { class: 'riders' });
+        st.riders.slice(0, wins.length).forEach((rid, i) => {
+          const b = wins[i];
+          layer.append(h('div', { class: 'rider', 'data-rider': rid, style: { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' } },
+            h('div', { class: 'rider-face', html: pic(rid) })));
+        });
+        el.append(layer);
+      }
+    }
+    function addRider(dst, rid) {
+      if (!rid || st.riders.includes(rid) || !busWindows(busIdOf(dst)).length) return;
+      if (busIdOf(dst) !== 'bus-full' && st.riders.length < busWindows(busIdOf(dst)).length) st.riders.push(rid);
+      paintRiders();
+      const last = stage.querySelector('.rider:last-child'); if (last) anim(last, 'a-bounce', 600);
+    }
     mood('idle');
 
     const setLive = (o) => { if (signal.aborted) return; live.scene = { ...(live.scene || {}), ...o }; };
@@ -144,6 +171,21 @@ export default {
       for (let i = 0; i < n % rows; i++) sizes[i]++; // 남는 것은 뒷줄부터
       return sizes;
     }
+    // 배경에 그려진 건물·돔·가로등 같은 "바닥에 서 있는 큰 모양"의 화면 자리(T-038). 그림 SVG 의 모양마다 getBoundingClientRect 로 재요.
+    // 바닥선 위에 발이 닿고(bottom ≤ 바닥+6), 키가 24px 이상이고, 무대 폭의 45% 보다 좁은 것만(하늘·언덕·바닥 면은 제외). 발은 base(=bottom).
+    function bgStanding(gyPx) {
+      const sr = stage.getBoundingClientRect(), W = sr.width, H = sr.height;
+      const out = [];
+      for (const e of bgEl.querySelectorAll('path,rect,ellipse,circle')) {
+        if (e.closest('defs,clipPath,mask,pattern')) continue;
+        const r = e.getBoundingClientRect();
+        if (r.height < 24 || r.width < 12 || r.width > W * 0.45) continue;
+        const bottom = r.bottom - sr.top, top = r.top - sr.top;
+        if (bottom > gyPx + 6 || bottom < gyPx - H * 0.3 || top > gyPx - 20) continue;
+        out.push({ l: r.left - sr.left, r: r.right - sr.left, t: top, b: bottom });
+      }
+      return out;
+    }
     const COUNT_GAP = 8, COUNT_ROW_GAP = 6, COUNT_SINK = 0.12; // 줄 전체를 상자 12% 내려서 그림 발(88%)이 바닥선에 닿게
     function layoutCount() {
       if (!countCfg) return;
@@ -156,33 +198,43 @@ export default {
       const add = (b) => obs.push({ l: b.x - sr.left, r: b.x + b.w - sr.left, t: b.y - sr.top, b: b.y + b.h - sr.top });
       for (const el of propsEl.querySelectorAll('.prop')) if (!el.classList.contains('gone') && !el.classList.contains('landing')) add(bodyRect(el, w.id));
       if (!hostEl.hidden) { const r = hostEl.getBoundingClientRect(); add({ x: r.left, y: r.top, w: r.width, h: r.height }); }
+      const bgObs = bgStanding(gy);
       const M = 5, lo = W * 0.02, hi = W * 0.98;
       const u = Math.max(64, Math.min(H * 0.3, W * 0.36)); // style.css --u 와 같은 식
       const csMax = Math.max(64, u * 0.85);
       const baseRows = n > 5 ? 2 : 1;
-      const spanAt = (rows, cs) => {
+      // useBg: 배경의 서 있는 모양 위에 뒷줄 발이 얹히지 않게. 맨 뒷줄 발(top + cs*0.88)이 그 모양의 발(b)보다 낮아야 해요.
+      const spanAt = (rows, cs, useBg = true) => {
         const bottom = gy + cs * COUNT_SINK, top = bottom - (rows * cs + (rows - 1) * COUNT_ROW_GAP);
-        const blocked = obs.filter((o) => o.b > top + 2 && o.t < bottom - 2).map((o) => [o.l - M, o.r + M]).sort((a, b) => a[0] - b[0]);
+        const backFeet = top + cs * 0.88;
+        const blocked = obs.filter((o) => o.b > top + 2 && o.t < bottom - 2).map((o) => [o.l - M, o.r + M])
+          .concat(useBg ? bgObs.filter((o) => o.b > backFeet + 4 && o.t < bottom - 2).map((o) => [o.l - M, o.r + M]) : []).sort((a, b) => a[0] - b[0]);
         let cur = lo, widest = [lo, lo];
         for (const [l, r] of blocked) { if (l > cur && l - cur > widest[1] - widest[0]) widest = [cur, l]; cur = Math.max(cur, r); }
         if (hi > cur && hi - cur > widest[1] - widest[0]) widest = [cur, hi];
         return widest;
       };
       let best = null;
-      for (let rows = baseRows; rows <= Math.min(3, n); rows++) {
+      const tryBg = (useBg) => {
+      for (let rows = useBg && bgObs.length && n > 5 ? 1 : baseRows; rows <= Math.min(3, n); rows++) {
         const sizes = countSizes(n, rows), per = Math.max(...sizes);
-        let cs = csMax, span = spanAt(rows, cs);
+        let cs = csMax, span = spanAt(rows, cs, useBg);
         for (let it = 0; it < 6; it++) {
           const fit = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
           if (fit >= cs - 0.5) break;
           cs = Math.max(0, fit);
-          span = spanAt(rows, Math.max(64, cs));
+          span = spanAt(rows, Math.max(64, cs), useBg);
         }
         const fitNow = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
         cs = Math.min(cs, fitNow, csMax);
         const score = cs * (1 - 0.15 * (rows - baseRows));
         if (cs >= 63.5 && (!best || score > best.score)) best = { rows, sizes, cs, span, score };
       }
+      };
+      tryBg(true);
+      // 건물을 피해서는 자리가 없으면 건물은 무시하고(소품만 피함) 알려요: 아트가 건물을 낮추거나 바닥선을 내려야 해요(검사 경고).
+      let bgOver = false;
+      if (!best && bgObs.length) { tryBg(false); bgOver = !!best; }
       let squeezed = false;
       if (!best) { // 소품을 피해서는 64px 가 안 나와요: 무대 전체 폭에 64px 이상으로(소품과 겹칠 수 있음)
         squeezed = true;
@@ -205,7 +257,7 @@ export default {
           box.append(row);
         });
       }
-      live.count = { rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed };
+      live.count = { rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed, bgOver, bgShapes: bgObs.length, floorPx: Math.round(gy) };
     }
     // 보기 카드 크기: 보기 칸(남은 공간)에 비례. 세로는 3장이 한 줄, 가로(낮은 화면)는 3장이 한 열.
     function layoutTray() {
@@ -324,7 +376,9 @@ export default {
         const svg = el.querySelector('.inner svg');
         const art = svg ? svg.outerHTML : '';
         el.classList.add('gone');
+        const rid = el.dataset.pic;
         await fly(el.querySelector('.inner'), art, dest, { ms: 650 });
+        addRider(dest, rid);
         anim(dest.querySelector('.inner'), 'a-bounce', 800);
         sparkle(dest, 6);
         await wait(400, signal);
@@ -337,8 +391,9 @@ export default {
           const svg = s.querySelector('svg');
           const art = html || svg?.outerHTML || '';
           if (svg) svg.style.visibility = 'hidden';
-          return fly(s, art, dest, { delay: i * 110 });
+          return fly(s, art, dest, { delay: i * 110 }).then(() => { if (ctx.kind === 'pick') s.classList.add('taken'); });
         }));
+        if (ctx.kind === 'pick') addRider(dest, String(ctx.id));
         anim(dest.querySelector('.inner'), 'a-bounce', 800);
         sparkle(dest, 6);
         await wait(450, signal);
@@ -358,6 +413,7 @@ export default {
         propsEl.append(el);
         const svg = ctx.el.querySelector('svg'); if (svg) svg.style.visibility = 'hidden';
         await fly(ctx.el, pic(id), el, { scale: 1, ms: 650 });
+        ctx.el.classList.add('taken');
         el.classList.remove('landing');
         anim(el.querySelector('.inner'), 'a-jump', 700);
         await wait(500, signal);
@@ -409,6 +465,8 @@ export default {
         setTimeout(() => { refreshStars(true); audio.sfx('star'); }, T(500));
       } else ev('shown', { scene: st.index });
       const sc = st.sc;
+      // 다 센 뒤 숫자 번호표는 정답 연출이 시작될 때 사라져요(물건이 날아가도 공중에 남지 않게)
+      if (ctx.kind === 'count') overlay.querySelector('.count-rows')?.classList.add('done');
       const showing = show(sc, ctx);
       showing.catch(() => {});
       await say(praise);
@@ -807,6 +865,7 @@ export default {
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));
       // 주인공이 무대에 소품으로 나오면 구석 안내 캐릭터는 숨겨요(한 화면에 두 번 나오지 않게)
       hostEl.hidden = !!(sc.hostHidden || (sc.props || []).some((x) => x.pic === 'host' || HOST_ABOARD.includes(x.pic)));
+      paintRiders();
       layout();
       fitHits();
       setDots({ n: lv.scenes.length, i });

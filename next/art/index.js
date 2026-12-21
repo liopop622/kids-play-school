@@ -4,7 +4,7 @@
 import { PICS } from './pics.js';
 import { PICS2 } from './pics2.js';
 import { PICS3 } from './pics3.js';
-import { bus, dolphin, robot, busPlain } from './hosts.js';
+import { bus, dolphin, robot, busPlain, busWindows as busWin } from './hosts.js';
 import { SCENES, GROUND, buildScene } from './scenes.js';
 export { icon, iconNames } from './icons.js';
 export { worldMap, mapSpots } from './maps.js';
@@ -55,5 +55,8 @@ export function sceneGroundAt(bgId, w, h) {
   const k = Math.max(w / 1600, h / 1000);      // slice 배율
   const visH = h / k;                          // 보이는 배경 높이 (viewBox 단위)
   const top = (1000 - visH) / 2;               // 위에서 잘린 양
-  return Math.min(0.98, Math.max(0.02, (g * 1000 - top) / visH));
+  return Math.min(0.95, Math.max(0.02, (g * 1000 - top) / visH));
 }
+
+// 버스 창 칸 (T-039): id = 'bus' | 'bus-full' | 'bus-blue' | 'ko'(= bus). 그림 상자 기준 0~1 [{x,y,w,h}] 왼쪽→오른쪽. 없는 id → []
+export function busWindows(id) { return busWin(id); }

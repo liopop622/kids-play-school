@@ -176,6 +176,10 @@ export default async function run({ browser, url, sink }) {
               const ix = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), iy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
               if (ix > 1 && iy > 1) { rep.fail(`${at}: 세기 물건끼리 겹쳐요 (${x + 1}번 ↔ ${y + 1}번, ${Math.round(ix)}x${Math.round(iy)}px 겹침, 세기 줄 ${st.countLayout?.rows}줄 ${st.countLayout?.cs}px)`); bad++; x = 99; break; }
             }
+            // T-038 세기 물건은 배경 건물·돔 위가 아니라 바닥선 위 빈 모래에만
+            if (st.countLayout?.bgOver) { rep.fail(`${at}: 세기 물건이 배경의 서 있는 모양(건물·돔 등) 위에 얹혀요 (바닥선 ${st.countLayout.floorPx}px, 배경 모양 ${st.countLayout.bgShapes}개) - 아트가 건물을 낮추거나 바닥선을 내려야 해요`); bad++; }
+            { const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, feet = st.count.map((r) => r.y + r.h * 0.88);
+              if (Math.max(...feet) > line + 4 || Math.max(...feet) < line - 4) { rep.fail(`${at}: 세기 물건 발이 바닥선에 있지 않아요 (발 ${Math.round(Math.max(...feet))} vs 바닥 ${Math.round(line)})`); bad++; } }
             if (st.countLayout?.squeezed) rep.warn(`${at}: 소품을 피할 빈 바닥이 64px 도 안 돼 무대 전체 폭에 놓았어요 (소품 줄이기·빼기 필요, 작가에게)`);
             // T-032 세는 그림과 같은 그림이 소품으로 따로 있으면 안 됨 + 배경의 큰 장식(별 등)도 빼야 함
             if (st.props.some((p) => p.pic === c.sc.pic)) { rep.fail(`${at}: 세는 그림 '${c.sc.pic}' 과 같은 그림이 무대 소품에 또 있어요 (아이가 같이 세요)`); bad++; }
@@ -187,6 +191,29 @@ export default async function run({ browser, url, sink }) {
       } catch (e) { rep.fail(`[${dev}] 세기 겹침 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
       if (!bad) rep.info(`세기 물건끼리·소품·주인공 겹침 0, 세는 그림 중복 없음${decorOk ? ', 배경 장식 끔' : ''} (${dev}, 세기 장면 ${counts.length}곳)`);
+    }
+  }
+
+  // T-038 다 센 뒤 숫자 배지가 공중에 남지 않음: 세기 장면 하나를 풀고 연출이 끝난 뒤 보이는 배지 0
+  {
+    const c = firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices) && s.dots === false) || firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices));
+    if (c) {
+      const { ctx, page } = await newApp(browser, url, { sink });
+      try {
+        await enter(page, c.id, c.i, ['ask']);
+        const items = await page.$$('.count-item');
+        for (const it of items) { await it.click({ force: true }).catch(() => {}); await sleep(250); }
+        const ans = await page.$(`[data-tap="num:${c.sc.n}"]`);
+        if (ans) {
+          await ans.click({ force: true });
+          await page.waitForFunction(() => { const s = window.__QA.scene(); return !s || s.phase !== 'ask'; }, null, { timeout: 5000 }).catch(() => {});
+          await sleep(1500);
+          const left = await page.evaluate(() => [...document.querySelectorAll('.count-item .badge')].filter((e) => { const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && Number(cs.opacity) > 0.05; }).length);
+          if (left) rep.fail(`${c.id} 장면${c.i + 1}: 다 센 뒤에도 숫자 배지 ${left}개가 화면에 남아 있어요`);
+          else rep.info(`다 센 뒤 숫자 배지 남음 0 (${c.id} 장면${c.i + 1})`);
+        } else rep.warn(`${c.id} 장면${c.i + 1}: 숫자 보기 카드를 못 찾아 배지 검사를 건너뛰었어요`);
+      } catch (e) { rep.warn(`배지 남음 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
     }
   }
 
