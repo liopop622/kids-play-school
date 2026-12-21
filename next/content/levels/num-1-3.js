@@ -12,21 +12,21 @@ export default {
   tags: { subject: 'num', stage: 1, items: [2, 5, 4] },
   scenes: [
     {
-      bg: 'launch-pad',
+      bg: 'park',
       props: [
-        { pic: 'host', x: 20, y: 84, s: 1.3, ground: true },
-        { pic: 'bear', x: 33, y: 84, s: 0.8, ground: true, tap: { say: '쿵쿵! 나도 우주에 갈래요.', anim: 'bounce' } },
-        { pic: 'basket', x: 58, y: 87, s: 0.55, ground: true, tap: { say: '바구니에 쿠키가 가득해요.', anim: 'jump' } },
-        { pic: 'rocket', x: 88, y: 80, s: 1.0, ground: true, tap: { say: '삐삐! 로켓도 준비 끝!', anim: 'shake' } },
+        { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
+        { pic: 'bear', x: 40, y: 84, s: 0.8, ground: true, tap: { say: ['쿵쿵! 나도 우주에 갈래요.', '으르렁? 아니, 안녕!'], anim: 'bounce' } },
+        { pic: 'basket', x: 62, y: 87, s: 0.6, ground: true, tap: { say: ['바구니에 쿠키가 가득해요.', '냠냠! 쿠키 냄새가 나요.'], anim: 'jump' } },
+        { pic: 'rocket', x: 86, y: 80, s: 1.1, ground: true, tap: { say: ['삐삐! 로켓도 준비 끝!', '슝! 곧 날아갈 거예요.'], anim: 'shake' } },
       ],
-      say: '삐삐! 오늘은 우주로 소풍 가요.',
+      say: '삐삐! 공원에서 우주 소풍을 가요. 친구들이 줄을 서요!',
       type: 'story',
     },
     {
-      bg: 'launch-pad',
+      bg: 'park',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 84, y: 80, s: 1.4, ground: true },
+        { pic: 'rocket', x: 86, y: 80, s: 1.1, ground: true },
       ],
       say: '멍멍! 강아지들이 줄을 섰어요.',
       type: 'count',
@@ -39,10 +39,10 @@ export default {
       onCorrect: { anim: 'board', to: 'rocket', say: '멍멍! 강아지 둘이 로켓에 탔어요.' },
     },
     {
-      bg: 'launch-pad',
+      bg: 'park',
       props: [
-        { pic: 'rocket', k: 'rocket', x: 55, y: 80, s: 2.0, ground: true },
-        { pic: 'host', x: 20, y: 84, s: 1.1, ground: true },
+        { pic: 'rocket', k: 'rocket', x: 58, y: 80, s: 1.1, ground: true },
+        { pic: 'host', x: 22, y: 84, s: 1.0, ground: true },
       ],
       say: '곰도 탔어요. 출발 준비, 같이 외쳐요!',
       type: 'say',
@@ -55,9 +55,9 @@ export default {
     {
       bg: 'space',
       props: [
-        { pic: 'rocket', x: 40, y: 48, s: 1.5, tap: { say: '휘익! 별 사이를 날아요.', anim: 'go' } },
-        { pic: 'star', x: 16, y: 22, s: 0.6, tap: { say: '반짝! 안녕, 별님!', anim: 'spin' } },
-        { pic: 'moon', x: 80, y: 24, s: 1.1, tap: { say: '저기 달에서 소풍해요.', anim: 'bounce' } },
+        { pic: 'rocket', x: 36, y: 54, s: 1.1, tap: { say: ['휘익! 별 사이를 날아요.', '슝슝! 우주는 반짝반짝해요.'], anim: 'go' } },
+        { pic: 'star', x: 14, y: 20, s: 0.5, tap: { say: ['반짝! 안녕, 별님!', '반짝반짝! 별이 웃어요.'], anim: 'spin' } },
+        { pic: 'moon', x: 82, y: 30, s: 0.9, tap: { say: ['저기 달에서 소풍해요.', '달님이 기다려요. 곧 도착!'], anim: 'bounce' } },
       ],
       say: '꼬르륵! 우주에서 배가 고파요.',
       type: 'story',
@@ -66,7 +66,7 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'bear', k: 'bear', x: 86, y: 84, s: 1.1, ground: true },
+        { pic: 'bear', k: 'bear', x: 84, y: 84, s: 0.8, ground: true },
       ],
       say: '달에 내려서 쿠키를 꺼냈어요.',
       type: 'count',
@@ -80,7 +80,7 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', k: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'dog', x: 86, y: 84, s: 0.8, ground: true },
+        { pic: 'dog', x: 84, y: 84, s: 0.7, ground: true },
       ],
       say: '어? 달에 딸기가 열렸어요.',
       type: 'count',

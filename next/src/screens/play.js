@@ -14,6 +14,7 @@ import { checkUnlocks, rating } from '../progress.js';
 import { T, wait, guard, Aborted } from '../timing.js';
 import { live } from '../live.js';
 import { ev } from '../qalog.js';
+import { bodyOf, bodyRect } from '../bbox.js';
 
 export const IDLE_MS = 8000;
 export const MAX_REPROMPT = 3;
@@ -21,6 +22,8 @@ export const LISTEN_MS = 5000;
 export const ANIMS = ['bounce', 'jump', 'wiggle', 'shake', 'spin', 'go'];
 export const SHOW_ANIMS = ['board', 'pop', 'jump'];
 export const FX = ['go', 'launch', 'splash', 'grow', 'fill'];
+// 주인공이 이미 타고 있는 그림(동물 탄 버스 등): 이 그림이 무대에 있으면 구석 안내 캐릭터는 숨겨요. 장면에 hostHidden:true 를 적어도 숨겨요.
+export const HOST_ABOARD = ['bus-full'];
 const FX_MS = { go: 1300, launch: 1400, splash: 900, grow: 700, fill: 1000 };
 
 function shuffle(a) {
@@ -31,10 +34,10 @@ function shuffle(a) {
 
 // 판에서 읽을 모든 문장(미리 불러오기용)
 export function levelTexts(lv, L) {
-  const t = [lv.title, lv.intro, lv.outro, L.retry, L.sayCue, L.sayAgain, L.tapCue, L.together, L.nextCue, ...L.numbers];
+  const t = [lv.title, lv.intro, lv.outro, L.retry, L.sayCue, L.sayAgain, L.tapCue, L.together, L.nextCue, L.tapMore, ...L.numbers];
   for (const s of lv.scenes) {
     t.push(s.say, s.ask, s.hint, s.praise, s.word, s.onCorrect?.say);
-    for (const p of s.props || []) if (p.tap) t.push(p.tap.say);
+    for (const p of s.props || []) if (p.tap) t.push(...[].concat(p.tap.say), p.tap.more);
   }
   return t.filter(Boolean);
 }
@@ -66,7 +69,7 @@ export default {
     const L = lines(w.lang);
     if (w.lang === 'en') view.classList.add('lang-en');
     const say = (text) => guard(nav.say(w.id, text), signal);
-    const st = { mistakes: 0, helped: 0, gained: 0, narrating: false, queued: null, mood: 'idle', sc: null, index: 0 };
+    const st = { tapped: new Set(), mistakes: 0, helped: 0, gained: 0, narrating: false, queued: null, mood: 'idle', sc: null, index: 0 };
     const temp = new Set(); // 무대 밖(body)에 잠깐 붙인 날아가는 그림들
     const clearTemp = () => { temp.forEach((x) => x.remove()); temp.clear(); };
     signal.addEventListener('abort', clearTemp, { once: true });
@@ -107,15 +110,63 @@ export default {
       live.ground = { pct: +pct.toFixed(2), units: gy };
       layoutCount();
     }
-    let countRows = null; // 세기 줄 다시 배치용
+    // 세기 물건: 주인공·다른 소품(그림 몸통)과 겹치지 않는 가장 넓은 빈 바닥 구간에만 놓아요.
+    // 자리가 모자라면 줄 수를 늘리고 작게(최소 64px). 장면 크기가 바뀌면 다시 계산.
+    let countCfg = null; // { n, items, box, sizes }
+    function countSizes(n, rows) {
+      if (rows === 1) return [n];
+      if (rows === 2 && n > 5) return [5, n - 5]; // 6개부터 뒷줄 5개
+      const sizes = Array(rows).fill(Math.floor(n / rows));
+      for (let i = 0; i < n % rows; i++) sizes[i]++; // 남는 것은 뒷줄부터
+      return sizes;
+    }
     function layoutCount() {
-      if (!countRows) return;
+      if (!countCfg) return;
       const W = stage.clientWidth, H = stage.clientHeight;
-      const per = Math.max(...countRows.map((r) => r.length));
-      const gap = 6;
+      if (!W || !H) return;
+      const { n, items, box } = countCfg;
+      const sr = stage.getBoundingClientRect();
+      const gy = (H * (live.ground?.pct ?? 84)) / 100;
+      const obs = [];
+      const add = (b) => obs.push({ l: b.x - sr.left, r: b.x + b.w - sr.left, t: b.y - sr.top, b: b.y + b.h - sr.top });
+      for (const el of propsEl.querySelectorAll('.prop')) if (!el.classList.contains('gone') && !el.classList.contains('landing')) add(bodyRect(el, w.id));
+      if (!hostEl.hidden) { const r = hostEl.getBoundingClientRect(); add({ x: r.left, y: r.top, w: r.width, h: r.height }); }
+      const gap = 6, M = 5, lo = W * 0.02, hi = W * 0.98;
       const u = Math.max(64, Math.min(H * 0.3, W * 0.36)); // style.css --u 와 같은 식
-      const cs = Math.max(64, Math.min(u * 0.85, (W * 0.94 - gap * (per - 1)) / per));
-      overlay.style.setProperty('--cs', cs.toFixed(1) + 'px');
+      const csMax = Math.max(64, u * 0.85);
+      const baseRows = n > 5 ? 2 : 1;
+      let best = null;
+      for (let rows = baseRows; rows <= Math.min(3, n); rows++) {
+        const sizes = countSizes(n, rows), per = Math.max(...sizes);
+        let cs = csMax, span = [lo, hi];
+        for (let it = 0; it < 4; it++) {
+          const top = gy - cs * (1 + 0.7 * (rows - 1));
+          const blocked = obs.filter((o) => o.b > top + 2 && o.t < gy - 2).map((o) => [o.l - M, o.r + M]).sort((a, b) => a[0] - b[0]);
+          let cur = lo, widest = [lo, lo];
+          for (const [l, r] of blocked) { if (l > cur && l - cur > widest[1] - widest[0]) widest = [cur, l]; cur = Math.max(cur, r); }
+          if (hi > cur && hi - cur > widest[1] - widest[0]) widest = [cur, hi];
+          span = widest;
+          const fit = (span[1] - span[0] - gap * (per - 1)) / per;
+          if (fit >= cs - 0.5) break;
+          cs = Math.max(0, fit);
+        }
+        const score = Math.min(csMax, cs) * (1 - 0.15 * (rows - baseRows));
+        if (!best || score > best.score) best = { rows, sizes, cs: Math.max(64, Math.min(csMax, cs)), span, score };
+      }
+      overlay.style.setProperty('--cs', best.cs.toFixed(1) + 'px');
+      const pw = Math.min(W, Math.max(best.span[1] - best.span[0], best.cs));
+      Object.assign(box.style, { left: (best.span[0] + (best.span[1] - best.span[0] - pw) / 2).toFixed(1) + 'px', width: pw.toFixed(1) + 'px', right: 'auto' });
+      if (countCfg.sizes?.join() !== best.sizes.join()) {
+        countCfg.sizes = best.sizes;
+        box.innerHTML = '';
+        let i = 0;
+        best.sizes.forEach((m, r) => {
+          const row = h('div', { class: 'count-row' + (r < best.sizes.length - 1 ? ' back' : '') });
+          for (let q = 0; q < m; q++) row.append(items[i++]);
+          box.append(row);
+        });
+      }
+      live.count = { rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round) };
     }
     // 보기 카드 크기: 보기 칸(남은 공간)에 비례. 세로는 3장이 한 줄, 가로(낮은 화면)는 3장이 한 열.
     function layoutTray() {
@@ -272,17 +323,20 @@ export default {
       if (fx) await runFx(fxTarget, fx);
     }
 
-    async function correct(el, praise, ctx) {
+    // stars:false = 주인공이 대신 보여 준 정답(별 없음, 기록 없음)
+    async function correct(el, praise, ctx, { stars = true } = {}) {
       setLive({ phase: 'praise' });
       mood('happy');
       audio.sfx('correct');
-      st.gained++;
-      store.addStars(1);
-      store.logEvent('correct');
-      store.logEvent('star');
-      ev('star', { reason: 'correct' });
-      flyStar(el);
-      setTimeout(() => { refreshStars(true); audio.sfx('star'); }, T(500));
+      if (stars) {
+        st.gained++;
+        store.addStars(1);
+        store.logEvent('correct');
+        store.logEvent('star');
+        ev('star', { reason: 'correct' });
+        flyStar(el);
+        setTimeout(() => { refreshStars(true); audio.sfx('star'); }, T(500));
+      } else ev('shown', { scene: st.index });
       const sc = st.sc;
       const showing = show(sc, ctx);
       showing.catch(() => {});
@@ -292,12 +346,24 @@ export default {
       mood('idle');
     }
 
-    // 8초 무반응 → 다시 말하기(최대 3번)
-    function idler(repeat) {
+    // 8초 무반응 → 다시 말하기(최대 3번). giveUp 이 있으면 3번 뒤에도 8초 조용할 때 한 번 불러요
+    // (주인공이 부드럽게 정답을 보여 주고 넘어가요, 별 없음).
+    function idler(repeat, giveUp) {
       let timer = null, n = 0, stopped = false;
       const arm = () => {
         clearTimeout(timer);
-        if (stopped || n >= MAX_REPROMPT) return;
+        if (stopped) return;
+        if (n >= MAX_REPROMPT) {
+          if (!giveUp) return;
+          timer = setTimeout(async () => {
+            if (stopped || live.noGiveUp) return; // noGiveUp: 테스트가 한 장면에 머물 때(__QA.giveUp(false))
+            stopped = true;
+            setLive({ gaveUp: true });
+            ev('giveup', { scene: st.index });
+            try { await giveUp(); } catch (e) { if (!(e instanceof Aborted)) throw e; }
+          }, T(IDLE_MS));
+          return;
+        }
         timer = setTimeout(async () => {
           if (stopped) return;
           n++;
@@ -318,7 +384,22 @@ export default {
       let startFn;
       const done = new Promise((resolve, reject) => {
         let wrong = 0, busy = false, helped = false;
-        const idle = idler(() => say(ask));
+        const giveUp = async () => {
+          busy = true;
+          const a = cards.find((x) => x.id === answer);
+          cards.forEach((x) => { x.el.classList.remove('glow'); if (x !== a) x.el.classList.add('off', 'dim'); });
+          if (!helped) { helped = true; st.helped++; setLive({ helped: st.helped }); }
+          a.el.classList.add('glow');
+          mood('talk');
+          try {
+            await say(L.together);
+            a.el.classList.remove('glow');
+            anim(a.el, 'a-win', 900);
+            await correct(a.el, praise, { kind, el: a.el, id: a.id, items: items?.() }, { stars: false });
+            resolve();
+          } catch (e) { reject(e); }
+        };
+        const idle = idler(() => say(ask), giveUp);
         signal.addEventListener('abort', () => reject(new Aborted()), { once: true });
         for (const c of cards) {
           tap(c.el, c.tapId, async () => {
@@ -364,6 +445,7 @@ export default {
         }
         startFn = () => { setLive({ phase: 'ask' }); idle.arm(); };
       });
+      done.catch(() => {}); // 질문을 읽는 동안 화면을 나가도 처리 안 된 거부가 되지 않게(기다리는 쪽은 따로 받아요)
       setLive({ wrong: 0, reprompts: 0 });
       return { done, start: () => startFn() };
     }
@@ -379,6 +461,9 @@ export default {
         try { await say(sc.say); } finally { st.narrating = false; }
         mood('idle');
         if (st.queued) { const q = st.queued; st.queued = null; mood('talk'); await say(q); mood('idle'); }
+        // 아직 안 누른 소품이 있으면 다음 버튼 전에 한 번 권해요
+        const left = (sc.props || []).filter((x) => x.tap && !st.tapped.has(String(x.k || x.pic)));
+        if (left.length) { ev('tap-more', { k: String(left[0].k || left[0].pic) }); mood('talk'); await say(left[0].tap.more || L.tapMore); mood('idle'); }
         const next = btn('next', 'next-btn pop', ICON.next, () => {}, { label: '다음' });
         tray.append(next);
         setLive({ phase: 'next' });
@@ -420,40 +505,41 @@ export default {
         setLive({ phase: 'narrate', answer: n, mode: hasChoices ? 'choose' : 'tap', counted: 0, dots: !!dots });
         setReplay(() => say(sc.ask));
         mood('talk'); await say(sc.say);
-        // 물건은 타일 없이 무대 바닥 위에. 5개 이하는 한 줄, 6개부터 두 줄(뒷줄 5개).
-        const back = n > 5 ? 5 : 0;
-        const rowsN = back ? [back, n - back] : [n];
-        const box = h('div', { class: 'count-rows' + (back ? ' two' : '') });
-        const rows = rowsN.map((m, r) => h('div', { class: 'count-row' + (back && r === 0 ? ' back' : '') }));
-        rows.forEach((r) => box.append(r));
+        // 물건은 타일 없이 무대 바닥 위, 주인공·소품을 피한 빈 구간에(layoutCount). 5개 이하는 한 줄, 자리 없으면 두 줄·작게.
+        const box = h('div', { class: 'count-rows' });
         overlay.append(box);
-        countRows = rowsN.map((m) => Array.from({ length: m }));
-        layoutCount();
-        let counted = 0;
+        let counted = 0, gave = false;
         let doneCounting;
         const counting = new Promise((r) => { doneCounting = r; });
-        const idle = hasChoices ? null : idler(() => say(sc.ask));
         const items = [];
+        const countIt = async (it) => {
+          if (it.classList.contains('counted')) { anim(it.firstElementChild, 'a-wiggle', 500); return; }
+          idle?.pause();
+          counted++;
+          it.classList.add('counted');
+          it.append(h('b', { class: 'badge' }, String(counted)));
+          anim(it.firstElementChild, 'a-jump', 600);
+          audio.sfx('tap');
+          setLive({ counted });
+          ev('count', { k: counted });
+          const mine = counted;
+          try { await say(L.numbers[mine - 1] || String(mine)); } catch { return; }
+          if (mine === n) doneCounting(it);
+          else if (counted < n) idle?.arm();
+        };
+        const idle = hasChoices ? null : idler(() => say(sc.ask), async () => {
+          // 3번 권해도 조용: 주인공이 같이 세어 줘요(별 없음)
+          gave = true; st.helped++; setLive({ helped: st.helped });
+          mood('talk'); await say(L.together);
+          for (const it of items) if (!it.classList.contains('counted')) await countIt(it);
+        });
         for (let k = 0; k < n; k++) {
           const it = h('div', { class: 'count-item pop', style: { animationDelay: k * 80 + 'ms' } }, h('div', { class: 'inner', html: pic(sc.pic) }));
-          tap(it, 'count:' + k, async () => {
-            if (it.classList.contains('counted')) { anim(it.firstElementChild, 'a-wiggle', 500); return; }
-            idle?.pause();
-            counted++;
-            it.classList.add('counted');
-            it.append(h('b', { class: 'badge' }, String(counted)));
-            anim(it.firstElementChild, 'a-jump', 600);
-            audio.sfx('tap');
-            setLive({ counted });
-            ev('count', { k: counted });
-            const mine = counted;
-            try { await say(L.numbers[mine - 1] || String(mine)); } catch { return; }
-            if (mine === n) doneCounting(it);
-            else if (counted < n) idle?.arm();
-          }, { group: 'count', label: String(k + 1) });
+          tap(it, 'count:' + k, () => { if (gave) return; countIt(it); }, { group: 'count', label: String(k + 1) });
           items.push(it);
-          (back && k < back ? rows[0] : rows[rows.length - 1]).append(it);
         }
+        countCfg = { n, items, box, sizes: null };
+        layoutCount();
         if (!hasChoices) {
           setLive({ phase: 'ask', wrong: 0, reprompts: 0 });
           mood('talk'); await say(sc.ask); mood('idle');
@@ -462,7 +548,7 @@ export default {
           idle.stop();
           items.forEach((x) => x.classList.add('off'));
           await wait(300, signal);
-          await correct(last, sc.praise, { kind: 'count', el: last, id: sc.pic, items });
+          await correct(last, sc.praise, { kind: 'count', el: last, id: sc.pic, items }, { stars: !gave });
           return;
         }
         const nums = shuffle(sc.choices.slice(0, 3));
@@ -502,17 +588,17 @@ export default {
         };
         // 마이크 대신 누르기
         const tapOnce = (first) => new Promise((resolve, reject) => {
-          const b = btn('say:tap', 'say-tap pop', ICON.mouth, () => { idle.stop(); b.remove(); resolve(); }, { label: sc.word });
+          const b = btn('say:tap', 'say-tap pop', ICON.mouth, () => { idle.stop(); b.remove(); resolve('tap'); }, { label: sc.word });
           tray.append(b);
           setLive({ phase: 'tapsay', mode: 'tap' });
-          const idle = idler(() => say(sc.word));
+          const idle = idler(() => say(sc.word), () => { b.remove(); resolve('giveup'); });
           signal.addEventListener('abort', () => reject(new Aborted()), { once: true });
           (first ? say(L.tapCue).then(() => say(sc.word)) : say(sc.word)).then(() => idle.arm(), () => {});
         });
 
         for (let k = 0; k < times; k++) {
           if (!useMic) {
-            await tapOnce(k === 0 && heard === 0);
+            if ((await tapOnce(k === 0 && heard === 0)) === 'giveup') break; // 조용하면 캐릭터가 대신 말해요
             heard++; setLive({ heard }); fxStep(k);
             continue;
           }
@@ -577,19 +663,25 @@ export default {
       const el = h('div', {
         class: 'prop' + (pr.ground ? ' ground' : '') + (isHost ? ' is-host' : '') + (pr.hideBehind ? ' hid' : ''),
         'data-k': k, 'data-pic': pr.pic,
-        style: { left: pr.x + '%', top: pr.ground ? null : pr.y + '%', '--s': s },
+        style: { left: pr.x + '%', top: pr.ground ? null : pr.y + '%', '--s': s,
+          '--peek-y': Number(pr.peek) > 0 ? -Math.min(0.4, Number(pr.peek)) * 100 + '%' : null, // 숨은 소품이 가림 그림 위로 보이는 비율
+          '--cover-s': Number(pr.coverS) > 0 ? Math.min(2, Number(pr.coverS)) : null }, // 가림 그림만 키움
       }, h('div', { class: 'peek' }, inner));
       if (pr.hideBehind) el.append(h('div', { class: 'cover', html: pic(pr.hideBehind) }));
       // 누르는 자리는 그림 몸통(상자의 약 76%, 최소 64px) — 상자 여백끼리 겹쳐 엉뚱한 그림이 눌리지 않게
       const hit = () => { const x = h('div', { class: 'hit' }); el.append(x); return x; };
       if (sc.type === 'story' && pr.tap) {
         el.classList.add('tappable');
+        const says = [].concat(pr.tap.say); // 배열이면 누를 때마다 돌아가며
+        let taps = 0;
         tap(hit(), 'prop:' + k, () => {
           const a = ANIMS.includes(pr.tap.anim) ? pr.tap.anim : 'bounce';
           anim(inner, 'a-' + a, 900);
           audio.sfx('tap');
-          if (st.narrating) { st.queued = pr.tap.say; ev('prop-queued', { k }); return; }
-          say(pr.tap.say).catch(() => {});
+          st.tapped.add(k);
+          const line = says[taps++ % says.length];
+          if (st.narrating) { st.queued = line; ev('prop-queued', { k }); return; }
+          say(line).catch(() => {});
         }, { label: k });
       } else if (isHost) {
         // 무대 위 주인공을 누르면 다시 듣기 (안내 캐릭터와 같은 일)
@@ -602,23 +694,13 @@ export default {
     }
 
     // 누르는 자리를 그림이 실제로 그려진 곳(SVG getBBox)에 맞춰요. 최소 64px.
-    const bboxCache = new Map();
     function fitHits() {
       for (const el of propsEl.querySelectorAll('.prop')) {
         const hit = el.querySelector(':scope > .hit');
         const svg = el.querySelector('.inner svg');
-        if (!hit || !svg || typeof svg.getBBox !== 'function') continue;
-        const key = el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : '');
-        let b = bboxCache.get(key);
-        if (!b) {
-          try {
-            const vb = svg.viewBox?.baseVal; const r = svg.getBBox();
-            const W = vb && vb.width ? vb.width : 200, H = vb && vb.height ? vb.height : 200;
-            if (!r.width || !r.height) continue;
-            b = { cx: ((r.x + r.width / 2) / W) * 100, cy: ((r.y + r.height / 2) / H) * 100, w: (r.width / W) * 100, h: (r.height / H) * 100 };
-            bboxCache.set(key, b);
-          } catch { continue; }
-        }
+        if (!hit || !svg) continue;
+        const b = bodyOf(svg, el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : ''));
+        if (!b) continue;
         const flip = el.querySelector('.inner.flip');
         Object.assign(hit.style, { left: (flip ? 100 - b.cx : b.cx) + '%', top: b.cy + '%', width: `max(64px, ${Math.min(100, b.w * 0.92).toFixed(1)}%)`, height: `max(64px, ${Math.min(100, b.h * 0.92).toFixed(1)}%)` });
       }
@@ -630,15 +712,15 @@ export default {
       tray.innerHTML = '';
       overlay.innerHTML = '';
       overlay.style.removeProperty('--cs');
-      countRows = null;
+      countCfg = null; live.count = null;
       propsEl.className = 'props';
       propsEl.style.removeProperty('--fx');
-      st.sc = sc; st.index = i; st.queued = null;
+      st.sc = sc; st.index = i; st.queued = null; st.tapped = new Set();
       bgEl.innerHTML = sceneArt(sc.bg);
       propsEl.innerHTML = '';
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));
       // 주인공이 무대에 소품으로 나오면 구석 안내 캐릭터는 숨겨요(한 화면에 두 번 나오지 않게)
-      hostEl.hidden = !!(sc.props || []).some((x) => x.pic === 'host');
+      hostEl.hidden = !!(sc.hostHidden || (sc.props || []).some((x) => x.pic === 'host' || HOST_ABOARD.includes(x.pic)));
       layout();
       fitHits();
       setDots({ n: lv.scenes.length, i });

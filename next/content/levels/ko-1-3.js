@@ -1,5 +1,5 @@
 // 빵빵 마을 · 버스 정류장 · 3판. 1단계: 낱말 듣고 그림 찾기 (동물·과일).
-// 이야기: 공원 소풍. 숨은 코끼리를 찾고, 배고픈 코끼리에게 바나나, 덤불 뒤 곰, 곰에게 큰 사과.
+// 곤란한 일: 소풍인데 아무도 없다(혼자는 심심) → 숨은 코끼리·곰을 찾아 불러 오고, 배고픈 친구에게 과일을 줘서 다 같이 냠냠.
 export default {
   id: 'ko-1-3',
   world: 'ko',
@@ -7,26 +7,26 @@ export default {
   order: 3,
   title: '빵빵이의 공원 소풍',
   intro: '빵빵! 오늘은 공원으로 소풍 가요.',
-  outro: '코끼리도 곰도 배불러요. 즐거운 소풍 끝!',
+  outro: '코끼리도 곰도 배불러요. 다 같이 소풍!',
   sticker: 'basket',
   tags: { subject: 'ko', stage: 1, items: ['elephant', 'banana', 'bear', 'apple'] },
   scenes: [
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 20, y: 84, s: 1.4, ground: true },
-        { pic: 'basket', x: 48, y: 86, s: 0.8, ground: true, tap: { say: '도시락 바구니가 가득해요!', anim: 'bounce' } },
-        { pic: 'ball', x: 68, y: 87, s: 0.6, ground: true, tap: { say: '데굴데굴! 공이 굴러가요.', anim: 'go' } },
-        { pic: 'duck', x: 86, y: 84, s: 0.7, ground: true, tap: { say: '꽥꽥! 소풍 좋아요!', anim: 'jump' } },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'basket', x: 46, y: 86, s: 0.6, ground: true, tap: { say: ['도시락 바구니가 가득해요!', '냠냠! 맛있는 과일이 많아요.'], anim: 'bounce' } },
+        { pic: 'ball', x: 66, y: 87, s: 0.5, ground: true, tap: { say: ['데굴데굴! 공이 굴러가요.', '통통! 공이 튀어요.'], anim: 'go' } },
+        { pic: 'duck', x: 86, y: 84, s: 0.7, ground: true, tap: { say: ['꽥꽥! 소풍 좋아요!', '꽥꽥! 친구들은 어디 있나?'], anim: 'jump' } },
       ],
-      say: '공원에 왔어요. 나무도 꽃도 많아요.',
+      say: '공원에 왔어요. 그런데 아무도 없어요. 같이 소풍할 친구를 찾아요!',
       type: 'story',
     },
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.2, ground: true },
-        { pic: 'elephant', x: 66, y: 84, s: 1.1, ground: true, hideBehind: 'tree' },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'elephant', x: 66, y: 84, s: 0.8, ground: true, hideBehind: 'tree', peek: 0.2 },
       ],
       say: '나무 뒤에서 긴 코가 쑥! 뿌우~',
       type: 'pick',
@@ -40,8 +40,8 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.2, ground: true },
-        { pic: 'elephant', x: 64, y: 84, s: 1.2, ground: true },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'elephant', x: 62, y: 84, s: 0.8, ground: true },
       ],
       say: '꼬르륵! 코끼리가 배고프대요.',
       type: 'pick',
@@ -56,18 +56,18 @@ export default {
       bg: 'park',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'elephant', x: 40, y: 84, s: 1.0, ground: true, tap: { say: '뿌우~ 배불러요. 고마워요!', anim: 'bounce' } },
-        { pic: 'ball', x: 67, y: 87, s: 0.5, ground: true, tap: { say: '코끼리가 공을 뻥! 차요.', anim: 'go' } },
-        { pic: 'bush', x: 90, y: 84, s: 0.7, ground: true, tap: { say: '바스락! 덤불이 흔들려요.', anim: 'shake' } },
+        { pic: 'elephant', x: 44, y: 84, s: 0.8, ground: true, tap: { say: ['뿌우~ 배불러요. 고마워요!', '뿌우! 코로 물을 쭉!'], anim: 'bounce' } },
+        { pic: 'ball', x: 68, y: 87, s: 0.5, ground: true, tap: { say: ['코끼리가 공을 뻥! 차요.', '데굴데굴! 공이 굴러요.'], anim: 'go' } },
+        { pic: 'bush', x: 90, y: 84, s: 0.7, ground: true, tap: { say: ['바스락! 덤불이 흔들려요.', '바스락바스락! 누가 있을까?'], anim: 'shake' } },
       ],
-      say: '코끼리랑 공놀이해요. 데굴데굴, 뻥!',
+      say: '배가 불러요! 이제 공놀이해요. 데굴데굴, 뻥!',
       type: 'story',
     },
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.2, ground: true },
-        { pic: 'bear', x: 66, y: 84, s: 1.0, ground: true, hideBehind: 'bush' },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'bear', x: 66, y: 84, s: 0.8, ground: true, hideBehind: 'bush', peek: 0.2 },
       ],
       say: '덤불 위로 동글동글 귀가 보여요.',
       type: 'pick',
@@ -81,17 +81,17 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'apple', k: 'apple', x: 40, y: 84, s: 0.8, ground: true },
-        { pic: 'bear', x: 66, y: 84, s: 1.1, ground: true },
-        { pic: 'host', x: 18, y: 84, s: 1.1, ground: true },
+        { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
+        { pic: 'apple', k: 'apple', x: 40, y: 86, s: 0.6, ground: true },
+        { pic: 'bear', x: 68, y: 84, s: 0.8, ground: true },
       ],
-      say: '곰도 배고프대요. 사과를 크게 만들어요!',
+      say: '곰도 배고프대요. 사과를 먹여 줘요. 같이 냠냠 해 볼까?',
       type: 'say',
-      word: '사과!',
+      word: '냠냠!',
       times: 3,
-      fx: 'grow',
-      praise: '와! 사과가 커다래졌어요!',
-      onCorrect: { anim: 'jump', to: 'bear', target: 'apple', say: '냠냠! 커다란 사과, 고마워요!' },
+      fx: 'go',
+      praise: '와! 냠냠 소리가 맛있어요!',
+      onCorrect: { anim: 'jump', target: 'bear', say: '곰이 사과를 아삭! 다 같이 배불러요.' },
     },
   ],
 };

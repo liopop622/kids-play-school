@@ -86,16 +86,15 @@ export class Bot {
   async waitLeave(idx) {
     await this.waitFor(`장면${idx + 1} 다음으로 넘어감`, (idx) => window.__QA.screen() !== 'play' || window.__QA.scene()?.index !== idx, idx);
   }
-  async idleCheck(idx) {
-    // 다시 말하기가 3번 오고, 그 뒤로는 더 오지 않아야 해요.
-    await this.waitFor(`장면${idx + 1} 무반응 다시 말하기 3번`, () => window.__QA.scene()?.reprompts >= 3, null, 8000);
-    await sleep(IDLE * 4 + 200);
-    const s = await this.scene();
-    if (s.reprompts !== 3) throw new BotError(`${this.label}: 장면${idx + 1} 다시 말하기가 ${s.reprompts}번 (최대 3번)`);
+  // T-029: 다시 말하기가 3번 오고, 그 뒤에도 조용하면 주인공이 부드럽게 정답을 보여 주고 넘어가요(별 없음)
+  async idleGiveUp(idx, t0) {
+    await this.waitFor(`장면${idx + 1} 3번 다시 말한 뒤 주인공이 대신 보여 주기(giveup)`, ({ i, t0 }) => window.__QA.log().events.some((e) => e.ev === 'giveup' && e.scene === i && e.t >= t0), { i: idx, t0 }, 10000);
+    const n = await this.q(({ t0 }) => window.__QA.log().events.filter((e) => e.ev === 'reprompt' && e.t >= t0).length, { t0 });
+    if (n !== 3) throw new BotError(`${this.label}: 장면${idx + 1} 다시 말하기가 ${n}번 (정확히 3번 뒤 넘어가야 해요)`);
   }
 
-  async choose(idx, answerId, wrongIds) {
-    if (this.path === 'idle') await this.idleCheck(idx);
+  async choose(idx, answerId, wrongIds, t0) {
+    if (this.path === 'idle') { await this.idleGiveUp(idx, t0); return; }
     if (this.path === 'wrong') {
       for (let k = 0; k < 2; k++) {
         await this.tap(wrongIds[k]);
@@ -144,7 +143,7 @@ export class Bot {
   // 판 하나를 끝까지. 돌려줌: { problems, starsExpected }
   async playLevel(lv) {
     let starsExpected = 1; // 판 끝 별
-    let chooseScenes = 0;
+    let chooseScenes = 0, gaveScenes = 0; // gaveScenes: 3번 뒤 주인공이 대신 보여 준 장면(별 없음)
     let tPrev = await this.q(() => Date.now() - 50);
     for (let i = 0; i < lv.scenes.length; i++) {
       const sc = lv.scenes[i];
@@ -166,19 +165,21 @@ export class Bot {
         await this.checkRules(` 장면${i + 1}`);
         await this.checkHidden(i, sc);
         const wrong = sc.choices.filter((c) => c !== sc.answer).map((c) => 'choice:' + c);
-        await this.choose(i, 'choice:' + sc.answer, wrong);
-        starsExpected++; chooseScenes++;
+        await this.choose(i, 'choice:' + sc.answer, wrong, t0);
+        if (this.path === 'idle') gaveScenes++; else starsExpected++;
+        chooseScenes++;
       } else if (type === 'count' && Array.isArray(sc.choices) && sc.choices.length) {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
         if (this.path === 'correct') for (let k = 0; k < sc.n; k++) { await this.tap('count:' + k); }
         const wrong = sc.choices.filter((c) => c !== sc.n).map((c) => 'num:' + c);
-        await this.choose(i, 'num:' + sc.n, wrong);
-        starsExpected++; chooseScenes++;
+        await this.choose(i, 'num:' + sc.n, wrong, t0);
+        if (this.path === 'idle') gaveScenes++; else starsExpected++;
+        chooseScenes++;
       } else if (type === 'count') {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
-        if (this.path === 'idle') await this.idleCheck(i);
+        if (this.path === 'idle') { await this.idleGiveUp(i, t0); gaveScenes++; await this.waitLeave(i); await this.checkShow(i, sc, t0); tPrev = await this.q(() => Date.now() - 5); continue; }
         for (let k = 0; k < sc.n; k++) {
           await this.tap('count:' + k);
           await this.waitFor(`장면${i + 1} ${k + 1}개 셈`, (k) => window.__QA.scene()?.counted >= k + 1, k);
@@ -204,12 +205,8 @@ export class Bot {
           for (let k = 0; k < times; k++) {
             await this.phase(i, ['tapsay'], ' (마이크 거부 → 누르기)');
             await this.checkRules(` 장면${i + 1}`);
-            if (k === 0) await this.idleCheck(i);
-            await this.waitFor('누르기 버튼', () => window.__QA.targets().some((t) => t.id === 'say:tap'));
-            await this.tap('say:tap');
-            await this.waitFor(`장면${i + 1} ${k + 1}번 말함`, ({ k, i }) => window.__QA.screen() !== 'play' || window.__QA.scene()?.index !== i || (window.__QA.scene()?.heard || 0) >= k + 1, { k, i });
+            if (k === 0) { await this.idleGiveUp(i, t0); break; } // 3번 뒤에도 조용하면 주인공이 대신 말해요(별 없음, 도움 표시는 없음)
           }
-          starsExpected++;
         }
       } else {
         throw new BotError(`${this.label}: 장면${i + 1} 모르는 유형 '${type}'`);
@@ -219,6 +216,6 @@ export class Bot {
       tPrev = await this.q(() => Date.now() - 5);
     }
     await this.waitScreen('complete');
-    return { starsExpected, chooseScenes };
+    return { starsExpected, chooseScenes, gaveScenes };
   }
 }

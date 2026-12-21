@@ -8,8 +8,9 @@ function regionDone(r) {
 }
 
 export function regionOpen(w, idx) {
-  if (idx === 0 || store.settings().unlockAll) return true;
+  if (store.settings().unlockAll || idx === 0) return true;
   const r = w.regions[idx];
+  if (!(r.levels || []).length) return false; // 아직 판이 없는 지역은 열리지 않아요
   if (store.progress().regions[r.id]) return true;
   return regionDone(w.regions[idx - 1]);
 }
@@ -20,7 +21,7 @@ export function checkUnlocks() {
   const saved = store.progress().regions;
   for (const w of C.worlds) {
     w.regions.forEach((r, i) => {
-      if (i === 0 || saved[r.id]) return;
+      if (i === 0 || saved[r.id] || !(r.levels || []).length) return;
       if (regionDone(w.regions[i - 1])) { if (store.openRegion(r.id)) opened.push(r); }
     });
   }

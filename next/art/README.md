@@ -6,10 +6,13 @@
 ## 엔진이 쓰는 것 (`index.js`)
 
 ```js
-import { pic, host, scene, icon, sceneGround, sceneGroundAt, ids, sceneIds, iconNames } from './art/index.js';
+import { pic, host, scene, icon, worldMap, mapSpots, hero, sceneGround, sceneGroundAt, ids, sceneIds, iconNames } from './art/index.js';
 pic('dog')            // SVG 문자열, viewBox 0 0 200 200. 없는 id → null
 host('ko', 'happy')   // 주인공, viewBox 0 0 200 200. worldId: ko|en|num, mood: idle|talk|happy|think (그 밖 → idle)
 scene('bus-stop')     // 배경, viewBox 0 0 1600 1000. 없는 id → null
+worldMap('ko')       // 월드 지도, viewBox 0 0 1000 1600 (ko|en|num). 없는 id → null
+mapSpots('ko')       // [{x,y} ×4] 0~1 비율, 지역 1~4의 표지 발치. 엔진이 자물쇠·별·현재 주인공을 이 점에 올림
+hero()               // 시작 화면 큰 일러스트, viewBox 0 0 1000 700 (글자 없음)
 icon('trophy')        // UI 아이콘, viewBox 0 0 100 100. 없는 name → null (엔진 자체 아이콘으로)
 sceneGround('beach')  // 0.85 — 바닥선 높이 (배경 viewBox 높이 비율). 없는 id → 0.85
 sceneGroundAt('beach', w, h) // 무대 칸 w×h(px)에 xMidYMid slice로 깔았을 때 칸 위에서의 비율 (0~1)
@@ -38,7 +41,11 @@ name: `home star star-empty trophy next play replay map lock ear mouth gear` (`i
   - 바퀴 회전은 기울어진 평면 안이라 `transform-box: fill-box; transform-origin: center`로 돌려요.
 - 필터를 쓰지 않아요 (아이폰 성능). 크기는 CSS로 자유롭게. 전체 SVG 문자열 합계 약 740KB(메모해서 한 번만 만듦).
 
-## 지금 있는 그림 (M0 라운드 2)
+## M1 라운드 1 추가
+- pic `bus-blue`: 얼굴 없는 하늘색 일반 버스(영어 월드용, `bus` = 빵빵이는 그대로). bus-full 창 동물 밝은 창 위로, firetruck 노란 비스듬한 사다리, 앞다리 원통 앉은 동물 → 4마리 다른 실루엣(pics3.js).
+- `worldMap`·`mapSpots`·`hero` (STYLE 13·14절). 소리 없는 순수 SVG, `.eyes`·`.wheel` 클래스 유지.
+
+## 지금 있는 그림 (M0 라운드 2 + bus-blue)
 
 - pic (46): airplane apple ball balloon banana basket bear bird boat box bus bus-full bush car cat chick cloud cloud-big cookie crab dog dolphin duck elephant firetruck fish house lion moon octopus palm rabbit robot rock rocket seaweed shell star strawberry sun train tree truck turtle wave whale
   - `bus` = 빵빵이 평소 얼굴, `dolphin` = 돌돌이, `robot` = 삐삐 (낱말 그림으로도 씀). `bus-full` = 빵빵이 몸 + 창문에 강아지·토끼·고양이 (happy)
@@ -56,6 +63,9 @@ name: `home star star-empty trophy next play replay map lock ear mouth gear` (`i
 | `pics2.js` | 라운드 2 새 그림·가림 그림 |
 | `hosts.js` | 주인공 3명 (+ `bus(mood, riders)` 창문 탑승) |
 | `scenes.js` | 배경 15개 + `GROUND`(바닥선) + 배경 조각(집·나무·덤불·구름·행성…) |
+| `pics3.js` | M1 R1: dog·cat·bear·lion 새 몸 형태 (같은 id로 pics.js·pics2.js를 덮어씀) |
+| `maps.js` | 월드 지도 3장 + `mapSpots` |
+| `hero.js` | 시작 화면 일러스트 |
 | `icons.js` | UI 아이콘 |
 | `index.js` | 계약 함수 |
 | `icons/` | PWA 아이콘 PNG |

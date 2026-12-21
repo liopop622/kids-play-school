@@ -9,6 +9,7 @@ import { qalog } from './qalog.js';
 import { live } from './live.js';
 import { setScale } from './timing.js';
 import { vkey } from './vkey.js';
+import { bodyRect } from './bbox.js';
 
 export function installQA({ go, screenId }) {
   const QA = {
@@ -30,6 +31,7 @@ export function installQA({ go, screenId }) {
       return true;
     },
     // ---- 더 있는 것 ----
+    giveUp: (on = true) => { live.noGiveUp = !on; return !live.noGiveUp; }, // 3번 다시 말한 뒤 주인공이 대신 보여 주기
     fast: (factor = 1) => { setScale(factor); return factor; },
     go: (id, p) => go(id, p),
     state: () => store.snapshot(),
@@ -54,8 +56,9 @@ export function installQA({ go, screenId }) {
         vw: innerWidth, vh: innerHeight, stage: R(st), tray: tray ? R(tray) : null, ground: live.ground || null,
         host: (() => { const e = st.querySelector('.stage-host'); return e && !e.hidden ? R(e) : null; })(),
         props: [...st.querySelectorAll('.prop')].map((el) => ({ k: el.dataset.k, pic: el.dataset.pic, ground: el.classList.contains('ground'),
-          hid: el.classList.contains('hid'), popped: el.classList.contains('popped'), cover: !!el.querySelector('.cover'), ...R(el) })),
-        count: [...st.querySelectorAll('.count-item')].map(R),
+          hid: el.classList.contains('hid'), popped: el.classList.contains('popped'), cover: !!el.querySelector('.cover'), ...R(el),
+          body: (() => { const b = bodyRect(el, live.scene?.world); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; })() })),
+        count: [...st.querySelectorAll('.count-item')].map(R), countLayout: live.count || null,
         choices: [...document.querySelectorAll('.choice')].map(R),
       };
     },

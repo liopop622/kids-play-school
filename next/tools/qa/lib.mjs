@@ -56,7 +56,7 @@ export async function newApp(browser, baseURL, { viewport = IPHONE, query = {}, 
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block', locale: 'ko-KR', hasTouch: false });
   const page = await ctx.newPage();
   if (sink) watchConsole(page, sink);
-  const q = new URLSearchParams({ skipaudio: '1', fast: '0.02', ...query }).toString();
+  const q = new URLSearchParams({ skipaudio: '1', fast: '0.02', giveup: '0', ...query }).toString();
   await page.goto(baseURL + '?' + q);
   await page.waitForFunction(() => window.__QA && document.documentElement.dataset.ready === '1', null, { timeout: 15000 });
   return { ctx, page };

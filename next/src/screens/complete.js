@@ -22,10 +22,12 @@ export default {
     const sticker = p.sticker ? h('div', { class: 'sticker pop', html: pic(p.sticker) }) : null;
     view.append(h('div', { class: 'done-wrap' },
       h('h1', { class: 'title' }, lv.title),
-      h('div', { class: 'trophy pop', html: ICON.trophy }),
-      h('div', { class: 'slots' }, slots),
-      h('div', { class: 'done-host bob', html: host(lv.world, 'happy') }),
-      sticker,
+      h('div', { class: 'done-win' },
+        h('div', { class: 'trophy pop', html: ICON.trophy }),
+        h('div', { class: 'slots' }, slots)),
+      h('div', { class: 'done-mid' },
+        h('div', { class: 'done-host bob', html: host(lv.world, 'happy') }),
+        sticker),
       h('div', { class: 'row' }, again, toMap),
     ));
     audio.sfx('complete');

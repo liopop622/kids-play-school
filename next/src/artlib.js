@@ -58,3 +58,26 @@ export function ground(bg) {
 }
 // 그림이 있는지(검사용, 기록 남기지 않음)
 export function has(kind, ...a) { return !!call(kind, ...a); }
+
+// 그림 지도(T-019): art 가 worldMap(worldId, shape) 와 mapSpots(worldId, shape) 를 내보내면 지도 화면이 그림 지도가 돼요. 없으면 null → 카드 지도.
+//  worldMap: 길까지 그린 배경 SVG (viewBox 자유, 엔진이 비율대로 맞춰 넣음). shape = 'portrait' | 'landscape'(무시해도 됨)
+//  mapSpots: 지역 표지의 발치 [{ x, y }] — 그림 너비·높이의 비율(0~1) 또는 %, 배열 순서 = 지역 순서(최대 4개). 엔진은 이 점 위쪽을 누를 곳으로, 점 아래에 별·자물쇠를 올려요.
+export function worldMap(worldId, shape = 'portrait') {
+  const svg = call('worldMap', worldId, shape);
+  const spots = mapSpots(worldId, shape);
+  if (!svg || !spots) return null;
+  const m = /viewBox="\s*([\d.+-]+)[\s,]+([\d.+-]+)[\s,]+([\d.+-]+)[\s,]+([\d.+-]+)\s*"/.exec(svg);
+  const vw = m ? Number(m[3]) : 1000, vh = m ? Number(m[4]) : 1000;
+  return { svg: svg.replace(/<svg\b([^>]*)>/, (x, a) => (/preserveAspectRatio=/.test(a) ? x : `<svg${a} preserveAspectRatio="xMidYMid meet">`)), spots, aspect: vw > 0 && vh > 0 ? vw / vh : 1 };
+}
+export function mapSpots(worldId, shape = 'portrait') {
+  try {
+    const a = art && typeof art.mapSpots === 'function' ? art.mapSpots(worldId, shape) : null;
+    if (!Array.isArray(a) || !a.length) return null;
+    // 0~1 비율이든 0~100 % 든 받아요(모두 1 이하면 비율)
+    const raw = a.slice(0, 4).map((p) => ({ x: Number(p?.x), y: Number(p?.y) }));
+    if (!raw.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))) return null;
+    const ratio = raw.every((p) => p.x <= 1 && p.y <= 1);
+    return raw.map((p) => (ratio ? { x: p.x * 100, y: p.y * 100 } : p));
+  } catch { return null; }
+}

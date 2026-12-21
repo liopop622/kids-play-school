@@ -23,7 +23,7 @@ export default {
       let confirmReset = false;
       const reset = btn('set:reset', 'toggle danger', '<span>기록 지우기</span><b>별·진행·이름</b>', () => {
         if (!confirmReset) { confirmReset = true; reset.querySelector('b').textContent = '한 번 더 누르면 지워요'; return; }
-        store.resetAll(); refreshStars(); render();
+        store.resetProgress(); refreshStars(); render(); // 진행·별·이름만, 설정은 그대로
       });
       wrap.append(
         h('h1', { class: 'title' }, '부모 설정'),

@@ -153,9 +153,11 @@ function firetruck() {
       [12, 17, 22, 27].map(y => rect(10, y, 28, 1.6, 0.8, '#A9B1C6') + rect(48, y, 28, 1.6, 0.8, '#A9B1C6')).join('') +
       rect(4, 37, 82, 5, 2.5, '#FFFFFF', 'opacity=".9"'),
   }, { r: 10, round: 14 });
-  // 사다리 (지붕 위, 길이 방향)
-  const lad = (v) => { const a = bb.p(-26, v, 50), b2 = bb.p(84, v, 50); return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b2[0].toFixed(1)} ${b2[1].toFixed(1)}" stroke="${K.cyl('#E9EDF5')}" stroke-width="5" stroke-linecap="round"/>`; };
-  s += lad(40) + Array.from({ length: 9 }, (_, i) => { const u = -20 + i * 12, a = bb.p(u, 40, 50), b2 = bb.p(u, 16, 50); return `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b2[0].toFixed(1)} ${b2[1].toFixed(1)}" stroke="#C9CFDD" stroke-width="3.4" stroke-linecap="round"/>`; }).join('') + lad(16);
+  // 사다리 (지붕 위, 길이 방향): 노란 큰 사다리 + 받침대. v1 M1: 109px 카드에서도 보이게 굵게
+  const LH = 60, lt = (u, v, h = LH + (u + 30) * 0.2) => bb.p(u, v, h).map(q => q.toFixed(1)).join(' ');
+  const rail = (v) => `<path d="M${lt(-30, v)} L${lt(88, v)}" stroke="#B8801C" stroke-width="10" stroke-linecap="round"/><path d="M${lt(-30, v, LH + 1.5)} L${lt(88, v, LH + 25.6)}" stroke="${K.cyl('#FFC93C')}" stroke-width="7.5" stroke-linecap="round"/>`;
+  s += [8, 36].map(v => [-8, 60].map(u => `<path d="M${lt(u, v, 44)} L${lt(u, v)}" stroke="#C9CFDD" stroke-width="5" stroke-linecap="round"/>`).join('')).join('');
+  s += rail(40) + Array.from({ length: 8 }, (_, i) => { const u = -22 + i * 14; return `<path d="M${lt(u, 40)} L${lt(u, 14)}" stroke="#E69A1E" stroke-width="5" stroke-linecap="round"/>`; }).join('') + rail(14);
   // 운전석
   const cab = { O: p(2, 1, 16), A: A3, B: B3, L: 48, W: 56, H: 56 };
   const cb = box3(cab);

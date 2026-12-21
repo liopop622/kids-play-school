@@ -19,6 +19,11 @@
   - `type: 'say'` 따라 말하기: `word, times, fx, praise`
   - `type: 'count'` 세기: `pic, n, ask, praise, hint?` (+ `choices: [숫자×3]` 있으면 개수 고르기)
   - `type: 'spell' | 'sort' | 'find'` 는 M2에서 정해요
+- 소품 `tap`: `{ say, anim, more? }` — (M1 R1 추가) `say`는 글자 **또는 글자 배열**(누를 때마다 차례로 돌아가며 말함). `more`(선택)는 이 소품을 아직 안 눌렀을 때 다음 버튼 앞에서 한 번 권하는 문장(예 `'달님도 눌러 볼까?'`), 없으면 엔진 공통 대사 `tapMore`. 안 누른 소품이 여럿이면 앞 소품 하나만 권해요. 모두 그 월드 언어로, 녹음 대상이에요.
+- 소품 선택 필드: `peek`(0.15~0.4, 숨은 소품이 가림 그림 위로 보이는 비율, 기본 0.2), `coverS`(가림 그림만 키움, 기본 1).
+- 장면 선택 필드: `hostHidden: true` — 주인공이 무대에 없어도(탈것 안 등) 구석 안내 캐릭터를 숨김. 엔진은 `pic:'host'`·`bus-full`이 있는 장면도 자동으로 숨겨요(목록은 `play.js HOST_ABOARD`). 로켓에 탄 우주 장면(num-1-1 장면6, num-1-3 장면4 등)에는 작가가 `hostHidden: true`를 적어요.
+- 세기 장면 배치(엔진): 세기 물건은 주인공·다른 소품(그림 몸통)과 겹치지 않는 가장 넓은 빈 바닥 구간에 놓아요. 자리가 좁으면 두 줄·세 줄로 작게(최소 64px). 그래서 작가는 세기 장면에서 바닥 소품 사이에 물건 줄 폭(개수 × 약 64~110px)만큼 빈 바닥을 남겨 주세요. 검사가 겹침을 잡아요.
+- 판 이어하기·인사(엔진): 판을 하다 나가면(`resume`, 장면 2 이상) 홈 맨 위에 이어하기 카드. 다음 날 첫 방문 홈은 엔진 공통 대사 `welcomeBack`. 3번 다시 말해도 8초 조용하면 주인공이 정답을 보여 주고 넘어가요(별 없음, 판 별점 2).
 - 학습 단어·숫자 은행: `next/content/bank.js`: `export const BANK = { ko: { 1: [{ word, pic, cat }] , 2: [...], 3: [...] }, en: {...}, num: {...} }`, `cat`은 vehicle·animal·food·body·color·shape·thing
 - 화면에서 읽는 모든 문장(say, ask, hint, praise, intro, outro, title, tap.say, word)은 그 월드의 언어로만.
 
@@ -28,6 +33,7 @@
   - 모두 SVG 문자열을 돌려줘요. viewBox는 pic·host `0 0 200 200`, scene `0 0 1600 1000`(가운데를 기준으로 잘려도 되게).
   - id는 영어 소문자(`bus`, `dog`, `apple`). 없는 id는 `pic()`이 `null` → 엔진이 회색 자리표시를 보여 주고 검사에서 "그림 빠짐"으로 잡아요.
   - `host(worldId, mood)`의 mood: `idle | talk | happy | think`.
+  - (M1 R1) 그림 지도: `export function worldMap(worldId, shape?)`(길·표지까지 그린 배경 SVG, viewBox 자유, 엔진이 비율대로 맞춰 넣음, `shape`는 `'portrait'|'landscape'` 무시해도 됨) + `export function mapSpots(worldId, shape?)`(`[{x, y}]` 지역 1~4번 표지의 **발치** 점, 그림 너비·높이의 0~1 비율 또는 %). 둘 다 있으면 엔진이 지도 화면을 그림 지도로: 표지 위에 누를 곳(96px 원), 점 아래에 별·자물쇠, 잠긴 곳은 흐리게, 지금 갈 곳은 금빛 고리 + 주인공. 세로로만 그린 지도는 가로 화면에서 카드 지도(2x2)로 대신해요. 없으면 카드 지도.
   - `export function icon(name)`: UI 아이콘 SVG(viewBox `0 0 100 100`), name = home star trophy next replay map lock ear mouth gear play. 없으면 엔진 자체 아이콘.
   - 그림 id `bus-full`(동물이 창문에 탄 버스), `bush`, 그 밖 단서용 가림 그림은 작가 NEEDS.md에 적어요.
 

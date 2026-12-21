@@ -96,7 +96,9 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
       }
       if (p.tap) {
         taps++;
-        if (!isStr(p.tap.say)) rep.fail(`${a} props[${k}].tap: say 없음`);
+        const says = Array.isArray(p.tap.say) ? p.tap.say : [p.tap.say];
+        if (!says.length || !says.every(isStr)) rep.fail(`${a} props[${k}].tap: say 없음 (글자 또는 글자 배열)`);
+        if (p.tap.more != null && !isStr(p.tap.more)) rep.fail(`${a} props[${k}].tap.more: 글자여야 해요`);
         if (p.tap.anim && !ANIMS.has(p.tap.anim)) rep.fail(`${a} props[${k}].tap.anim '${p.tap.anim}' (허용: ${[...ANIMS].join('·')})`);
         if (s.type !== 'story') rep.warn(`${a} props[${k}].tap: 이야기 장면이 아니라서 누를 수 없어요(무시됨)`);
       }

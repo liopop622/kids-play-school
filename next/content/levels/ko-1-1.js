@@ -1,34 +1,35 @@
-// 빵빵 마을 · 버스 정류장 · 1판. 1단계: 낱말 듣고 그림 찾기.
-// 기준 판(라운드 2): 숨은 단서(hideBehind) → 맞히면 튀어나와 버스에 탐(onCorrect pop+to) → 끝은 따라 말하기로 출발.
+// 빵빵 마을 · 버스 정류장 · 1판. 1단계: 낱말 듣고 그림 찾기 (동물).
+// 곤란한 일: 동물 친구들이 파티에 가야 하는데 너무 멀다 → 해결: 빵빵이 버스에 한 명씩 태워 파티로 출발.
+// 숨은 단서는 귀·꼬리 끝만(peek), 맞히면 튀어나와 버스에 탐. 크기: 주인공 1.0, 작은 동물 0.7, 물건 0.5~0.7.
 export default {
   id: 'ko-1-1',
   world: 'ko',
   region: 'ko-1',
   order: 1,
   title: '빵빵이와 동물 친구들',
-  intro: '빵빵! 동물 친구들을 태우러 가요.',
-  outro: '모두 태웠어요! 강아지, 토끼, 고양이. 빵빵!',
+  intro: '빵빵! 친구들이 생일 파티에 가요.',
+  outro: '모두 태웠어요! 파티에 도착! 빵빵!',
   sticker: 'bus-full',
   tags: { subject: 'ko', stage: 1, items: ['dog', 'rabbit', 'cat'] },
   scenes: [
     {
       bg: 'bus-stop',
       props: [
-        { pic: 'host', x: 22, y: 84, s: 1.5, ground: true },
-        { pic: 'bush', x: 55, y: 84, s: 1.0, ground: true, tap: { say: '바스락바스락! 누가 있나?', anim: 'shake' } },
-        { pic: 'duck', x: 80, y: 84, s: 0.8, ground: true, tap: { say: '꽥꽥! 나는 오리야, 안녕!', anim: 'jump' } },
-        { pic: 'sun', x: 82, y: 16, s: 0.8, tap: { say: '해님이 반짝! 좋은 날이에요.', anim: 'spin' } },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'bush', x: 50, y: 84, s: 0.8, ground: true, tap: { say: ['바스락바스락! 누가 있나?', '바스락! 누가 걱정하나 봐요.', '바스락바스락! 숨은 친구가 있어요.'], anim: 'shake' } },
+        { pic: 'duck', x: 78, y: 84, s: 0.7, ground: true, tap: { say: ['꽥꽥! 나도 파티에 갈래요.', '꽥꽥! 걸어가면 너무 멀어요.', '꽥꽥꽥! 버스가 필요해요.'], anim: 'jump' } },
+        { pic: 'sun', x: 84, y: 16, s: 0.7, tap: { say: ['해님이 반짝! 좋은 날이에요.', '반짝반짝! 파티하기 좋은 날!'], anim: 'spin' } },
       ],
-      say: '빵빵! 정류장에 왔어요. 누가 기다릴까요?',
+      say: '어머나! 친구들이 파티에 가야 해요. 너무 멀어서 걱정이에요.',
       type: 'story',
     },
     {
       bg: 'bus-stop',
       props: [
-        { pic: 'host', x: 20, y: 84, s: 1.3, ground: true },
-        { pic: 'dog', x: 64, y: 84, s: 0.9, ground: true, hideBehind: 'bush' },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'dog', x: 62, y: 84, s: 0.7, ground: true, hideBehind: 'bush', peek: 0.2 },
       ],
-      say: '어? 덤불 뒤에서 누가 손을 흔들어요. 멍멍!',
+      say: '덤불 뒤에서 누가 걱정해요. 멍멍!',
       type: 'pick',
       ask: '멍멍! 강아지를 태워 줄까?',
       answer: 'dog',
@@ -40,10 +41,10 @@ export default {
     {
       bg: 'bus-stop',
       props: [
-        { pic: 'host', x: 20, y: 84, s: 1.3, ground: true },
-        { pic: 'rabbit', x: 66, y: 84, s: 0.9, ground: true, hideBehind: 'tree' },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'rabbit', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'tree', peek: 0.2 },
       ],
-      say: '나무 뒤에 길쭉한 귀가 쫑긋! 누구일까요?',
+      say: '나무 뒤에 길쭉한 귀가 쫑긋! 토끼도 파티에 가고 싶대요.',
       type: 'pick',
       ask: '깡충깡충! 토끼를 태워 줄까?',
       answer: 'rabbit',
@@ -55,21 +56,21 @@ export default {
     {
       bg: 'town-road',
       props: [
-        { pic: 'host', x: 26, y: 84, s: 1.3, ground: true },
-        { pic: 'car', x: 58, y: 86, s: 0.7, ground: true, tap: { say: '빵빵! 자동차야, 안녕!', anim: 'go' } },
-        { pic: 'bird', x: 44, y: 22, s: 0.5, tap: { say: '짹짹! 나도 같이 갈래.', anim: 'bounce' } },
-        { pic: 'tree', x: 87, y: 80, s: 0.8, ground: true, tap: { say: '나뭇잎이 살랑살랑 춤춰요.', anim: 'wiggle' } },
+        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
+        { pic: 'car', x: 50, y: 86, s: 0.9, ground: true, tap: { say: ['빵빵! 자동차야, 안녕!', '부릉부릉! 나도 파티에 가요.'], anim: 'go' } },
+        { pic: 'bird', x: 32, y: 22, s: 0.6, tap: { say: ['짹짹! 나도 같이 갈래.', '짹짹! 버스가 씽씽 달려요.'], anim: 'bounce' } },
+        { pic: 'tree', x: 88, y: 80, s: 0.9, ground: true, tap: { say: ['나뭇잎이 살랑살랑 춤춰요.', '살랑살랑! 잘 가요, 친구들!'], anim: 'wiggle' } },
       ],
-      say: '부릉부릉, 언덕길을 올라가요. 부릉부릉!',
+      say: '부릉부릉, 언덕길을 올라가요. 강아지와 토끼도 신나요!',
       type: 'story',
     },
     {
       bg: 'town-road',
       props: [
-        { pic: 'host', x: 20, y: 84, s: 1.3, ground: true },
-        { pic: 'cat', x: 64, y: 84, s: 0.9, ground: true, hideBehind: 'box' },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'cat', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'box', peek: 0.2 },
       ],
-      say: '상자 밖으로 꼬리가 살랑살랑해요. 야옹!',
+      say: '상자 밖으로 꼬리 끝이 살랑살랑해요. 야옹!',
       type: 'pick',
       ask: '야옹! 고양이를 태워 줄까?',
       answer: 'cat',
@@ -81,15 +82,15 @@ export default {
     {
       bg: 'town-road',
       props: [
-        { pic: 'bus-full', k: 'bus', x: 45, y: 84, s: 1.8, ground: true },
+        { pic: 'bus-full', k: 'bus', x: 45, y: 84, s: 1.1, ground: true },
       ],
-      say: '강아지, 토끼, 고양이. 다 탔어요! 같이 외쳐요.',
+      say: '강아지, 토끼, 고양이. 다 탔어요! 파티에 가요. 같이 외쳐요!',
       type: 'say',
       word: '빵빵, 출발!',
       times: 3,
       fx: 'go',
       praise: '부릉부릉! 목소리가 정말 씩씩해요!',
-      onCorrect: { fx: 'go', target: 'bus', say: '안녕, 정류장! 친구들과 신나게 가요.' },
+      onCorrect: { fx: 'go', target: 'bus', say: '안녕, 정류장! 파티로 신나게 가요.' },
     },
   ],
 };

@@ -1,5 +1,5 @@
 // Ocean world · Sunny Beach · level 2. Stage 1: hear a word, find the picture.
-// Story: Little Turtle is lost on the sand. Whale shows the way, we cheer "Go!", octopus helps, Mommy Turtle is found.
+// Story: Little Turtle is lost on the sand and misses Mommy. Whale shows the way, we cheer "Go!", octopus helps, Mommy Turtle is found.
 export default {
   id: 'en-1-2',
   world: 'en',
@@ -7,27 +7,27 @@ export default {
   order: 2,
   title: 'Little Turtle Goes Home',
   intro: "Splash! Let's help Little Turtle.",
-  outro: 'Little Turtle is home. We did it!',
+  outro: 'Little Turtle is home with Mommy. We did it!',
   sticker: 'turtle',
   tags: { subject: 'en', stage: 1, items: ['whale', 'octopus', 'turtle'] },
   scenes: [
     {
       bg: 'beach',
       props: [
-        { pic: 'host', x: 22, y: 64, s: 1.3 },
-        { pic: 'turtle', x: 48, y: 86, s: 0.7, ground: true, tap: { say: 'Where is my home?', anim: 'shake' } },
-        { pic: 'shell', x: 70, y: 88, s: 0.5, ground: true, tap: { say: 'A pretty shell!', anim: 'spin' } },
-        { pic: 'crab', x: 91, y: 87, s: 0.5, ground: true, tap: { say: 'Snip! Home is in the sea.', anim: 'wiggle' } },
+        { pic: 'host', x: 20, y: 64, s: 1.0 },
+        { pic: 'turtle', x: 48, y: 86, s: 0.7, ground: true, tap: { say: ['Where is my home?', 'I want my mommy.'], anim: 'shake' } },
+        { pic: 'shell', x: 70, y: 88, s: 0.5, ground: true, tap: { say: ['A pretty shell!', 'Shh. I hear the sea.'], anim: 'spin' } },
+        { pic: 'crab', x: 90, y: 87, s: 0.6, ground: true, tap: { say: ['Snip! Home is in the sea.', 'Snip, snip! Go, Turtle!'], anim: 'wiggle' } },
       ],
-      say: 'Oh no! Little Turtle is lost.',
+      say: 'Oh no! Little Turtle is lost. Where is Mommy?',
       type: 'story',
     },
     {
       bg: 'beach',
       props: [
-        { pic: 'host', x: 18, y: 64, s: 1.1 },
-        { pic: 'turtle', x: 40, y: 86, s: 0.7, ground: true },
-        { pic: 'whale', x: 72, y: 64, s: 1.3, hideBehind: 'wave' },
+        { pic: 'host', x: 18, y: 64, s: 1.0 },
+        { pic: 'turtle', x: 42, y: 86, s: 0.7, ground: true },
+        { pic: 'whale', x: 74, y: 64, s: 0.8, hideBehind: 'wave', peek: 0.2 },
       ],
       say: 'Whoosh! Look at the big water!',
       type: 'pick',
@@ -41,8 +41,8 @@ export default {
     {
       bg: 'beach',
       props: [
-        { pic: 'turtle', k: 'turtle', x: 44, y: 86, s: 1.0, ground: true },
-        { pic: 'host', x: 18, y: 64, s: 1.1 },
+        { pic: 'turtle', k: 'turtle', x: 48, y: 86, s: 0.7, ground: true },
+        { pic: 'host', x: 20, y: 64, s: 1.0 },
       ],
       say: 'Turtle walks to the sea. Cheer for Turtle!',
       type: 'say',
@@ -55,10 +55,10 @@ export default {
     {
       bg: 'under-sea',
       props: [
-        { pic: 'host', x: 22, y: 50, s: 1.3 },
-        { pic: 'turtle', x: 50, y: 56, s: 0.8, tap: { say: 'I can swim! Look!', anim: 'go' } },
-        { pic: 'fish', x: 78, y: 32, s: 0.7, tap: { say: 'Blub, blub! Hello, Turtle!', anim: 'wiggle' } },
-        { pic: 'seaweed', x: 86, y: 80, s: 1.0, ground: true, tap: { say: 'Wiggle, wiggle! Seaweed dances.', anim: 'wiggle' } },
+        { pic: 'host', x: 22, y: 50, s: 1.0 },
+        { pic: 'turtle', x: 50, y: 56, s: 0.7, tap: { say: ['I can swim! Look!', 'Paddle, paddle, paddle!'], anim: 'go' } },
+        { pic: 'fish', x: 78, y: 32, s: 0.6, tap: { say: ['Blub, blub! Hello, Turtle!', 'Blub! Follow me!'], anim: 'wiggle' } },
+        { pic: 'seaweed', x: 88, y: 80, s: 0.8, ground: true, tap: { say: ['Wiggle, wiggle! Seaweed dances.', 'Swish, swish!'], anim: 'wiggle' } },
       ],
       say: 'Down, down. Turtle can swim!',
       type: 'story',
@@ -66,8 +66,8 @@ export default {
     {
       bg: 'under-sea',
       props: [
-        { pic: 'host', x: 18, y: 50, s: 1.1 },
-        { pic: 'octopus', x: 66, y: 84, s: 1.0, ground: true, hideBehind: 'rock' },
+        { pic: 'host', x: 18, y: 50, s: 1.0 },
+        { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
       ],
       say: 'I see pink legs. Who is behind the rock?',
       type: 'pick',
@@ -81,9 +81,9 @@ export default {
     {
       bg: 'under-sea',
       props: [
-        { pic: 'host', x: 18, y: 50, s: 1.1 },
-        { pic: 'turtle', k: 'little', x: 40, y: 60, s: 0.6 },
-        { pic: 'turtle', k: 'mommy', x: 70, y: 84, s: 1.2, ground: true, hideBehind: 'seaweed' },
+        { pic: 'host', x: 16, y: 50, s: 1.0 },
+        { pic: 'turtle', k: 'little', x: 40, y: 62, s: 0.7 },
+        { pic: 'turtle', k: 'mommy', x: 72, y: 84, s: 0.8, ground: true, hideBehind: 'seaweed', peek: 0.2 },
       ],
       say: 'I see a big shell in the seaweed!',
       type: 'pick',

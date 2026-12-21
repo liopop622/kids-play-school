@@ -1,5 +1,5 @@
 // npm run check — production/DEFINITION-OF-1.0.md B 표 검사 모음.
-// 지금 있는 검사: 데이터, 그림 빠짐, 소리 빠짐, 끝까지 플레이, 화면 규칙, 무대 배치(기기 4가지 일부), 콘솔 오류.
+// 지금 있는 검사: 데이터, 그림 빠짐, 소리 빠짐, 끝까지 플레이, 화면 규칙, 무대 배치, 기기(모든 화면이 화면 안), 콘솔 오류.
 // 아직 없는 검사(기기·성능·오프라인)는 "아직 없음"으로 보여 줘요(통과로 세지 않아요).
 import { startServer } from './server.mjs';
 import { playwright, MS, Report } from './lib.mjs';
@@ -8,9 +8,11 @@ import art from './check-art.mjs';
 import voice from './check-voice.mjs';
 import play from './check-play.mjs';
 import stage from './check-stage.mjs';
+import device from './check-device.mjs';
+import home from './check-home.mjs';
 
 const only = process.argv.slice(2);
-const CHECKS = [['data', data], ['art', art], ['voice', voice], ['play', play], ['stage', stage]];
+const CHECKS = [['data', data], ['art', art], ['voice', voice], ['play', play], ['stage', stage], ['device', device], ['home', home]];
 
 const t0 = Date.now();
 const server = await startServer();
@@ -38,7 +40,7 @@ if (!sink.errors.length) con.info('검사 내내 콘솔 오류 0개');
 if (sink.missingFiles.size) con.info(`다른 역할이 아직 안 만든 파일 요청(오류로 세지 않음): ${[...sink.missingFiles].sort().join(', ')}`);
 reports.push(con);
 const todo = new Report('아직 없는 검사');
-todo.info('기기(모든 화면의 잘림·겹침 — 지금은 플레이 무대만 기기 4가지로 봄), 성능(느린 4G), 오프라인, 미니게임 플레이는 다음 마일스톤에서 추가');
+todo.info('성능(느린 4G), 오프라인, 미니게임 플레이는 다음 마일스톤에서 추가');
 reports.push(todo);
 
 const TAG = { pass: '[통과]', warn: '[경고]', fail: '[실패]' };

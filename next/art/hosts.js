@@ -15,7 +15,7 @@ function wheel(K, cx, cy, r, cap) {
 // 타요와 다르게: 파랑 아님, 행선지 표시판·번호 없음, 지붕에 주황 둥근 등 1개.
 // 창문 속 동물 얼굴 (bus-full). 옆면 지역좌표, 창문 (x, y, w, h) 안에 잘라 넣는다
 function rider(K, kind, x, y, w, h) {
-  const cx = x + w / 2, cy = y + h * 0.64, r = w * 0.36;
+  const cx = x + w / 2, cy = y + h * 0.66, r = w * 0.4;
   const cp = K.clip(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`, 'win' + kind);
   let s = '';
   if (kind === 'dog') {
@@ -37,7 +37,9 @@ function rider(K, kind, x, y, w, h) {
   s += ell(cx + r * 0.52, cy + r * 0.3, r * 0.22, r * 0.14, K.blush);
   // 유리 반사: 얼굴 위를 살짝 덮는 비스듬한 빛 (창 안에서만)
   s += `<path d="M${x + 3} ${y} L${x + 12} ${y} L${x + 3} ${y + h * 0.6} Z" fill="#fff" opacity=".22"/>`;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${K.glass}"/>` + `<g clip-path="${cp}">${s}</g>`;
+  // M1: 창 속이 밝은 하늘색이라 동물이 또렷하게 (어두운 유리 위 동물은 안 보였음). 흰 창틀로 창을 분명히.
+  const sky = K.lin([[0, '#EAF4FF'], [1, '#A9CCFF']], 0, 1, 'rsky');
+  return rect(x - 2.5, y - 2.5, w + 5, h + 5, 8, '#FFF6D8') + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${sky}"/>` + `<g clip-path="${cp}">${s}</g>`;
 }
 
 export function bus(mood = 'idle', riders = null) {
@@ -158,4 +160,30 @@ export function robot(mood = 'idle') {
     eyes(K, [{ x: 20, y: 22, r: 9.6 }, { x: 46, y: 22, r: 9.6 }], [0.25, 0.05], mood, K.glassU(6, 7, 54, 40)) +
     mouth(K, 33, 37, 13, mood, { mouth: '#FFD6E2', tongue: '#FF7FA6' }) + `</g>`;
   return K.svg(s, '0 0 200 200', 'art host host-num mood-' + mood);
+}
+
+// 일반 버스(얼굴 없음): 영어 월드용 pic 'bus-blue'. 빵빵이와 몸틀은 같은 장난감 비율이되 색(하늘색 + 흰 띠)·얼굴·지붕 등이 다르고,
+// 앞유리는 그냥 유리, 앞에 행선지 판(글자 없음), 옆에 승강문. (STYLE 7절 새 고유색 `#4FA3FF`)
+export function busPlain() {
+  const K = kit('busblue');
+  const y = '#4FA3FF', o = '#FFFFFF';
+  const L = 112, W = 62, H = 82;
+  const b = { O: [72, 163], A: A3, B: B3, L, W, H };
+  let s = vShadow(K, b, 15);
+  const side =
+    rect(3, H - 24, L - 6, 21, 7, K.plane('#E8F0FB', 0.2, 0.16)) +
+    [8, 34, 60].map(x => rect(x, 9, 20, 26, 6, K.glass) + `<path d="M${x + 3} 12 L${x + 10} 12 L${x + 4} 26 Z" fill="#fff" opacity=".28"/>`).join('') +
+    rect(86, 9, 20, 60, 6, K.glass) + `<path d="M${89} 12 L${96} 12 L${90} 30 Z" fill="#fff" opacity=".25"/>` + rect(95.5, 9, 2, 60, 1, '#FFFFFF', 'opacity=".75"') +
+    rect(6, 40, L - 12, 4, 2, '#FFFFFF', 'opacity=".8"') +
+    wheel(K, 24, H - 2, 15, '#FFC93C') + wheel(K, 78, H - 2, 15, '#FFC93C') +
+    rect(L - 9, H - 38, 5, 9, 2.5, '#FF6B5E');
+  const front =
+    rect(4, 7, W - 8, 34, 10, K.glassU(4, 7, W - 8, 34)) + `<path d="M9 10 L22 10 L11 30 Z" fill="#fff" opacity=".2"/>` +
+    rect(14, 12, 34, 9, 4.5, '#FFE27A', 'opacity=".9"') +
+    rect(3, H - 24, W - 6, 21, 7, K.plane('#E8F0FB', 0.25, 0.16)) +
+    rect(6, 50, 10, 10, 5, K.ball('#FFF4C2', { tag: 'hl' })) + rect(W - 16, 50, 10, 10, 5, K.ball('#FFF4C2', { tag: 'hl' })) +
+    rect(14, 52, W - 28, 7, 3.5, K.chrome) + rect(1, H - 11, W - 2, 9, 4.5, K.chrome);
+  const top = rect(16, 12, 40, 34, 8, light(y, 0.5), 'opacity=".7"') + rect(64, 12, 32, 34, 8, light(y, 0.5), 'opacity=".7"');
+  s += roundBox(K, b, y, { side, front, top }, { r: 16, round: 22 });
+  return K.svg(s);
 }

@@ -67,6 +67,7 @@ async function boot() {
   if (params.get('fast')) setScale(Number(params.get('fast')) || 1);
   if (params.get('skipaudio')) audio.setSkip(true);
   if (params.get('mic')) mic.setFake(params.get('mic'));
+  if (params.get('giveup') === '0') live.noGiveUp = true; // 테스트용: 3번 다시 말한 뒤 주인공이 대신 보여 주기를 끔
   await Promise.all([loadContent({ forceSample: params.get('sample') === '1' }), loadArt(), audio.init()]);
   store.rollDay();
   new MutationObserver(scheduleAudit).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });

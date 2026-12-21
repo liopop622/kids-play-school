@@ -45,16 +45,20 @@ export const setName = (n) => write('name', String(n || '').trim().slice(0, 20))
 
 // ---- 날짜·별 ----
 // 날이 바뀌었으면 오늘 별을 0으로. 돌려주는 값: { newDay, prev }
+let welcomeBack = false; // 다음 날 첫 방문: 홈이 "또 왔구나" 인사를 한 번 하게
 export function rollDay() {
   const t = dayOf();
   const prev = read('lastPlayed', null);
   if (prev !== t) {
     write('stars.today', 0);
     write('lastPlayed', t);
+    if (prev !== null) welcomeBack = true;
     return { newDay: prev !== null, prev };
   }
   return { newDay: false, prev };
 }
+// 홈 인사용: 새 날이 되었으면 한 번만 true
+export function takeWelcomeBack() { const v = welcomeBack; welcomeBack = false; return v; }
 export function stars() {
   rollDay();
   return { today: read('stars.today', 0), total: read('stars.total', 0) };
@@ -127,7 +131,18 @@ export function patchSettings(patch) {
 }
 
 // ---- 지우기 ----
+// 부모 화면 "기록 지우기": 진행·별·이름·이어하기·스티커·기록만. 설정(소리·모두 열기 등)은 그대로.
+export function resetProgress() {
+  for (const k of KEYS) {
+    if (k === 'settings') continue;
+    mem.delete(k);
+    try { localStorage.removeItem(PREFIX + k); } catch { /* 무시 */ }
+  }
+  welcomeBack = false;
+}
+// 전부 지움(테스트용 __QA.reset)
 export function resetAll() {
+  welcomeBack = false;
   for (const k of KEYS) {
     mem.delete(k);
     try { localStorage.removeItem(PREFIX + k); } catch { /* 무시 */ }

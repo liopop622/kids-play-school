@@ -15,19 +15,19 @@ export default {
     {
       bg: 'launch-pad',
       props: [
-        { pic: 'host', x: 24, y: 84, s: 1.4, ground: true },
-        { pic: 'rocket', x: 62, y: 82, s: 1.9, ground: true, tap: { say: '삐삐! 내 로켓이에요. 멋지죠?', anim: 'shake' } },
-        { pic: 'moon', x: 84, y: 16, s: 0.8, tap: { say: '저기 달님이 있어요. 안녕!', anim: 'spin' } },
-        { pic: 'duck', x: 88, y: 86, s: 0.6, ground: true, tap: { say: '꽥꽥! 나도 달에 갈래요.', anim: 'jump' } },
+        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'rocket', x: 52, y: 82, s: 1.1, ground: true, tap: { say: ['삐삐! 내 로켓이에요. 멋지죠?', '삐삐! 로켓이 아직 졸려요.'], anim: 'shake' } },
+        { pic: 'moon', x: 84, y: 16, s: 0.7, tap: { say: ['저기 달님이 있어요. 안녕!', '달님, 우리가 갈게요!'], anim: 'spin' } },
+        { pic: 'duck', x: 84, y: 86, s: 0.6, ground: true, tap: { say: ['꽥꽥! 나도 달에 갈래요.', '꽥꽥! 로켓 타고 싶어요.'], anim: 'jump' } },
       ],
-      say: '삐삐! 오늘은 로켓 타고 달에 가요.',
+      say: '삐삐! 오늘은 로켓 타고 달에 가요. 친구들도 같이 가요!',
       type: 'story',
     },
     {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 84, y: 82, s: 1.4, ground: true },
+        { pic: 'rocket', x: 84, y: 82, s: 1.1, ground: true },
       ],
       say: '꽥꽥! 오리들이 로켓에 타고 싶대요.',
       type: 'count',
@@ -41,7 +41,7 @@ export default {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 84, y: 82, s: 1.4, ground: true },
+        { pic: 'rocket', x: 84, y: 82, s: 1.1, ground: true },
       ],
       say: '삐약삐약! 병아리들도 같이 가고 싶대요.',
       type: 'count',
@@ -57,7 +57,7 @@ export default {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 84, y: 82, s: 1.4, ground: true },
+        { pic: 'rocket', x: 84, y: 82, s: 1.1, ground: true },
       ],
       say: '어? 로켓이 날려면 별이 필요해요.',
       type: 'count',
@@ -70,8 +70,8 @@ export default {
     {
       bg: 'launch-pad',
       props: [
-        { pic: 'rocket', k: 'rocket', x: 55, y: 80, s: 2.0, ground: true },
-        { pic: 'host', x: 20, y: 84, s: 1.1, ground: true },
+        { pic: 'rocket', k: 'rocket', x: 58, y: 80, s: 1.1, ground: true },
+        { pic: 'host', x: 22, y: 84, s: 1.0, ground: true },
       ],
       say: '모두 탔어요. 이제 같이 외쳐요!',
       type: 'say',
@@ -84,9 +84,9 @@ export default {
     {
       bg: 'space',
       props: [
-        { pic: 'rocket', x: 40, y: 50, s: 1.6, tap: { say: '슝슝! 우주를 날아요.', anim: 'go' } },
-        { pic: 'moon', x: 80, y: 24, s: 1.2, tap: { say: '달님, 우리가 왔어요!', anim: 'spin' } },
-        { pic: 'star', x: 16, y: 20, s: 0.6, tap: { say: '반짝! 별이 인사해요.', anim: 'bounce' } },
+        { pic: 'rocket', x: 36, y: 56, s: 1.1, tap: { say: ['슝슝! 우주를 날아요.', '휘익! 별이 스쳐 가요.'], anim: 'go' } },
+        { pic: 'moon', x: 82, y: 30, s: 0.9, tap: { say: ['달님, 우리가 왔어요!', '달님이 활짝 웃어요.'], anim: 'spin' } },
+        { pic: 'star', x: 14, y: 18, s: 0.5, tap: { say: ['반짝! 별이 인사해요.', '반짝반짝! 안녕, 삐삐!'], anim: 'bounce' } },
       ],
       say: '삐삐! 별 사이로 휘익, 달에 도착!',
       type: 'story',

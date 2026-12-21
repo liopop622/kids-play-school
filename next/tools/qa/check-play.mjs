@@ -20,7 +20,7 @@ async function runPath(browser, url, { set, path, list, rules, sink, viewport = 
       const before = await page.evaluate(() => window.__QA.stars());
       await bot.enterLevel(it.world, it.region, it.id);
       const t0 = Date.now();
-      const { starsExpected, chooseScenes } = await bot.playLevel(it.lv);
+      const { starsExpected, chooseScenes, gaveScenes } = await bot.playLevel(it.lv);
       const after = await page.evaluate(() => window.__QA.stars());
       const st = await page.evaluate(() => window.__QA.state());
       const got = after.total - before.total;
@@ -30,7 +30,8 @@ async function runPath(browser, url, { set, path, list, rules, sink, viewport = 
       if (!st.progress?.levels?.[it.id]?.done) prob.push('progress 에 끝남이 저장되지 않았어요');
       if (st.resume) prob.push('판을 끝냈는데 resume 이 남아 있어요');
       const rating = st.progress?.levels?.[it.id]?.stars;
-      if (path !== 'wrong' && rating !== 3) prob.push(`판 별점 ${rating} (실수 없이 끝냈으니 3)`);
+      if (path !== 'wrong' && path !== 'idle' && rating !== 3) prob.push(`판 별점 ${rating} (실수 없이 끝냈으니 3)`);
+      if (path === 'idle') { const want = gaveScenes > 0 ? 2 : 3; if (rating !== want) prob.push(`3번 뒤 주인공이 대신 보여 준 문제 ${gaveScenes}개 → 판 별점 ${want} (받은 값 ${rating})`); }
       // 판 별점(DECISIONS): 반짝임 도움 받은 문제 0개 = 3, 1개 이상 = 2 (최소 2)
       if (path === 'wrong' && chooseScenes > 0 && rating !== 2) prob.push(`문제마다 2번씩 틀려 반짝임 도움을 받았으니 판 별점 2 (받은 값 ${rating})`);
       if (path === 'wrong' && chooseScenes === 0 && rating !== 3) prob.push(`반짝임 도움을 받은 문제가 없으니 판 별점 3 (받은 값 ${rating})`);
@@ -100,7 +101,10 @@ async function parentGate(browser, url, sink, rules, viewport = IPHONE) {
     await bot.tap('set:reset'); await sleep(50);
     if (!(await page.evaluate(() => window.__QA.state().settings?.unlockAll))) errs.push('기록 지우기를 한 번만 눌렀는데 지워졌어요 (확인 한 번 더 필요)');
     await bot.tap('set:reset'); await sleep(50);
-    if (await page.evaluate(() => window.__QA.state().settings)) errs.push('기록 지우기를 두 번 눌렀는데 지워지지 않았어요');
+    // T-029: 기록 지우기는 진행·별·이름만. 설정(소리·모두 열기)은 그대로.
+    const after = await page.evaluate(() => window.__QA.state());
+    if (!after.settings?.unlockAll) errs.push('기록 지우기가 설정(모두 열기)까지 지웠어요 (진행·별·이름만 지워야 해요)');
+    if (after.progress || after['stars.total'] || after.name) errs.push(`기록 지우기를 두 번 눌렀는데 진행·별·이름이 남았어요 ${JSON.stringify({ progress: after.progress, stars: after['stars.total'], name: after.name })}`);
   } catch (e) { errs.push(e.message); }
   await ctx.close();
   return errs;
@@ -146,7 +150,7 @@ export default async function run({ browser, url, sink }) {
   for (const [set, list] of sets) {
     if (!list.length) { rep.fail(`${set}: 돌릴 판이 없어요`); continue; }
     const query = set === 'sample' ? { sample: '1' } : {};
-    for (const path of ['correct', 'wrong', 'idle']) jobs.push(runPath(browser, url, { set, path, list, rules, sink, query }));
+    for (const path of ['correct', 'wrong', 'idle']) jobs.push(runPath(browser, url, { set, path, list, rules, sink, query: path === 'idle' ? { ...query, giveup: '1' } : query }));
   }
   const first = (sets[0] || [])[1]?.[0];
   if (first) jobs.push(runPath(browser, url, { set: sets[0][0], path: 'correct', list: [first], rules, sink, viewport: IPHONE_LAND }));

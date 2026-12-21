@@ -3,15 +3,18 @@
 // viewBox: pic·host 0 0 200 200, scene 0 0 1600 1000. 스타일 규칙: production/art/STYLE.md
 import { PICS } from './pics.js';
 import { PICS2 } from './pics2.js';
-import { bus, dolphin, robot } from './hosts.js';
+import { PICS3 } from './pics3.js';
+import { bus, dolphin, robot, busPlain } from './hosts.js';
 import { SCENES, GROUND } from './scenes.js';
 export { icon, iconNames } from './icons.js';
+export { worldMap, mapSpots } from './maps.js';
+export { hero } from './hero.js';
 
 const HOSTS = { ko: bus, en: dolphin, num: robot };
 export const MOODS = ['idle', 'talk', 'happy', 'think'];
 
 // 주인공도 낱말 그림으로 쓸 수 있게 (bus=빵빵이, dolphin=돌돌이, robot=삐삐 평소 얼굴)
-const ALL = { ...PICS, ...PICS2, bus: () => bus('idle'), dolphin: () => dolphin('idle'), robot: () => robot('idle') };
+const ALL = { ...PICS, ...PICS2, ...PICS3, 'bus-blue': busPlain, bus: () => bus('idle'), dolphin: () => dolphin('idle'), robot: () => robot('idle') };
 
 const cache = new Map();
 const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
