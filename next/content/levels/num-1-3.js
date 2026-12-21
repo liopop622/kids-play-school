@@ -54,6 +54,7 @@ export default {
     },
     {
       bg: 'space',
+      hostHidden: true,
       props: [
         { pic: 'rocket', x: 36, y: 54, s: 1.1, tap: { say: ['휘익! 별 사이를 날아요.', '슝슝! 우주는 반짝반짝해요.'], anim: 'go' } },
         { pic: 'star', x: 14, y: 20, s: 0.5, tap: { say: ['반짝! 안녕, 별님!', '반짝반짝! 별이 웃어요.'], anim: 'spin' } },

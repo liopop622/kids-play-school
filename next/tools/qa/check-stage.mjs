@@ -73,7 +73,7 @@ export default async function run({ browser, url, sink }) {
   const pick = firstWith(data, (s) => s.type === 'pick');
   const ground = firstWith(data, (s) => (s.props || []).some((p) => p.ground));
   const hostProp = firstWith(data, (s) => (s.props || []).some((p) => p.pic === 'host'));
-  const noHost = firstWith(data, (s) => s.type !== 'say' && !(s.props || []).some((p) => p.pic === 'host'));
+  const noHost = firstWith(data, (s) => s.type !== 'say' && !s.hostHidden && !(s.props || []).some((p) => p.pic === 'host' || p.pic === 'bus-full'));
   const story = firstWith(data, (s) => s.type === 'story' && (s.props || []).some((p) => p.tap));
 
   // 기기 4가지 × 듣고 고르기 장면
