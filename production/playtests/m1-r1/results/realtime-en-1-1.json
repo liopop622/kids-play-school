@@ -1,0 +1,249 @@
+{
+  "level": "en-1-1",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 10566,
+      "ms": 14958
+    },
+    {
+      "i": 2,
+      "type": "pick",
+      "listenMs": 4676,
+      "ms": 11560
+    },
+    {
+      "i": 3,
+      "type": "pick",
+      "listenMs": 4329,
+      "ms": 11255
+    },
+    {
+      "i": 4,
+      "type": "story",
+      "listenMs": 5189,
+      "ms": 9577
+    },
+    {
+      "i": 5,
+      "type": "pick",
+      "listenMs": 4173,
+      "ms": 10845
+    },
+    {
+      "i": 6,
+      "type": "say",
+      "ms": 13043
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 37
+    },
+    {
+      "label": "world:en",
+      "ms": 7
+    },
+    {
+      "label": "region:en-1",
+      "ms": 20
+    },
+    {
+      "label": "level:en-1-1",
+      "ms": 9
+    },
+    {
+      "label": "prop:ball",
+      "ms": 6
+    },
+    {
+      "label": "next",
+      "ms": 365
+    },
+    {
+      "label": "choice:fish",
+      "ms": 9
+    },
+    {
+      "label": "choice:boat",
+      "ms": 8
+    },
+    {
+      "label": "prop:fish",
+      "ms": 4
+    },
+    {
+      "label": "next",
+      "ms": 362
+    },
+    {
+      "label": "choice:crab",
+      "ms": 9
+    }
+  ],
+  "menuMs": 6144,
+  "levelMs": 71430,
+  "totalMs": 83578,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "Sunny Beach",
+      "source": "mp3",
+      "t": 4089
+    },
+    {
+      "text": "Hello, Sea Friends!",
+      "source": "mp3",
+      "t": 6241
+    },
+    {
+      "text": "Splash! Doldol is alone. Where are my friends?",
+      "source": "mp3",
+      "t": 7910
+    },
+    {
+      "text": "Oh no! I am alone. Where are my friends?",
+      "source": "mp3",
+      "t": 11593
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 14942
+    },
+    {
+      "text": "A ball! Bounce, bounce!",
+      "source": "mp3",
+      "t": 17623
+    },
+    {
+      "text": "Look! Something jumps in the waves.",
+      "source": "mp3",
+      "t": 21198
+    },
+    {
+      "text": "Where is the fish?",
+      "source": "mp3",
+      "t": 24064
+    },
+    {
+      "text": "Yes! Hi, fish!",
+      "source": "mp3",
+      "t": 27400
+    },
+    {
+      "text": "Peekaboo! The fish jumps. Splash!",
+      "source": "mp3",
+      "t": 29421
+    },
+    {
+      "text": "Toot, toot! Who comes on the water?",
+      "source": "mp3",
+      "t": 32768
+    },
+    {
+      "text": "Where is the boat?",
+      "source": "mp3",
+      "t": 35515
+    },
+    {
+      "text": "Good job! A big boat!",
+      "source": "mp3",
+      "t": 38619
+    },
+    {
+      "text": "Toot, toot! The boat is here!",
+      "source": "mp3",
+      "t": 40921
+    },
+    {
+      "text": "Down we go, under the sea. Splash!",
+      "source": "mp3",
+      "t": 44027
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 47392
+    },
+    {
+      "text": "Fish says blub, blub!",
+      "source": "mp3",
+      "t": 50040
+    },
+    {
+      "text": "Snip, snip! I see a red claw.",
+      "source": "mp3",
+      "t": 53610
+    },
+    {
+      "text": "Where is the crab?",
+      "source": "mp3",
+      "t": 56702
+    },
+    {
+      "text": "Wow! Hi, crab!",
+      "source": "mp3",
+      "t": 59313
+    },
+    {
+      "text": "Snip! Peekaboo, Doldol!",
+      "source": "mp3",
+      "t": 61361
+    },
+    {
+      "text": "My friends are here! Say hello!",
+      "source": "mp3",
+      "t": 64469
+    },
+    {
+      "text": "Say it with me!",
+      "source": "mp3",
+      "t": 66562
+    },
+    {
+      "text": "Hello!",
+      "source": "mp3",
+      "t": 67730
+    },
+    {
+      "text": "Hello!",
+      "source": "mp3",
+      "t": 69279
+    },
+    {
+      "text": "Hello!",
+      "source": "mp3",
+      "t": 70828
+    },
+    {
+      "text": "Big hello! Splash!",
+      "source": "mp3",
+      "t": 72371
+    },
+    {
+      "text": "Thank you, friends! No more alone!",
+      "source": "mp3",
+      "t": 74361
+    },
+    {
+      "text": "Fish, boat, crab. I am not alone now!",
+      "source": "mp3",
+      "t": 78571
+    }
+  ],
+  "sources": {
+    "mp3": 30
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "no url",
+  "video": "production/playtests/round-m1-r1/video/realtime-en-1-1-iphone-p.webm"
+}

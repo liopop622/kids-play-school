@@ -1,0 +1,13 @@
+{
+  "name": "kids-play-school",
+  "private": true,
+  "description": "만 3세 한글·영어·수학 그림책 놀이 사이트 (1.0은 next/)",
+  "scripts": {
+    "check": "node next/tools/qa/check.mjs",
+    "serve": "node next/tools/qa/server.mjs 8080",
+    "setup": "npm install && npx playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

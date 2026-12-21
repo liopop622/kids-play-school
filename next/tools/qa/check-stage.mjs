@@ -1,0 +1,365 @@
+// (6) 무대 배치·글꼴·나레이션: 기기 4가지(아이폰 세로·가로, 아이패드 세로·가로)에서
+//  - 세로 무대 = 화면 높이 58~68%, 보기 칸은 무대 아래 남은 공간 가운데, 화면 밖으로 잘림 없음
+//  - 소품 크기 = s × 단위(무대 높이 30%, 무대 너비 36% 넘지 않게, 최소 64px), 가로에서도 소품 최소 48px
+//  - ground:true 소품은 배경 바닥선에 서 있음(그림 발 = 상자 88%)
+//  - 주인공이 소품으로 나오면 구석 안내 캐릭터는 숨김, 안내 캐릭터를 누르면 다시 듣기
+//  - 세기 물건은 5개 이하 한 줄·타일 없이 바닥 위, 1단계 개수 고르기는 점 묶음 카드
+//  - 글꼴 Jua·Baloo 2 가 next/fonts 에서 실제로 불러와짐
+//  - 이야기 장면에서 나레이션 중 소품을 눌러도 나레이션이 끊기지 않음(소품 말은 뒤에)
+import { Report, newApp, IPHONE, IPHONE_LAND, sleep } from './lib.mjs';
+import { collect } from './collect.mjs';
+
+const DEV = {
+  '아이폰 세로': IPHONE, '아이폰 가로': IPHONE_LAND,
+  '아이패드 세로': { width: 1024, height: 1366 }, '아이패드 가로': { width: 1366, height: 1024 },
+};
+
+function firstWith(data, pred) {
+  for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) {
+    const lv = data.levels[id];
+    if (!lv) continue;
+    const i = (lv.scenes || []).findIndex((s) => pred(s, lv));
+    if (i >= 0) return { id, i, sc: lv.scenes[i], world: w.id };
+  }
+  return null;
+}
+
+async function enter(page, level, scene, phases) {
+  await page.evaluate(() => window.__QA.fakeMic('voice'));
+  await page.click('[data-tap=start]');
+  await page.waitForFunction(() => window.__QA.screen() === 'home');
+  await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level, scene });
+  await page.waitForFunction(({ scene, phases }) => { const s = window.__QA.scene(); return s && s.index === scene && phases.includes(s.phase); }, { scene, phases }, { timeout: 15000 });
+  await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 3000, polling: 50 }).catch(() => {});
+  await sleep(120);
+}
+
+function judgeLayout(dev, vp, st, sc, rep) {
+  const at = `[${dev}]`;
+  const portrait = vp.height > vp.width;
+  const S = st.stage;
+  const frac = S.h / vp.height;
+  if (portrait && (frac < 0.58 || frac > 0.68)) rep.fail(`${at} 무대 높이가 화면의 ${(frac * 100).toFixed(0)}% (세로 기준 58~68%)`);
+  if (S.y + S.h > vp.height + 1 || S.x < -1 || S.x + S.w > vp.width + 1) rep.fail(`${at} 무대가 화면 밖으로 잘려요 (${S.x},${S.y} ${S.w}x${S.h})`);
+  const u = Math.max(64, Math.min(S.h * 0.3, S.w * 0.36));
+  for (const p of st.props) {
+    const s = (sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1;
+    const want = Math.max(48, s * u);
+    if (Math.abs(p.h - want) > 3) rep.fail(`${at} 소품 '${p.k}' 크기 ${p.h}px (s=${s} → ${want.toFixed(0)}px 이어야 해요)`);
+    if (!portrait && p.h < 48) rep.fail(`${at} 가로 화면 소품 '${p.k}' 이 ${p.h}px (최소 48px)`);
+    if (p.ground && st.ground) {
+      const feet = p.y + p.h * 0.88, line = S.y + (S.h * st.ground.pct) / 100;
+      if (Math.abs(feet - line) > 3) rep.fail(`${at} ground 소품 '${p.k}' 발이 바닥선에서 ${Math.round(feet - line)}px 떨어져 있어요`);
+    }
+  }
+  if (st.tray && st.choices.length) {
+    const T = st.tray, top = Math.min(...st.choices.map((c) => c.y)), bot = Math.max(...st.choices.map((c) => c.y + c.h));
+    const left = Math.min(...st.choices.map((c) => c.x)), right = Math.max(...st.choices.map((c) => c.x + c.w));
+    if (bot > vp.height + 1 || right > vp.width + 1) rep.fail(`${at} 보기 카드가 화면 밖으로 잘려요`);
+    const cy = (top + bot) / 2 - (T.y + T.h / 2), cx = (left + right) / 2 - (T.x + T.w / 2);
+    if (Math.abs(cy) > T.h * 0.12 || Math.abs(cx) > T.w * 0.12) rep.fail(`${at} 보기 카드가 남은 공간 가운데에 있지 않아요 (가로 ${Math.round(cx)}px, 세로 ${Math.round(cy)}px 치우침)`);
+    const cw = Math.min(...st.choices.map((c) => c.w));
+    if (cw < 64) rep.fail(`${at} 보기 카드가 ${cw}px (최소 64)`);
+    return { u: Math.round(u), card: cw };
+  }
+  return { u: Math.round(u) };
+}
+
+export default async function run({ browser, url, sink }) {
+  const rep = new Report('무대 배치');
+  const { data, ctx: c0 } = await collect(browser, url, { sink });
+  await c0.close();
+  if (data.source !== 'content') { rep.fail('next/content 가 없어 무대 배치를 볼 수 없어요'); return rep; }
+  const pick = firstWith(data, (s) => s.type === 'pick');
+  const ground = firstWith(data, (s) => (s.props || []).some((p) => p.ground));
+  const hostProp = firstWith(data, (s) => (s.props || []).some((p) => p.pic === 'host'));
+  const noHost = firstWith(data, (s) => s.type !== 'say' && !s.hostHidden && !(s.props || []).some((p) => p.pic === 'host' || p.pic === 'bus-full'));
+  const story = firstWith(data, (s) => s.type === 'story' && (s.props || []).some((p) => p.tap));
+
+  // 기기 4가지 × 듣고 고르기 장면
+  if (!pick) rep.warn('듣고 고르기 장면이 없어 보기 칸 배치를 못 봤어요');
+  const sizes = [];
+  for (const [dev, vp] of Object.entries(DEV)) {
+    const target = pick || ground;
+    if (!target) break;
+    const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
+    try {
+      await enter(page, target.id, target.i, target.sc.type === 'pick' ? ['ask'] : ['next', 'ask', 'tapsay', 'listen']);
+      const st = await page.evaluate(() => window.__QA.stage());
+      const r = judgeLayout(dev, vp, st, target.sc, rep);
+      sizes.push(`${dev} 무대 ${st.stage.w}x${st.stage.h}(${Math.round((st.stage.h / vp.height) * 100)}%) 소품 단위 ${r.u}px${r.card ? ` 보기 ${r.card}px` : ''}`);
+      if (ground && ground !== target) {
+        await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: ground.id, scene: ground.i });
+        await page.waitForFunction((i) => window.__QA.scene()?.index === i && window.__QA.scene()?.phase !== 'render', ground.i);
+        await sleep(400);
+        judgeLayout(dev, vp, await page.evaluate(() => window.__QA.stage()), ground.sc, rep);
+      }
+    } catch (e) { rep.fail(`[${dev}] 무대를 열지 못했어요: ${e.message.split('\n')[0]}`); }
+    await ctx.close();
+  }
+  if (sizes.length) rep.info(sizes.join(' · '));
+  const u = sizes.map((x) => Number(/단위 (\d+)px/.exec(x)?.[1] || 0));
+  if (u.length === 4 && !(u[2] > u[0] && u[3] > u[1])) rep.fail(`아이패드 소품이 아이폰보다 크지 않아요 (단위 ${u.join('/')}px) — 큰 화면에선 비례해 커져야 해요`);
+
+  // 세기(T-021): 5개 이하는 한 줄, 타일 없이 바닥 위 / 1단계 개수 고르기는 점 묶음 카드
+  const countTap = firstWith(data, (s) => s.type === 'count' && s.n <= 5);
+  const countDots = firstWith(data, (s, lv) => s.type === 'count' && Array.isArray(s.choices) && (lv.tags?.stage || 1) === 1 && s.dots !== false);
+  for (const c of [countTap, countDots].filter(Boolean)) {
+    const { ctx, page } = await newApp(browser, url, { sink });
+    try {
+      await enter(page, c.id, c.i, ['ask']);
+      const st = await page.evaluate(() => window.__QA.stage());
+      const at = `${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
+      if (st.count.length !== c.sc.n) rep.fail(`${at}: 무대에 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`);
+      const ys = st.count.map((r) => r.y);
+      const rows = st.countLayout?.rows || 1;
+      // 5개 이하는 한 줄. 빈 바닥 구간이 좁아 자리가 없으면 두 줄·작게(T-024)도 괜찮아요.
+      if (c.sc.n <= 5 && rows === 1 && Math.max(...ys) - Math.min(...ys) > 2) rep.fail(`${at}: 한 줄이라면서 높이가 달라요`);
+      const line = st.stage.y + (st.stage.h * (st.ground?.pct || 84)) / 100;
+      const feet = st.count.map((r) => r.y + r.h * 0.88);
+      if (Math.max(...feet) < line - 4 || Math.max(...feet) > line + 4) rep.fail(`${at}: 세기 물건이 바닥선 위에 서 있지 않아요 (발 ${feet.map(Math.round).join('/')} vs 바닥 ${Math.round(line)})`);
+      if (rows > 1 && c.sc.n <= 5) rep.info(`${at}: 빈 바닥이 좁아 ${rows}줄·${st.countLayout.cs}px 로 놓음`);
+      const tile = await page.evaluate(() => [...document.querySelectorAll('.count-item')].some((e) => { const cs = getComputedStyle(e); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.boxShadow !== 'none'; }));
+      if (tile) rep.fail(`${at}: 세기 물건에 타일(배경·그림자 칸)이 있어요`);
+      if (c === countDots) {
+        const d = await page.evaluate(() => [...document.querySelectorAll('.choice')].map((e) => ({ dots: e.classList.contains('dots'), n: e.querySelectorAll('svg circle').length, id: e.dataset.tap })));
+        const bad = d.filter((x) => !x.dots || `num:${x.n}` !== x.id);
+        if (bad.length) rep.fail(`${at}: 1단계 개수 고르기 카드가 점 묶음이 아니에요 (${bad.map((x) => x.id + '=' + (x.dots ? x.n + '점' : '글자')).join(', ')})`);
+        else rep.info(`1단계 개수 고르기 = 점 묶음 카드 (${c.id} 장면${c.i + 1})`);
+      }
+    } catch (e) { rep.fail(`${c.id} 세기 확인 중 멈춤: ${e.message.split('\n')[0]}`); }
+    await ctx.close();
+  }
+  if (countTap) rep.info('세기 물건: 타일 없이 바닥선 위, 빈 구간에 한 줄(좁으면 두 줄)');
+
+  // T-024 세기 물건 ↔ 소품·주인공 겹침: 세기 장면 전부, 아이폰 세로·가로 (세기 물건이 다른 그림 위에 놓이면 "몇 개"를 헷갈려요)
+  {
+    const counts = [];
+    for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) {
+      (data.levels[id]?.scenes || []).forEach((sc, i) => { if (sc.type === 'count') counts.push({ id, i, sc }); });
+    }
+    const fmt = [];
+    let decorOk = false;
+    {
+      const { ctx, page } = await newApp(browser, url, { sink });
+      decorOk = await page.evaluate(() => window.__QA.decorOffSupported());
+      await ctx.close();
+      if (!decorOk && counts.length) rep.warn('art 에 세기용 배경 끄기(scene(bgId,{decor:false}) 또는 sceneDecor(bgId,false))가 없어요 — 세기 장면 하늘의 별·구름이 셀 물건과 헷갈릴 수 있어요 (아트에게)');
+    }
+    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND]]) {
+      const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
+      let bad = 0;
+      try {
+        await page.evaluate(() => window.__QA.fakeMic('voice'));
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        for (const c of counts) {
+          const at = `[${dev}] ${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
+          try {
+            await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+            await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.phase === 'ask'; }, c.i, { timeout: 15000 });
+            await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 3000, polling: 50 }).catch(() => {});
+            const st = await page.evaluate(() => window.__QA.stage());
+            if (st.count.length !== c.sc.n) { rep.fail(`${at}: 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`); bad++; continue; }
+            const S = st.stage;
+            const hits = [];
+            const inset = (r) => ({ x: r.x + r.w * 0.1, y: r.y + r.h * 0.1, w: r.w * 0.8, h: r.h * 0.8 });
+            const ov = (A, B) => Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x) > 4 && Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y) > 4;
+            const obstacles = st.props.filter((p) => p.pic !== undefined).map((p) => ({ name: p.pic === 'host' ? '주인공' : `소품 '${p.k}'`, r: p.body }));
+            if (st.host) obstacles.push({ name: '구석 안내 캐릭터', r: st.host });
+            for (const it of st.count) for (const o of obstacles) if (ov(inset(it), o.r) && !hits.includes(o.name)) hits.push(o.name);
+            if (hits.length) { rep.fail(`${at}: 세기 물건이 ${hits.join(', ')} 와 겹쳐요 (세기 줄 ${st.countLayout ? st.countLayout.rows + '줄 ' + st.countLayout.cs + 'px' : '?'})`); bad++; }
+            if (st.count.some((r) => r.x < S.x - 1 || r.x + r.w > S.x + S.w + 1)) { rep.fail(`${at}: 세기 물건이 무대 밖으로 나가요`); bad++; }
+            // T-033 세기 물건끼리 겹침 0 (상자 기준, 1px 여유) + 한 물건도 무대 밖으로 안 나감
+            for (let x = 0; x < st.count.length; x++) for (let y = x + 1; y < st.count.length; y++) {
+              const A = st.count[x], B = st.count[y];
+              const ix = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), iy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+              if (ix > 1 && iy > 1) { rep.fail(`${at}: 세기 물건끼리 겹쳐요 (${x + 1}번 ↔ ${y + 1}번, ${Math.round(ix)}x${Math.round(iy)}px 겹침, 세기 줄 ${st.countLayout?.rows}줄 ${st.countLayout?.cs}px)`); bad++; x = 99; break; }
+            }
+            if (st.countLayout?.squeezed) rep.warn(`${at}: 소품을 피할 빈 바닥이 64px 도 안 돼 무대 전체 폭에 놓았어요 (소품 줄이기·빼기 필요, 작가에게)`);
+            // T-032 세는 그림과 같은 그림이 소품으로 따로 있으면 안 됨 + 배경의 큰 장식(별 등)도 빼야 함
+            if (st.props.some((p) => p.pic === c.sc.pic)) { rep.fail(`${at}: 세는 그림 '${c.sc.pic}' 과 같은 그림이 무대 소품에 또 있어요 (아이가 같이 세요)`); bad++; }
+            if (c.sc.pic && decorOk && !st.decorOff) { rep.fail(`${at}: 세기 장면 배경에 큰 장식이 그대로 있어요 (scene(bg,{decor:false}) 를 안 썼어요)`); bad++; }
+            if (st.count.some((r) => r.w < 63.5)) { rep.fail(`${at}: 세기 물건이 64px 보다 작아요 (${Math.min(...st.count.map((r) => r.w))}px)`); bad++; }
+            if (st.countLayout) fmt.push(`${dev} ${c.id}#${c.i + 1}:${st.countLayout.rows}줄/${st.countLayout.cs}px`);
+          } catch (e) { rep.fail(`${at}: 확인 중 멈춤 ${e.message.split('\n')[0]}`); bad++; }
+        }
+      } catch (e) { rep.fail(`[${dev}] 세기 겹침 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
+      if (!bad) rep.info(`세기 물건끼리·소품·주인공 겹침 0, 세는 그림 중복 없음${decorOk ? ', 배경 장식 끔' : ''} (${dev}, 세기 장면 ${counts.length}곳)`);
+    }
+  }
+
+  // T-033 소품이 무대 밖으로 잘림 0: 모든 장면, 아이폰 세로·가로, 아이패드 세로 (눈에 보이는 몸통이 무대 안에 있어야 해요; 엔진이 x 를 자동 보정하고 못 하면 실패)
+  {
+    const scenes = [];
+    for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (data.levels[id]?.scenes || []).forEach((sc, i) => scenes.push({ id, i, sc }));
+    let shifted = 0;
+    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', { width: 1024, height: 1366 }]].map(async ([dev, vp]) => {
+      const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
+      let bad = 0;
+      try {
+        await page.evaluate(() => window.__QA.fakeMic('denied')); // 말하기 장면이 저절로 끝나 화면이 넘어가지 않게(누르기 방식)
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        for (const c of scenes) {
+          const at = `[${dev}] ${c.id} 장면${c.i + 1}`;
+          await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+          await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.ready; }, c.i, { timeout: 15000 });
+          const st = await page.evaluate(() => window.__QA.stage());
+          if (!st) { rep.fail(`${at}: 무대를 읽는 사이 화면이 넘어갔어요`); bad++; continue; }
+          const S = st.stage;
+          for (const p of st.props) {
+            const v = p.vis;
+            const cut = [];
+            if (v.x < S.x - 2) cut.push(`왼쪽 ${S.x - v.x}px`);
+            if (v.x + v.w > S.x + S.w + 2) cut.push(`오른쪽 ${v.x + v.w - S.x - S.w}px`);
+            if (v.y < S.y - 2) cut.push(`위 ${S.y - v.y}px`);
+            if (v.y + v.h > S.y + S.h + 2) cut.push(`아래 ${v.y + v.h - S.y - S.h}px`);
+            if (cut.length) { rep.fail(`${at}: 소품 '${p.k}' 이 무대 밖으로 잘려요 (${cut.join(', ')}) — 자동 보정으로도 안 들어와요 (무대 폭 ${S.w}px 보다 크거나 y 가 가장자리)`); bad++; }
+            if (p.shift) shifted++;
+          }
+        }
+      } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
+      if (!bad) rep.info(`소품이 무대 밖으로 잘리는 곳 0 (${dev}, 장면 ${scenes.length}곳)`);
+    }));
+    rep.info(`엔진이 x 를 무대 안으로 자동 보정한 소품 ${shifted}개 (3기기 합)`);
+  }
+
+  // T-033 빠른 연타(0.15초 간격)도 눌린 만큼 모두 세고, 번호를 차례로 부르고, 번호표가 맨 앞에 보임
+  {
+    const c = firstWith(data, (s) => s.type === 'count' && !s.choices && s.n >= 3);
+    if (!c) rep.warn('눌러서 세는 장면(n≥3)이 없어 빠른 연타 검사를 못 했어요');
+    else {
+      const { ctx, page } = await newApp(browser, url, { sink, query: { fast: '1' } });
+      const at = `${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
+      try {
+        await page.evaluate(() => window.__QA.fakeSpeech(250)); // 번호 하나 말하는 데 0.25초
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+        await page.waitForFunction((i) => { const s = window.__QA.scene(); return s?.index === i && s.phase === 'ask'; }, c.i, { timeout: 20000 });
+        await page.evaluate(() => window.__QA.clearLog());
+        const ts = await page.evaluate(() => window.__QA.targets().filter((t) => t.group === 'count').sort((a, b) => Number(a.id.split(':')[1]) - Number(b.id.split(':')[1])));
+        for (const t of ts) { await page.mouse.click(t.cx, t.cy); await sleep(150); }
+        const got = await page.evaluate(() => window.__QA.scene().counted);
+        if (got !== c.sc.n) rep.fail(`${at}: 0.15초 간격으로 ${c.sc.n}번 눌렀는데 ${got}개만 셌어요`);
+        const st = await page.evaluate(() => window.__QA.stage());
+        const hid = st.badges.filter((b) => !b.onTop);
+        if (st.badges.length !== c.sc.n) rep.fail(`${at}: 번호표가 ${st.badges.length}개 (기대 ${c.sc.n})`);
+        if (hid.length) rep.fail(`${at}: 번호표 ${hid.map((b) => b.text).join(', ')} 가 다른 그림 뒤에 가려졌어요`);
+        const outside = st.badges.filter((b) => b.x < b.box.x - 4 || b.x + b.w > b.box.x + b.box.w + 4 || b.y + b.h > b.box.y + b.box.h + 4);
+        if (outside.length) rep.fail(`${at}: 번호표가 물건 상자 밖으로 나가 다른 물건을 가려요 (${outside.map((b) => b.text).join(', ')})`);
+        await page.waitForFunction(() => window.__QA.scene()?.phase === 'praise', null, { timeout: 8000 }).catch(() => {});
+        const said = await page.evaluate(() => window.__QA.log().said.map((x) => x.text));
+        const nums = await page.evaluate(() => { const c = window.__QA.content(); const L = c.lines?.ko || c.lines; return L?.numbers || null; });
+        if (nums) {
+          const seq = said.filter((t) => nums.includes(t));
+          const want = nums.slice(0, c.sc.n);
+          if (seq.slice(0, c.sc.n).join() !== want.join()) rep.fail(`${at}: 번호 부르기가 순서대로가 아니에요 (들린 것 ${seq.join('/')} — 기대 ${want.join('/')})`);
+        }
+        if (!rep.fails.some((m) => m.startsWith(at))) rep.info(`빠른 연타: 0.15초 간격 ${c.sc.n}번 모두 세고 번호 차례로 부름, 번호표 맨 앞 (${at})`);
+      } catch (e) { rep.fail(`${at} 빠른 연타 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
+    }
+  }
+
+  // T-027 주인공이 무대에 있으면(소품 host, 탈것 안 bus-full, 장면 hostHidden) 구석 안내 캐릭터는 숨김 — 해당 장면 전부(아이폰 세로)
+  {
+    const HOST_ABOARD = ['bus-full'];
+    const scenes = [];
+    for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) {
+      (data.levels[id]?.scenes || []).forEach((sc, i) => {
+        if (sc.hostHidden || (sc.props || []).some((p) => p.pic === 'host' || HOST_ABOARD.includes(p.pic))) scenes.push({ id, i, sc });
+      });
+    }
+    const { ctx, page } = await newApp(browser, url, { sink });
+    let bad = 0;
+    try {
+      await page.evaluate(() => window.__QA.fakeMic('voice'));
+      await page.click('[data-tap=start]');
+      await page.waitForFunction(() => window.__QA.screen() === 'home');
+      for (const c of scenes) {
+        await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+        await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.phase !== 'render' && s.phase !== 'intro'; }, c.i, { timeout: 15000 });
+        const st = await page.evaluate(() => window.__QA.stage());
+        if (st.host) { rep.fail(`${c.id} 장면${c.i + 1}: 주인공이 무대에 있는데(탈것 안 포함) 구석 안내 캐릭터도 보여요`); bad++; }
+      }
+    } catch (e) { rep.fail('주인공 숨김 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+    if (!bad) rep.info(`주인공이 무대에 있는 장면 ${scenes.length}곳 모두 구석 캐릭터 숨김`);
+  }
+
+  // 주인공 소품 ↔ 구석 안내 캐릭터, 캐릭터 누르면 다시 듣기
+  {
+    const { ctx, page } = await newApp(browser, url, { sink });
+    try {
+      if (hostProp) {
+        await enter(page, hostProp.id, hostProp.i, ['next', 'ask', 'tapsay', 'listen', 'praise']);
+        const st = await page.evaluate(() => window.__QA.stage());
+        if (st.host) rep.fail(`${hostProp.id} 장면${hostProp.i + 1}: 주인공이 소품(pic:'host')으로 나오는데 구석 안내 캐릭터도 보여요 (한 화면에 두 번)`);
+        if (!st.props.some((p) => p.pic === 'host')) rep.fail(`${hostProp.id} 장면${hostProp.i + 1}: pic:'host' 소품이 무대에 없어요`);
+        else rep.info(`pic:'host' → 무대에 주인공, 구석 캐릭터 숨김 (${hostProp.id} 장면${hostProp.i + 1})`);
+      }
+      if (noHost) {
+        await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: noHost.id, scene: noHost.i });
+        await page.waitForFunction((i) => { const s = window.__QA.scene(); return s?.index === i && ['next', 'ask'].includes(s.phase); }, noHost.i, { timeout: 15000 });
+        const before = await page.evaluate(() => window.__QA.log().events.filter((e) => e.ev === 'replay').length);
+        const t = await page.evaluate(() => window.__QA.targets().find((x) => x.id === 'host'));
+        if (!t) rep.fail(`${noHost.id} 장면${noHost.i + 1}: 구석 안내 캐릭터가 누를 곳이 아니에요`);
+        else {
+          await page.mouse.click(t.cx, t.cy); await sleep(150);
+          const after = await page.evaluate(() => window.__QA.log().events.filter((e) => e.ev === 'replay').length);
+          if (after <= before) rep.fail(`${noHost.id} 장면${noHost.i + 1}: 안내 캐릭터를 눌렀는데 다시 듣기가 안 됐어요`);
+          else rep.info('안내 캐릭터를 누르면 다시 듣기');
+        }
+      }
+    } catch (e) { rep.fail('주인공 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
+
+  // 글꼴
+  {
+    const { ctx, page } = await newApp(browser, url, { sink });
+    const f = await page.evaluate(async () => {
+      await document.fonts.load('20px Jua', '가나다'); await document.fonts.load('20px "Baloo 2"', 'Abc');
+      return { jua: document.fonts.check('20px Jua', '가'), baloo: document.fonts.check('20px "Baloo 2"', 'A'),
+        faces: [...document.fonts].map((x) => `${x.family}:${x.status}`) };
+    });
+    if (!f.jua) rep.fail(`한글 글꼴 Jua 를 불러오지 못했어요 (${f.faces.join(', ')})`);
+    if (!f.baloo) rep.fail(`영어 글꼴 Baloo 2 를 불러오지 못했어요 (${f.faces.join(', ')})`);
+    if (f.jua && f.baloo) rep.info('글꼴 Jua·Baloo 2 를 next/fonts 에서 불러옴');
+    await ctx.close();
+  }
+
+  // 나레이션 중 소품 누르기: 나레이션이 끊기지 않고, 소품 말은 뒤에 (실제 소리 길이로 재요: skipaudio 끔)
+  if (story) {
+    const { ctx, page } = await newApp(browser, url, { sink, query: { fast: '1' } });
+    try {
+      await page.evaluate(() => window.__QA.fakeSpeech(1500)); // 문장마다 1.5초 말하는 중
+      await page.click('[data-tap=start]');
+      await page.waitForFunction(() => window.__QA.screen() === 'home');
+      await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: story.id, scene: story.i });
+      await page.waitForFunction((i) => { const s = window.__QA.scene(); return s?.index === i && s.phase === 'narrate'; }, story.i, { timeout: 15000 });
+      await sleep(150);
+      const p = story.sc.props.find((x) => x.tap);
+      const t = await page.evaluate((id) => window.__QA.targets().find((x) => x.id === id), 'prop:' + (p.k || p.pic));
+      if (!t) rep.fail(`${story.id} 장면${story.i + 1}: 누를 수 있는 소품 '${p.k || p.pic}' 이 없어요`);
+      else {
+        await page.mouse.click(t.cx, t.cy); await sleep(150);
+        const s = await page.evaluate(() => ({ phase: window.__QA.scene().phase, next: window.__QA.targets().some((x) => x.id === 'next'), q: window.__QA.log().events.some((e) => e.ev === 'prop-queued') }));
+        if (s.phase !== 'narrate' || s.next) rep.fail(`${story.id} 장면${story.i + 1}: 나레이션 중 소품을 눌렀더니 나레이션이 끊겼어요 (상태 ${s.phase}, 다음 버튼 ${s.next ? '보임' : '없음'})`);
+        else if (!s.q) rep.fail(`${story.id} 장면${story.i + 1}: 나레이션 중 누른 소품 말을 뒤로 미루지 않았어요`);
+        else {
+          await page.waitForFunction(() => window.__QA.scene()?.phase === 'next', null, { timeout: 20000 });
+          const said = await page.evaluate(() => window.__QA.log().said.slice(-3).map((x) => x.text));
+          if (!said.includes([].concat(p.tap.say)[0])) rep.fail(`${story.id} 장면${story.i + 1}: 나레이션 뒤에 소품 말("${[].concat(p.tap.say)[0]}")이 나오지 않았어요`);
+          else rep.info('나레이션 중 소품을 누르면 움직임만, 소품 말은 나레이션 끝난 뒤');
+        }
+      }
+    } catch (e) { rep.fail('나레이션 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
+  return rep;
+}

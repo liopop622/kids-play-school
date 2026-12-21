@@ -1,0 +1,128 @@
+# 그림 요청 (작가 → 아트)
+
+지역 1 판 9개(`ko-1-1~3`, `en-1-1~3`, `num-1-1~3`)와 은행 1단계, 지역 지도에 필요한 그림 id예요. 모두 영어 소문자. 스타일은 DECISIONS 2번(부드러운 3D CG 장난감).
+
+## 라운드 3 (T-025·T-026·T-030): 새 그림 id 없음
+
+지역 1 판 9개는 기존 id만 써요. 참고: 큰 탈것(boat·car·bus·truck)은 가림 대신 소리 단서로 바꿔서 `house`·`rock`(탈것용)·`palm`(bus용) 가림 쓰임이 줄었어요. `bus-full`은 s 1.1로 쓰니 창문 동물이 또렷해야 해요(N4).
+
+## 라운드 2 새 요청 (먼저)
+
+지역 1 판 9개에 지금 그림이 없는 id예요. `ground:true` 소품은 엔진이 바닥선에 세우니 그림 아래쪽 가운데가 발 위치예요.
+
+### 가림 그림 (`hideBehind`, 단서용 — 정답 소품을 덮고 30%만 보이게)
+
+정답 동물의 귀·꼬리·집게가 가장자리로 빼꼼 보일 만큼 넉넉하고, 앞에 겹쳐도 어색하지 않게 아래가 땅에 붙은 모양.
+
+| id | 소재 | 쓰는 곳 | 그림 |
+|---|---|---|---|
+| bush | thing | ko-1-1 장면1·2, ko-1-3 장면4·5 | 둥근 덤불(잎 덩어리 3~4개). 누르면 흔들림 |
+| tree | thing | ko-1-1 장면3·4, ko-1-2 장면1·2, ko-1-3 장면2 | 둥근 나무(줄기+공 모양 잎). ko-1-2는 큰 크기로 잎 위에 고양이가 앉음 |
+| box | thing | ko-1-1 장면5, ko-1-2 장면4 | 뚜껑 열린 갈색 종이 상자 |
+| house | thing | ko-1-2 장면4 | 작은 집 한 채(트럭 앞머리가 옆으로 보임) |
+| wave | thing | ko-1-2 장면5, en-1-1 장면2, en-1-2 장면2 | 물결 덩어리(파도 2~3겹). 뒤에 배·물고기·고래 |
+| rock | thing | en-1-1 장면3·5, en-1-2 장면5, en-1-3 장면2 | 둥근 바위. 모래 위·바닷속 둘 다 어울리게 |
+| cloud | thing | en-1-3 장면3 | 뭉게구름(STYLE 9절 흰 공 구름). 뒤에 비행기 |
+| seaweed | thing | en-1-2 장면4·6 | 미역 줄기 3~4개, 누르면 살랑 |
+| palm | thing | en-1-3 장면1·5 | 야자나무 |
+
+### 탈것·동물·물건 pic
+
+| id | 소재 | 쓰는 곳 | 그림 |
+|---|---|---|---|
+| bus-full | vehicle | ko-1-1 장면6·스티커 | **빵빵이(주인공)와 같은 몸**, 창문 3개에 강아지·토끼·고양이 얼굴. 표정 웃음. 주인공과 한 화면에 같이 나오지 않아요 |
+| firetruck | vehicle | ko-1-2 장면2·3·스티커 | 빨간 소방차, 사다리 |
+| airplane | vehicle | en-1-3 장면3·4·스티커, ko-1-2 보기 | 비행기 |
+| train | vehicle | ko-1-2·en-1-3 보기 | 기차(기관차 한 칸) |
+| bird | animal | ko-1-1 장면4, ko-1-2 장면1 | 작은 새(하늘에 떠 있음) |
+| lion | animal | ko-1-3 보기 | 사자 |
+| shell | thing | en-1-1 장면1·4, en-1-2 장면1 | 조개(분홍) |
+| basket | thing | ko-1-3 장면1·스티커, num-1-2 장면1·2, num-1-3 장면1 | 소풍 바구니(손잡이) |
+| balloon | thing | num-1-2 장면3·4 (세기 물건, 4개) | 풍선, 4개 나란히 놓여도 구분되게 |
+| cookie | food | num-1-3 장면5·스티커 (세기 물건, 5개) | 동그란 쿠키 |
+| strawberry | food | num-1-3 장면6 (세기 물건, 4개), ko-1-3 보기 | 딸기 |
+
+### 배경 (판에서 처음 씀)
+
+| id | 쓰는 곳 | 그림 |
+|---|---|---|
+| park | ko-1-3 전 장면 (ko 지역 4 지도와 같은 id) | 공원 잔디밭, 나무·꽃, 소풍 자리 |
+| moon-town | num-1-2 장면4~6, num-1-3 장면5·6 (num 지역 2 지도와 같은 id) | 달 표면 마을, 둥근 집, 위에 지구·별 |
+| beach | ko-1-2 장면5·6에도 씀 | 바다 띠가 **y 55~72%** 쯤에 보이게(돌고래·배·고래가 y 64에 떠요). 모래 띠는 y 76~92 |
+
+### 주인공
+
+- 세 주인공 모두 판 무대 위에 서요(`pic:'host'`). 빵빵이 s 1.2~1.5, 돌돌이는 물 위 y 64(해변)·y 50(바닷속), 삐삐 s 1.0~1.4.
+- ko-1-2 장면6: 빵빵이가 배 위에 타요(배 s 1.8 위에 빵빵이 s 0.9).
+
+## 라운드 1 요청
+
+## pic (200×200, 판에 나옴 = 먼저)
+
+| id | 소재 | 쓰는 곳 |
+|---|---|---|
+| bus | vehicle | ko-1-1 (빵빵이와 다른 일반 버스, 또는 빵빵이 몸과 같은 디자인이면 표정 없는 판) |
+| boat | vehicle | en-1-1 |
+| rocket | vehicle | num-1-1 |
+| dog | animal | ko-1-1 |
+| cat | animal | ko-1-1 |
+| rabbit | animal | ko-1-1, num-1-1 |
+| duck | animal | ko-1-1 보기, num-1-1 |
+| bear | animal | ko-1-1 보기 |
+| fish | animal | en-1-1 |
+| crab | animal | en-1-1 |
+| turtle | animal | en-1-1 |
+| octopus | animal | en-1-1 보기 |
+| whale | animal | en-1-1 보기 |
+| chick | animal | num-1-1 |
+| star | thing | num-1-1 (셀 물건, 5개 나란히 놓여도 구분되게) |
+| sun | thing | en-1-1 |
+| moon | thing | num-1-1 (웃는 달) |
+
+## pic (은행 1단계에만 있음 = 다음 판들에서 씀)
+
+| id | 소재 |
+|---|---|
+| car | vehicle |
+| train | vehicle |
+| airplane | vehicle |
+| truck | vehicle |
+| firetruck | vehicle |
+| lion | animal |
+| elephant | animal |
+| apple | food |
+| banana | food |
+| strawberry | food |
+| cookie | food |
+| ball | thing |
+| balloon | thing |
+
+## host (주인공 3명 × 표정 4개)
+
+`host('ko'|'en'|'num', mood)` — mood: `idle` · `talk` · `happy` · `think`. 셋 다 판마다 나와요.
+
+| 월드 | 주인공 |
+|---|---|
+| ko | 꼬마 버스 빵빵이 |
+| en | 돌고래 돌돌이 (Doldol) |
+| num | 로봇 삐삐 |
+
+## scene 배경 (1600×1000)
+
+| id | 쓰는 곳 | 그림 |
+|---|---|---|
+| bus-stop | ko 지역 1 지도·ko-1-1 | 마을 버스 정류장, 낮 |
+| town-road | ko-1-1 | 마을 언덕길 |
+| beach | en 지역 1 지도·en-1-1 | 해가 뜬 모래 해변과 얕은 바다 |
+| under-sea | en-1-1 | 밝은 얕은 바닷속, 모래 바닥 |
+| launch-pad | num 지역 1 지도·num-1-1 | 로켓 발사대, 보랏빛 저녁 하늘 |
+| space | num-1-1 | 별 가득한 우주, 달이 보임 |
+| farm | ko 지역 2 지도 | 동물 농장 |
+| market | ko 지역 3 지도 | 알록달록 시장 |
+| park | ko 지역 4 지도 | 놀이 공원 |
+| reef | en 지역 2 지도 | 산호초 |
+| island | en 지역 3 지도 | 보물섬 |
+| deep-sea | en 지역 4 지도 | 깊은 바다(어둡지 않게) |
+| moon-town | num 지역 2 지도 | 달 마을 |
+| star-field | num 지역 3 지도 | 별빛 들판 |
+| ring-planet | num 지역 4 지도 | 고리 행성 |

@@ -1,0 +1,424 @@
+{
+  "level": "en-1-1",
+  "path": "explore",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 12491,
+      "ms": 40989
+    },
+    {
+      "i": 2,
+      "type": "pick",
+      "listenMs": 5338,
+      "ms": 13395
+    },
+    {
+      "i": 3,
+      "type": "pick",
+      "listenMs": 5434,
+      "ms": 12324
+    },
+    {
+      "i": 4,
+      "type": "story",
+      "listenMs": 6140,
+      "ms": 34631
+    },
+    {
+      "i": 5,
+      "type": "pick",
+      "listenMs": 5587,
+      "ms": 12920
+    },
+    {
+      "i": 6,
+      "type": "say",
+      "ms": 12959
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 47
+    },
+    {
+      "label": "world:en",
+      "ms": 7
+    },
+    {
+      "label": "region:en-1",
+      "ms": 9
+    },
+    {
+      "label": "level:en-1-1",
+      "ms": 9
+    },
+    {
+      "label": "prop:ball",
+      "ms": 6
+    },
+    {
+      "label": "prop:ball",
+      "ms": 5
+    },
+    {
+      "label": "prop:ball",
+      "ms": 5
+    },
+    {
+      "label": "prop:shell",
+      "ms": 6
+    },
+    {
+      "label": "prop:shell",
+      "ms": 6
+    },
+    {
+      "label": "prop:shell",
+      "ms": 5
+    },
+    {
+      "label": "prop:sun",
+      "ms": 7
+    },
+    {
+      "label": "prop:sun",
+      "ms": 4
+    },
+    {
+      "label": "prop:sun",
+      "ms": 4
+    },
+    {
+      "label": "next",
+      "ms": 368
+    },
+    {
+      "label": "choice:fish",
+      "ms": 10
+    },
+    {
+      "label": "choice:boat",
+      "ms": 8
+    },
+    {
+      "label": "prop:fish",
+      "ms": 5
+    },
+    {
+      "label": "prop:fish",
+      "ms": 5
+    },
+    {
+      "label": "prop:fish",
+      "ms": 4
+    },
+    {
+      "label": "prop:octopus",
+      "ms": 6
+    },
+    {
+      "label": "prop:octopus",
+      "ms": 5
+    },
+    {
+      "label": "prop:octopus",
+      "ms": 5
+    },
+    {
+      "label": "prop:shell",
+      "ms": 4
+    },
+    {
+      "label": "prop:shell",
+      "ms": 6
+    },
+    {
+      "label": "prop:shell",
+      "ms": 7
+    },
+    {
+      "label": "next",
+      "ms": 364
+    },
+    {
+      "label": "choice:crab",
+      "ms": 10
+    }
+  ],
+  "menuMs": 6153,
+  "levelMs": 127540,
+  "totalMs": 139695,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "Sunny Beach",
+      "source": "mp3",
+      "t": 4085
+    },
+    {
+      "text": "Hello, Sea Friends!",
+      "source": "mp3",
+      "t": 6301
+    },
+    {
+      "text": "Splash! Doldol is alone. Where are my friends?",
+      "source": "mp3",
+      "t": 7964
+    },
+    {
+      "text": "Oh no! I am alone. Where are my friends? Maybe they play peekaboo!",
+      "source": "mp3",
+      "t": 11646
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 16986
+    },
+    {
+      "text": "A ball! Bounce, bounce!",
+      "source": "mp3",
+      "t": 19631
+    },
+    {
+      "text": "Hop, hop, ball!",
+      "source": "mp3",
+      "t": 22644
+    },
+    {
+      "text": "I want to play with friends.",
+      "source": "mp3",
+      "t": 25657
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 26818
+    },
+    {
+      "text": "A pretty shell!",
+      "source": "mp3",
+      "t": 28672
+    },
+    {
+      "text": "Shh. I hear the sea.",
+      "source": "mp3",
+      "t": 31687
+    },
+    {
+      "text": "Shell is my friend.",
+      "source": "mp3",
+      "t": 34702
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 34819
+    },
+    {
+      "text": "Hello, sun! It is warm.",
+      "source": "mp3",
+      "t": 37716
+    },
+    {
+      "text": "Shine, sun, shine!",
+      "source": "mp3",
+      "t": 40730
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 42820
+    },
+    {
+      "text": "Sun sees my friends!",
+      "source": "mp3",
+      "t": 43739
+    },
+    {
+      "text": "Look! Something jumps in the waves. Blub, blub!",
+      "source": "mp3",
+      "t": 47316
+    },
+    {
+      "text": "Where is the fish?",
+      "source": "mp3",
+      "t": 50877
+    },
+    {
+      "text": "Yes! Hi, fish!",
+      "source": "mp3",
+      "t": 54186
+    },
+    {
+      "text": "Peekaboo! The fish jumps. Splash! My first friend!",
+      "source": "mp3",
+      "t": 56205
+    },
+    {
+      "text": "Toot, toot! I see a little sail. Who comes on the water?",
+      "source": "mp3",
+      "t": 60725
+    },
+    {
+      "text": "Where is the boat?",
+      "source": "mp3",
+      "t": 64587
+    },
+    {
+      "text": "Good job! A big boat!",
+      "source": "mp3",
+      "t": 67693
+    },
+    {
+      "text": "Toot, toot! The boat is here! Hello, boat!",
+      "source": "mp3",
+      "t": 69985
+    },
+    {
+      "text": "Down we go, under the sea. Splash! Who lives down here?",
+      "source": "mp3",
+      "t": 73066
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 77347
+    },
+    {
+      "text": "Fish says blub, blub!",
+      "source": "mp3",
+      "t": 80025
+    },
+    {
+      "text": "Blub, blub! Hello!",
+      "source": "mp3",
+      "t": 83038
+    },
+    {
+      "text": "Swim with me!",
+      "source": "mp3",
+      "t": 86050
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 87176
+    },
+    {
+      "text": "Octopus waves. Hi!",
+      "source": "mp3",
+      "t": 89063
+    },
+    {
+      "text": "Wiggle, wiggle, wiggle!",
+      "source": "mp3",
+      "t": 92075
+    },
+    {
+      "text": "I have many legs!",
+      "source": "mp3",
+      "t": 95087
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 95177
+    },
+    {
+      "text": "Open, close! A happy shell.",
+      "source": "mp3",
+      "t": 98099
+    },
+    {
+      "text": "Click, click!",
+      "source": "mp3",
+      "t": 101113
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 103178
+    },
+    {
+      "text": "Shell sleeps in the sand.",
+      "source": "mp3",
+      "t": 104126
+    },
+    {
+      "text": "Snip, snip! I see a red claw. Someone is behind the rock.",
+      "source": "mp3",
+      "t": 107698
+    },
+    {
+      "text": "Where is the crab?",
+      "source": "mp3",
+      "t": 112226
+    },
+    {
+      "text": "Wow! Hi, crab!",
+      "source": "mp3",
+      "t": 114827
+    },
+    {
+      "text": "Snip! Peekaboo, Doldol! Three friends now.",
+      "source": "mp3",
+      "t": 116875
+    },
+    {
+      "text": "My friends are here! Say hello!",
+      "source": "mp3",
+      "t": 120642
+    },
+    {
+      "text": "Say it with me!",
+      "source": "mp3",
+      "t": 122735
+    },
+    {
+      "text": "Hello!",
+      "source": "mp3",
+      "t": 123904
+    },
+    {
+      "text": "Hello!",
+      "source": "mp3",
+      "t": 125452
+    },
+    {
+      "text": "Hello!",
+      "source": "mp3",
+      "t": 126991
+    },
+    {
+      "text": "Big hello! Splash!",
+      "source": "mp3",
+      "t": 128533
+    },
+    {
+      "text": "Thank you, friends! Now I have friends!",
+      "source": "mp3",
+      "t": 130515
+    },
+    {
+      "text": "Fish, boat, crab. I am not alone now!",
+      "source": "mp3",
+      "t": 134676
+    }
+  ],
+  "sources": {
+    "mp3": 52
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "no url",
+  "video": "production/playtests/m1-r2/video/realtime-en-1-1-explore-iphone-p.webm"
+}

@@ -1,0 +1,57 @@
+# 역할 사이 약속 (계약)
+
+역할들이 동시에 일해도 맞물리게, 파일 모양을 여기서 정해요. 바꾸려면 지휘자에게 요청하고, 지휘자가 이 파일과 관련 역할을 함께 고쳐요.
+모든 코드는 빌드 없는 ES 모듈, 경로는 상대 경로.
+
+## 콘텐츠 (작가 → 엔진·아트·사운드)
+
+- `next/content/worlds.js`: `export const WORLDS = [{ id: 'ko'|'en'|'num', name, host, lang: 'ko'|'en', colors: [c1, c2], bgm, regions: [{ id, name, bg, levels: [levelId, ...] }] }]`
+- `next/content/levels/<levelId>.js`: `export default { id, world, region, order, title, intro, outro, tags: { subject, stage, items: [] }, scenes: [ ...6개 ] }`
+- 지역에 `stage`(1~3, 선택). 판에 `sticker`(그림 id, 선택).
+- 장면: `{ bg, props: [{ pic, x, y, s, flip?, ground? }], say, type, onCorrect?, ... }` — x·y는 장면 너비·높이의 %, s는 크기 배율, `ground:true`면 엔진이 바닥선에 세움, `pic:'host'`는 그 월드 주인공. `anim`: bounce·jump·wiggle·shake·spin·go, `fx`: go·launch·splash·grow·fill
+- 소품에 `k`(장면 안 이름, 기본 pic), `hideBehind`(그림 id, 예 `'bush'`: 그 그림 뒤에 30%만 보이게 숨김 → 정답이면 튀어나옴)
+- `onCorrect`(선택): 정답 뒤 연출 `{ anim?, to?, fx?, target?, say? }`
+  - `anim`: `board`(고른 그림이 `to` 소품으로 날아가 들어감) · `pop`(숨은 소품이 튀어나옴) · `jump`
+  - `to`/`target`: 소품의 `k`. `fx`: go(오른쪽으로 출발) · launch(위로 발사) · splash · grow · fill(목표가 반짝이며 채워짐)
+  - `also`(M1 R2): 정답 뒤 **다른 소품도** 함께 움직여요. `[{ k, anim?, to? }]` — `k`는 움직일 소품, `to`가 있으면 그 소품 **옆 바닥**으로 걸어가고(예 `{ k:'cat', anim:'jump', to:'host' }`: 나무 위 고양이가 내려와 주인공·소방차 옆으로), 없으면 `anim`(bounce·jump·wiggle·shake·spin)으로 움직임. 검사가 k·to 가 장면에 있는지, 실제로 움직였는지 봐요.
+  - 없으면 엔진 기본: 정답 소품이 무대에 있으면 jump, 없으면 고른 카드가 무대 가운데로 날아감
+  - `type: 'story'` 이야기만 (누를 수 있는 props에 `tap: { say, anim }`)
+  - `type: 'pick'` 듣고 고르기: `ask, answer, choices: [pic×3], hint, praise`
+  - `type: 'say'` 따라 말하기: `word, times, fx, praise`
+  - `type: 'count'` 세기: `pic, n, ask, praise, hint?` (+ `choices: [숫자×3]` 있으면 개수 고르기)
+  - `type: 'spell' | 'sort' | 'find'` 는 M2에서 정해요
+- 소품 `tap`: `{ say, anim, more? }` — (M1 R1 추가) `say`는 글자 **또는 글자 배열**(누를 때마다 차례로 돌아가며 말함). `more`(선택)는 이 소품을 아직 안 눌렀을 때 다음 버튼 앞에서 한 번 권하는 문장(예 `'달님도 눌러 볼까?'`), 없으면 엔진 공통 대사 `tapMore`. 안 누른 소품이 여럿이면 앞 소품 하나만 권해요. 모두 그 월드 언어로, 녹음 대상이에요.
+- 소품 선택 필드: `peek`(0.15~0.4, 숨은 소품이 가림 그림 위로 보이는 비율, 기본 0.2), `coverS`(가림 그림만 키움, 기본 1).
+- 장면 선택 필드: `hostHidden: true` — 주인공이 무대에 없어도(탈것 안 등) 구석 안내 캐릭터를 숨김. 엔진은 `pic:'host'`·`bus-full`이 있는 장면도 자동으로 숨겨요(목록은 `play.js HOST_ABOARD`). 로켓에 탄 우주 장면(num-1-1 장면6, num-1-3 장면4 등)에는 작가가 `hostHidden: true`를 적어요.
+- 무대 안 보정(엔진, M1 R2): 소품의 눈에 보이는 몸통이 무대 밖으로 나가면(아이폰 세로 등 좁은 화면) 엔진이 x 를 자동으로 안쪽으로 옮겨요(양옆 1%). 작가 데이터는 그대로 두면 돼요. 그래도 안 들어오는 경우(몸통이 무대보다 넓음, y 가 위·아래 가장자리)는 검사가 "소품이 무대 밖으로 잘림"으로 실패시켜요.
+- 세기 장면 배치(엔진, M1 R2 갱신): 세기 물건끼리는 절대 겹치지 않고(줄·물건 사이 틈), 숫자 배지는 항상 맨 앞(자기 상자 안 아래)이에요. 빠르게 연달아 눌러도 눌린 만큼 다 세고 번호 소리는 줄 세워 차례로 나와요. **세는 그림(`pic`)과 같은 그림을 같은 장면 소품으로 두지 않아요**(검사 실패), 배경은 아트 `scene(bgId, {decor:false})`(세기 장면 전용, 큰 장식 뺌)를 엔진이 써요.
+- 세기 장면 배치(엔진): 세기 물건은 주인공·다른 소품(그림 몸통)과 겹치지 않는 가장 넓은 빈 바닥 구간에 놓아요. 자리가 좁으면 두 줄·세 줄로 작게(최소 64px). 그래서 작가는 세기 장면에서 바닥 소품 사이에 물건 줄 폭(개수 × 약 64~110px)만큼 빈 바닥을 남겨 주세요. 검사가 겹침을 잡아요.
+- 판 이어하기·인사(엔진): 판을 하다 나가면(`resume`, 장면 2 이상) 홈 맨 위에 이어하기 카드. 다음 날 첫 방문 홈은 엔진 공통 대사 `welcomeBack`. 3번 다시 말해도 8초 조용하면 주인공이 정답을 보여 주고 넘어가요(별 없음, 판 별점 2).
+- 학습 단어·숫자 은행: `next/content/bank.js`: `export const BANK = { ko: { 1: [{ word, pic, cat }] , 2: [...], 3: [...] }, en: {...}, num: {...} }`, `cat`은 vehicle·animal·food·body·color·shape·thing
+- 화면에서 읽는 모든 문장(say, ask, hint, praise, intro, outro, title, tap.say, word)은 그 월드의 언어로만.
+
+## 그림 (아트 → 엔진)
+
+- `next/art/index.js`: `export function pic(id)`, `export function host(worldId, mood?)`, `export function scene(bgId)`, `export const ids` (있는 그림 id 목록)
+  - 모두 SVG 문자열을 돌려줘요. viewBox는 pic·host `0 0 200 200`, scene `0 0 1600 1000`(가운데를 기준으로 잘려도 되게).
+  - id는 영어 소문자(`bus`, `dog`, `apple`). 없는 id는 `pic()`이 `null` → 엔진이 회색 자리표시를 보여 주고 검사에서 "그림 빠짐"으로 잡아요.
+  - `host(worldId, mood)`의 mood: `idle | talk | happy | think`.
+  - (M1 R1) 그림 지도: `export function worldMap(worldId, shape?)`(길·표지까지 그린 배경 SVG, viewBox 자유, 엔진이 비율대로 맞춰 넣음, `shape`는 `'portrait'|'landscape'` 무시해도 됨) + `export function mapSpots(worldId, shape?)`(`[{x, y}]` 지역 1~4번 표지의 **발치** 점, 그림 너비·높이의 0~1 비율 또는 %). 둘 다 있으면 엔진이 지도 화면을 그림 지도로: 표지 위에 누를 곳(96px 원), 점 아래에 별·자물쇠, 잠긴 곳은 흐리게, 지금 갈 곳은 금빛 고리 + 주인공. 세로로만 그린 지도는 가로 화면에서 카드 지도(2x2)로 대신해요. 없으면 카드 지도.
+  - (M1 R2) `export function hero()`: 시작 화면 큰 그림(viewBox 자유, 글자 없음). 있으면 시작 화면이 그 그림 + 큰 시작 버튼. 없으면 주인공 3명.
+  - (M1 R2) `scene(bgId, { decor:false })` 또는 `sceneDecor(bgId, false)`: 세기 장면용 배경(셀 수 있어 보이는 큰 별·구름·해·달 등을 뺌). 엔진이 세기 장면에서 써요. 없으면 검사가 경고해요.
+  - (M1 R2) `worldMap(id, 'land')` + `mapSpots(id, 'land')`: 가로판(예 1600x1000). 가로 화면에서 쓰고, 없으면 세로 지도를 가운데 맞춤으로 보여요(글자 카드로 바꾸지 않음).
+  - `export function icon(name)`: UI 아이콘 SVG(viewBox `0 0 100 100`), name = home star trophy next replay map lock ear mouth gear play. 없으면 엔진 자체 아이콘.
+  - 그림 id `bus-full`(동물이 창문에 탄 버스), `bush`, 그 밖 단서용 가림 그림은 작가 NEEDS.md에 적어요.
+
+## 소리 (사운드 → 엔진)
+
+- `next/audio/index.json`: `{ "bgm": { "home": "bgm/home.mp3", "ko": ..., "en": ..., "num": ... }, "sfx": { "correct", "wrong", "star", "unlock", "tap", "page", "complete" } }`
+- `next/voice/index.json`: `{ "<key>": "<file>.mp3" }`, key = `vkey(world, text)` = `world + '_' + FNV-1a 32비트(text, UTF-8) 8자리 16진수`. 같은 함수를 `next/src/vkey.js`(엔진)와 `next/tools/voice/`(사운드)가 같이 써요. 원본은 `next/src/vkey.js`.
+- 음성 파일이 없으면 엔진이 기기 TTS로 대신 읽고, 검사에서 "소리 빠짐"으로 잡아요.
+
+## QA 훅 (엔진 → 테스트)
+
+`window.__QA` — `.claude/agents/engineer.md`의 목록 그대로. M1 R2 추가:
+- `scene().ready`: 이 장면의 무대(배경·소품·자리)가 다 그려진 뒤 true. 봇은 장면이 바뀔 때 `index` 만 보지 말고 `ready` 도 기다려요(`Bot.ready(i)`). `scene().bg`·`decorOff`도 있어요.
+- `stage()`: 소품마다 `vis`(눈에 보이는 자리)·`shift`(엔진이 옮긴 x px), `badges`(세기 번호표와 맨 앞 여부), `bg`·`decorOff`.
+- `speechMs(from?, dedupe?)`: 말한 대사 전체가 실제로 걸릴 시간(녹음 길이). 봇 `explore` 경로가 판 길이 추정에 써요. `decorOffSupported()`.

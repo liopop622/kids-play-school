@@ -1,0 +1,5 @@
+# 심사·테스트 캡처와 영상은 저장소에 넣지 않아요 (프로젝트 파일 /mnt/project-files/edu-site/1.0/captures/ 에 보관)
+production/reviews/*-quality/
+production/playtests/*/check/
+production/playtests/*/shots/
+production/playtests/*/video/

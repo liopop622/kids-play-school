@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 엔진 무대 규칙을 그대로 흉내: .prop 높이 = s × --u, --u = max(64px, min(30cqh, 36cqw)), ground:true = top 바닥선 + translate(-50%,-88%) */
+body{margin:0;padding:14px;background:linear-gradient(#FFF8EC,#FFEFD6);font-family:system-ui;color:#8B7355;width:1600px}
+.row{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.stage{position:relative;overflow:hidden;border-radius:24px;container-type:size;box-shadow:0 6px 18px rgba(80,50,20,.12);flex:none}
+.stage{--u:max(64px,min(30cqh,36cqw))}
+.bg{position:absolute;inset:0}.bg svg{width:100%;height:100%}
+.prop{position:absolute;height:max(48px,calc(var(--s,1)*var(--u)));aspect-ratio:1;transform:translate(-50%,-50%)}
+.prop.ground{transform:translate(-50%,-88%)}.prop svg{width:100%;height:100%}
+.hid{position:absolute;inset:0;transform:translateY(34%) scale(.92)}
+.p{width:374px;height:560px}.l{width:860px;height:440px}
+.cap{font-size:14px;margin:4px 0 8px}
+</style></head><body><script type="module">
+import { pic, host, scene, sceneGround, sceneGroundAt } from '../../next/art/index.js';
+const SC = [
+  ['bus-stop', [['host:ko', 22, 0, 1.5, 1], ['bush', 58, 0, 1.0, 1, 'dog'], ['duck', 84, 0, 0.8, 1], ['sun', 82, 15, 0.7, 0]]],
+  ['town-road', [['bus-full', 40, 0, 1.6, 1], ['car', 80, 0, 0.95, 1], ['bird', 62, 24, 0.6, 0]]],
+  ['beach', [['host:en', 30, 64, 1.2, 0], ['rock', 70, 0, 0.9, 1, 'crab'], ['shell', 50, 0, 0.55, 1], ['palm', 92, 0, 1.4, 1]]],
+  ['launch-pad', [['host:num', 24, 0, 1.2, 1], ['rocket', 52, 0, 1.6, 1], ['star', 78, 30, 0.55, 0], ['moon', 20, 18, 0.6, 0]]],
+];
+const P = (id) => id.startsWith('host:') ? host(id.slice(5), 'happy') : pic(id);
+const stage = (cls, id, props) => `<div class="stage ${cls}"><div class="bg">${scene(id).replace('<svg', '<svg preserveAspectRatio="xMidYMid slice"')}</div>` +
+  props.map(([p, x, y, s, gr, hide]) => `<div class="prop${gr ? ' ground' : ''}" style="left:${x}%;top:${gr ? sceneGroundAt(id, cls === 'p' ? 374 : 860, cls === 'p' ? 560 : 440) * 100 : y}%;--s:${s}">${hide ? `<div class="hid">${P(hide)}</div>` : ''}<div style="position:absolute;inset:0">${P(p)}</div></div>`).join('') + `</div>`;
+document.body.innerHTML = SC.map(([id, props]) => `<div class="cap">${id} · 바닥선 ${sceneGround(id)} · 세로(374×560) / 가로(860×440)</div><div class="row">${stage('p', id, props)}${stage('l', id, props)}</div>`).join('');
+document.body.dataset.ready = '1';
+</script></body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>그림 모아 보기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{margin:0;padding:28px;background:linear-gradient(#FFF8EC,#FFEFD6);font-family:system-ui,sans-serif;color:#2B2440}
+  h1{font-size:26px;margin:0 0 4px} h2{font-size:18px;margin:26px 0 10px;color:#8B7355}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,170px);gap:14px}
+  .cell{background:#fff;border-radius:24px;padding:8px;box-shadow:0 6px 18px rgba(80,50,20,.08);text-align:center;font-size:13px;color:#8B7355}
+  .cell svg{width:154px;height:154px;display:block}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .hc{background:#fff;border-radius:24px;padding:8px;text-align:center;font-size:13px;color:#8B7355}
+  .hc svg{width:170px;height:170px;display:block}
+  .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .hc svg.icon{width:110px;height:110px}
+  .scenes .cell svg{width:100%;height:auto}
+  .cards{display:flex;gap:14px;flex-wrap:wrap}
+  .card{width:300px;height:110px;border-radius:24px;display:flex;align-items:center;gap:14px;padding:0 18px;box-sizing:border-box;color:#fff;font-weight:800;font-size:24px}
+  .chip{width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+  .chip svg{width:72px;height:72px}
+  .small{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+  .m svg,#hero svg,#maps svg{width:100%;height:100%;display:block;border-radius:24px}
+  #hero svg{height:auto}
+  .small svg{width:56px;height:56px}
+</style></head>
+<body>
+<h1>그림 모아 보기</h1>
+<div id="meta" style="color:#8B7355"></div>
+<h2>주인공 (idle · talk · happy · think)</h2><div id="hosts"></div>
+<h2>낱말 그림 · 가림 그림</h2><div class="grid" id="pics"></div>
+<h2>UI 아이콘 (icon(name))</h2><div class="row" id="icons"></div><div class="row" id="iconsSmall" style="margin-top:10px"></div>
+<h2>작게 (56px, 고르기 버튼 크기 확인)</h2><div class="small" id="small"></div>
+<h2>월드 카드 (UI 색 확인)</h2><div class="cards" id="cards"></div>
+<h2>월드 지도 (T-019) · 시작 화면 (T-022)</h2><div class="row" id="maps"></div><div id="hero" style="width:760px;margin-top:12px"></div>
+<h2>배경</h2><div class="scenes" id="scenes"></div>
+<script type="module">
+import { pic, host, scene, ids, sceneIds, MOODS, icon, iconNames, worldMap, mapSpots, hero } from '../../next/art/index.js';
+import { WORLD } from '../../next/art/kit.js';
+const names = { ko: '빵빵이', en: '돌돌이', num: '삐삐' };
+let h = '';
+for (const w of ['ko', 'en', 'num']) {
+  h += '<div class="row" style="margin-bottom:10px">' + MOODS.map(m => `<div class="hc">${host(w, m)}<div>${names[w]} · ${m}</div></div>`).join('') + '</div>';
+}
+document.getElementById('hosts').innerHTML = h;
+document.getElementById('pics').innerHTML = ids.map(id => `<div class="cell">${pic(id)}<div>${id}</div></div>`).join('');
+document.getElementById('icons').innerHTML = iconNames.map(n => `<div class="hc" style="width:120px"><div style="width:110px;height:110px;margin:auto">${icon(n)}</div><div>${n}</div></div>`).join('');
+document.getElementById('iconsSmall').innerHTML = iconNames.map(n => `<div style="width:52px;height:52px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center"><div style="width:36px;height:36px">${icon(n)}</div></div>`).join('');
+document.getElementById('small').innerHTML = ids.map(id => pic(id)).join('');
+document.getElementById('cards').innerHTML = [['ko', '빵빵 마을'], ['en', 'Word Sea'], ['num', '숫자 우주']].map(([w, n]) =>
+  `<div class="card" style="background:linear-gradient(135deg,${WORLD[w].c1},${WORLD[w].c2});box-shadow:0 10px 24px ${WORLD[w].c2}55"><div class="chip">${host(w, 'idle')}</div>${n}</div>`).join('');
+document.getElementById('scenes').innerHTML = sceneIds.map(id => `<div class="cell">${scene(id)}<div>${id}</div></div>`).join('');
+document.getElementById('maps').innerHTML = ['ko','en','num'].map(w => `<div style="position:relative;width:300px;height:480px;border-radius:24px;overflow:hidden">${worldMap(w)}${mapSpots(w).map(p=>`<i style="position:absolute;left:${p.x*100}%;top:${p.y*100}%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#f0f;border:2px solid #fff"></i>`).join('')}</div>`).join('');
+document.getElementById('hero').innerHTML = hero();
+document.getElementById('meta').textContent = `그림 ${ids.length}개 · 주인공 3명 × 4표정 · 아이콘 ${iconNames.length}개 · 배경 ${sceneIds.length}개 (M1 라운드 1: 지도 3 · hero 1 · bus-blue)`;
+document.body.dataset.ready = '1';
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+// next/art/index.js — 그림 계약 (production/CONTRACTS.md "그림")
+// pic(id) / host(worldId, mood) / scene(bgId) 는 SVG 문자열을 돌려준다. 없는 id는 null.
+// viewBox: pic·host 0 0 200 200, scene 0 0 1600 1000. 스타일 규칙: production/art/STYLE.md
+import { PICS } from './pics.js';
+import { PICS2 } from './pics2.js';
+import { PICS3 } from './pics3.js';
+import { bus, dolphin, robot, busPlain } from './hosts.js';
+import { SCENES, GROUND, buildScene } from './scenes.js';
+export { icon, iconNames } from './icons.js';
+export { worldMap, mapSpots } from './maps.js';
+export { hero } from './hero.js';
+
+const HOSTS = { ko: bus, en: dolphin, num: robot };
+export const MOODS = ['idle', 'talk', 'happy', 'think'];
+
+// 주인공도 낱말 그림으로 쓸 수 있게 (bus=빵빵이, dolphin=돌돌이, robot=삐삐 평소 얼굴)
+const ALL = { ...PICS, ...PICS2, ...PICS3, 'bus-blue': busPlain, bus: () => bus('idle'), dolphin: () => dolphin('idle'), robot: () => robot('idle') };
+
+const cache = new Map();
+const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
+
+export function pic(id) {
+  const f = ALL[id];
+  return f ? memo('p:' + id, f) : null;
+}
+
+export function host(worldId, mood = 'idle') {
+  const f = HOSTS[worldId];
+  if (!f) return null;
+  const m = MOODS.includes(mood) ? mood : 'idle';
+  return memo('h:' + worldId + ':' + m, () => f(m));
+}
+
+// scene(bgId, {decor:false}) — 세기 장면용: 셀 수 있어 보이는 큰 장식(해·구름·행성·달·큰 별·별꽃·불가사리)을 뺀 배경.
+// 하늘의 작은 흰 반짝이 점은 남는다(별 모양이 아님). 같은 bgId·옵션은 같은 문자열(메모).
+export function scene(bgId, opts) {
+  if (!SCENES[bgId]) return null;
+  const decor = !(opts && opts.decor === false);
+  return memo('s:' + bgId + (decor ? '' : ':nd'), () => buildScene(bgId, decor));
+}
+
+export const ids = Object.keys(ALL).sort();
+export const sceneIds = Object.keys(SCENES);
+
+// 장면의 바닥선 (0~1, 화면 높이 비율): ground:true 소품의 발·바퀴가 닿는 높이. 없는 id → 0.85
+export function sceneGround(bgId) {
+  return GROUND[bgId] ?? 0.85;
+}
+
+// 무대 칸 (w × h 픽셀)에 xMidYMid slice로 깐 배경에서 바닥선이 칸 위에서 몇 %인지 (0~1).
+// 칸이 1.6:1보다 넓으면 배경 위아래가 잘리므로 sceneGround 값을 그대로 쓰면 안 된다 (가로 화면에서 소품이 뜸).
+export function sceneGroundAt(bgId, w, h) {
+  const g = sceneGround(bgId);
+  if (!(w > 0 && h > 0)) return g;
+  const k = Math.max(w / 1600, h / 1000);      // slice 배율
+  const visH = h / k;                          // 보이는 배경 높이 (viewBox 단위)
+  const top = (1000 - visH) / 2;               // 위에서 잘린 양
+  return Math.min(0.98, Math.max(0.02, (g * 1000 - top) / visH));
+}

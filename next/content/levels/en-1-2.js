@@ -1,0 +1,100 @@
+// Ocean world · Sunny Beach · level 2. Stage 1: hear a word, find the picture.
+// Story: Little Turtle is lost on the sand and misses Mommy. Whale shows the way, we cheer "Go!", octopus helps, Mommy Turtle is found.
+// Sizes follow the words: the whale is big (bigger than Doldol), Mommy Turtle is bigger than Little Turtle.
+// Length (T-034): two short narration lines per scene, 3 taps x 3 lines on story scenes.
+export default {
+  id: 'en-1-2',
+  world: 'en',
+  region: 'en-1',
+  order: 2,
+  title: 'Little Turtle Goes Home',
+  intro: "Splash! Let's help Little Turtle.",
+  outro: 'Little Turtle is home with Mommy. We did it!',
+  sticker: 'turtle',
+  tags: { subject: 'en', stage: 1, items: ['whale', 'octopus', 'turtle'] },
+  scenes: [
+    {
+      bg: 'beach',
+      props: [
+        { pic: 'host', x: 20, y: 64, s: 1.0 },
+        { pic: 'turtle', x: 48, y: 86, s: 0.7, ground: true, tap: { say: ['Where is my home?', 'I want my mommy.', 'I am a little turtle.'], anim: 'shake' } },
+        { pic: 'shell', x: 70, y: 88, s: 0.5, ground: true, tap: { say: ['A pretty shell!', 'Shh. I hear the sea.', 'This shell is not my home.'], anim: 'spin' } },
+        { pic: 'crab', x: 90, y: 87, s: 0.6, ground: true, tap: { say: ['Snip! Home is in the sea.', 'Snip, snip! Go, Turtle!', 'Snip! I know the way.'], anim: 'wiggle' } },
+      ],
+      say: 'Oh no! Little Turtle is lost. Where is Mommy? Let us find her!',
+      type: 'story',
+    },
+    {
+      bg: 'beach',
+      props: [
+        { pic: 'host', x: 14, y: 64, s: 1.0 },
+        { pic: 'turtle', x: 36, y: 86, s: 0.6, ground: true },
+        { pic: 'whale', x: 76, y: 62, s: 1.5, hideBehind: 'wave', peek: 0.25, coverS: 1.5 },
+      ],
+      say: 'Whoosh! Look at the big water. Something big is there!',
+      type: 'pick',
+      ask: 'Where is the whale?',
+      answer: 'whale',
+      choices: ['whale', 'fish', 'octopus'],
+      hint: 'The whale is big. Whoosh!',
+      praise: 'Yes! A big whale!',
+      onCorrect: { anim: 'pop', target: 'whale', say: 'Whale says, come this way! Follow me!' },
+    },
+    {
+      bg: 'beach',
+      props: [
+        { pic: 'turtle', k: 'turtle', x: 48, y: 86, s: 0.7, ground: true },
+        { pic: 'host', x: 20, y: 64, s: 1.0 },
+      ],
+      say: 'Turtle walks to the sea. Cheer for Turtle!',
+      type: 'say',
+      word: 'Go!',
+      times: 3,
+      fx: 'go',
+      praise: 'Wow! What a big voice!',
+      onCorrect: { anim: 'jump', target: 'turtle', fx: 'splash', say: 'Splash! Turtle is in the sea!' },
+    },
+    {
+      bg: 'under-sea',
+      props: [
+        { pic: 'host', x: 22, y: 50, s: 1.0 },
+        { pic: 'turtle', x: 50, y: 56, s: 0.7, tap: { say: ['I can swim! Look!', 'Paddle, paddle, paddle!', 'The sea is fun!'], anim: 'go' } },
+        { pic: 'fish', x: 78, y: 32, s: 0.6, tap: { say: ['Blub, blub! Hello, Turtle!', 'Blub! Follow me!', 'Blub! Mommy is near.'], anim: 'wiggle' } },
+        { pic: 'seaweed', x: 88, y: 80, s: 0.8, ground: true, tap: { say: ['Wiggle, wiggle! Seaweed dances.', 'Swish, swish!', 'Who hides in the seaweed?'], anim: 'wiggle' } },
+      ],
+      say: 'Down, down. Turtle can swim! Now where is home?',
+      type: 'story',
+    },
+    {
+      bg: 'under-sea',
+      props: [
+        { pic: 'host', x: 18, y: 50, s: 1.0 },
+        { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
+      ],
+      say: 'I see pink legs. Who is behind the rock?',
+      type: 'pick',
+      ask: 'Where is the octopus?',
+      answer: 'octopus',
+      choices: ['octopus', 'crab', 'fish'],
+      hint: 'Look! Many legs. Wiggle!',
+      praise: 'Great! Hi, octopus!',
+      onCorrect: { anim: 'pop', target: 'octopus', say: 'Octopus points. Home is there!' },
+    },
+    {
+      bg: 'under-sea',
+      props: [
+        { pic: 'host', x: 14, y: 50, s: 0.9 },
+        { pic: 'turtle', k: 'little', x: 38, y: 62, s: 0.6 },
+        { pic: 'turtle', k: 'mommy', x: 74, y: 84, s: 1.2, ground: true, hideBehind: 'seaweed', peek: 0.2, coverS: 1.3 },
+      ],
+      say: 'I see a big shell in the seaweed! Is it Mommy?',
+      type: 'pick',
+      ask: 'Where is Mommy Turtle?',
+      answer: 'turtle',
+      choices: ['turtle', 'crab', 'whale'],
+      hint: 'Look at the seaweed. A big shell!',
+      praise: 'Hooray! Mommy Turtle!',
+      onCorrect: { anim: 'pop', target: 'mommy', say: 'Mommy! Turtle gives a big hug.' },
+    },
+  ],
+};
