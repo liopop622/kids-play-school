@@ -1,0 +1,4 @@
+{
+  "milestone": "M0",
+  "_설명": "지휘자가 마일스톤이 바뀔 때 milestone 값을 M0 → M1 → M2 → M3 → 1.0 으로 바꿔요. 기준표는 lib.mjs의 STRICT."
+}

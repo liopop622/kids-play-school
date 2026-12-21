@@ -1,0 +1,17 @@
+{
+  "bgm": {
+    "home": "bgm/home.mp3",
+    "ko": "bgm/ko.mp3",
+    "en": "bgm/en.mp3",
+    "num": "bgm/num.mp3"
+  },
+  "sfx": {
+    "correct": "sfx/correct.mp3",
+    "wrong": "sfx/wrong.mp3",
+    "star": "sfx/star.mp3",
+    "unlock": "sfx/unlock.mp3",
+    "tap": "sfx/tap.mp3",
+    "page": "sfx/page.mp3",
+    "complete": "sfx/complete.mp3"
+  }
+}

@@ -1,0 +1,1597 @@
+[
+ {
+  "key": "en_047458e1",
+  "world": "en",
+  "lang": "en",
+  "text": "car",
+  "from": [
+   "bank.en.1[0].word"
+  ]
+ },
+ {
+  "key": "en_06745c07",
+  "world": "en",
+  "lang": "en",
+  "text": "cat",
+  "from": [
+   "bank.en.1[11].word"
+  ]
+ },
+ {
+  "key": "en_08187822",
+  "world": "en",
+  "lang": "en",
+  "text": "Hello, sun!",
+  "from": [
+   "en-1-1.scenes[0].props[1].tap.say"
+  ]
+ },
+ {
+  "key": "en_10bc2abf",
+  "world": "en",
+  "lang": "en",
+  "text": "apple",
+  "from": [
+   "bank.en.1[13].word"
+  ]
+ },
+ {
+  "key": "en_1155b76c",
+  "world": "en",
+  "lang": "en",
+  "text": "Tap and say it!",
+  "from": [
+   "lines.en.tapCue"
+  ]
+ },
+ {
+  "key": "en_16266f55",
+  "world": "en",
+  "lang": "en",
+  "text": "nine",
+  "from": [
+   "lines.en.numbers[8]"
+  ]
+ },
+ {
+  "key": "en_296ceff8",
+  "world": "en",
+  "lang": "en",
+  "text": "Wow! A new place is open!",
+  "from": [
+   "lines.en.unlock"
+  ]
+ },
+ {
+  "key": "en_2f69f5a5",
+  "world": "en",
+  "lang": "en",
+  "text": "four",
+  "from": [
+   "lines.en.numbers[3]"
+  ]
+ },
+ {
+  "key": "en_2f7ee53a",
+  "world": "en",
+  "lang": "en",
+  "text": "Turtle!",
+  "from": [
+   "en-1-1.scenes[5].props[2].tap.say"
+  ]
+ },
+ {
+  "key": "en_307e08c1",
+  "world": "en",
+  "lang": "en",
+  "text": "Try again!",
+  "from": [
+   "lines.en.retry"
+  ]
+ },
+ {
+  "key": "en_31a41e8e",
+  "world": "en",
+  "lang": "en",
+  "text": "Hi! I am Doldol. Let's play!",
+  "from": [
+   "en-1-1.scenes[0].say"
+  ]
+ },
+ {
+  "key": "en_348f1364",
+  "world": "en",
+  "lang": "en",
+  "text": "ball",
+  "from": [
+   "bank.en.1[15].word"
+  ]
+ },
+ {
+  "key": "en_3583acfe",
+  "world": "en",
+  "lang": "en",
+  "text": "seven",
+  "from": [
+   "lines.en.numbers[6]"
+  ]
+ },
+ {
+  "key": "en_3bcf4e7e",
+  "world": "en",
+  "lang": "en",
+  "text": "Toot, toot! A boat!",
+  "from": [
+   "en-1-1.scenes[0].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "en_4344be60",
+  "world": "en",
+  "lang": "en",
+  "text": "Who is on the sand? Look!",
+  "from": [
+   "en-1-1.scenes[2].say"
+  ]
+ },
+ {
+  "key": "en_4948523b",
+  "world": "en",
+  "lang": "en",
+  "text": "Splash! Doldol wants to find friends.",
+  "from": [
+   "en-1-1.intro"
+  ]
+ },
+ {
+  "key": "en_4fcf3c75",
+  "world": "en",
+  "lang": "en",
+  "text": "Where is the crab? Crab!",
+  "from": [
+   "en-1-1.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "en_5438bdd4",
+  "world": "en",
+  "lang": "en",
+  "text": "Crab. Snip, snip, snip!",
+  "from": [
+   "en-1-1.scenes[2].hint"
+  ]
+ },
+ {
+  "key": "en_58c6d0ce",
+  "world": "en",
+  "lang": "en",
+  "text": "Turtle. Slow, slow, slow.",
+  "from": [
+   "en-1-1.scenes[4].hint"
+  ]
+ },
+ {
+  "key": "en_5b21e7ad",
+  "world": "en",
+  "lang": "en",
+  "text": "Down, down, down we go. Splash!",
+  "from": [
+   "en-1-1.scenes[3].say"
+  ]
+ },
+ {
+  "key": "en_5b5b0e9a",
+  "world": "en",
+  "lang": "en",
+  "text": "Say it with me!",
+  "from": [
+   "lines.en.sayCue"
+  ]
+ },
+ {
+  "key": "en_5d9e8570",
+  "world": "en",
+  "lang": "en",
+  "text": "Fish. Swish, swish, swish!",
+  "from": [
+   "en-1-1.scenes[1].hint"
+  ]
+ },
+ {
+  "key": "en_5fd56df9",
+  "world": "en",
+  "lang": "en",
+  "text": "bus",
+  "from": [
+   "bank.en.1[1].word"
+  ]
+ },
+ {
+  "key": "en_63e68a06",
+  "world": "en",
+  "lang": "en",
+  "text": "Crab!",
+  "from": [
+   "en-1-1.scenes[5].props[1].tap.say"
+  ]
+ },
+ {
+  "key": "en_670001f6",
+  "world": "en",
+  "lang": "en",
+  "text": "whale",
+  "from": [
+   "bank.en.1[8].word"
+  ]
+ },
+ {
+  "key": "en_78556c69",
+  "world": "en",
+  "lang": "en",
+  "text": "train",
+  "from": [
+   "bank.en.1[3].word"
+  ]
+ },
+ {
+  "key": "en_888603c3",
+  "world": "en",
+  "lang": "en",
+  "text": "three",
+  "from": [
+   "lines.en.numbers[2]"
+  ]
+ },
+ {
+  "key": "en_8f12b0ff",
+  "world": "en",
+  "lang": "en",
+  "text": "Sunny Beach",
+  "from": [
+   "en.regions.en-1.name"
+  ]
+ },
+ {
+  "key": "en_90407463",
+  "world": "en",
+  "lang": "en",
+  "text": "crab",
+  "from": [
+   "bank.en.1[6].word"
+  ]
+ },
+ {
+  "key": "en_943b7d5d",
+  "world": "en",
+  "lang": "en",
+  "text": "Crab! Snip!",
+  "from": [
+   "en-1-1.scenes[3].props[1].tap.say"
+  ]
+ },
+ {
+  "key": "en_998634c3",
+  "world": "en",
+  "lang": "en",
+  "text": "Who is slow, slow, slow?",
+  "from": [
+   "en-1-1.scenes[4].say"
+  ]
+ },
+ {
+  "key": "en_9bc42fed",
+  "world": "en",
+  "lang": "en",
+  "text": "Fish, crab, turtle. We found my friends! Splash!",
+  "from": [
+   "en-1-1.outro"
+  ]
+ },
+ {
+  "key": "en_a135fb64",
+  "world": "en",
+  "lang": "en",
+  "text": "Coral Reef",
+  "from": [
+   "en.regions.en-2.name"
+  ]
+ },
+ {
+  "key": "en_a325287f",
+  "world": "en",
+  "lang": "en",
+  "text": "Fish! Swish!",
+  "from": [
+   "en-1-1.scenes[3].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "en_aa74a572",
+  "world": "en",
+  "lang": "en",
+  "text": "Wow! Turtle! Hi, turtle!",
+  "from": [
+   "en-1-1.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "en_ac9999eb",
+  "world": "en",
+  "lang": "en",
+  "text": "Good job! Crab! Hi, crab!",
+  "from": [
+   "en-1-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "en_aeb44395",
+  "world": "en",
+  "lang": "en",
+  "text": "five",
+  "from": [
+   "lines.en.numbers[4]"
+  ]
+ },
+ {
+  "key": "en_afad8963",
+  "world": "en",
+  "lang": "en",
+  "text": "fish",
+  "from": [
+   "bank.en.1[5].word"
+  ]
+ },
+ {
+  "key": "en_b286ba10",
+  "world": "en",
+  "lang": "en",
+  "text": "It is locked.",
+  "from": [
+   "lines.en.locked"
+  ]
+ },
+ {
+  "key": "en_b5bda71f",
+  "world": "en",
+  "lang": "en",
+  "text": "turtle",
+  "from": [
+   "bank.en.1[7].word"
+  ]
+ },
+ {
+  "key": "en_b8b4e029",
+  "world": "en",
+  "lang": "en",
+  "text": "Where is the fish? Fish!",
+  "from": [
+   "en-1-1.scenes[1].ask"
+  ]
+ },
+ {
+  "key": "en_ba2719ef",
+  "world": "en",
+  "lang": "en",
+  "text": "one",
+  "from": [
+   "lines.en.numbers[0]"
+  ]
+ },
+ {
+  "key": "en_bb323378",
+  "world": "en",
+  "lang": "en",
+  "text": "duck",
+  "from": [
+   "bank.en.1[12].word"
+  ]
+ },
+ {
+  "key": "en_bb44fa31",
+  "world": "en",
+  "lang": "en",
+  "text": "Fish, crab, turtle. My friends!",
+  "from": [
+   "en-1-1.scenes[5].say"
+  ]
+ },
+ {
+  "key": "en_bd01f454",
+  "world": "en",
+  "lang": "en",
+  "text": "ten",
+  "from": [
+   "lines.en.numbers[9]"
+  ]
+ },
+ {
+  "key": "en_be248829",
+  "world": "en",
+  "lang": "en",
+  "text": "two",
+  "from": [
+   "lines.en.numbers[1]"
+  ]
+ },
+ {
+  "key": "en_be68ecd6",
+  "world": "en",
+  "lang": "en",
+  "text": "Yes! Fish! Hi, fish!",
+  "from": [
+   "en-1-1.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "en_bebfab0e",
+  "world": "en",
+  "lang": "en",
+  "text": "octopus",
+  "from": [
+   "bank.en.1[9].word"
+  ]
+ },
+ {
+  "key": "en_c64d33b5",
+  "world": "en",
+  "lang": "en",
+  "text": "Where is the turtle? Turtle!",
+  "from": [
+   "en-1-1.scenes[4].ask"
+  ]
+ },
+ {
+  "key": "en_ca3007ab",
+  "world": "en",
+  "lang": "en",
+  "text": "six",
+  "from": [
+   "lines.en.numbers[5]"
+  ]
+ },
+ {
+  "key": "en_cccb0055",
+  "world": "en",
+  "lang": "en",
+  "text": "plane",
+  "from": [
+   "bank.en.1[4].word"
+  ]
+ },
+ {
+  "key": "en_d2252db4",
+  "world": "en",
+  "lang": "en",
+  "text": "Deep Sea",
+  "from": [
+   "en.regions.en-4.name"
+  ]
+ },
+ {
+  "key": "en_d4fa8470",
+  "world": "en",
+  "lang": "en",
+  "text": "eight",
+  "from": [
+   "lines.en.numbers[7]"
+  ]
+ },
+ {
+  "key": "en_d9465487",
+  "world": "en",
+  "lang": "en",
+  "text": "Who is in the water? Look!",
+  "from": [
+   "en-1-1.scenes[1].say"
+  ]
+ },
+ {
+  "key": "en_d9889f50",
+  "world": "en",
+  "lang": "en",
+  "text": "banana",
+  "from": [
+   "bank.en.1[14].word"
+  ]
+ },
+ {
+  "key": "en_d9cc5031",
+  "world": "en",
+  "lang": "en",
+  "text": "Treasure Island",
+  "from": [
+   "en.regions.en-3.name"
+  ]
+ },
+ {
+  "key": "en_dcb746fb",
+  "world": "en",
+  "lang": "en",
+  "text": "boat",
+  "from": [
+   "bank.en.1[2].word"
+  ]
+ },
+ {
+  "key": "en_e004bfb2",
+  "world": "en",
+  "lang": "en",
+  "text": "Hello, Sea Friends!",
+  "from": [
+   "en-1-1.title"
+  ]
+ },
+ {
+  "key": "en_e025b6c0",
+  "world": "en",
+  "lang": "en",
+  "text": "One more time!",
+  "from": [
+   "lines.en.sayAgain"
+  ]
+ },
+ {
+  "key": "en_e04e3f61",
+  "world": "en",
+  "lang": "en",
+  "text": "sun",
+  "from": [
+   "bank.en.1[16].word"
+  ]
+ },
+ {
+  "key": "en_e668bd09",
+  "world": "en",
+  "lang": "en",
+  "text": "dog",
+  "from": [
+   "bank.en.1[10].word"
+  ]
+ },
+ {
+  "key": "en_f5eb4e06",
+  "world": "en",
+  "lang": "en",
+  "text": "Fish!",
+  "from": [
+   "en-1-1.scenes[5].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "ko_04da1d85",
+  "world": "ko",
+  "lang": "ko",
+  "text": "사",
+  "from": [
+   "gate.digit[4]"
+  ]
+ },
+ {
+  "key": "ko_07097ee0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "열",
+  "from": [
+   "lines.ko.numbers[9]"
+  ]
+ },
+ {
+  "key": "ko_07c60585",
+  "world": "ko",
+  "lang": "ko",
+  "text": "귀가 길쭉한 친구가 토끼예요.",
+  "from": [
+   "ko-1-1.scenes[2].hint"
+  ]
+ },
+ {
+  "key": "ko_08015bae",
+  "world": "ko",
+  "lang": "ko",
+  "text": "강아지",
+  "from": [
+   "bank.ko.1[7].word"
+  ]
+ },
+ {
+  "key": "ko_0af8e7a2",
+  "world": "ko",
+  "lang": "ko",
+  "text": "이",
+  "from": [
+   "gate.digit[2]"
+  ]
+ },
+ {
+  "key": "ko_12f8f43a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "일",
+  "from": [
+   "gate.digit[1]"
+  ]
+ },
+ {
+  "key": "ko_14da36b5",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삼",
+  "from": [
+   "gate.digit[3]"
+  ]
+ },
+ {
+  "key": "ko_1bfcd3fc",
+  "world": "ko",
+  "lang": "ko",
+  "text": "육",
+  "from": [
+   "gate.digit[6]"
+  ]
+ },
+ {
+  "key": "ko_1d8434df",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵이와 동물 친구들",
+  "from": [
+   "ko-1-1.title"
+  ]
+ },
+ {
+  "key": "ko_1f3e2ba2",
+  "world": "ko",
+  "lang": "ko",
+  "text": "칠",
+  "from": [
+   "gate.digit[7]"
+  ]
+ },
+ {
+  "key": "ko_215723bc",
+  "world": "ko",
+  "lang": "ko",
+  "text": "다시 해 볼까?",
+  "from": [
+   "lines.ko.retry"
+  ]
+ },
+ {
+  "key": "ko_23d1be0e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "곰",
+  "from": [
+   "bank.ko.1[11].word"
+  ]
+ },
+ {
+  "key": "ko_2482b9a0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "아직 잠겨 있어요.",
+  "from": [
+   "lines.ko.locked"
+  ]
+ },
+ {
+  "key": "ko_25ec80ae",
+  "world": "ko",
+  "lang": "ko",
+  "text": "오리",
+  "from": [
+   "bank.ko.1[10].word"
+  ]
+ },
+ {
+  "key": "ko_272d654d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "야옹! 고양이도 탔어요. 잘했어요!",
+  "from": [
+   "ko-1-1.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "ko_28d1c5ed",
+  "world": "ko",
+  "lang": "ko",
+  "text": "공",
+  "from": [
+   "bank.ko.1[17].word"
+  ]
+ },
+ {
+  "key": "ko_2bc4531c",
+  "world": "ko",
+  "lang": "ko",
+  "text": "구",
+  "from": [
+   "gate.digit[9]"
+  ]
+ },
+ {
+  "key": "ko_33e4abbf",
+  "world": "ko",
+  "lang": "ko",
+  "text": "소방차",
+  "from": [
+   "bank.ko.1[6].word"
+  ]
+ },
+ {
+  "key": "ko_34157e02",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 강아지가 탔어요!",
+  "from": [
+   "ko-1-1.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "ko_38d8bee1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어른이 들어가는 곳이에요. 숫자를 들은 순서대로 누르세요.",
+  "from": [
+   "lines.ko.gate"
+  ]
+ },
+ {
+  "key": "ko_3c64ef3a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "자동차",
+  "from": [
+   "bank.ko.1[1].word"
+  ]
+ },
+ {
+  "key": "ko_3ce376a7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "넷",
+  "from": [
+   "lines.ko.numbers[3]"
+  ]
+ },
+ {
+  "key": "ko_406c1ac4",
+  "world": "ko",
+  "lang": "ko",
+  "text": "알록달록 시장",
+  "from": [
+   "ko.regions.ko-3.name"
+  ]
+ },
+ {
+  "key": "ko_41b374ba",
+  "world": "ko",
+  "lang": "ko",
+  "text": "배",
+  "from": [
+   "bank.ko.1[3].word"
+  ]
+ },
+ {
+  "key": "ko_4e116b39",
+  "world": "ko",
+  "lang": "ko",
+  "text": "여덟",
+  "from": [
+   "lines.ko.numbers[7]"
+  ]
+ },
+ {
+  "key": "ko_4ef6cc8b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "트럭",
+  "from": [
+   "bank.ko.1[5].word"
+  ]
+ },
+ {
+  "key": "ko_4f67f50a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "정류장에 친구들이 기다려요.",
+  "from": [
+   "ko-1-1.scenes[0].say"
+  ]
+ },
+ {
+  "key": "ko_50057b3b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "둘",
+  "from": [
+   "lines.ko.numbers[1]"
+  ]
+ },
+ {
+  "key": "ko_55421471",
+  "world": "ko",
+  "lang": "ko",
+  "text": "깡충! 토끼도 탔어요. 최고예요!",
+  "from": [
+   "ko-1-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "ko_5739de76",
+  "world": "ko",
+  "lang": "ko",
+  "text": "따라 말해 봐!",
+  "from": [
+   "lines.ko.sayCue"
+  ]
+ },
+ {
+  "key": "ko_5ac5cad4",
+  "world": "ko",
+  "lang": "ko",
+  "text": "한 번 더 말해 볼까?",
+  "from": [
+   "lines.ko.sayAgain"
+  ]
+ },
+ {
+  "key": "ko_5c266ed1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "멍멍 하는 친구가 강아지예요.",
+  "from": [
+   "ko-1-1.scenes[1].hint"
+  ]
+ },
+ {
+  "key": "ko_5de41620",
+  "world": "ko",
+  "lang": "ko",
+  "text": "동물 농장",
+  "from": [
+   "ko.regions.ko-2.name"
+  ]
+ },
+ {
+  "key": "ko_621d34b8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "바나나",
+  "from": [
+   "bank.ko.1[15].word"
+  ]
+ },
+ {
+  "key": "ko_652cdbc6",
+  "world": "ko",
+  "lang": "ko",
+  "text": "다섯",
+  "from": [
+   "lines.ko.numbers[4]"
+  ]
+ },
+ {
+  "key": "ko_6b136a64",
+  "world": "ko",
+  "lang": "ko",
+  "text": "야옹!",
+  "from": [
+   "ko-1-1.scenes[0].props[3].tap.say",
+   "ko-1-1.scenes[5].props[3].tap.say"
+  ]
+ },
+ {
+  "key": "ko_6cd8ab2f",
+  "world": "ko",
+  "lang": "ko",
+  "text": "깡충!",
+  "from": [
+   "ko-1-1.scenes[5].props[2].tap.say"
+  ]
+ },
+ {
+  "key": "ko_6f98245d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "코끼리",
+  "from": [
+   "bank.ko.1[13].word"
+  ]
+ },
+ {
+  "key": "ko_7ab4656e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "멍멍!",
+  "from": [
+   "ko-1-1.scenes[0].props[1].tap.say",
+   "ko-1-1.scenes[5].props[1].tap.say"
+  ]
+ },
+ {
+  "key": "ko_7b7fecd7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "아홉",
+  "from": [
+   "lines.ko.numbers[8]"
+  ]
+ },
+ {
+  "key": "ko_8000de88",
+  "world": "ko",
+  "lang": "ko",
+  "text": "하나",
+  "from": [
+   "lines.ko.numbers[0]"
+  ]
+ },
+ {
+  "key": "ko_807c2212",
+  "world": "ko",
+  "lang": "ko",
+  "text": "토끼",
+  "from": [
+   "bank.ko.1[9].word"
+  ]
+ },
+ {
+  "key": "ko_82964edc",
+  "world": "ko",
+  "lang": "ko",
+  "text": "고양이",
+  "from": [
+   "bank.ko.1[8].word"
+  ]
+ },
+ {
+  "key": "ko_8306d5cc",
+  "world": "ko",
+  "lang": "ko",
+  "text": "깡충깡충!",
+  "from": [
+   "ko-1-1.scenes[0].props[2].tap.say"
+  ]
+ },
+ {
+  "key": "ko_840e7573",
+  "world": "ko",
+  "lang": "ko",
+  "text": "기차",
+  "from": [
+   "bank.ko.1[2].word"
+  ]
+ },
+ {
+  "key": "ko_879db4f9",
+  "world": "ko",
+  "lang": "ko",
+  "text": "강아지를 태워 줄까?",
+  "from": [
+   "ko-1-1.scenes[1].ask"
+  ]
+ },
+ {
+  "key": "ko_88f15f37",
+  "world": "ko",
+  "lang": "ko",
+  "text": "오",
+  "from": [
+   "gate.digit[5]"
+  ]
+ },
+ {
+  "key": "ko_89ecfb98",
+  "world": "ko",
+  "lang": "ko",
+  "text": "팔",
+  "from": [
+   "gate.digit[8]"
+  ]
+ },
+ {
+  "key": "ko_8c9befdd",
+  "world": "ko",
+  "lang": "ko",
+  "text": "야옹 하는 친구가 고양이예요.",
+  "from": [
+   "ko-1-1.scenes[4].hint"
+  ]
+ },
+ {
+  "key": "ko_8e8dcc39",
+  "world": "ko",
+  "lang": "ko",
+  "text": "누가 손을 흔들어요.",
+  "from": [
+   "ko-1-1.scenes[1].say"
+  ]
+ },
+ {
+  "key": "ko_8efaeaee",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 내가 빵빵이예요.",
+  "from": [
+   "ko-1-1.scenes[0].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "ko_8f30ffa2",
+  "world": "ko",
+  "lang": "ko",
+  "text": "부릉부릉, 빵빵!",
+  "from": [
+   "ko-1-1.scenes[3].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "ko_8ff1b3a2",
+  "world": "ko",
+  "lang": "ko",
+  "text": "놀이 공원",
+  "from": [
+   "ko.regions.ko-4.name"
+  ]
+ },
+ {
+  "key": "ko_96aae10b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "부릉부릉, 언덕을 올라가요.",
+  "from": [
+   "ko-1-1.scenes[3].say"
+  ]
+ },
+ {
+  "key": "ko_96c9c258",
+  "world": "ko",
+  "lang": "ko",
+  "text": "일곱",
+  "from": [
+   "lines.ko.numbers[6]"
+  ]
+ },
+ {
+  "key": "ko_991b73c7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "와, 새 길이 열렸어요!",
+  "from": [
+   "lines.ko.unlock"
+  ]
+ },
+ {
+  "key": "ko_9bf3b0cc",
+  "world": "ko",
+  "lang": "ko",
+  "text": "딸기",
+  "from": [
+   "bank.ko.1[16].word"
+  ]
+ },
+ {
+  "key": "ko_a7a2e48e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "안녕! 어디로 놀러 갈까?",
+  "from": [
+   "lines.ko.hello"
+  ]
+ },
+ {
+  "key": "ko_b3c8f6ec",
+  "world": "ko",
+  "lang": "ko",
+  "text": "모두 태웠어요! 빵빵, 신나게 출발!",
+  "from": [
+   "ko-1-1.outro"
+  ]
+ },
+ {
+  "key": "ko_c87c4e41",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어? 저기 또 친구가 있어요.",
+  "from": [
+   "ko-1-1.scenes[4].say"
+  ]
+ },
+ {
+  "key": "ko_ca015aeb",
+  "world": "ko",
+  "lang": "ko",
+  "text": "비행기",
+  "from": [
+   "bank.ko.1[4].word"
+  ]
+ },
+ {
+  "key": "ko_cdc430f5",
+  "world": "ko",
+  "lang": "ko",
+  "text": "토끼를 태워 줄까?",
+  "from": [
+   "ko-1-1.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "ko_d623e80d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "사자",
+  "from": [
+   "bank.ko.1[12].word"
+  ]
+ },
+ {
+  "key": "ko_daebdd13",
+  "world": "ko",
+  "lang": "ko",
+  "text": "고양이를 태워 줄까?",
+  "from": [
+   "ko-1-1.scenes[4].ask"
+  ]
+ },
+ {
+  "key": "ko_dde6ac13",
+  "world": "ko",
+  "lang": "ko",
+  "text": "셋",
+  "from": [
+   "lines.ko.numbers[2]"
+  ]
+ },
+ {
+  "key": "ko_df0f81d4",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 출발!",
+  "from": [
+   "ko-1-1.scenes[5].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "ko_dfc4914c",
+  "world": "ko",
+  "lang": "ko",
+  "text": "버스 정류장",
+  "from": [
+   "ko.regions.ko-1.name"
+  ]
+ },
+ {
+  "key": "ko_eafaf115",
+  "world": "ko",
+  "lang": "ko",
+  "text": "여섯",
+  "from": [
+   "lines.ko.numbers[5]"
+  ]
+ },
+ {
+  "key": "ko_ec46d5d3",
+  "world": "ko",
+  "lang": "ko",
+  "text": "강아지, 토끼, 고양이. 다 탔어요!",
+  "from": [
+   "ko-1-1.scenes[5].say"
+  ]
+ },
+ {
+  "key": "ko_ed128d76",
+  "world": "ko",
+  "lang": "ko",
+  "text": "버스",
+  "from": [
+   "bank.ko.1[0].word"
+  ]
+ },
+ {
+  "key": "ko_ed198a11",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 동물 친구들을 태우러 가요.",
+  "from": [
+   "ko-1-1.intro"
+  ]
+ },
+ {
+  "key": "ko_f2849d82",
+  "world": "ko",
+  "lang": "ko",
+  "text": "사과",
+  "from": [
+   "bank.ko.1[14].word"
+  ]
+ },
+ {
+  "key": "ko_fd130ac9",
+  "world": "ko",
+  "lang": "ko",
+  "text": "다음 친구도 기다려요.",
+  "from": [
+   "ko-1-1.scenes[2].say"
+  ]
+ },
+ {
+  "key": "ko_fe9ad544",
+  "world": "ko",
+  "lang": "ko",
+  "text": "눌러서 말해 봐!",
+  "from": [
+   "lines.ko.tapCue"
+  ]
+ },
+ {
+  "key": "num_07097ee0",
+  "world": "num",
+  "lang": "ko",
+  "text": "열",
+  "from": [
+   "lines.ko.numbers[9]"
+  ]
+ },
+ {
+  "key": "num_0f914306",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐빅! 병아리 넷, 맞았어요!",
+  "from": [
+   "num-1-1.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "num_215723bc",
+  "world": "num",
+  "lang": "ko",
+  "text": "다시 해 볼까?",
+  "from": [
+   "lines.ko.retry"
+  ]
+ },
+ {
+  "key": "num_237fe43f",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나, 둘, 셋! 토끼 셋, 최고!",
+  "from": [
+   "num-1-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "num_2482b9a0",
+  "world": "num",
+  "lang": "ko",
+  "text": "아직 잠겨 있어요.",
+  "from": [
+   "lines.ko.locked"
+  ]
+ },
+ {
+  "key": "num_2a6dc7f7",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 로켓에 친구들이 타요.",
+  "from": [
+   "num-1-1.scenes[0].say"
+  ]
+ },
+ {
+  "key": "num_348f8c86",
+  "world": "num",
+  "lang": "ko",
+  "text": "고리 행성",
+  "from": [
+   "num.regions.num-4.name"
+  ]
+ },
+ {
+  "key": "num_3ce376a7",
+  "world": "num",
+  "lang": "ko",
+  "text": "넷",
+  "from": [
+   "lines.ko.numbers[3]"
+  ]
+ },
+ {
+  "key": "num_3e1dbf6b",
+  "world": "num",
+  "lang": "ko",
+  "text": "오리들이 로켓에 타고 싶어요.",
+  "from": [
+   "num-1-1.scenes[1].say"
+  ]
+ },
+ {
+  "key": "num_4772a260",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 내 로켓이에요.",
+  "from": [
+   "num-1-1.scenes[0].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "num_4b623017",
+  "world": "num",
+  "lang": "ko",
+  "text": "별빛 들판",
+  "from": [
+   "num.regions.num-3.name"
+  ]
+ },
+ {
+  "key": "num_4e116b39",
+  "world": "num",
+  "lang": "ko",
+  "text": "여덟",
+  "from": [
+   "lines.ko.numbers[7]"
+  ]
+ },
+ {
+  "key": "num_50057b3b",
+  "world": "num",
+  "lang": "ko",
+  "text": "둘",
+  "from": [
+   "lines.ko.numbers[1]"
+  ]
+ },
+ {
+  "key": "num_5739de76",
+  "world": "num",
+  "lang": "ko",
+  "text": "따라 말해 봐!",
+  "from": [
+   "lines.ko.sayCue"
+  ]
+ },
+ {
+  "key": "num_58085326",
+  "world": "num",
+  "lang": "ko",
+  "text": "반짝반짝! 별 다섯, 꽉 찼어요!",
+  "from": [
+   "num-1-1.scenes[3].praise"
+  ]
+ },
+ {
+  "key": "num_5ac5cad4",
+  "world": "num",
+  "lang": "ko",
+  "text": "한 번 더 말해 볼까?",
+  "from": [
+   "lines.ko.sayAgain"
+  ]
+ },
+ {
+  "key": "num_5f22afc1",
+  "world": "num",
+  "lang": "ko",
+  "text": "다섯, 넷, 셋, 둘, 하나, 발사!",
+  "from": [
+   "num-1-1.scenes[5].say"
+  ]
+ },
+ {
+  "key": "num_652cdbc6",
+  "world": "num",
+  "lang": "ko",
+  "text": "다섯",
+  "from": [
+   "lines.ko.numbers[4]"
+  ]
+ },
+ {
+  "key": "num_6772ac95",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 모두 태우고 달에 왔어요!",
+  "from": [
+   "num-1-1.outro"
+  ]
+ },
+ {
+  "key": "num_717e0e25",
+  "world": "num",
+  "lang": "ko",
+  "text": "토끼를 하나씩 눌러 세어 볼까?",
+  "from": [
+   "num-1-1.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "num_7b7fecd7",
+  "world": "num",
+  "lang": "ko",
+  "text": "아홉",
+  "from": [
+   "lines.ko.numbers[8]"
+  ]
+ },
+ {
+  "key": "num_7ea1e12a",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 오리 둘, 다 탔어요!",
+  "from": [
+   "num-1-1.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "num_8000de88",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나",
+  "from": [
+   "lines.ko.numbers[0]"
+  ]
+ },
+ {
+  "key": "num_877de99a",
+  "world": "num",
+  "lang": "ko",
+  "text": "별을 하나씩 눌러 로켓에 넣자!",
+  "from": [
+   "num-1-1.scenes[3].ask"
+  ]
+ },
+ {
+  "key": "num_96c9c258",
+  "world": "num",
+  "lang": "ko",
+  "text": "일곱",
+  "from": [
+   "lines.ko.numbers[6]"
+  ]
+ },
+ {
+  "key": "num_991b73c7",
+  "world": "num",
+  "lang": "ko",
+  "text": "와, 새 길이 열렸어요!",
+  "from": [
+   "lines.ko.unlock"
+  ]
+ },
+ {
+  "key": "num_a0aa50f4",
+  "world": "num",
+  "lang": "ko",
+  "text": "병아리가 몇 마리일까?",
+  "from": [
+   "num-1-1.scenes[4].ask"
+  ]
+ },
+ {
+  "key": "num_a76c5ec0",
+  "world": "num",
+  "lang": "ko",
+  "text": "안녕, 달님!",
+  "from": [
+   "num-1-1.scenes[5].props[1].tap.say"
+  ]
+ },
+ {
+  "key": "num_a9368b71",
+  "world": "num",
+  "lang": "ko",
+  "text": "오리를 하나씩 눌러 세어 볼까?",
+  "from": [
+   "num-1-1.scenes[1].ask"
+  ]
+ },
+ {
+  "key": "num_b181ef53",
+  "world": "num",
+  "lang": "ko",
+  "text": "토끼들도 깡충깡충 왔어요.",
+  "from": [
+   "num-1-1.scenes[2].say"
+  ]
+ },
+ {
+  "key": "num_c74969b2",
+  "world": "num",
+  "lang": "ko",
+  "text": "로켓이 날려면 별이 필요해요.",
+  "from": [
+   "num-1-1.scenes[3].say"
+  ]
+ },
+ {
+  "key": "num_cd7cd59a",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐의 로켓 출발",
+  "from": [
+   "num-1-1.title"
+  ]
+ },
+ {
+  "key": "num_d25da2d7",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나씩 짚으며 같이 세어 봐요.",
+  "from": [
+   "num-1-1.scenes[4].hint"
+  ]
+ },
+ {
+  "key": "num_dad014dc",
+  "world": "num",
+  "lang": "ko",
+  "text": "달 마을",
+  "from": [
+   "num.regions.num-2.name"
+  ]
+ },
+ {
+  "key": "num_db9c83d8",
+  "world": "num",
+  "lang": "ko",
+  "text": "어? 병아리들도 같이 가고 싶대요.",
+  "from": [
+   "num-1-1.scenes[4].say"
+  ]
+ },
+ {
+  "key": "num_dcb1842a",
+  "world": "num",
+  "lang": "ko",
+  "text": "로켓 발사대",
+  "from": [
+   "num.regions.num-1.name"
+  ]
+ },
+ {
+  "key": "num_dde6ac13",
+  "world": "num",
+  "lang": "ko",
+  "text": "셋",
+  "from": [
+   "lines.ko.numbers[2]"
+  ]
+ },
+ {
+  "key": "num_eafaf115",
+  "world": "num",
+  "lang": "ko",
+  "text": "여섯",
+  "from": [
+   "lines.ko.numbers[5]"
+  ]
+ },
+ {
+  "key": "num_eec7fa60",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 친구들과 로켓 타고 달에 가요.",
+  "from": [
+   "num-1-1.intro"
+  ]
+ },
+ {
+  "key": "num_f7a091ca",
+  "world": "num",
+  "lang": "ko",
+  "text": "슝! 달까지 날아가요!",
+  "from": [
+   "num-1-1.scenes[5].props[0].tap.say"
+  ]
+ },
+ {
+  "key": "num_fe9ad544",
+  "world": "num",
+  "lang": "ko",
+  "text": "눌러서 말해 봐!",
+  "from": [
+   "lines.ko.tapCue"
+  ]
+ }
+]

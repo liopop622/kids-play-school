@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:10px;background:linear-gradient(#FFF8EC,#FFEFD6);display:flex;flex-wrap:wrap;gap:10px;width:1240px}
+div{width:400px;height:400px;background:#fff;border-radius:24px}svg{width:400px;height:400px}
+div.s{width:1240px;height:775px}div.s svg{width:1240px;height:775px}
+</style></head><body><script type="module">
+import { pic, host, scene } from '../../next/art/index.js';
+const q = new URLSearchParams(location.search).get('q').split(',');
+document.body.innerHTML = q.map(t => { const [k, a, b] = t.split(':'); const s = k === 'h' ? host(a, b) : k === 's' ? scene(a) : pic(k); return `<div class="${k === 's' ? 's' : ''}">${s}</div>`; }).join('');
+document.body.dataset.ready = '1';
+</script></body></html>
