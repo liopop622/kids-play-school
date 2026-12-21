@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>v3 지도·아이콘</title>
+<style>body{margin:0;padding:12px;background:#FFF8EC;font:14px sans-serif;width:1224px}.r{display:flex;gap:12px;margin-bottom:12px}.r svg{display:block;border-radius:10px}.p svg{width:400px;height:640px}.l svg{width:400px;height:250px}.i svg{width:88px;height:88px}.i.s svg{width:40px;height:40px}.i{gap:13px;align-items:center}#h svg{width:700px;height:490px}</style>
+<body>
+<div class="r p" id="p"></div><div class="r l" id="l"></div><div class="r i" id="i"></div><div class="r i s" id="s"></div><div class="r" id="h"></div>
+<script type="module">
+import { worldMap, mapSpots } from '../../next/art/maps.js';
+import { icon, iconNames } from '../../next/art/icons.js';
+import { hero } from '../../next/art/hero.js';
+const $ = (i, v) => document.getElementById(i).innerHTML = v;
+const dots = (svg, w, o, W, H) => svg.replace(/<\/svg>$/, mapSpots(w, o).map(p => `<circle cx="${p.x * W}" cy="${p.y * H}" r="9" fill="red"/>`).join('') + '</svg>');
+const dbg = new URLSearchParams(location.search).has('dots');
+$('p', ['ko', 'en', 'num'].map(w => dbg ? dots(worldMap(w), w, undefined, 1000, 1600) : worldMap(w)).join(''));
+$('l', ['ko', 'en', 'num'].map(w => dbg ? dots(worldMap(w, 'land'), w, 'land', 1600, 1000) : worldMap(w, 'land')).join(''));
+$('i', iconNames.map(icon).join('')); $('s', iconNames.map(icon).join(''));
+$('h', hero());
+document.body.dataset.ready = '1';
+</script>
