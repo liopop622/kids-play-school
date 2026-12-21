@@ -66,8 +66,8 @@ export default {
     {
       bg: 'moon-town',
       props: [
-        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'bear', k: 'bear', x: 84, y: 84, s: 0.8, ground: true },
+        { pic: 'host', x: 7, y: 84, s: 0.8, ground: true },
+        { pic: 'bear', k: 'bear', x: 93, y: 84, s: 0.7, ground: true },
       ],
       say: '달에 내려서 생일 쿠키를 꺼냈어요. 곰돌이 선물이에요. 곰이 군침을 꿀꺽 삼켜요.',
       type: 'count',
@@ -80,8 +80,8 @@ export default {
     {
       bg: 'moon-town',
       props: [
-        { pic: 'host', k: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'dog', x: 84, y: 84, s: 0.7, ground: true },
+        { pic: 'host', k: 'host', x: 7, y: 84, s: 0.8, ground: true },
+        { pic: 'dog', x: 93, y: 84, s: 0.6, ground: true },
       ],
       say: '어? 달에 딸기가 열렸어요. 생일 케이크에 올리면 딱이에요!',
       type: 'count',

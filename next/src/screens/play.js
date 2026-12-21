@@ -235,6 +235,21 @@ export default {
       // 건물을 피해서는 자리가 없으면 건물은 무시하고(소품만 피함) 알려요: 아트가 건물을 낮추거나 바닥선을 내려야 해요(검사 경고).
       let bgOver = false;
       if (!best && bgObs.length) { tryBg(false); bgOver = !!best; }
+      // 건물 모양을 피할 자리가 없어 위에 놓게 된 경우: 뒷줄 발이 건물 윗면에 "올라선" 것처럼 보이지 않게 줄 사이를 벌려요(건물 앞에 놓인 앞줄·건물 위 공중은 괜찮음).
+      let rowGap = COUNT_ROW_GAP;
+      if (bgOver && best.rows > 1) {
+        const bottom = gy + best.cs * COUNT_SINK, cxm = (best.span[0] + best.span[1]) / 2;
+        const onRoof = (g) => best.sizes.some((m, r) => {
+          if (r === best.rows - 1) return false;
+          const foot = bottom - (best.rows - r) * best.cs - (best.rows - 1 - r) * g + best.cs * 0.88;
+          const half = (m * best.cs + COUNT_GAP * (m - 1)) / 2;
+          return bgObs.some((o) => foot > o.t - 10 && foot < o.t + 18 && Math.min(o.r, cxm + half) - Math.max(o.l, cxm - half) > 8);
+        });
+        const topOk = (g) => bottom - (best.rows * best.cs + (best.rows - 1) * g) >= 4;
+        let g = COUNT_ROW_GAP;
+        while (g <= 70 && onRoof(g)) g += 4;
+        if (g <= 70 && topOk(g)) { rowGap = g; bgOver = false; }
+      }
       let squeezed = false;
       if (!best) { // 소품을 피해서는 64px 가 안 나와요: 무대 전체 폭에 64px 이상으로(소품과 겹칠 수 있음)
         squeezed = true;
@@ -245,6 +260,7 @@ export default {
         }
       }
       overlay.style.setProperty('--cs', best.cs.toFixed(1) + 'px');
+      box.style.gap = rowGap + 'px';
       const pw = Math.min(W, Math.max(best.span[1] - best.span[0], best.cs));
       Object.assign(box.style, { left: (best.span[0] + (best.span[1] - best.span[0] - pw) / 2).toFixed(1) + 'px', width: pw.toFixed(1) + 'px', right: 'auto' });
       if (countCfg.sizes?.join() !== best.sizes.join()) {
