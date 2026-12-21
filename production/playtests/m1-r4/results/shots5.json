@@ -1,0 +1,48 @@
+{
+ "notes": [
+  {
+   "i": 2,
+   "riders": 1
+  },
+  {
+   "i": 3,
+   "riders": 2
+  },
+  {
+   "i": 4,
+   "riders": 2
+  }
+ ],
+ "s6": {
+  "level": "num-1-3",
+  "world": "num",
+  "index": 5,
+  "n": 6,
+  "total": 6,
+  "type": "count",
+  "answer": 4,
+  "choices": [
+   5,
+   3,
+   4
+  ],
+  "phase": "ask",
+  "wrong": 0,
+  "reprompts": 3,
+  "helped": 0,
+  "show": null,
+  "bg": "moon-town",
+  "decorOff": true,
+  "ready": true,
+  "mode": "choose",
+  "counted": 0,
+  "dots": true
+ },
+ "cakeHtml": [],
+ "afterReload": {
+  "screen": "start",
+  "state": "{\"name\":null,\"stars.total\":4,\"stars.today\":4,\"lastPlayed\":\"2026-12-21\",\"progress\":{\"levels\":{\"num-1-3\":{\"done\":true,\"stars\":2,\"plays\":1}},\"regions\":{}},\"resume\":{\"level\":\"ko-1-1\",\"scene\":3,\"at\":\"2026-12-21T14:44:44.179Z\"},\"stickers\":[\"cookie\"],\"log\":{\"2026-12-21\":{\"plays\":1,\"stars\":4,\"correct\":3,\"wr"
+ },
+ "riderNaturalScene4": 2,
+ "errors": []
+}

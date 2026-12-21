@@ -12,14 +12,14 @@ export default {
   tags: { subject: 'num', stage: 1, items: [3, 4] },
   scenes: [
     {
-      bg: 'star-field',
+      bg: 'launch-pad',
       props: [
         { pic: 'host', x: 20, y: 84, s: 1.0, ground: true },
         { pic: 'basket', x: 46, y: 87, s: 0.6, ground: true, tap: { say: ['빈 바구니예요. 별을 담을까요?', '삐삐! 바구니가 텅 비었어요.', '삐삐! 별을 가득 담고 싶어요.'], anim: 'bounce' } },
         { pic: 'star', x: 66, y: 30, s: 0.5, tap: { say: ['어? 별이 떨어져요. 휘익!', '반짝! 별이 데구르르 굴러요.', '반짝! 나를 주워 줘요.'], anim: 'spin' } },
         { pic: 'moon', x: 88, y: 14, s: 0.7, tap: { say: ['달 마을 별이 없어졌대요.', '달님이 별을 기다려요.', '달님이 슬퍼서 훌쩍해요.'], anim: 'shake' } },
       ],
-      say: '어머나! 달 마을 별이 떨어졌어요. 달님이 울고 있어요. 별을 주워 돌려줘요!',
+      say: '어머나! 발사대 앞에 달 마을 별이 떨어졌어요. 달님이 울고 있어요. 별을 주워 돌려줘요!',
       type: 'story',
     },
     {
@@ -28,7 +28,7 @@ export default {
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
         { pic: 'basket', k: 'basket', x: 86, y: 87, s: 0.7, ground: true },
       ],
-      say: '발사대 앞에 별이 떨어져 있어요. 바구니를 들고 주우러 가요!',
+      say: '여기 별이 떨어져 있어요. 바구니를 들고 주우러 가요!',
       type: 'count',
       pic: 'star',
       n: 3,
@@ -79,8 +79,11 @@ export default {
     {
       bg: 'moon-town',
       props: [
-        { pic: 'star', k: 'star', x: 50, y: 40, s: 0.7 },
-        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'star', k: 'star', x: 54, y: 34, s: 0.7 },
+        { pic: 'host', x: 10, y: 84, s: 0.9, ground: true },
+        { pic: 'rabbit', k: 'r1', x: 36, y: 84, s: 0.5, ground: true },
+        { pic: 'rabbit', k: 'r2', x: 58, y: 84, s: 0.5, ground: true },
+        { pic: 'rabbit', k: 'r3', x: 80, y: 84, s: 0.5, ground: true },
       ],
       say: '토끼들이 별을 들었어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!',
       type: 'say',

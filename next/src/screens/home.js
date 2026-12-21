@@ -4,6 +4,7 @@ import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { host, scene as sceneArt } from '../artlib.js';
 import { ICON } from '../icons.js';
+import { live } from '../live.js';
 import { C, lines, level as loadLevel, world as getWorld } from '../content.js';
 
 export function worldCard(w, id, onTap) {
@@ -18,6 +19,7 @@ export function worldCard(w, id, onTap) {
 export default {
   id: 'home',
   async mount(view, p, nav) {
+    live.homeReady = false;
     frame({ home: 'none' });
     audio.music('home');
     const show = store.settings().worlds;
@@ -47,6 +49,8 @@ export default {
       list.append(c);
     });
     view.append(list);
+    const settle = setTimeout(() => { live.homeReady = true; }, 700); // 카드 나타나는 애니메이션이 끝난 뒤
+    nav.signal.addEventListener('abort', () => clearTimeout(settle), { once: true });
     // 다음 날 첫 방문이면 "또 왔구나", 아니면 세션 첫 홈에서만 처음 인사
     if (store.takeWelcomeBack()) {
       nav.app.session.greeted = true;

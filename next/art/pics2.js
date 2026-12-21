@@ -244,6 +244,36 @@ function cookie() {
   return K.svg(s);
 }
 
+
+// 생일 케이크: 3/4 원통 + 윗면 크림 + 딸기 자리 3곳(full=true면 딸기가 올라감)
+function cakeBase(full) {
+  const K = kit(full ? 'cakefull' : 'cake');
+  const c = '#FFD9A0', cr = '#FFF3F6', pk = '#FF8FB0';
+  let s = groundShadow(K, 100, GROUND, 76);
+  s += path('M28 104 L28 142 C28 168 172 168 172 142 L172 104 Z', K.lin([[0, light(c, 0.1)], [0.5, shade(c, 0.1)], [1, shade(c, 0.3)]], 1, 0, 'side'));
+  // 분홍 크림 띠
+  s += path('M28 104 L28 122 C28 146 172 146 172 122 L172 104 Z', K.lin([[0, light(pk, 0.1)], [0.5, pk], [1, shade(pk, 0.25)]], 1, 0, 'band'));
+  for (let i = 0; i < 6; i++) { const x = 44 + i * 22; s += ell(x, 134 + (i % 2) * 3, 5, 5, K.ball(cr, { tag: 'dr' })); }
+  s += ell(100, 104, 72, 38, K.ball(cr, { cx: 0.38, cy: 0.3 }));
+  s += ell(100, 104, 62, 31, K.rad([[0.7, '#FFFFFF', 0], [1, shade(pk, 0.1), 0.35]], {}, 'rim'));
+  const spots = [[100, 120], [66, 99], [134, 99]];
+  spots.forEach(([x, y]) => {
+    if (!full) s += ell(x, y + 1.5, 15, 8, shade(pk, 0.1), 'opacity=".5"') + ell(x, y, 14, 7.4, K.ball('#FFC2D6', { tag: 'sp' })) + ell(x, y, 8, 3.8, '#FFFFFF', 'opacity=".5"');
+  });
+  if (full) spots.forEach(([x, y]) => {
+    const r = '#F23B4F';
+    s += ell(x, y + 6, 15, 5, shade(pk, 0.3), 'opacity=".45"');
+    s += path(`M${x} ${y - 16} C${x + 15} ${y - 17} ${x + 20} ${y - 8} ${x + 18} ${y} C${x + 15} ${y + 10} ${x + 6} ${y + 15} ${x} ${y + 15} C${x - 6} ${y + 15} ${x - 15} ${y + 10} ${x - 18} ${y} C${x - 20} ${y - 8} ${x - 15} ${y - 17} ${x} ${y - 16} Z`, K.ball(r, { cx: 0.38, cy: 0.32, tag: 'sb' }));
+    [[-8, -4], [0, 2], [8, -4], [-4, 8], [5, 7]].forEach(([dx, dy]) => { s += ell(x + dx, y + dy, 1.5, 2.2, '#FFE27A'); });
+    s += path(`M${x} ${y - 15} C${x - 8} ${y - 19} ${x - 11} ${y - 13} ${x - 6} ${y - 11} C${x - 3} ${y - 9} ${x} ${y - 12} ${x} ${y - 15} Z`, '#6CC04A') + path(`M${x} ${y - 15} C${x + 8} ${y - 19} ${x + 11} ${y - 13} ${x + 6} ${y - 11} C${x + 3} ${y - 9} ${x} ${y - 12} ${x} ${y - 15} Z`, '#58A83A');
+    s += specDot(K, x - 7, y - 7, 5, 2.6, -35, 0.7);
+  });
+  s += specDot(K, 62, 86, 16, 5, -12, 0.55);
+  return K.svg(s);
+}
+function cake() { return cakeBase(false); }
+function cakeFull() { return cakeBase(true); }
+
 function balloon() {
   const K = kit('balloon');
   const r = '#FF5A7A';
@@ -395,5 +425,5 @@ function basket() {
 export const PICS2 = {
   'bus-full': () => bus('happy', ['dog', 'rabbit', 'cat']),
   bush, rock, 'cloud-big': cloudBig, cloud: cloudBig, tree: treePic, box, house: housePic, wave, seaweed, palm, bird, shell, basket,
-  train, airplane, firetruck, lion, strawberry, cookie, balloon,
+  train, airplane, firetruck, lion, strawberry, cookie, balloon, cake, 'cake-full': cakeFull,
 };

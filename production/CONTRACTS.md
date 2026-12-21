@@ -10,7 +10,7 @@
 - 지역에 `stage`(1~3, 선택). 판에 `sticker`(그림 id, 선택).
 - 장면: `{ bg, props: [{ pic, x, y, s, flip?, ground? }], say, type, onCorrect?, ... }` — x·y는 장면 너비·높이의 %, s는 크기 배율, `ground:true`면 엔진이 바닥선에 세움, `pic:'host'`는 그 월드 주인공. `anim`: bounce·jump·wiggle·shake·spin·go, `fx`: go·launch·splash·grow·fill
 - 소품에 `k`(장면 안 이름, 기본 pic), `hideBehind`(그림 id, 예 `'bush'`: 그 그림 뒤에 30%만 보이게 숨김 → 정답이면 튀어나옴)
-- `onCorrect`(선택): 정답 뒤 연출 `{ anim?, to?, fx?, target?, say? }`
+- `onCorrect`(선택): 정답 뒤 연출 `{ anim?, to?, fx?, target?, say?, swap?: { k, pic } }` — `swap`: 연출 끝(board로 날아간 물건이 들어간 뒤) 소품 k의 그림을 pic으로 바꿈(작게 pop)
   - `anim`: `board`(고른 그림이 `to` 소품으로 날아가 들어감) · `pop`(숨은 소품이 튀어나옴) · `jump`
   - `to`/`target`: 소품의 `k`. `fx`: go(오른쪽으로 출발) · launch(위로 발사) · splash · grow · fill(목표가 반짝이며 채워짐)
   - `also`(M1 R2): 정답 뒤 **다른 소품도** 함께 움직여요. `[{ k, anim?, to? }]` — `k`는 움직일 소품, `to`가 있으면 그 소품 **옆 바닥**으로 걸어가고(예 `{ k:'cat', anim:'jump', to:'host' }`: 나무 위 고양이가 내려와 주인공·소방차 옆으로), 없으면 `anim`(bounce·jump·wiggle·shake·spin)으로 움직임. 검사가 k·to 가 장면에 있는지, 실제로 움직였는지 봐요.

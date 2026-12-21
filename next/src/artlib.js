@@ -53,6 +53,8 @@ export function scene(bg, opts) {
 // 시작 화면 큰 일러스트(art 의 hero(), viewBox 자유). 없으면 null → 주인공 3명.
 export function hero() { return call('hero'); }
 // UI 아이콘 (계약: icon(name), viewBox 0 0 100 100). 없으면 null → 엔진 자체 아이콘.
+// 버스 창 칸 [{x,y,w,h}] 0~1 (없으면 [])
+export function busWindows(id) { try { const r = art && typeof art.busWindows === 'function' ? art.busWindows(id) : []; return Array.isArray(r) ? r : []; } catch { return []; } }
 export function icon(name) { return call('icon', name); }
 // 배경의 바닥선 높이(scene viewBox 0~1000 단위, 또는 0~1 비율). art 가 sceneGround(bgId) 를 내보내면 그것, 없으면 840(84%).
 export const GROUND_DEFAULT = 840;

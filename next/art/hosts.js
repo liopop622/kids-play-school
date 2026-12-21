@@ -187,3 +187,23 @@ export function busPlain() {
   s += roundBox(K, b, y, { side, front, top }, { r: 16, round: 22 });
   return K.svg(s);
 }
+
+// 버스 창 위치 (T-039): 그림 상자(viewBox 0 0 200 200) 기준 0~1 비율. 왼쪽(뒤)→오른쪽(앞) 순서.
+// 옆면 창(사각형)을 옆면 투영(x' = 72 + 0.95u, y' = 81 - 0.17u + y)으로 옮긴 뒤 칸 중심·크기를 잡는다. (엔진이 이 칸 안에 동물 얼굴을 올려요)
+const SIDE_O = [72, 81], SIDE_A = [0.95, -0.17];
+const BUS_WIN = {
+  bus: [10, 36, 62, 86].map(x => [x, 9, 20, 26]),
+  'bus-blue': [8, 34, 60].map(x => [x, 9, 20, 26]),
+  'bus-full': [0, 1, 2].map(i => [8 + i * 34, 5, 30, 32]),
+};
+export function busWindows(id) {
+  const wins = BUS_WIN[id === 'ko' ? 'bus' : id];
+  if (!wins) return [];
+  return wins.map(([x, y, w, h]) => {
+    const cx = x + w / 2;
+    const px = SIDE_O[0] + SIDE_A[0] * cx, py = SIDE_O[1] + SIDE_A[1] * cx + y + h / 2;
+    const ww = SIDE_A[0] * w;
+    const r = v => Math.round(v / 200 * 1000) / 1000;
+    return { x: r(px - ww / 2), y: r(py - h / 2), w: r(ww), h: r(h) };
+  });
+}

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;padding:20px;background:#FFF8EC;font-family:sans-serif"><div id="o" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+<script type="module">
+import { pic, host, busWindows } from '../../next/art/index.js';
+const items=[['bus','ko-host'],['bus-full','full'],['bus-blue','blue']];
+let h='';
+for (const [id,l] of items){ for (const ov of [0,1]){
+ const w=busWindows(id);
+ let r=''; if(ov) r=w.map(a=>`<div style="position:absolute;left:${a.x*100}%;top:${a.y*100}%;width:${a.w*100}%;height:${a.h*100}%;outline:2px solid red;box-sizing:border-box"></div>`).join('');
+ h+=`<div style="width:380px;position:relative;background:#fff;border-radius:20px">${pic(id)}${r}<div style="position:absolute;bottom:4px;left:10px;font-size:12px">${l} ${ov?'창 칸':''}</div></div>`;}}
+document.getElementById('o').innerHTML=h; document.body.dataset.ready='1';
+</script>

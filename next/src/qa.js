@@ -15,6 +15,8 @@ export function installQA({ go, screenId }) {
   const QA = {
     version: 2,
     screen: () => screenId(),
+    // 홈 준비 완료: 홈 화면 애니메이션이 자리 잡은 뒤 true (봇이 기다림)
+    screenReady: () => (screenId() === 'home' ? live.homeReady === true : screenId() != null),
     scene: () => (screenId() === 'play' && live.scene ? { ...live.scene } : null),
     targets: () => ui.targets(),
     skipAudio: (on = true) => { audio.setSkip(on); return audio.skipping(); },

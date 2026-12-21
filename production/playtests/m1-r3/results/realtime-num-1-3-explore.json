@@ -1,0 +1,529 @@
+{
+  "level": "num-1-3",
+  "path": "explore",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 15562,
+      "ms": 44063
+    },
+    {
+      "i": 2,
+      "type": "count",
+      "listenMs": 9268,
+      "ms": 25092
+    },
+    {
+      "i": 3,
+      "type": "say",
+      "ms": 21751
+    },
+    {
+      "i": 4,
+      "type": "story",
+      "listenMs": 8707,
+      "ms": 37200
+    },
+    {
+      "i": 5,
+      "type": "count",
+      "listenMs": 7351,
+      "ms": 24783
+    },
+    {
+      "i": 6,
+      "type": "count",
+      "listenMs": 6392,
+      "ms": 23651
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 49
+    },
+    {
+      "label": "world:num",
+      "ms": 6
+    },
+    {
+      "label": "region:num-1",
+      "ms": 21
+    },
+    {
+      "label": "level:num-1-3",
+      "ms": 10
+    },
+    {
+      "label": "prop:bear",
+      "ms": 5
+    },
+    {
+      "label": "prop:bear",
+      "ms": 5
+    },
+    {
+      "label": "prop:bear",
+      "ms": 5
+    },
+    {
+      "label": "prop:basket",
+      "ms": 6
+    },
+    {
+      "label": "prop:basket",
+      "ms": 5
+    },
+    {
+      "label": "prop:basket",
+      "ms": 5
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 5
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 5
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 4
+    },
+    {
+      "label": "next",
+      "ms": 366
+    },
+    {
+      "label": "count:0",
+      "ms": 7
+    },
+    {
+      "label": "count:1",
+      "ms": 6
+    },
+    {
+      "label": "num:2",
+      "ms": 6
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 6
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 5
+    },
+    {
+      "label": "prop:rocket",
+      "ms": 3
+    },
+    {
+      "label": "prop:star",
+      "ms": 5
+    },
+    {
+      "label": "prop:star",
+      "ms": 5
+    },
+    {
+      "label": "prop:star",
+      "ms": 4
+    },
+    {
+      "label": "prop:moon",
+      "ms": 4
+    },
+    {
+      "label": "prop:moon",
+      "ms": 5
+    },
+    {
+      "label": "prop:moon",
+      "ms": 10
+    },
+    {
+      "label": "next",
+      "ms": 370
+    },
+    {
+      "label": "count:0",
+      "ms": 6
+    },
+    {
+      "label": "count:1",
+      "ms": 7
+    },
+    {
+      "label": "count:2",
+      "ms": 7
+    },
+    {
+      "label": "count:3",
+      "ms": 8
+    },
+    {
+      "label": "count:4",
+      "ms": 8
+    },
+    {
+      "label": "count:0",
+      "ms": 6
+    },
+    {
+      "label": "count:1",
+      "ms": 6
+    },
+    {
+      "label": "count:2",
+      "ms": 6
+    },
+    {
+      "label": "count:3",
+      "ms": 7
+    },
+    {
+      "label": "num:4",
+      "ms": 9
+    }
+  ],
+  "menuMs": 6172,
+  "levelMs": 176905,
+  "totalMs": 189079,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "로켓 발사대",
+      "source": "mp3",
+      "t": 4095
+    },
+    {
+      "text": "삐삐의 우주 소풍",
+      "source": "mp3",
+      "t": 6364
+    },
+    {
+      "text": "삐삐! 오늘은 곰돌이 생일이에요. 우주로 소풍 가요!",
+      "source": "mp3",
+      "t": 8309
+    },
+    {
+      "text": "삐삐! 곰돌이 생일인데 손님이 없어요. 쓸쓸해요. 우주 소풍에 강아지 친구들을 불러요!",
+      "source": "mp3",
+      "t": 12862
+    },
+    {
+      "text": "다른 것도 눌러 볼까?",
+      "source": "mp3",
+      "t": 19902
+    },
+    {
+      "text": "쿵쿵! 오늘은 내 생일이에요.",
+      "source": "mp3",
+      "t": 22765
+    },
+    {
+      "text": "으르렁? 아니, 안녕!",
+      "source": "mp3",
+      "t": 25780
+    },
+    {
+      "text": "쿵쿵! 친구가 없어서 쓸쓸해요.",
+      "source": "mp3",
+      "t": 28793
+    },
+    {
+      "text": "다음 장으로 넘겨 볼까?",
+      "source": "mp3",
+      "t": 29952
+    },
+    {
+      "text": "바구니에 생일 쿠키가 가득해요.",
+      "source": "mp3",
+      "t": 31809
+    },
+    {
+      "text": "냠냠! 쿠키 냄새가 나요.",
+      "source": "mp3",
+      "t": 34823
+    },
+    {
+      "text": "손님이 와야 같이 먹어요.",
+      "source": "mp3",
+      "t": 37837
+    },
+    {
+      "text": "다음 장으로 넘겨 볼까?",
+      "source": "mp3",
+      "t": 37953
+    },
+    {
+      "text": "삐삐! 로켓도 준비 끝!",
+      "source": "mp3",
+      "t": 40852
+    },
+    {
+      "text": "슝! 곧 날아갈 거예요.",
+      "source": "mp3",
+      "t": 43866
+    },
+    {
+      "text": "다음 장으로 넘겨 볼까?",
+      "source": "mp3",
+      "t": 45953
+    },
+    {
+      "text": "삐삐! 모두 타면 출발해요.",
+      "source": "mp3",
+      "t": 46875
+    },
+    {
+      "text": "멍멍! 곰돌이 생일에 오고 싶은 강아지들이 줄을 섰어요. 로켓에 태워 줘요.",
+      "source": "mp3",
+      "t": 50451
+    },
+    {
+      "text": "생일 손님 강아지가 몇 마리일까?",
+      "source": "mp3",
+      "t": 56709
+    },
+    {
+      "text": "하나",
+      "source": "mp3",
+      "t": 61255
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 62367
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 64988
+    },
+    {
+      "text": "삐삐! 강아지 둘, 정답이에요!",
+      "source": "mp3",
+      "t": 65887
+    },
+    {
+      "text": "멍멍! 손님 강아지 둘이 로켓에 탔어요. 곰돌이도 쿵쿵 따라 탔어요!",
+      "source": "mp3",
+      "t": 69220
+    },
+    {
+      "text": "곰돌이도 탔어요. 이제 외롭지 않아요. 우주로 출발 준비, 같이 외쳐요!",
+      "source": "mp3",
+      "t": 75562
+    },
+    {
+      "text": "따라 말해 봐!",
+      "source": "mp3",
+      "t": 81281
+    },
+    {
+      "text": "출발!",
+      "source": "mp3",
+      "t": 82279
+    },
+    {
+      "text": "출발!",
+      "source": "mp3",
+      "t": 83941
+    },
+    {
+      "text": "출발!",
+      "source": "mp3",
+      "t": 85599
+    },
+    {
+      "text": "삐삐! 힘찬 목소리 최고!",
+      "source": "mp3",
+      "t": 87263
+    },
+    {
+      "text": "슝! 로켓이 우주로 날아가요. 안녕, 공원! 생일 소풍은 달 마을에서 해요.",
+      "source": "mp3",
+      "t": 90100
+    },
+    {
+      "text": "와, 별이 반짝반짝! 달 마을이 보여요. 달에 내려서 곰돌이 생일 쿠키를 나눠요.",
+      "source": "mp3",
+      "t": 97320
+    },
+    {
+      "text": "다른 것도 눌러 볼까?",
+      "source": "mp3",
+      "t": 103960
+    },
+    {
+      "text": "휘익! 별 사이를 날아요.",
+      "source": "mp3",
+      "t": 106854
+    },
+    {
+      "text": "슝슝! 우주는 반짝반짝해요.",
+      "source": "mp3",
+      "t": 109867
+    },
+    {
+      "text": "슝! 곰돌이가 창밖을 봐요.",
+      "source": "mp3",
+      "t": 112877
+    },
+    {
+      "text": "다음 장으로 넘겨 볼까?",
+      "source": "mp3",
+      "t": 114011
+    },
+    {
+      "text": "반짝! 안녕, 별님!",
+      "source": "mp3",
+      "t": 115889
+    },
+    {
+      "text": "반짝반짝! 별이 웃어요.",
+      "source": "mp3",
+      "t": 118902
+    },
+    {
+      "text": "별님도 소풍 올래요?",
+      "source": "mp3",
+      "t": 121913
+    },
+    {
+      "text": "다음 장으로 넘겨 볼까?",
+      "source": "mp3",
+      "t": 122011
+    },
+    {
+      "text": "저기 달에서 생일 소풍해요.",
+      "source": "mp3",
+      "t": 124925
+    },
+    {
+      "text": "달님이 기다려요. 곧 도착!",
+      "source": "mp3",
+      "t": 127938
+    },
+    {
+      "text": "다음 장으로 넘겨 볼까?",
+      "source": "mp3",
+      "t": 130012
+    },
+    {
+      "text": "달님이 손을 흔들어요.",
+      "source": "mp3",
+      "t": 130954
+    },
+    {
+      "text": "달에 내려서 생일 쿠키를 꺼냈어요. 곰돌이 선물이에요. 곰이 군침을 꿀꺽 삼켜요.",
+      "source": "mp3",
+      "t": 134532
+    },
+    {
+      "text": "곰돌이 쿠키를 하나씩 눌러 세어 볼까?",
+      "source": "mp3",
+      "t": 141874
+    },
+    {
+      "text": "하나",
+      "source": "mp3",
+      "t": 143416
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 144531
+    },
+    {
+      "text": "셋",
+      "source": "mp3",
+      "t": 145644
+    },
+    {
+      "text": "넷",
+      "source": "mp3",
+      "t": 146759
+    },
+    {
+      "text": "다섯",
+      "source": "mp3",
+      "t": 147877
+    },
+    {
+      "text": "하나, 둘, 셋, 넷, 다섯! 쿠키 다섯!",
+      "source": "mp3",
+      "t": 148926
+    },
+    {
+      "text": "냠냠! 곰이 쿠키를 맛있게 먹어요. 이제 케이크가 필요해요!",
+      "source": "mp3",
+      "t": 153810
+    },
+    {
+      "text": "어? 달에 딸기가 열렸어요. 생일 케이크에 올리면 딱이에요!",
+      "source": "mp3",
+      "t": 159330
+    },
+    {
+      "text": "딸기가 몇 개일까?",
+      "source": "mp3",
+      "t": 163764
+    },
+    {
+      "text": "하나",
+      "source": "mp3",
+      "t": 167255
+    },
+    {
+      "text": "둘",
+      "source": "mp3",
+      "t": 168369
+    },
+    {
+      "text": "셋",
+      "source": "mp3",
+      "t": 169481
+    },
+    {
+      "text": "넷",
+      "source": "mp3",
+      "t": 170592
+    },
+    {
+      "text": "넷",
+      "source": "mp3",
+      "t": 173214
+    },
+    {
+      "text": "딩동! 딸기 넷, 맞았어요!",
+      "source": "mp3",
+      "t": 174192
+    },
+    {
+      "text": "딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요! 소풍 최고예요.",
+      "source": "mp3",
+      "t": 177080
+    },
+    {
+      "text": "강아지 둘, 쿠키 다섯, 딸기 넷. 곰돌이 생일 축하해요!",
+      "source": "mp3",
+      "t": 184053
+    }
+  ],
+  "sources": {
+    "mp3": 65
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "no url",
+  "video": "production/playtests/m1-r3/video/realtime-num-1-3-explore-iphone-p.webm"
+}

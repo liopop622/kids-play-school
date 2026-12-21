@@ -265,7 +265,7 @@ function townRoad() {
 }
 
 // ---------------- 영어 바다: 바닷가 ----------------
-// 바닥선 0.85 (y 850) = 마른 모래. 주제 표지: 파라솔(x 640) + 모래성(x 1090) + 먼 등대(x 1180)
+// 바닥선 0.85 (y 850) = 마른 모래. 주제 표지: 파라솔(x 260, 왼쪽) + 모래성(x 1090) + 먼 등대(x 1180)
 function beach() {
   const K = kit('sc-beach');
   let s = rect(0, 0, 1600, 1000, 0, K.lin([[0, '#6FCBF0'], [0.38, '#B8E8FA'], [0.54, '#F2FBFF']], 0, 1, 'sky'));
@@ -291,14 +291,15 @@ function beach() {
   s += path('M0 780 C260 760 520 770 800 782 C1080 794 1340 770 1600 778', 'none', 'stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity=".8"');
   s += path('M0 810 C300 796 600 800 800 808 C1000 816 1300 800 1600 806 L1600 1000 L0 1000 Z', K.lin([[0, '#FFEBC0'], [1, '#F4CF8E']], 0, 1, 'sand'));
   seed = 3; for (let i = 0; i < 40; i++) s += ell(rnd() * 1600, 830 + rnd() * 160, 2.5, 1.6, '#D9B377', 'opacity=".6"');
-  // 파라솔 + 돗자리 (x 640)
-  s += path('M500 872 L780 860 L800 900 L480 914 Z', K.plane('#3D8BEB', 0.25, 0.2)) + path('M540 870 L580 868 L560 910 L520 912 Z', '#FFFFFF', 'opacity=".8"') + path('M640 866 L680 864 L680 904 L640 906 Z', '#FFFFFF', 'opacity=".8"');
+  // 파라솔 + 돗자리: 가운데 소품 자리를 비우려고 왼쪽(x 260)·0.8배로 (M1 R3, 주인공 머리를 덮던 것)
+  s += '<g transform="translate(-268 180) scale(.8)">' + path('M500 872 L780 860 L800 900 L480 914 Z', K.plane('#3D8BEB', 0.25, 0.2)) + path('M540 870 L580 868 L560 910 L520 912 Z', '#FFFFFF', 'opacity=".8"') + path('M640 866 L680 864 L680 904 L640 906 Z', '#FFFFFF', 'opacity=".8"');
   s += ell(660, 884, 160, 18, '#3A2A4A', 'opacity=".12"') + rect(652, 560, 14, 330, 7, K.cyl('#FFFFFF'));
   const um = 'M450 610 C520 480 800 480 870 610 Q830 590 795 612 Q755 590 715 612 Q675 590 640 612 Q600 590 565 612 Q525 590 490 612 Q470 600 450 610 Z';
   s += path(um, K.ball('#FF6B6B', { tag: 'um', cy: 0.2 }));
   s += `<g clip-path="${K.clip(`<path d="${um}"/>`, 'um')}">` + path('M580 470 L630 470 L610 640 L560 640 Z', '#FFFFFF', 'opacity=".92"') + path('M700 470 L750 470 L770 640 L720 640 Z', '#FFFFFF', 'opacity=".92"') +
     path('M450 600 C520 470 800 470 870 600 L870 640 L450 640 Z', '#2A1532', 'opacity=".0"') + `</g>`;
   s += specDot(K, 560, 530, 40, 12, -12, 0.45) + ell(660, 496, 12, 10, K.ball('#FFC93C', { tag: 'umt' }));
+  s += '</g>';
   // 모래성 (x 1310, 바닥선 오른쪽) + 양동이 — 소품 자리(가운데)를 비우려고 오른쪽으로
   s += '<g transform="translate(220 0)">';
   const sc = K.ball('#F2C77E', { tag: 'sc' }), sc2 = K.ball(shade('#F2C77E', 0.06), { tag: 'sc2' });
@@ -636,7 +637,7 @@ function deepSea() {
   return K.svg(s, VB, 'art scene scene-deep-sea');
 }
 
-// 달 마을 (num 지역 2): 둥근 돔 집들(가운데 뒤 큰 돔) + 위에 지구 + 별
+// 달 마을 (num 지역 2): 둥근 돔 집들(큰 돔은 오른쪽 바깥, 가운데 x600~1000은 비움) + 위에 지구 + 별
 function moonTown() {
   const K = kit('sc-moontown');
   let s = spaceSky(K, false) + stars(K, 70, 600, 13, 0.14);
@@ -655,9 +656,9 @@ function moonTown() {
     t += `<path d="M${x} ${y - r} L${x} ${y - r - r * 0.35}" stroke="#C9C3E6" stroke-width="${r * 0.05}" stroke-linecap="round"/>` + ell(x, y - r - r * 0.38, r * 0.07, r * 0.07, K.ball('#FF5A4E', { tag: 'at' }));
     return t + specDot(K, x - r * 0.45, y - r * 0.7, r * 0.26, r * 0.1, -30, 0.5);
   };
-  s += dome(260, 780, 120, '#ECEBF7', true) + dome(450, 790, 70, '#FFD0E2', true) + dome(800, 760, 170, '#D9D2FF', true) + dome(1150, 784, 90, '#C9F0E6', true) + dome(1380, 780, 130, '#FFE8B0', true);
+  s += dome(260, 780, 120, '#ECEBF7', true) + dome(450, 790, 70, '#FFD0E2', true) + dome(1340, 760, 150, '#D9D2FF', true) + dome(1210, 784, 70, '#C9F0E6', true) + dome(1500, 790, 80, '#FFE8B0', true);
   s += crater(K, 200, 920, 80, '#B8ACF0') + crater(K, 1400, 930, 100, '#B8ACF0') + crater(K, 760, 980, 50, '#A99CE8');
-  s += lamp(K, 560, 800, 160) + lamp(K, 1040, 800, 150) + boulder(K, 380, 840, 0.35, '#A99CE8') + boulder(K, 1250, 846, 0.4, '#A99CE8');
+  s += lamp(K, 330, 800, 160) + lamp(K, 1170, 800, 150) + boulder(K, 380, 840, 0.35, '#A99CE8') + boulder(K, 1250, 846, 0.4, '#A99CE8');
   s += boulder(K, 60, 1010, 1.2, '#9C86D8') + boulder(K, 1560, 1012, 1.1, '#8E7FD8');
   return K.svg(s, VB, 'art scene scene-moon-town');
 }
@@ -697,7 +698,7 @@ function ringPlanet() {
 }
 
 export const GROUND = { 'bus-stop': 0.84, 'town-road': 0.86, beach: 0.85, 'under-sea': 0.86, 'launch-pad': 0.84, space: 0.86,
-  farm: 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.86, 'star-field': 0.86, 'ring-planet': 0.86 };
+  farm: 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86 };
 export const SCENES = { 'bus-stop': busStop, 'town-road': townRoad, beach, 'under-sea': underSea, 'launch-pad': launchPad, space,
   farm, market, park, reef, island, 'deep-sea': deepSea, 'moon-town': moonTown, 'star-field': starField, 'ring-planet': ringPlanet };
 export { house, tree, pine, shrub, flower, tuft, fence, cloud, sun, hill, haze, stars, planet, crater, boulder, coralBranch, brainCoral, kelp, fishSil, spaceSky };

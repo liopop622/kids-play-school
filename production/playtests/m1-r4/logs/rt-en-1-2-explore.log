@@ -1,0 +1,21 @@
+장면1 story: 43.3초 (듣기 14.8초)
+장면2 pick: 14.8초 (듣기 6.3초)
+장면3 say: 18.3초 (듣기 NaN초)
+장면4 story: 35.8초 (듣기 7.3초)
+장면5 pick: 15.2초 (듣기 6.7초)
+장면6 pick: 15.7초 (듣기 6.4초)
+node:fs:1012
+  binding.rename(
+          ^
+
+Error: ENOENT: no such file or directory, rename '/home/user/kids-play-school/production/playtests/m1-r4/video/tmp/page@40ed6c0425b88655f1354ba9a7f21cc8.webm' -> '/home/user/kids-play-school/production/playtests/m1-r4/video/realtime-en-1-2-explore-iphone-p.webm'
+    at Object.renameSync (node:fs:1012:11)
+    at file:///home/user/kids-play-school/next/tools/qa/scenarios/realtime.mjs:107:8 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'rename',
+  path: '/home/user/kids-play-school/production/playtests/m1-r4/video/tmp/page@40ed6c0425b88655f1354ba9a7f21cc8.webm',
+  dest: '/home/user/kids-play-school/production/playtests/m1-r4/video/realtime-en-1-2-explore-iphone-p.webm'
+}
+
+Node.js v22.23.5

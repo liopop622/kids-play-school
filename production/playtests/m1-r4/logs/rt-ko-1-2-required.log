@@ -1,0 +1,8 @@
+장면1 story: 19.1초 (듣기 14.7초)
+장면2 pick: 18.1초 (듣기 9.1초)
+장면3 story: 13.1초 (듣기 8.7초)
+장면4 pick: 18.4초 (듣기 8.5초)
+장면5 pick: 16.7초 (듣기 7.3초)
+장면6 say: 17.6초 (듣기 NaN초)
+판 길이(판 누름→완료 화면): 104.2초, 시작부터 끝 대사까지 116.8초
+소리 출처 { mp3: 30 } 반응 시간 start:67ms world:ko:14ms region:ko-1:62ms level:ko-1-2:20ms prop:cat:6ms next:370ms choice:firetruck:14ms prop:firetruck:6ms next:396ms choice:truck:13ms choice:boat:10ms
