@@ -1,0 +1,250 @@
+{
+  "level": "en-1-2",
+  "path": "required",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 14179,
+      "ms": 18566
+    },
+    {
+      "i": 2,
+      "type": "pick",
+      "listenMs": 6387,
+      "ms": 16134
+    },
+    {
+      "i": 3,
+      "type": "say",
+      "ms": 19029
+    },
+    {
+      "i": 4,
+      "type": "story",
+      "listenMs": 7446,
+      "ms": 11826
+    },
+    {
+      "i": 5,
+      "type": "pick",
+      "listenMs": 7842,
+      "ms": 16919
+    },
+    {
+      "i": 6,
+      "type": "pick",
+      "listenMs": 7097,
+      "ms": 17940
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 49
+    },
+    {
+      "label": "world:en",
+      "ms": 6
+    },
+    {
+      "label": "region:en-1",
+      "ms": 11
+    },
+    {
+      "label": "level:en-1-2",
+      "ms": 9
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 5
+    },
+    {
+      "label": "next",
+      "ms": 363
+    },
+    {
+      "label": "choice:whale",
+      "ms": 11
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 5
+    },
+    {
+      "label": "next",
+      "ms": 361
+    },
+    {
+      "label": "choice:octopus",
+      "ms": 8
+    },
+    {
+      "label": "choice:turtle",
+      "ms": 11
+    }
+  ],
+  "menuMs": 6138,
+  "levelMs": 100749,
+  "totalMs": 112890,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "Sunny Beach",
+      "source": "mp3",
+      "t": 4071
+    },
+    {
+      "text": "Little Turtle Goes Home",
+      "source": "mp3",
+      "t": 6301
+    },
+    {
+      "text": "Splash! Let's help Little Turtle. She wants to go home.",
+      "source": "mp3",
+      "t": 8206
+    },
+    {
+      "text": "Oh no! Little Turtle is lost. Where is Mommy? Let us find her! She needs help. Come with me!",
+      "source": "mp3",
+      "t": 12449
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 18648
+    },
+    {
+      "text": "Where is my home?",
+      "source": "mp3",
+      "t": 21321
+    },
+    {
+      "text": "Whoosh! Look at the big water. Something big is there! Can you see it? It is very, very big!",
+      "source": "mp3",
+      "t": 24893
+    },
+    {
+      "text": "Where is the whale?",
+      "source": "mp3",
+      "t": 29720
+    },
+    {
+      "text": "Yes! A big whale!",
+      "source": "mp3",
+      "t": 32822
+    },
+    {
+      "text": "Whale says, come this way! Follow me! Splash, splash! The whale is so big! Little Turtle says thank you.",
+      "source": "mp3",
+      "t": 34787
+    },
+    {
+      "text": "Turtle walks to the sea. Walk, walk, walk! The sea is not far. Cheer for Turtle!",
+      "source": "mp3",
+      "t": 41049
+    },
+    {
+      "text": "Say it with me!",
+      "source": "mp3",
+      "t": 46978
+    },
+    {
+      "text": "Go!",
+      "source": "mp3",
+      "t": 48146
+    },
+    {
+      "text": "Go!",
+      "source": "mp3",
+      "t": 49794
+    },
+    {
+      "text": "Go!",
+      "source": "mp3",
+      "t": 51433
+    },
+    {
+      "text": "Wow! What a big voice!",
+      "source": "mp3",
+      "t": 53075
+    },
+    {
+      "text": "Splash! Turtle is in the sea! Good job, everyone! Turtle is happy.",
+      "source": "mp3",
+      "t": 55857
+    },
+    {
+      "text": "Down, down, down. The water is blue. Turtle can swim! Now where is home?",
+      "source": "mp3",
+      "t": 60093
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 65717
+    },
+    {
+      "text": "I can swim! Look!",
+      "source": "mp3",
+      "t": 68360
+    },
+    {
+      "text": "I see pink legs. Wiggle, wiggle! Who is behind the rock? Let us look together.",
+      "source": "mp3",
+      "t": 71929
+    },
+    {
+      "text": "Where is the octopus?",
+      "source": "mp3",
+      "t": 77747
+    },
+    {
+      "text": "Great! Hi, octopus!",
+      "source": "mp3",
+      "t": 81301
+    },
+    {
+      "text": "Octopus points. Home is there! Thank you, octopus! Let us go that way! Swim, swim!",
+      "source": "mp3",
+      "t": 83277
+    },
+    {
+      "text": "I see a big shell in the seaweed! Is it Mommy? Look and see! Is it her?",
+      "source": "mp3",
+      "t": 88853
+    },
+    {
+      "text": "Where is Mommy Turtle?",
+      "source": "mp3",
+      "t": 94067
+    },
+    {
+      "text": "Hooray! Mommy Turtle!",
+      "source": "mp3",
+      "t": 97499
+    },
+    {
+      "text": "Mommy! Turtle gives a big hug. Little Turtle is home! Mommy and Little Turtle are happy.",
+      "source": "mp3",
+      "t": 99567
+    },
+    {
+      "text": "Little Turtle is home with Mommy. We did it! Thank you, friends!",
+      "source": "mp3",
+      "t": 107872
+    }
+  ],
+  "sources": {
+    "mp3": 30
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "no url",
+  "video": "production/playtests/m1-r3/video/realtime-en-1-2-required-iphone-p.webm"
+}

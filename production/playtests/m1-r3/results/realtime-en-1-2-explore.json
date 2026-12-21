@@ -1,0 +1,424 @@
+{
+  "level": "en-1-2",
+  "path": "explore",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 14186,
+      "ms": 42690
+    },
+    {
+      "i": 2,
+      "type": "pick",
+      "listenMs": 6390,
+      "ms": 16152
+    },
+    {
+      "i": 3,
+      "type": "say",
+      "ms": 19050
+    },
+    {
+      "i": 4,
+      "type": "story",
+      "listenMs": 7451,
+      "ms": 35966
+    },
+    {
+      "i": 5,
+      "type": "pick",
+      "listenMs": 7853,
+      "ms": 16925
+    },
+    {
+      "i": 6,
+      "type": "pick",
+      "listenMs": 7100,
+      "ms": 17938
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 43
+    },
+    {
+      "label": "world:en",
+      "ms": 5
+    },
+    {
+      "label": "region:en-1",
+      "ms": 23
+    },
+    {
+      "label": "level:en-1-2",
+      "ms": 9
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 8
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 5
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 6
+    },
+    {
+      "label": "prop:shell",
+      "ms": 5
+    },
+    {
+      "label": "prop:shell",
+      "ms": 6
+    },
+    {
+      "label": "prop:shell",
+      "ms": 11
+    },
+    {
+      "label": "prop:crab",
+      "ms": 5
+    },
+    {
+      "label": "prop:crab",
+      "ms": 4
+    },
+    {
+      "label": "prop:crab",
+      "ms": 5
+    },
+    {
+      "label": "next",
+      "ms": 368
+    },
+    {
+      "label": "choice:whale",
+      "ms": 18
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 5
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 6
+    },
+    {
+      "label": "prop:turtle",
+      "ms": 5
+    },
+    {
+      "label": "prop:fish",
+      "ms": 5
+    },
+    {
+      "label": "prop:fish",
+      "ms": 7
+    },
+    {
+      "label": "prop:fish",
+      "ms": 4
+    },
+    {
+      "label": "prop:seaweed",
+      "ms": 4
+    },
+    {
+      "label": "prop:seaweed",
+      "ms": 7
+    },
+    {
+      "label": "prop:seaweed",
+      "ms": 15
+    },
+    {
+      "label": "next",
+      "ms": 364
+    },
+    {
+      "label": "choice:octopus",
+      "ms": 9
+    },
+    {
+      "label": "choice:turtle",
+      "ms": 9
+    }
+  ],
+  "menuMs": 6148,
+  "levelMs": 149036,
+  "totalMs": 161194,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "Sunny Beach",
+      "source": "mp3",
+      "t": 4087
+    },
+    {
+      "text": "Little Turtle Goes Home",
+      "source": "mp3",
+      "t": 6300
+    },
+    {
+      "text": "Splash! Let's help Little Turtle. She wants to go home.",
+      "source": "mp3",
+      "t": 8207
+    },
+    {
+      "text": "Oh no! Little Turtle is lost. Where is Mommy? Let us find her! She needs help. Come with me!",
+      "source": "mp3",
+      "t": 12449
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 18650
+    },
+    {
+      "text": "Where is my home?",
+      "source": "mp3",
+      "t": 21331
+    },
+    {
+      "text": "I want my mommy.",
+      "source": "mp3",
+      "t": 24345
+    },
+    {
+      "text": "I am a little turtle.",
+      "source": "mp3",
+      "t": 27359
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 28480
+    },
+    {
+      "text": "A pretty shell!",
+      "source": "mp3",
+      "t": 30372
+    },
+    {
+      "text": "Shh. I hear the sea.",
+      "source": "mp3",
+      "t": 33385
+    },
+    {
+      "text": "This shell is not my home.",
+      "source": "mp3",
+      "t": 36405
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 36481
+    },
+    {
+      "text": "Snip! Home is in the sea.",
+      "source": "mp3",
+      "t": 39419
+    },
+    {
+      "text": "Snip, snip! Go, Turtle!",
+      "source": "mp3",
+      "t": 42432
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 44482
+    },
+    {
+      "text": "Snip! I know the way.",
+      "source": "mp3",
+      "t": 45443
+    },
+    {
+      "text": "Whoosh! Look at the big water. Something big is there! Can you see it? It is very, very big!",
+      "source": "mp3",
+      "t": 49019
+    },
+    {
+      "text": "Where is the whale?",
+      "source": "mp3",
+      "t": 53850
+    },
+    {
+      "text": "Yes! A big whale!",
+      "source": "mp3",
+      "t": 56948
+    },
+    {
+      "text": "Whale says, come this way! Follow me! Splash, splash! The whale is so big! Little Turtle says thank you.",
+      "source": "mp3",
+      "t": 58918
+    },
+    {
+      "text": "Turtle walks to the sea. Walk, walk, walk! The sea is not far. Cheer for Turtle!",
+      "source": "mp3",
+      "t": 65179
+    },
+    {
+      "text": "Say it with me!",
+      "source": "mp3",
+      "t": 71109
+    },
+    {
+      "text": "Go!",
+      "source": "mp3",
+      "t": 72277
+    },
+    {
+      "text": "Go!",
+      "source": "mp3",
+      "t": 73926
+    },
+    {
+      "text": "Go!",
+      "source": "mp3",
+      "t": 75575
+    },
+    {
+      "text": "Wow! What a big voice!",
+      "source": "mp3",
+      "t": 77216
+    },
+    {
+      "text": "Splash! Turtle is in the sea! Good job, everyone! Turtle is happy.",
+      "source": "mp3",
+      "t": 80008
+    },
+    {
+      "text": "Down, down, down. The water is blue. Turtle can swim! Now where is home?",
+      "source": "mp3",
+      "t": 84245
+    },
+    {
+      "text": "Tap something else!",
+      "source": "mp3",
+      "t": 89871
+    },
+    {
+      "text": "I can swim! Look!",
+      "source": "mp3",
+      "t": 92522
+    },
+    {
+      "text": "Paddle, paddle, paddle!",
+      "source": "mp3",
+      "t": 95537
+    },
+    {
+      "text": "The sea is fun!",
+      "source": "mp3",
+      "t": 98550
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 99700
+    },
+    {
+      "text": "Blub, blub! Hello, Turtle!",
+      "source": "mp3",
+      "t": 101562
+    },
+    {
+      "text": "Blub! Follow me!",
+      "source": "mp3",
+      "t": 104578
+    },
+    {
+      "text": "Blub! Mommy is near.",
+      "source": "mp3",
+      "t": 107592
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 107700
+    },
+    {
+      "text": "Wiggle, wiggle! Seaweed dances.",
+      "source": "mp3",
+      "t": 110604
+    },
+    {
+      "text": "Swish, swish!",
+      "source": "mp3",
+      "t": 113624
+    },
+    {
+      "text": "Tap the arrow. Let us go!",
+      "source": "mp3",
+      "t": 115701
+    },
+    {
+      "text": "Who hides in the seaweed?",
+      "source": "mp3",
+      "t": 116647
+    },
+    {
+      "text": "I see pink legs. Wiggle, wiggle! Who is behind the rock? Let us look together.",
+      "source": "mp3",
+      "t": 120218
+    },
+    {
+      "text": "Where is the octopus?",
+      "source": "mp3",
+      "t": 126039
+    },
+    {
+      "text": "Great! Hi, octopus!",
+      "source": "mp3",
+      "t": 129611
+    },
+    {
+      "text": "Octopus points. Home is there! Thank you, octopus! Let us go that way! Swim, swim!",
+      "source": "mp3",
+      "t": 131589
+    },
+    {
+      "text": "I see a big shell in the seaweed! Is it Mommy? Look and see! Is it her?",
+      "source": "mp3",
+      "t": 137166
+    },
+    {
+      "text": "Where is Mommy Turtle?",
+      "source": "mp3",
+      "t": 142379
+    },
+    {
+      "text": "Hooray! Mommy Turtle!",
+      "source": "mp3",
+      "t": 145792
+    },
+    {
+      "text": "Mommy! Turtle gives a big hug. Little Turtle is home! Mommy and Little Turtle are happy.",
+      "source": "mp3",
+      "t": 147858
+    },
+    {
+      "text": "Little Turtle is home with Mommy. We did it! Thank you, friends!",
+      "source": "mp3",
+      "t": 156165
+    }
+  ],
+  "sources": {
+    "mp3": 52
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "no url",
+  "video": "production/playtests/m1-r3/video/realtime-en-1-2-explore-iphone-p.webm"
+}
