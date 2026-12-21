@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>v3 견본 비교</title><style>
+body{margin:0;padding:24px;background:#fff;font-family:system-ui,sans-serif;color:#2B2440;width:1192px}
+h2{font-size:20px;margin:18px 0 10px}
+img{width:100%;display:block;border-radius:16px}
+.row{display:flex;gap:14px}.c{background:linear-gradient(#EAF6FF,#F9FCFF);border-radius:24px;padding:10px;text-align:center;font-size:14px;color:#6E6A8A;box-sizing:border-box}
+.h{width:388px}.h svg{width:368px;height:368px;display:block}
+.p{width:287px}.p svg{width:267px;height:267px;display:block}
+.m{width:192px}.m svg{width:172px;height:172px;display:block}
+</style></head><body>
+<h2>기준: 캐릭터 시트</h2><img src="../../next/art/ref/character-sheet.png">
+<h2>새 주인공 (시트에서 오린 컷)</h2><div class="row" id="h"></div>
+<h2>새로 그린 SVG 견본: 강아지 · 고양이 · 토끼 · 자동차</h2><div class="row" id="p"></div>
+<h2>표정 컷 (happy · think) 와 창 친구 버스</h2><div class="row" id="m"></div>
+<script type="module">
+import {pic,host} from '../../next/art/index.js';
+const add=(id,cls,svg,t)=>{const d=document.createElement('div');d.className='c '+cls;d.innerHTML=svg+'<div>'+t+'</div>';document.getElementById(id).append(d);};
+for(const [w,n] of [['ko','스쿨버스'],['en','돌고래'],['num','로봇']]) add('h','h',host(w,'idle'),n);
+for(const i of ['dog','cat','rabbit','car']) add('p','p',pic(i),i);
+for(const [w,mo] of [['ko','happy'],['ko','think'],['en','happy'],['num','think']]) add('m','m',host(w,mo),w+' '+mo);
+add('m','m',pic('bus-full'),'bus-full');
+await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+document.body.dataset.ready='1';
+</script></body></html>

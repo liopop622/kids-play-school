@@ -3,6 +3,14 @@
 계약 원본: `production/CONTRACTS.md` "그림". 스타일 규칙: `production/art/STYLE.md`. 모아 보기: `production/art/sheet.html` (정적 서버로 저장소 루트를 열고 `/production/art/sheet.html`).
 캡처: `node production/art/capture.mjs <페이지?쿼리> <출력.png> [폭] [높이]` (Playwright, deviceScaleFactor 2).
 
+## 아트 v3 (캐릭터 시트 기준, 견본 단계)
+
+- 기준 `ref/character-sheet.png`, 규칙 `production/art/STYLE.md` v3.
+- `kit3.js`(팔레트·얼굴 조각), `pics4.js`(dog·cat·rabbit·car), `hosts3.js`(주인공 = `hosts/*.webp` 를 `<image>` 로 담은 SVG, bus-full, 버스 창 칸), `scene-busstop3.js`(bus-stop).
+- 주인공 그림 다시 오리기: `python3 production/art/cut-hosts.py` (Pillow·numpy·scipy). 주소는 `import.meta.url` 기준이라 어느 페이지에서 불러도 맞아요.
+- 주인공에는 `.eyes`·`.wheel` 그룹이 없어요(그림 한 장).
+- 비교 페이지 `production/art/v3-compare.html`. 아래 설명 중 주인공 모습·재질 설명은 v3 이전 것이에요.
+
 ## 엔진이 쓰는 것 (`index.js`)
 
 ```js

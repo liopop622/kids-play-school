@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>v3 배경 14</title>
+<style>body{margin:0;padding:12px;background:#fff;font:14px sans-serif;width:1224px}h2{font-size:15px;margin:8px 0}.g{display:grid;grid-template-columns:repeat(3,400px);gap:12px}.c svg{width:400px;height:250px;display:block;border-radius:8px}</style>
+<body><div id="o"></div>
+<script type="module">
+import { scene3, GROUND3 } from '../../next/art/scenes3.js';
+const nd = new URLSearchParams(location.search).has('nd');
+const line = new URLSearchParams(location.search).has('line');
+document.getElementById('o').innerHTML = '<div class="g">' + Object.keys(GROUND3).map(id => {
+  let svg = scene3(id, !nd);
+  if (line) svg = svg.replace('</svg>', `<rect x="520" y="${GROUND3[id]*1000-70}" width="560" height="140" fill="none" stroke="red" stroke-width="3"/></svg>`);
+  return `<div class="c">${svg}<div>${id} ${GROUND3[id]}</div></div>`;
+}).join('') + '</div>';
+document.body.dataset.ready = '1';
+</script>

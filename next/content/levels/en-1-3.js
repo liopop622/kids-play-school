@@ -18,7 +18,7 @@ export default {
       props: [
         { pic: 'host', x: 20, y: 64, s: 1.0 },
         { pic: 'boat', x: 46, y: 64, s: 0.9, tap: { say: ['Toot, toot! My boat!', 'My boat is too slow. Friends are far!', 'A boat can\'t go on sand.'], anim: 'bounce' } },
-        { pic: 'ball', x: 66, y: 87, s: 0.5, ground: true, tap: { say: ['Kick the ball! Bounce!', 'Boing, boing!', 'Party time! Who comes first?'], anim: 'jump' } },
+        { pic: 'ball', x: 58, y: 87, s: 0.5, ground: true, tap: { say: ['Kick the ball! Bounce!', 'Boing, boing!', 'Party time! Who comes first?'], anim: 'jump' } },
         { pic: 'palm', x: 92, y: 74, s: 0.9, ground: true, tap: { say: ['The tree goes swish, swish.', 'Swish, swish, swish!', 'Friends are coming soon!'], anim: 'wiggle' } },
       ],
       say: 'Today is a party! But my friends are far away. A boat is too slow. Who can bring them?',

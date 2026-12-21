@@ -1,4 +1,4 @@
-// next/art/hosts.js — 월드 주인공 3명 (viewBox 0 0 200 200, mood: idle | talk | happy | think)
+// next/art/hosts.js — v3 이전 코드 버스(지도 소품·bus-blue 가 씀). 주인공 3명은 hosts3.js (시트 컷).
 import { C, WORLD, kit, ell, path, rect, rot, specDot, groundShadow, eyes, brows, mouth, roundBox, box3, vShadow, light, shade } from './kit.js';
 
 const A3 = [0.95, -0.17], B3 = [-0.74, -0.2];
@@ -80,86 +80,6 @@ export function bus(mood = 'idle', riders = null) {
   const sk = K.glassU(4, 7, W - 8, 34);
   s += `<g transform="${bx.front}">` + eyes(K, [{ x: 17, y: 23, r: 10 }, { x: 44, y: 23, r: 10 }], [0.25, 0.08], mood, sk) + `</g>`;
   return K.svg(s, '0 0 200 200', riders ? 'art' : 'art host host-ko mood-' + mood);
-}
-
-// 돌돌이: 청록 돌고래. 몸 전체 3/4, 물결 위로 뛰어오른 자세. 배는 밝은 크림, 등 긴 광택 줄.
-export function dolphin(mood = 'idle', base = true) {
-  const K = kit('dolphin');
-  const t = '#35B8D6', bl = WORLD.en.c2, belly = '#EAF8F6';
-  let s = '';
-  if (base) {
-    s += groundShadow(K, 104, 178, 70, 0.8);
-    // 물결 받침
-    s += path('M24 166 C38 150 56 150 66 158 C80 146 98 146 108 154 C122 142 144 144 152 154 C164 146 178 150 184 164 C184 178 24 178 24 166 Z', K.ball('#3FC7D8', { tag: 'wv', cy: 0.2 }));
-    s += path('M44 158 C54 152 62 154 68 160 M84 152 C94 148 102 150 108 156 M124 152 C134 148 142 150 148 156', 'none', 'stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"');
-  }
-  // 몸이 물에서 솟아오르는 아치 자세: 꼬리는 물속으로 (지느러미가 상어처럼 보이지 않게 작은 굽은 등지느러미 + 뚜렷한 이마·짧은 부리)
-  s += path('M120 60 C124 50 132 42 142 38 Q148 36 146 42 C142 50 142 60 148 72 Z', K.ball(shade(t, 0.04), { tag: 'df' }));
-  const bodyD = 'M30 94 C34 89 42 87 52 86 C52 64 72 50 94 50 C122 50 144 68 154 94 C160 110 162 128 160 150 L126 152 C126 134 120 120 106 112 C92 104 72 106 56 105 C44 104 34 101 30 98 Z';
-  s += path(bodyD, K.ball(t, { cx: 0.36, cy: 0.28, r: 0.78 }));
-  // 배 (부리 아래부터 가슴까지 밝은 크림)
-  const bc = K.clip(`<path d="${bodyD}"/>`, 'body');
-  s += `<g clip-path="${bc}">` + path('M24 96 C40 100 52 98 66 96 C86 94 108 100 120 116 C130 128 132 140 132 160 L100 170 L20 120 Z', K.ball(belly, { tag: 'bl', cy: 0.1, r: 0.9 })) +
-    // 먼 가장자리 차가운 반사광
-    path('M150 80 C160 100 164 124 162 152 L156 152 C158 128 154 104 146 86 Z', C.rim, 'opacity=".35"') + `</g>`;
-  // 등 광택 줄
-  s += path('M58 70 C72 56 96 52 118 58 C98 58 80 64 64 78 Z', '#FFFFFF', 'opacity=".45"');
-  // 가슴지느러미
-  s += path('M98 110 C92 122 94 136 106 142 C108 132 110 122 114 114 Z', K.ball(shade(t, 0.06), { tag: 'pf' }));
-  // 입 (부리 아래)
-  const mo = mood === 'talk' ? 'talk' : mood;
-  s += `<g class="face">`;
-  if (mo === 'talk') s += path('M32 97 Q46 104 60 98 Q48 114 33 100 Z', C.mouth) + ell(45, 103, 6, 2.6, C.tongue);
-  else if (mo === 'happy') s += path('M31 96 Q48 104 64 95 Q52 114 32 99 Z', C.mouth) + ell(47, 103, 7, 2.8, C.tongue);
-  else if (mo === 'think') s += `<path d="M36 98 Q46 99 56 95" fill="none" stroke="${C.mouth}" stroke-width="2.6" stroke-linecap="round"/>`;
-  else s += `<path d="M32 97 Q46 103 60 96 Q63 94 63 91" fill="none" stroke="${C.mouth}" stroke-width="2.8" stroke-linecap="round"/>`;
-  s += eyes(K, [{ x: 64, y: 74, r: 9.2 }, { x: 87, y: 69, r: 8 }], [-0.25, 0.05], mood, t);
-  s += brows([{ x: 64, y: 58, w: 10 }, { x: 88, y: 54, w: 9 }], mood, shade(t, 0.45));
-  s += ell(88, 90, 8, 5, K.blush) + `</g>`;
-  if (base) {
-    // 물보라: 몸이 물에 들어가는 곳을 덮는다
-    const fm = K.ball('#FFFFFF', { tag: 'fm' });
-    s += ell(116, 154, 10, 8, fm) + ell(130, 148, 12, 11, fm) + ell(146, 147, 13, 12, fm) + ell(162, 153, 11, 9, fm) + ell(140, 157, 26, 7, fm);
-    s += ell(106, 140, 4, 4, fm) + ell(170, 138, 3.5, 3.5, fm) + ell(160, 130, 2.5, 2.5, fm);
-  }
-  return K.svg(s, '0 0 200 200', 'art host host-en mood-' + mood);
-}
-
-// 삐삐: 진주빛 흰 장난감 로봇. 보라 귀 장치·안테나 불빛, 어두운 유리 얼굴 화면에 흰 눈. 머리:몸 = 1:0.8
-export function robot(mood = 'idle') {
-  const K = kit('robot');
-  const w = '#ECEBF7', v = WORLD.num.c1, nv = WORLD.num.c2;
-  const AR = [0.6, -0.2], BR = [-0.86, -0.18]; // 로봇은 얼굴 면이 넓게 보이도록 축을 바꿈
-  let s = groundShadow(K, 102, 178, 56);
-  // 다리
-  s += path('M78 150 L90 150 L90 170 L78 170 Z', K.cyl(nv)) + path('M104 146 L116 146 L116 168 L104 168 Z', K.cyl(shade(nv, 0.1)));
-  s += ell(84, 172, 14, 6.5, K.ball(v, { tag: 'ft' })) + ell(112, 169, 13, 6, K.ball(shade(v, 0.08), { tag: 'ft2' }));
-  // 몸
-  const body = { O: [104, 156], A: AR, B: BR, L: 36, W: 46, H: 44 };
-  s += roundBox(K, body, w, {
-    front: `<circle cx="23" cy="20" r="8" fill="${K.ball(v, { tag: 'btn' })}"/>` + rect(12, 32, 22, 4, 2, nv, 'opacity=".35"'),
-  }, { r: 13, round: 18 });
-  // 팔 (가까운 쪽)
-  s += path('M60 118 C54 128 54 140 58 148 C62 152 68 150 68 144 C66 136 68 128 72 122 Z', K.cyl(w, -10));
-  s += ell(60, 148, 7, 6, K.ball(v, { tag: 'hand' }));
-  // 머리
-  const head = { O: [112, 112], A: AR, B: BR, L: 44, W: 66, H: 58 };
-  const hx = box3(head);
-  s += ell(98, 112, 32, 7, K.ao);
-  s += roundBox(K, head, w, {
-    front: rect(6, 7, 54, 40, 13, K.glassU(6, 7, 54, 40)),
-    side: `<circle cx="22" cy="28" r="12" fill="${K.ball(v, { tag: 'ear' })}"/>`,
-  }, { r: 18, round: 24 });
-  // 안테나
-  const at = hx.p(18, 33, 58);
-  s += `<path d="M${at[0]} ${at[1]} L${at[0] + 2} ${at[1] - 20}" stroke="${shade(w, 0.25)}" stroke-width="3.4" stroke-linecap="round"/>`;
-  s += `<g class="ant">` + ell(at[0] + 2, at[1] - 24, 11, 11, K.rad([[0, '#FFF3B0', 0.9], [1, '#FFE066', 0]], {}, 'glow')) +
-    ell(at[0] + 2, at[1] - 24, 6.5, 6.5, K.ball('#FFD43F', { tag: 'bulb' })) + `</g>`;
-  // 얼굴 (유리 화면 안)
-  s += `<g transform="${hx.front}">` + `<path d="M12 10 L24 10 L13 26 Z" fill="#fff" opacity=".18"/>` +
-    eyes(K, [{ x: 20, y: 22, r: 9.6 }, { x: 46, y: 22, r: 9.6 }], [0.25, 0.05], mood, K.glassU(6, 7, 54, 40)) +
-    mouth(K, 33, 37, 13, mood, { mouth: '#FFD6E2', tongue: '#FF7FA6' }) + `</g>`;
-  return K.svg(s, '0 0 200 200', 'art host host-num mood-' + mood);
 }
 
 // 일반 버스(얼굴 없음): 영어 월드용 pic 'bus-blue'. 빵빵이와 몸틀은 같은 장난감 비율이되 색(하늘색 + 흰 띠)·얼굴·지붕 등이 다르고,

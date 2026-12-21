@@ -4,17 +4,23 @@
 import { PICS } from './pics.js';
 import { PICS2 } from './pics2.js';
 import { PICS3 } from './pics3.js';
-import { bus, dolphin, robot, busPlain, busWindows as busWin } from './hosts.js';
+import { PICS4 } from './pics4.js';
+import { PICS5 } from './pics5.js';
+import { PICS6, BUSBLUE_WINDOWS } from './pics6.js';
+import { scene3, GROUND3 } from './scenes3.js';
+import { busPlain, busWindows as busWin } from './hosts.js';
+import { hostSvg, busFull, BUS_WINDOWS } from './hosts3.js';
 import { SCENES, GROUND, buildScene } from './scenes.js';
+import { busStop3 } from './scene-busstop3.js';
 export { icon, iconNames } from './icons.js';
 export { worldMap, mapSpots } from './maps.js';
 export { hero } from './hero.js';
 
-const HOSTS = { ko: bus, en: dolphin, num: robot };
+const HOSTS = ['ko', 'en', 'num'];
 export const MOODS = ['idle', 'talk', 'happy', 'think'];
 
-// 주인공도 낱말 그림으로 쓸 수 있게 (bus=빵빵이, dolphin=돌돌이, robot=삐삐 평소 얼굴)
-const ALL = { ...PICS, ...PICS2, ...PICS3, 'bus-blue': busPlain, bus: () => bus('idle'), dolphin: () => dolphin('idle'), robot: () => robot('idle') };
+// 주인공도 낱말 그림으로 쓸 수 있게 (bus=빵빵이, dolphin=돌돌이, robot=삐삐 평소 모습). PICS4 = 아트 v3 견본
+const ALL = { ...PICS, ...PICS2, ...PICS3, ...PICS4, ...PICS5, ...PICS6, 'bus-full': busFull, bus: () => hostSvg('ko'), dolphin: () => hostSvg('en'), robot: () => hostSvg('num') };
 
 const cache = new Map();
 const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
@@ -25,10 +31,9 @@ export function pic(id) {
 }
 
 export function host(worldId, mood = 'idle') {
-  const f = HOSTS[worldId];
-  if (!f) return null;
+  if (!HOSTS.includes(worldId)) return null;
   const m = MOODS.includes(mood) ? mood : 'idle';
-  return memo('h:' + worldId + ':' + m, () => f(m));
+  return memo('h:' + worldId + ':' + m, () => hostSvg(worldId, m));
 }
 
 // scene(bgId, {decor:false}) — 세기 장면용: 셀 수 있어 보이는 큰 장식(해·구름·행성·달·큰 별·별꽃·불가사리)을 뺀 배경.
@@ -36,7 +41,7 @@ export function host(worldId, mood = 'idle') {
 export function scene(bgId, opts) {
   if (!SCENES[bgId]) return null;
   const decor = !(opts && opts.decor === false);
-  return memo('s:' + bgId + (decor ? '' : ':nd'), () => buildScene(bgId, decor));
+  return memo('s:' + bgId + (decor ? '' : ':nd'), () => (bgId === 'bus-stop' ? busStop3(decor) : GROUND3[bgId] !== undefined ? scene3(bgId, decor) : buildScene(bgId, decor)));
 }
 
 export const ids = Object.keys(ALL).sort();
@@ -44,7 +49,7 @@ export const sceneIds = Object.keys(SCENES);
 
 // 장면의 바닥선 (0~1, 화면 높이 비율): ground:true 소품의 발·바퀴가 닿는 높이. 없는 id → 0.85
 export function sceneGround(bgId) {
-  return GROUND[bgId] ?? 0.85;
+  return GROUND3[bgId] ?? GROUND[bgId] ?? 0.85;
 }
 
 // 무대 칸 (w × h 픽셀)에 xMidYMid slice로 깐 배경에서 바닥선이 칸 위에서 몇 %인지 (0~1).
@@ -59,4 +64,4 @@ export function sceneGroundAt(bgId, w, h) {
 }
 
 // 버스 창 칸 (T-039): id = 'bus' | 'bus-full' | 'bus-blue' | 'ko'(= bus). 그림 상자 기준 0~1 [{x,y,w,h}] 왼쪽→오른쪽. 없는 id → []
-export function busWindows(id) { return busWin(id); }
+export function busWindows(id) { return id === 'bus' || id === 'ko' ? BUS_WINDOWS : id === 'bus-full' ? [BUS_WINDOWS[0], BUS_WINDOWS[1], BUS_WINDOWS[2]] : id === 'bus-blue' ? BUSBLUE_WINDOWS : busWin(id); }
