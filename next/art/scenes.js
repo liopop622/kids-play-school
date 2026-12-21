@@ -637,7 +637,7 @@ function deepSea() {
   return K.svg(s, VB, 'art scene scene-deep-sea');
 }
 
-// 달 마을 (num 지역 2): 둥근 돔 집들(가운데 뒤 큰 돔) + 위에 지구 + 별
+// 달 마을 (num 지역 2): 둥근 돔 집들(큰 돔은 오른쪽 바깥, 가운데 x600~1000은 비움) + 위에 지구 + 별
 function moonTown() {
   const K = kit('sc-moontown');
   let s = spaceSky(K, false) + stars(K, 70, 600, 13, 0.14);
@@ -656,7 +656,7 @@ function moonTown() {
     t += `<path d="M${x} ${y - r} L${x} ${y - r - r * 0.35}" stroke="#C9C3E6" stroke-width="${r * 0.05}" stroke-linecap="round"/>` + ell(x, y - r - r * 0.38, r * 0.07, r * 0.07, K.ball('#FF5A4E', { tag: 'at' }));
     return t + specDot(K, x - r * 0.45, y - r * 0.7, r * 0.26, r * 0.1, -30, 0.5);
   };
-  s += dome(260, 780, 120, '#ECEBF7', true) + dome(450, 790, 70, '#FFD0E2', true) + dome(800, 760, 170, '#D9D2FF', true) + dome(1150, 784, 90, '#C9F0E6', true) + dome(1380, 780, 130, '#FFE8B0', true);
+  s += dome(260, 780, 120, '#ECEBF7', true) + dome(450, 790, 70, '#FFD0E2', true) + dome(1340, 760, 150, '#D9D2FF', true) + dome(1210, 784, 70, '#C9F0E6', true) + dome(1500, 790, 80, '#FFE8B0', true);
   s += crater(K, 200, 920, 80, '#B8ACF0') + crater(K, 1400, 930, 100, '#B8ACF0') + crater(K, 760, 980, 50, '#A99CE8');
   s += lamp(K, 560, 800, 160) + lamp(K, 1040, 800, 150) + boulder(K, 380, 840, 0.35, '#A99CE8') + boulder(K, 1250, 846, 0.4, '#A99CE8');
   s += boulder(K, 60, 1010, 1.2, '#9C86D8') + boulder(K, 1560, 1012, 1.1, '#8E7FD8');
