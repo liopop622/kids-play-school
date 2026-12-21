@@ -89,7 +89,7 @@ export class Bot {
   }
   async phase(idx, phases, extra = '') {
     await this.waitFor(`장면${idx + 1} 상태 ${phases.join('|')}${extra}`,
-      ({ idx, phases }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || (s && s.index === idx && s.ready === true && phases.includes(s.phase)); }, { idx, phases });
+      ({ idx, phases }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || (s && (s.index > idx || (s.index === idx && s.ready === true && phases.includes(s.phase)))); }, { idx, phases });
     return this.scene();
   }
   async waitLeave(idx) {
@@ -97,8 +97,9 @@ export class Bot {
   }
   // T-029: 다시 말하기가 3번 오고, 그 뒤에도 조용하면 주인공이 부드럽게 정답을 보여 주고 넘어가요(별 없음)
   async idleGiveUp(idx, t0) {
-    await this.waitFor(`장면${idx + 1} 3번 다시 말한 뒤 주인공이 대신 보여 주기(giveup)`, ({ i, t0 }) => window.__QA.log().events.some((e) => e.ev === 'giveup' && e.scene === i && e.t >= t0), { i: idx, t0 }, 10000);
-    const n = await this.q(({ t0 }) => window.__QA.log().events.filter((e) => e.ev === 'reprompt' && e.t >= t0).length, { t0 });
+    await this.waitFor(`장면${idx + 1} 3번 다시 말한 뒤 주인공이 대신 보여 주기(giveup)`, ({ i, t0 }) => window.__QA.log().events.some((e) => e.ev === 'giveup' && e.scene === i), { i: idx, t0 }, 10000);
+    // 앞 giveup 과 이번 giveup 사이의 reprompt 만 셈(빠른 배율·부하에서 t0 가 흔들려도 맞게)
+    const n = await this.q(({ i }) => { const ev = window.__QA.log().events; const gi = ev.findIndex((e) => e.ev === 'giveup' && e.scene === i); let from = 0; for (let k = gi - 1; k >= 0; k--) if (ev[k].ev === 'giveup') { from = k + 1; break; } return ev.slice(from, gi).filter((e) => e.ev === 'reprompt').length; }, { i: idx });
     if (n !== 3) throw new BotError(`${this.label}: 장면${idx + 1} 다시 말하기가 ${n}번 (정확히 3번 뒤 넘어가야 해요)`);
   }
 
@@ -118,7 +119,7 @@ export class Bot {
   // 정답 연출 확인: 문제 장면마다 'show' 기록이 있어야 하고, onCorrect 를 적었으면 그대로 해야 해요.
   async checkShow(i, sc, t0) {
     if (!['pick', 'count', 'say'].includes(sc.type)) return;
-    const shows = await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'show' && e.scene === i && e.t >= t0), { i, t0 });
+    const shows = await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'show' && e.scene === i), { i, t0 });
     const at = `${this.label}: 장면${i + 1}(${sc.type})`;
     if (!shows.length) throw new BotError(`${at} 정답 뒤 장면 연출(show)이 없었어요`);
     const s = shows[shows.length - 1];
@@ -162,6 +163,7 @@ export class Bot {
     let tPrev = await this.q(() => Date.now() - 50);
     const said0 = await this.q(() => window.__QA.log().said.length);
     const tLevel = tPrev;
+    let moreExpected = 0, cueExpected = 0; // 이야기 장면마다 next-cue 가 적어도 한 번 더 쌓여야 해요
     for (let i = 0; i < lv.scenes.length; i++) {
       const sc = lv.scenes[i];
       const type = sc.type || 'story';
@@ -171,9 +173,15 @@ export class Bot {
         await this.phase(i, ['next']);
         await this.checkRules(` 장면${i + 1}`);
         if (this.path === 'idle') {
-          await sleep(IDLE * 2 + 100);
-          const cue = await this.q((t0) => window.__QA.log().events.some((e) => e.ev === 'next-cue' && e.t >= t0), t0);
-          if (!cue) throw new BotError(`${this.label}: 장면${i + 1} 이야기 장면에서 8초 동안 가만히 있었는데 '다음' 버튼을 소리로 권하지 않았어요`);
+          // 안 누른 소품이 있으면 먼저 tap-more("다른 것도 눌러 볼까?") 한 번, 그다음 8초 뒤 next-cue(다음 권하기)
+          // (빠른 배율에선 장면 시작이 봇이 보기 전에 지나가서 시간 대신 '이 판에서 지금까지 몇 번'으로 셈)
+          if ((sc.props || []).some((p) => p.tap)) {
+            moreExpected++;
+            const n = await this.q(() => window.__QA.log().events.filter((e) => e.ev === 'tap-more').length); // 판마다 clearLog 한 뒤부터
+            if (n < moreExpected) throw new BotError(`${this.label}: 장면${i + 1} 안 누른 소품이 있는데 다음 버튼 전에 '다른 것도 눌러 볼까?'(tap-more)를 말하지 않았어요`);
+          }
+          await this.waitFor(`장면${i + 1} 8초 가만히 → 다음 권하기(next-cue)`, (n) => window.__QA.log().events.filter((e) => e.ev === 'next-cue').length >= n, ++cueExpected, 5000)
+            .catch(() => { throw new BotError(`${this.label}: 장면${i + 1} 이야기 장면에서 8초 동안 가만히 있었는데 '다음' 버튼을 소리로 권하지 않았어요`); });
         }
         if (this.path === 'correct') { const p = (sc.props || []).find((p) => p.tap); if (p) await this.tap('prop:' + (p.k || p.pic)); }
         if (this.path === 'explore') { // 모든 소품을 말 개수만큼
@@ -186,7 +194,7 @@ export class Bot {
       } else if (type === 'pick') {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
-        await this.checkHidden(i, sc);
+        if (this.path !== 'idle') await this.checkHidden(i, sc); // 가만히 있는 길은 3번 뒤 주인공이 보여 주기까지 빨라서(0.02배) 숨은 소품 검사는 1·2번 길에서만
         const wrong = sc.choices.filter((c) => c !== sc.answer).map((c) => 'choice:' + c);
         await this.choose(i, 'choice:' + sc.answer, wrong, t0);
         if (this.path === 'idle') gaveScenes++; else starsExpected++;

@@ -95,7 +95,7 @@ async function botPath(browser, url, dev, path, name) {
   } catch (e) {
     r.fails.push(e instanceof BotError ? e.message : `봇 오류: ${e.message.split('\n')[0]}`);
     await o.page.screenshot({ path: `${DIR}/check/fail-${dev}-${path}.png` }).catch(() => {});
-    r.notes.push(`실패 캡처: production/playtests/round-${round}/check/fail-${dev}-${path}.png`);
+    r.notes.push(`실패 캡처: production/playtests/${/^m\d/.test(round) ? round : "round-" + round}/check/fail-${dev}-${path}.png`);
   }
   for (const v of rules) r.warns.push('화면 규칙: ' + v);
   for (const v of lay) if (!rules.has(v)) r.warns.push('배치: ' + v);
@@ -115,19 +115,16 @@ async function idleAfter(browser, url, dev) {
     await bot.phase(0, ['next']); await bot.tap('next');
     await bot.phase(1, ['ask']);
     await page.evaluate(() => window.__QA.clearLog());
-    // 실제 시간 60초에 해당 (배율 0.02 → 1.2초)
-    await sleep(1200 + 400);
-    const s = await sc(page);
+    // 실제 시간으로 환산: 8초마다 다시 말하기(reprompt) 3번 → 주인공이 대신 보여 주고(giveup) 넘어감
+    await page.waitForFunction(() => window.__QA.log().events.some((e) => e.ev === 'giveup'), null, { timeout: 10000, polling: 30 });
     const log = await page.evaluate(() => window.__QA.log());
-    r.notes.push(`질문 뒤 60초(환산) 동안: 다시 말하기 ${s.reprompts}번, 말한 문장 ${log.said.map((x) => x.text).join(' / ')}`);
-    if (s.reprompts !== 3) r.fails.push(`다시 말하기 ${s.reprompts}번 (기대 3)`);
-    // 3번 뒤 더 기다리면?
-    await page.evaluate(() => window.__QA.clearLog());
-    await sleep(3000); // 실제 시간 150초 환산
-    const log2 = await page.evaluate(() => window.__QA.log());
-    const glow = await page.evaluate(() => window.__QA.targets().some((t) => t.glow));
-    r.notes.push(`그 뒤 150초(환산) 동안 소리 ${log2.said.length}개, 이벤트 ${log2.events.map((e) => e.ev).join(',') || '없음'}, 정답 반짝 ${glow ? '있음' : '없음'}`);
-    if (!log2.said.length && !glow) r.warns.push('다시 말하기 3번 뒤에는 아무 도움(정답 반짝·캐릭터 반응·다른 안내)도 없이 멈춰 있어요. 아이가 혼자서는 다음으로 못 갈 수 있음');
+    const rp = log.events.filter((e) => e.ev === 'reprompt').length;
+    r.notes.push(`질문 뒤 가만히: 다시 말하기(reprompt) ${rp}번 → 주인공 대신(giveup). 말한 문장: ${log.said.slice(0, 8).map((x) => x.text).join(' / ')}`);
+    if (rp !== 3) r.fails.push(`다시 말하기 ${rp}번 (기대 3)`);
+    await sleep(600);
+    const s = await sc(page);
+    r.notes.push(`giveup 뒤: 장면 ${s ? s.index + 1 : await scr(page)}${s ? '/' + s.phase : ''} (넘어갔어야 함)`);
+    if (s && s.index === 1) r.fails.push('다시 말하기 3번 뒤 주인공이 보여 줬는데 같은 장면에 머물러 있어요');
   } catch (e) { r.fails.push(e.message.split('\n')[0]); }
   await ctx.close();
   return finish(r, sink);
@@ -324,10 +321,14 @@ async function quitter(browser, url, dev) {
     const homeTaps = await page.evaluate(() => window.__QA.targets().map((t) => t.id));
     const hasResume = homeTaps.some((t) => /resume|continue|이어/.test(t));
     r.notes.push(`홈 누를 곳: ${homeTaps.join(', ')} → 이어하기 ${hasResume ? '있음' : '없음'}`);
-    if (!hasResume) r.warns.push('새로고침 뒤 홈에 이어하기가 없어요(사양 M2 항목 — 저장은 됨). 판을 다시 누르면 장면1부터 시작');
-    await bot.enterLevel('ko', 'ko-1', 'ko-1-1');
-    await page.waitForFunction(() => window.__QA.scene(), null, { timeout: 5000 });
-    r.notes.push(`같은 판 다시 누르면 장면 ${(await sc(page)).index + 1}부터`);
+    if (!hasResume) r.fails.push('새로고침 뒤 홈에 이어하기가 없어요');
+    else {
+      await bot.tap('resume'); await bot.waitScreen('play');
+      await page.waitForFunction(() => window.__QA.scene()?.ready === true, null, { timeout: 8000 });
+      const rs = await sc(page);
+      r.notes.push(`이어하기 누르면 장면 ${rs.index + 1}(index ${rs.index}), 저장된 resume.scene=${after.resume.scene}`);
+      if (rs.index !== after.resume.scene) r.fails.push(`이어하기가 장면${rs.index + 1}로 갔어요 (저장 위치 장면${after.resume.scene + 1})`);
+    }
     // 다음 날
     await page.evaluate(() => window.__QA.go('home'));
     const tmr = new Date(Date.now() + 86400000).toISOString();

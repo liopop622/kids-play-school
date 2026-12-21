@@ -8,11 +8,12 @@ import { boot, open, outDir, save, sleep } from './common.mjs';
 const round = process.argv[2] || '1';
 const LV = process.argv[3] || 'ko-1-1';
 const REACT = Number(process.argv[4] || 1500);
+const PATH = process.argv[5] || 'required'; // required: 눌러 볼 그림 하나만 · explore: 누를 수 있는 그림을 말 개수만큼 모두
 const DIR = outDir(round);
 const vdir = path.join(DIR, 'video', 'tmp');
 
 const app = await boot();
-const out = { level: LV, react: REACT, scenes: [], latency: [] };
+const out = { level: LV, path: PATH, react: REACT, scenes: [], latency: [] };
 try {
   const { ctx, page, sink } = await open(app.browser, app.url, 'iphone-p', { fast: false, query: { mic: 'voice' }, video: vdir });
   // 누른 뒤 화면이 처음 바뀌는(클래스·요소 변화) 데까지의 시간을 재는 도구
@@ -50,14 +51,21 @@ try {
   const L = await page.evaluate((id) => window.__QA.level(id), LV);
   for (let i = 0; i < L.scenes.length; i++) {
     const sc = L.scenes[i];
-    await page.waitForFunction((i) => window.__QA.scene()?.index === i, i, { timeout: 60000 });
+    await page.waitForFunction((i) => window.__QA.scene()?.index === i && window.__QA.scene()?.ready === true, i, { timeout: 60000 });
     const ts = Date.now();
     const rec = { i: i + 1, type: sc.type || 'story' };
     if ((sc.type || 'story') === 'story') {
       await waitPhase(i, ['next']);
       rec.listenMs = Date.now() - ts;
-      const p = (sc.props || []).find((x) => x.tap);
-      if (p) { await sleep(800); await tap('prop:' + (p.k || p.pic)); await sleep(2200); }
+      if (PATH === 'explore') {
+        for (const p of (sc.props || []).filter((x) => x.tap)) {
+          const n = [].concat(p.tap.say).length;
+          for (let k = 0; k < n; k++) { await sleep(800); await tap('prop:' + (p.k || p.pic)); await sleep(2200); }
+        }
+      } else {
+        const p = (sc.props || []).find((x) => x.tap);
+        if (p) { await sleep(800); await tap('prop:' + (p.k || p.pic)); await sleep(2200); }
+      }
       await sleep(1000);
       await tap('next');
     } else if (sc.type === 'pick') {
@@ -95,12 +103,12 @@ try {
   await ctx.close();
   if (video) {
     const p = await video.path();
-    const dest = path.join(DIR, 'video', `realtime-${LV}-iphone-p.webm`);
+    const dest = path.join(DIR, 'video', `realtime-${LV}-${PATH}-iphone-p.webm`);
     fs.renameSync(p, dest);
     out.video = dest.replace(/^.*production/, 'production');
   }
   fs.rmSync(vdir, { recursive: true, force: true });
   console.log(`판 길이(판 누름→완료 화면): ${(out.levelMs / 1000).toFixed(1)}초, 시작부터 끝 대사까지 ${(out.totalMs / 1000).toFixed(1)}초`);
   console.log('소리 출처', out.sources, '반응 시간', out.latency.map((x) => `${x.label}:${x.ms}ms`).join(' '));
-  save(DIR, 'realtime-' + LV, out);
+  save(DIR, 'realtime-' + LV + '-' + PATH, out);
 } finally { await app.close(); }

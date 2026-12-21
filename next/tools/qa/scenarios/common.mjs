@@ -17,7 +17,7 @@ export const DEVICES = {
 };
 
 export function outDir(round) {
-  const d = path.join(REPO, 'production/playtests', 'round-' + round);
+  const d = path.join(REPO, 'production/playtests', /^m\d/.test(round) ? round : 'round-' + round);
   for (const s of ['shots', 'check', 'results', 'video']) fs.mkdirSync(path.join(d, s), { recursive: true });
   return d;
 }
