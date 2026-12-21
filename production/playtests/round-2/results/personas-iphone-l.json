@@ -77,10 +77,10 @@
       "name": "마구 누르기",
       "status": "pass",
       "notes": [
-        "시작 화면 20번 → start (누른 곳: 빈 곳)",
+        "시작 화면 20번 → play (누른 곳: start,world:num,region:num-2,region:num-1,level:num-1-1)",
         "홈 20번 → play",
         "판 안에서 집 버튼 짧게 10번 → play",
-        "판 안 막 누르기: 장면1(story/next)→장면2/ask · 장면2(pick/ask)→장면2/ask · 장면2(pick/ask)→장면2/ask · 장면2(pick/ask)→장면3/ask · 장면3(pick/ask)→장면3/ask · 장면3(pick/ask)→장면4/next · 장면4(story/next)→장면6/praise",
+        "판 안 막 누르기: 장면1(story/next)→장면5/ask · 장면5(pick/ask)→장면5/ask · 장면5(pick/ask)→complete",
         "판 끝 → complete, 별 +5, 끝낸 판 1번 (판당 최대 5)",
         "완료 화면 20번 → play",
         "판 카드 3번 연타 → play, 장면 0",
@@ -108,8 +108,8 @@
       "name": "중간에 끔",
       "status": "warn",
       "notes": [
-        "장면3에서 끄기 전: 별 {\"today\":1,\"total\":1}, resume {\"level\":\"ko-1-1\",\"scene\":2,\"at\":\"2026-12-21T04:23:33.489Z\"}",
-        "새로고침 → start, 별 {\"today\":1,\"total\":1}, resume {\"level\":\"ko-1-1\",\"scene\":2,\"at\":\"2026-12-21T04:23:33.489Z\"}",
+        "장면3에서 끄기 전: 별 {\"today\":1,\"total\":1}, resume {\"level\":\"ko-1-1\",\"scene\":2,\"at\":\"2026-12-21T08:08:21.331Z\"}",
+        "새로고침 → start, 별 {\"today\":1,\"total\":1}, resume {\"level\":\"ko-1-1\",\"scene\":2,\"at\":\"2026-12-21T08:08:21.331Z\"}",
         "홈 누를 곳: world:ko, world:en, world:num → 이어하기 없음",
         "같은 판 다시 누르면 장면 1부터",
         "다음 날: 별 {\"today\":0,\"total\":1}, 위쪽 띠 0/1, 인사: 안녕! 어디로 놀러 갈까?"
@@ -125,7 +125,7 @@
       "status": "warn",
       "notes": [
         "아이 흉내(무작위 3번) 30번 시도 → 통과 0번 (이론상 1/504)",
-        "입구 화면에 보이는 글: \"구 · 이 · 사\" (한자어 수사로 글·소리 모두 제공)",
+        "입구 화면에 보이는 글: \"삼 · 사 · 오\" (한자어 수사로 글·소리 모두 제공)",
         "이름 저장: \"서아\"",
         "설정 토글 저장: {\"bgm\":true,\"sfx\":true,\"mic\":true,\"unlockAll\":true,\"timeLimit\":0,\"worlds\":null}",
         "부모 화면 내용: 부모 설정 아이 이름 배경음악 켜짐 효과음 켜짐 말하기 문제 (끄면 누르기) 켜짐 모두 열기 켜짐 기록 지우기 별·진행·이름 오늘 별 0 · 모은 별 0",
@@ -157,5 +157,5 @@
       ]
     }
   },
-  "ms": 96012
+  "ms": 97499
 }
