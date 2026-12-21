@@ -180,6 +180,9 @@ export default async function run({ browser, url, sink }) {
             if (st.countLayout?.bgOver) { rep.fail(`${at}: 세기 물건이 배경의 서 있는 모양(건물·돔 등) 위에 얹혀요 (바닥선 ${st.countLayout.floorPx}px, 배경 모양 ${st.countLayout.bgShapes}개) - 아트가 건물을 낮추거나 바닥선을 내려야 해요`); bad++; }
             { const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, feet = st.count.map((r) => r.y + r.h * 0.88);
               if (Math.max(...feet) > line + 4 || Math.max(...feet) < line - 4) { rep.fail(`${at}: 세기 물건 발이 바닥선에 있지 않아요 (발 ${Math.round(Math.max(...feet))} vs 바닥 ${Math.round(line)})`); bad++; } }
+            { // 세기 물건이 바닥선 위 (하늘에 뜸 금지): 최대 두 줄, 뒷줄 발도 바닥선에서 물건 한 칸 반 안
+              const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = st.countLayout?.cs || 64, feet = st.count.map((r) => r.y + r.h * 0.88);
+              if ((st.countLayout?.rows || 1) > 2 || Math.min(...feet) < line - cs0 * 1.6) { rep.fail(`${at}: 세기 물건이 바닥선 위에 있지 않고 하늘에 떠요 (${st.countLayout?.rows}줄, 맨 뒷줄 발 ${Math.round(Math.min(...feet))} vs 바닥 ${Math.round(line)}, 물건 ${cs0}px) - 땅 위 한 줄(최대 두 줄)이어야 해요`); bad++; } }
             if (st.countLayout?.squeezed) rep.warn(`${at}: 소품을 피할 빈 바닥이 64px 도 안 돼 무대 전체 폭에 놓았어요 (소품 줄이기·빼기 필요, 작가에게)`);
             // T-032 세는 그림과 같은 그림이 소품으로 따로 있으면 안 됨 + 배경의 큰 장식(별 등)도 빼야 함
             if (st.props.some((p) => p.pic === c.sc.pic)) { rep.fail(`${at}: 세는 그림 '${c.sc.pic}' 과 같은 그림이 무대 소품에 또 있어요 (아이가 같이 세요)`); bad++; }

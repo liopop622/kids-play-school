@@ -25,8 +25,9 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 86, y: 80, s: 1.1, ground: true },
+        { pic: 'host', x: 8, y: 84, s: 0.9, ground: true },
+        { pic: 'bear', x: 22, y: 84, s: 0.6, ground: true },
+        { pic: 'rocket', x: 90, y: 80, s: 1.0, ground: true },
       ],
       say: '멍멍! 곰돌이 생일에 오고 싶은 강아지들이 줄을 섰어요. 로켓에 태워 줘요.',
       type: 'count',
@@ -41,8 +42,9 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'rocket', k: 'rocket', x: 58, y: 80, s: 1.1, ground: true },
-        { pic: 'host', x: 22, y: 84, s: 1.0, ground: true },
+        { pic: 'rocket', k: 'rocket', x: 62, y: 80, s: 1.1, ground: true },
+        { pic: 'bear', x: 38, y: 84, s: 0.8, ground: true },
+        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
       ],
       say: '곰돌이도 탔어요. 이제 외롭지 않아요. 우주로 출발 준비, 같이 외쳐요!',
       type: 'say',
@@ -81,7 +83,8 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', k: 'host', x: 7, y: 84, s: 0.8, ground: true },
-        { pic: 'dog', x: 93, y: 84, s: 0.6, ground: true },
+        { pic: 'bear', k: 'bear', x: 81, y: 84, s: 0.6, ground: true },
+        { pic: 'cake', k: 'cake', x: 94, y: 84, s: 0.7, ground: true },
       ],
       say: '어? 달에 딸기가 열렸어요. 생일 케이크에 올리면 딱이에요!',
       type: 'count',
@@ -91,7 +94,7 @@ export default {
       choices: [3, 4, 5],
       hint: '손가락으로 하나씩 같이 세어 봐요.',
       praise: '딩동! 딸기 넷, 맞았어요!',
-      onCorrect: { anim: 'jump', target: 'host', say: '딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요! 소풍 최고예요.' },
+      onCorrect: { anim: 'board', to: 'cake', say: '딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요!', also: [{ k: 'bear', anim: 'bounce' }, { k: 'host', anim: 'jump' }] },
     },
   ],
 };

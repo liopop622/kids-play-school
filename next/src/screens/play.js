@@ -122,6 +122,24 @@ export default {
       const last = stage.querySelector('.rider:last-child'); if (last) anim(last, 'a-bounce', 600);
     }
     mood('idle');
+    // 중간 장면부터 열어도(이어하기) 앞 장면에서 탄 친구를 창에 채워 둬요: 판 데이터의 앞 장면 onCorrect 에서 계산.
+    function ridersBefore(upto) {
+      const out = [];
+      for (let j = 0; j < upto; j++) {
+        const s0 = lv.scenes[j], oc = s0 && s0.onCorrect;
+        if (!oc || typeof oc !== 'object' || !oc.to) continue;
+        const dstProp = (s0.props || []).find((q) => q.k === oc.to || q.pic === oc.to);
+        const dstId = oc.to === 'host' || dstProp?.pic === 'host' ? w.id : dstProp?.pic;
+        if (!dstId || !busWindows(dstId).length) continue;
+        let rid = null;
+        if (oc.anim === 'board') rid = s0.type === 'pick' ? String(s0.answer || '') : null;
+        else if (oc.anim === 'pop' || oc.anim === 'jump') { const t = (s0.props || []).find((q) => q.k === oc.target || q.pic === oc.target); rid = t?.pic || null; }
+        if (rid && !out.includes(rid) && out.length < busWindows(dstId).length) out.push(rid);
+      }
+      return out;
+    }
+    st.riders = ridersBefore(Math.max(0, p.scene | 0));
+    paintRiders();
 
     const setLive = (o) => { if (signal.aborted) return; live.scene = { ...(live.scene || {}), ...o }; };
 
@@ -179,7 +197,7 @@ export default {
       for (const e of bgEl.querySelectorAll('path,rect,ellipse,circle')) {
         if (e.closest('defs,clipPath,mask,pattern')) continue;
         const r = e.getBoundingClientRect();
-        if (r.height < 24 || r.width < 12 || r.width > W * 0.45) continue;
+        if (r.height < 24 || r.width < 28 || r.width > W * 0.45) continue; // 가로등·기둥처럼 얇은 것(28px 미만)은 막는 모양이 아니에요
         const bottom = r.bottom - sr.top, top = r.top - sr.top;
         if (bottom > gyPx + 6 || bottom < gyPx - H * 0.3 || top > gyPx - 20) continue;
         out.push({ l: r.left - sr.left, r: r.right - sr.left, t: top, b: bottom });
@@ -216,7 +234,7 @@ export default {
       };
       let best = null;
       const tryBg = (useBg) => {
-      for (let rows = useBg && bgObs.length && n > 5 ? 1 : baseRows; rows <= Math.min(3, n); rows++) {
+      for (let rows = useBg && bgObs.length && n > 5 ? 1 : baseRows; rows <= Math.min(2, n); rows++) { // 땅 위 한 줄, 많으면 두 줄까지
         const sizes = countSizes(n, rows), per = Math.max(...sizes);
         let cs = csMax, span = spanAt(rows, cs, useBg);
         for (let it = 0; it < 6; it++) {

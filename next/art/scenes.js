@@ -658,7 +658,7 @@ function moonTown() {
   };
   s += dome(260, 780, 120, '#ECEBF7', true) + dome(450, 790, 70, '#FFD0E2', true) + dome(1340, 760, 150, '#D9D2FF', true) + dome(1210, 784, 70, '#C9F0E6', true) + dome(1500, 790, 80, '#FFE8B0', true);
   s += crater(K, 200, 920, 80, '#B8ACF0') + crater(K, 1400, 930, 100, '#B8ACF0') + crater(K, 760, 980, 50, '#A99CE8');
-  s += lamp(K, 560, 800, 160) + lamp(K, 1040, 800, 150) + boulder(K, 380, 840, 0.35, '#A99CE8') + boulder(K, 1250, 846, 0.4, '#A99CE8');
+  s += lamp(K, 330, 800, 160) + lamp(K, 1170, 800, 150) + boulder(K, 380, 840, 0.35, '#A99CE8') + boulder(K, 1250, 846, 0.4, '#A99CE8');
   s += boulder(K, 60, 1010, 1.2, '#9C86D8') + boulder(K, 1560, 1012, 1.1, '#8E7FD8');
   return K.svg(s, VB, 'art scene scene-moon-town');
 }

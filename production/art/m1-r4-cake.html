@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;padding:20px;background:#FFF8EC;font-family:sans-serif"><div id="o" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+<script type="module">
+import { pic, scene } from '../../next/art/index.js';
+let h='';
+for (const id of ['cake','cake-full','strawberry','cookie']) h+=`<div style="width:300px;background:#fff;border-radius:20px">${pic(id)}</div>`;
+h+=`<div style="width:360px;height:576px;position:relative;overflow:hidden;border-radius:20px"><div style="position:absolute;inset:0">${scene('moon-town').replace('<svg','<svg preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"')}</div></div>`;
+document.getElementById('o').innerHTML=h; document.body.dataset.ready='1';
+</script>

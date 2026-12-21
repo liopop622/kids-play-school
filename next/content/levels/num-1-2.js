@@ -79,8 +79,11 @@ export default {
     {
       bg: 'moon-town',
       props: [
-        { pic: 'star', k: 'star', x: 50, y: 40, s: 0.7 },
-        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
+        { pic: 'star', k: 'star', x: 54, y: 34, s: 0.7 },
+        { pic: 'host', x: 10, y: 84, s: 0.9, ground: true },
+        { pic: 'rabbit', k: 'r1', x: 36, y: 84, s: 0.5, ground: true },
+        { pic: 'rabbit', k: 'r2', x: 58, y: 84, s: 0.5, ground: true },
+        { pic: 'rabbit', k: 'r3', x: 80, y: 84, s: 0.5, ground: true },
       ],
       say: '토끼들이 별을 들었어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!',
       type: 'say',
