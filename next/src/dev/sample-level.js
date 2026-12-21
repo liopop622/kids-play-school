@@ -1,6 +1,7 @@
 // 엔진 개발·검사용 견본 판. 계약(production/CONTRACTS.md) 모양 그대로예요.
 // 실제 콘텐츠(next/content/)가 있으면 그쪽을 쓰고, 이 견본은 ?sample=1 이거나 콘텐츠가 없을 때만 써요.
 // 모든 문제 유형(story·pick·say·count, count+choices)을 한 번씩 거치게 짰어요.
+// 라운드 2: pic:'host', hideBehind, ground, onCorrect(pop+to·board·fx), 점 카드(dots)도 한 번씩 거쳐요.
 export const WORLDS = [
   { id: 'ko', name: '빵빵 마을', host: '빵빵이', lang: 'ko', colors: ['#FFC23C', '#FF7A3D'], bgm: 'ko',
     regions: [
@@ -19,15 +20,18 @@ const koScenes = [
       { pic: 'bus', x: 30, y: 65, s: 1.4, tap: { say: '빵빵!', anim: 'go' } },
       { pic: 'dog', x: 70, y: 70, s: 0.8, tap: { say: '멍멍!', anim: 'jump' } },
     ] },
-  { bg: 'bus-stop', type: 'pick', say: '누가 기다려요.', props: [{ pic: 'bus', x: 20, y: 65, s: 1.2 }],
+  { bg: 'bus-stop', type: 'pick', say: '누가 기다려요.',
+    props: [{ pic: 'host', x: 24, y: 84, s: 1.2, ground: true }, { pic: 'dog', x: 70, y: 84, s: 0.9, ground: true, hideBehind: 'bush' }],
     ask: '강아지를 태워 줄까?', answer: 'dog', choices: ['dog', 'cat', 'rabbit'],
-    hint: '멍멍 하는 친구예요.', praise: '강아지가 탔어요!' },
-  { bg: 'town-road', type: 'say', say: '버스를 불러 볼까요?', props: [{ pic: 'bus', x: 30, y: 62, s: 1.4 }],
-    word: '버스', times: 2, fx: 'go', praise: '부릉부릉, 출발!' },
+    hint: '멍멍 하는 친구예요.', praise: '강아지가 탔어요!',
+    onCorrect: { anim: 'pop', target: 'dog', to: 'host' } },
+  { bg: 'town-road', type: 'say', say: '버스를 불러 볼까요?', props: [{ pic: 'bus', x: 30, y: 62, s: 1.4, ground: true }],
+    word: '버스', times: 2, fx: 'go', praise: '부릉부릉, 출발!', onCorrect: { fx: 'go', target: 'bus' } },
   { bg: 'town-road', type: 'count', say: '사과가 있어요.', props: [],
     pic: 'apple', n: 3, ask: '사과를 하나씩 눌러 세어 볼까?', praise: '사과 셋!' },
-  { bg: 'town-road', type: 'count', say: '오리가 놀러 왔어요.', props: [],
-    pic: 'duck', n: 2, ask: '오리가 몇 마리일까?', choices: [1, 2, 3], hint: '하나씩 세어 봐요.', praise: '오리 둘, 맞았어요!' },
+  { bg: 'town-road', type: 'count', say: '오리가 놀러 왔어요.', props: [{ pic: 'host', x: 15, y: 84, s: 1, ground: true }],
+    pic: 'duck', n: 2, ask: '오리가 몇 마리일까?', choices: [1, 2, 3], dots: true, hint: '하나씩 세어 봐요.', praise: '오리 둘, 맞았어요!',
+    onCorrect: { anim: 'board', to: 'host' } },
   { bg: 'town-road', type: 'story', say: '모두 신나게 출발해요!',
     props: [{ pic: 'bus', x: 50, y: 62, s: 1.5, tap: { say: '빵빵, 출발!', anim: 'go' } }] },
 ];
@@ -64,8 +68,9 @@ export const LEVELS = {
     scenes: [
       { bg: 'launch-pad', type: 'story', say: '로켓이 있어요.', props: [{ pic: 'rocket', x: 50, y: 50, s: 1.6, tap: { say: '삐삐!', anim: 'shake' } }] },
       { bg: 'launch-pad', type: 'count', say: '별이 있어요.', props: [], pic: 'star', n: 2, ask: '별을 하나씩 눌러 세어 볼까?', praise: '별 둘!' },
-      { bg: 'launch-pad', type: 'count', say: '병아리가 왔어요.', props: [], pic: 'chick', n: 4, ask: '병아리가 몇 마리일까?', choices: [3, 4, 5], hint: '하나씩 세어 봐요.', praise: '병아리 넷!' },
-      { bg: 'launch-pad', type: 'say', say: '같이 외쳐요.', props: [{ pic: 'rocket', x: 50, y: 50, s: 1.4 }], word: '발사', times: 3, fx: 'launch', praise: '슝!' },
+      { bg: 'launch-pad', type: 'count', say: '병아리가 왔어요.', props: [{ pic: 'rocket', x: 84, y: 82, s: 1.2, ground: true }], pic: 'chick', n: 4, ask: '병아리가 몇 마리일까?', choices: [3, 4, 5], hint: '하나씩 세어 봐요.', praise: '병아리 넷!',
+        onCorrect: { anim: 'board', to: 'rocket', fx: 'fill' } },
+      { bg: 'launch-pad', type: 'say', say: '같이 외쳐요.', props: [{ pic: 'rocket', x: 50, y: 50, s: 1.4, ground: true }], word: '발사', times: 3, fx: 'launch', praise: '슝!', onCorrect: { fx: 'launch', target: 'rocket', say: '슝! 달까지 날아가요!' } },
       { bg: 'space', type: 'count', say: '달에 왔어요.', props: [], pic: 'star', n: 5, ask: '별을 하나씩 눌러 세어 볼까?', praise: '별 다섯!' },
       { bg: 'space', type: 'story', say: '안녕, 달님!', props: [] },
     ] },

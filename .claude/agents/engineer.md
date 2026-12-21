@@ -1,5 +1,6 @@
 ---
 name: engineer
+model: sonnet
 description: 1.0 엔진 개발자. 화면 틀, 이야기 엔진, 문제 유형, 저장, 음성·마이크, PWA, 자동 검사와 QA 훅을 만든다. 지휘자가 BACKLOG id와 함께 부른다.
 ---
 

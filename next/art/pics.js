@@ -1,5 +1,5 @@
 // next/art/pics.js — 낱말 그림 (viewBox 0 0 200 200, 바닥선 y=176, 모두 왼쪽 앞을 보는 3/4)
-import { C, kit, ell, path, rect, rot, specDot, groundShadow, aoDot, eyes, mouth, roundBox, box3, vShadow, light, shade, mix, leg } from './kit.js';
+import { C, kit, ell, path, rect, rot, specDot, groundShadow, aoDot, eyes, mouth, roundBox, box3, vShadow, light, shade, mix, leg, scaleAt } from './kit.js';
 
 const GROUND = 176;
 
@@ -248,13 +248,13 @@ export function car(mood = 'idle') {
     rect(L - 10, 8, 6, 8, 3, '#FF6B5E');
   const front = rect(6, 6, 12, 8, 4, '#FFF6C8') + rect(W - 18, 6, 12, 8, 4, '#FFF6C8') +
     rect(2, H - 10, W - 4, 8, 4, K.chrome) + mouth(K, W / 2, 16, 18, mood);
-  s += roundBox(K, body, c, { side, front });
+  s += roundBox(K, body, c, { side, front }, { r: 10, round: 14 });
   // 캐빈 (몸 위, 조금 뒤로)
   const cab = { O: [O[0] + 24 * A3[0] + 5 * B3[0], O[1] + 24 * A3[1] + 5 * B3[1] - H + 4], A: A3, B: B3, L: 62, W: 50, H: 30 };
   const cside = rect(6, 5, 22, 18, 5, K.glass) + rect(32, 5, 22, 18, 5, K.glass) +
     `<path d="M9 8 L16 8 L10 18 Z" fill="#fff" opacity=".35"/>`;
   const cfront = rect(4, 4, 42, 22, 6, K.glassU(4, 4, 42, 22)) + `<path d="M8 6 L18 6 L10 22 Z" fill="#fff" opacity=".22"/>`;
-  s += roundBox(K, cab, c, { side: cside, front: cfront }, { r: 6 });
+  s += roundBox(K, cab, c, { side: cside, front: cfront }, { r: 9, round: 14 });
   // 눈은 앞유리 위: 앞면 변환 안에서 그리면 평면에 붙어 보인다
   const bx = box3(cab);
   s += `<g transform="${bx.front}">` + eyes(K, [{ x: 14, y: 15, r: 7.4 }, { x: 34, y: 15, r: 7.4 }], [0.25, 0.05], mood, K.glassU(4, 4, 42, 22)) + `</g>`;
@@ -263,27 +263,39 @@ export function car(mood = 'idle') {
 }
 
 function truck() {
+  // v2: 운전석을 키워 얼굴을 크게, 차대는 칙칙한 회색 대신 밝은 남색, 짐칸은 열린 상자(안쪽이 보임) + 짐 상자 2개
   const K = kit('truck');
-  const c = '#3D8BEB', bed = '#FFC93C';
-  const O = [64, 162];
-  let s = vShadow(K, { O, A: A3, B: B3, L: 136, W: 58, H: 16 }, 15);
-  // 짐칸 (뒤)
-  const bedBox = { O: [O[0] + 50 * A3[0], O[1] + 50 * A3[1] - 8], A: A3, B: B3, L: 84, W: 58, H: 40 };
-  s += roundBox(K, bedBox, bed, { side: rect(8, 10, 68, 4, 2, shade(bed, 0.2), 'opacity=".4"') + rect(8, 22, 68, 4, 2, shade(bed, 0.2), 'opacity=".4"') });
-  // 차대 + 바퀴
-  const chassis = { O, A: A3, B: B3, L: 136, W: 58, H: 16 };
-  s += roundBox(K, chassis, '#4A4560', {
-    side: wheel(K, 26, 16, 15, '#FFC93C') + wheel(K, 110, 16, 15, '#FFC93C'),
-    front: rect(2, 4, 54, 8, 4, K.chrome),
-  }, { r: 4 });
-  // 운전석
-  const cab = { O: [O[0] + 2 * A3[0], O[1] + 2 * A3[1] - 14], A: A3, B: B3, L: 46, W: 56, H: 58 };
+  const c = '#3D8BEB', bed = '#FFC93C', fr = '#5A6A9E';
+  const O = [62, 164];
+  const chassis = { O, A: A3, B: B3, L: 138, W: 58, H: 16 };
+  let s = vShadow(K, chassis, 14);
+  s += roundBox(K, chassis, fr, { front: rect(3, 4, 52, 8, 4, K.chrome) }, { r: 6, round: 10 });
+  // 짐칸: 차대 위 뒤쪽. 윗면은 안쪽 바닥(진하게) → 열린 상자
+  const bedBox = { O: [O[0] + 54 * A3[0], O[1] + 54 * A3[1] - 14], A: A3, B: B3, L: 84, W: 58, H: 30 };
+  const bb = box3(bedBox);
+  s += roundBox(K, bedBox, bed, {
+    side: rect(10, 12, 64, 4, 2, light(bed, 0.5), 'opacity=".6"'),
+    top: rect(6, 6, 72, 46, 8, K.plane(shade(bed, 0.3), 0.05, 0.1, -90)),
+  }, { r: 9, round: 12 });
+  // 짐 상자 2개 (빨강·초록), 짐칸 바닥 위
+  const crate = (u, v, col, h) => { const q = { O: bb.p(u, v, bedBox.H - 10), A: A3, B: B3, L: 24, W: 22, H: h }; return roundBox(K, q, col, {}, { r: 5, round: 7 }); };
+  s += crate(44, 22, '#3EC27A', 30) + crate(14, 18, '#FF5A4E', 24);
+  // 운전석: 크게, 둥글게
+  const cab = { O: [O[0] + 2 * A3[0], O[1] + 2 * A3[1] - 12], A: A3, B: B3, L: 50, W: 58, H: 66 };
+  const cx = box3(cab);
+  const gl = K.glassU(6, 6, 46, 28);
   s += roundBox(K, cab, c, {
-    side: rect(8, 7, 30, 22, 6, K.glass) + `<path d="M12 10 L20 10 L13 24 Z" fill="#fff" opacity=".3"/>`,
-    front: rect(5, 5, 46, 24, 7, K.glassU(5, 5, 46, 24)) + rect(6, 38, 10, 8, 4, '#FFF6C8') + rect(40, 38, 10, 8, 4, '#FFF6C8') + mouth(K, 28, 38, 16, 'idle'),
-  });
-  const bx = box3(cab);
-  s += `<g transform="${bx.front}">` + eyes(K, [{ x: 16, y: 17, r: 7.4 }, { x: 38, y: 17, r: 7.4 }], [0.25, 0.05], 'idle', K.glassU(5, 5, 46, 24)) + `</g>`;
+    side: rect(9, 8, 32, 26, 8, K.glass) + `<path d="M13 11 L22 11 L14 28 Z" fill="#fff" opacity=".3"/>`,
+    front: rect(6, 6, 46, 28, 9, gl) + `<path d="M11 9 L22 9 L12 26 Z" fill="#fff" opacity=".2"/>` +
+      rect(6, 44, 10, 9, 4.5, K.ball('#FFF4C2', { tag: 'hl' })) + rect(42, 44, 10, 9, 4.5, K.ball('#FFF4C2', { tag: 'hl' })) +
+      `<g class="face">` + mouth(K, 29, 44, 16, 'idle') + `</g>`,
+  }, { r: 12, round: 18 });
+  s += `<g transform="${cx.front}">` + eyes(K, [{ x: 17, y: 20, r: 8.6 }, { x: 41, y: 20, r: 8.6 }], [0.25, 0.05], 'idle', gl) + `</g>`;
+  // 지붕 등
+  const lamp = cx.p(20, 29, 66);
+  s += ell(lamp[0], lamp[1] + 1, 9, 3.5, K.ao) + ell(lamp[0], lamp[1] - 3, 7, 5.5, K.ball('#FF8A3D', { tag: 'lamp' })) + specDot(K, lamp[0] - 2, lamp[1] - 5, 2.6, 1.4, -20, 0.9);
+  // 바퀴는 맨 위에 (차대 옆면 평면)
+  s += `<g transform="${box3(chassis).side}">` + wheel(K, 26, 16, 16, '#FFC93C') + wheel(K, 112, 16, 16, '#FFC93C') + `</g>`;
   return K.svg(s);
 }
 
@@ -314,6 +326,7 @@ function bear() {
 }
 
 function chick() {
+  // v2: 1.24배 (STYLE 1절 크기 기준에 맞춤)
   const K = kit('chick');
   const y = '#FFD84A', o = '#FF8A3D';
   let s = groundShadow(K, 102, GROUND, 46);
@@ -326,7 +339,7 @@ function chick() {
   s += ell(66, 112, 11, 6, K.ball(o, { tag: 'k' })) + ell(68, 117, 7, 3.5, shade(o, 0.15));
   s += eyes(K, [{ x: 80, y: 98, r: 7.6 }, { x: 102, y: 96, r: 6.6 }], [-0.3, 0.05]);
   s += ell(104, 114, 7, 4.5, K.blush);
-  return K.svg(s);
+  return K.svg(scaleAt(s, 1.24));
 }
 
 function crab() {
@@ -381,7 +394,7 @@ function octopus() {
   s += eyes(K, [{ x: 88, y: 96, r: 10 }, { x: 116, y: 94, r: 9 }], [-0.25, 0.05]);
   s += mouth(K, 102, 116, 14, 'idle');
   s += ell(76, 112, 8, 5, K.blush) + ell(128, 110, 8, 5, K.blush);
-  return K.svg(s);
+  return K.svg(scaleAt(s, 0.86));
 }
 
 function whale() {
@@ -457,29 +470,42 @@ function rocket() {
 }
 
 function sun() {
+  // v2: 얼굴 없음 (이모지 느낌 제거). 빛 표현: 따뜻한 후광 2겹 + 둥근 빛살 12개(길고 짧게 번갈아) + 공 재질 + 안쪽 밝은 고리
   const K = kit('sun');
-  const y = '#FFC93C';
-  let s = ell(100, 100, 96, 96, K.rad([[0, '#FFE58A', 0.55], [1, '#FFE58A', 0]], {}, 'glow'));
-  for (let i = 0; i < 10; i++) { const a = i * 36, x = 100 + Math.cos(a * Math.PI / 180) * 72, yy = 100 + Math.sin(a * Math.PI / 180) * 72; s += ell(x, yy, 13, 8, K.ball('#FFB43D', { tag: 'ray' }), rot(a, x, yy)); }
-  s += ell(100, 100, 54, 54, K.ball(y));
-  s += specDot(K, 80, 74, 18, 8, -30, 0.6);
-  s += eyes(K, [{ x: 86, y: 94, r: 8.4 }, { x: 114, y: 94, r: 8.4 }], [-0.2, 0.05]);
-  s += mouth(K, 100, 114, 20, 'happy');
-  s += ell(72, 112, 9, 5.5, K.blush) + ell(128, 112, 9, 5.5, K.blush);
+  const y = '#FFC93C', ry = '#FFB43D';
+  let s = ell(100, 100, 98, 98, K.rad([[0, '#FFE58A', 0.6], [0.55, '#FFE58A', 0.22], [1, '#FFE58A', 0]], {}, 'glow'));
+  // 빛살: 몸 가까이 붙은 둥근 끝 삼각형 (꽃잎처럼 보이지 않게 가늘고 밝게)
+  for (let i = 0; i < 12; i++) {
+    const a = (i * 30 - 90) * Math.PI / 180, long = i % 2 === 0, r0 = 60, r1v = long ? 92 : 82, w = long ? 0.16 : 0.12;
+    const P = (r, da) => (100 + Math.cos(a + da) * r).toFixed(1) + ' ' + (100 + Math.sin(a + da) * r).toFixed(1);
+    s += `<path d="M${P(r0, -w)} L${P(r1v, 0)} L${P(r0, w)} Z" fill="${K.ball(long ? '#FFC93C' : '#FFD96A', { tag: long ? 'ry' : 'ry2', r: 0.9 })}" stroke="${long ? '#FFCF52' : '#FFDD7A'}" stroke-width="9" stroke-linejoin="round"/>`;
+  }
+  s += ell(100, 100, 56, 56, K.ball(y, { r: 0.7 }));
+  s += ell(100, 100, 44, 44, K.rad([[0, '#FFFBE6', 0.55], [0.7, '#FFF4C2', 0.12], [1, '#FFF4C2', 0]], { cx: 0.42, cy: 0.4 }, 'core'));
+  s += specDot(K, 78, 74, 20, 9, -32, 0.7) + specDot(K, 70, 92, 5, 3.5, 0, 0.6);
   return K.svg(s);
 }
 
 function moon() {
+  // v2: 초승달 (NEEDS "웃는 달": 감은 웃는 눈 + 작은 입만, 볼). 대비를 올려 크림 카드 위에서도 또렷하게:
+  // 진한 금빛 #FFC93C 고유색, 안쪽 굽은 면은 어둡게, 작은 별 2개
   const K = kit('moon');
-  const m = '#FFE7A3';
-  let s = ell(100, 100, 92, 92, K.rad([[0, '#FFF3C8', 0.5], [1, '#FFF3C8', 0]], {}, 'glow'));
-  s += ell(100, 100, 62, 62, K.ball(m));
-  const cr = (x, y, r) => ell(x, y, r, r * 0.9, shade(m, 0.12), 'opacity=".5"') + ell(x + r * 0.15, y + r * 0.15, r * 0.75, r * 0.65, light(m, 0.2), 'opacity=".5"');
-  s += cr(132, 74, 9) + cr(140, 124, 7) + cr(70, 136, 8) + cr(118, 146, 5);
-  s += specDot(K, 74, 70, 20, 9, -30, 0.55);
-  s += eyes(K, [{ x: 86, y: 94, r: 8.4 }, { x: 114, y: 94, r: 8.4 }], [-0.2, 0.05], 'happy', m);
-  s += mouth(K, 100, 114, 18, 'idle');
-  s += ell(72, 112, 9, 5.5, K.blush) + ell(128, 112, 9, 5.5, K.blush);
+  const m = '#FFC93C';
+  const d = 'M118 26 C70 26 36 62 36 106 C36 150 72 182 116 182 C140 182 160 172 172 158 C120 166 84 134 84 96 C84 64 100 40 118 26 Z';
+  let s = '';
+  s += path(d, K.ball(m, { cx: 0.3, cy: 0.3, fx: 0.24, fy: 0.22, r: 0.85 }));
+  const cp = K.clip(`<path d="${d}"/>`, 'mn');
+  // 안쪽 굽은 가장자리: 둥글게 말려 들어가는 그늘 (안쪽 곡선을 따라 굵은 선, 몸 안에서만)
+  s += `<g clip-path="${cp}"><path d="M172 158 C120 166 84 134 84 96 C84 64 100 40 118 26" fill="none" stroke="${shade(m, 0.3)}" stroke-width="26" opacity=".22"/>` +
+    `<path d="M172 158 C120 166 84 134 84 96 C84 64 100 40 118 26" fill="none" stroke="${shade(m, 0.3)}" stroke-width="12" opacity=".22"/>` +
+    `<path d="M172 158 C120 166 84 134 84 96 C84 64 100 40 118 26" fill="none" stroke="${C.rim}" stroke-width="3" opacity=".35"/></g>`;
+  s += specDot(K, 62, 62, 16, 7, -50, 0.7);
+  // 감은 웃는 눈 (반달 선) + 입 + 볼 — 바깥쪽(왼쪽)을 본다
+  const lid = (x, y) => `<path d="M${x - 7} ${y} Q${x} ${y - 7} ${x + 7} ${y}" fill="none" stroke="${C.mouth}" stroke-width="3" stroke-linecap="round"/>`;
+  s += `<g class="face">` + lid(62, 104) + `<path d="M58 124 Q66 132 74 124" fill="none" stroke="${C.mouth}" stroke-width="2.8" stroke-linecap="round"/>` + ell(78, 116, 7, 4.5, K.blush) + `</g>`;
+  // 작은 별 2개
+  const st = (x, y, r) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.48 : r; p.push((x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1)); } return `<path d="M${p.join(' L')}Z" fill="${K.ball('#FFE27A', { tag: 'st' })}" stroke="#FFE27A" stroke-width="3" stroke-linejoin="round"/>`; };
+  s += st(150, 60, 13) + st(168, 104, 8);
   return K.svg(s);
 }
 

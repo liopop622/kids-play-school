@@ -44,5 +44,17 @@ export function scene(bg) {
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E4DC"/><stop offset="1" stop-color="#CFC8BC"/></linearGradient></defs>
 <rect width="1600" height="1000" fill="url(#g)"/><rect y="720" width="1600" height="280" fill="#BDB6AB"/></svg>`;
 }
+// UI 아이콘 (계약: icon(name), viewBox 0 0 100 100). 없으면 null → 엔진 자체 아이콘.
+export function icon(name) { return call('icon', name); }
+// 배경의 바닥선 높이(scene viewBox 0~1000 단위, 또는 0~1 비율). art 가 sceneGround(bgId) 를 내보내면 그것, 없으면 840(84%).
+export const GROUND_DEFAULT = 840;
+export function ground(bg) {
+  let g = null;
+  try { g = art && typeof art.sceneGround === 'function' ? Number(art.sceneGround(bg)) : null; } catch { g = null; }
+  if (!Number.isFinite(g) || g <= 0) return GROUND_DEFAULT;
+  if (g <= 1) return g * 1000;
+  if (g <= 100) return g * 10;
+  return Math.min(1000, g);
+}
 // 그림이 있는지(검사용, 기록 남기지 않음)
 export function has(kind, ...a) { return !!call(kind, ...a); }

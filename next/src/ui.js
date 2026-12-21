@@ -15,7 +15,12 @@ export function h(tag, attrs = {}, ...kids) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
     else if (k === 'html') el.innerHTML = v;
-    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k === 'style' && typeof v === 'object') {
+      for (const [sk, sv] of Object.entries(v)) {
+        if (sv == null) continue;
+        if (sk.startsWith('--')) el.style.setProperty(sk, String(sv)); else el.style[sk] = sv;
+      }
+    }
     else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v === true ? '' : v);
   }
@@ -91,10 +96,13 @@ export function frame(opts = {}) {
   refreshStars();
 }
 export function setReplay(fn) { replayFn = fn; barReplay.hidden = !fn; }
+// 다시 듣기 (위쪽 띠 버튼과 같은 일). 안내 캐릭터·무대 주인공을 눌러도 이걸 불러요.
+export function replay() { if (!replayFn) return false; ev('replay'); replayFn(); return true; }
 export function setDots(d) {
   barMid.innerHTML = '';
   if (!d) return;
   const box = h('div', { class: 'dots', 'data-qa': 'dots', 'aria-label': `${d.i + 1}/${d.n}` });
+  // 끝낸 장면은 별 모양, 지금 장면은 크게(18~22px)
   for (let k = 0; k < d.n; k++) box.append(h('i', { class: k < d.i ? 'done' : k === d.i ? 'now' : '' }));
   barMid.append(box);
 }
@@ -109,6 +117,7 @@ export function refreshStars(popIt) {
 // ---- 애니메이션 도우미 ----
 export function anim(el, cls, ms = 700) {
   if (!el) return;
+  el.classList.remove('pop'); // 나타나기 애니메이션이 다시 돌지 않게
   el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
   setTimeout(() => el.classList.remove(cls), ms);
 }
@@ -144,7 +153,8 @@ export function targets() {
     const r = el.getBoundingClientRect();
     const w = el.offsetWidth || r.width, hh = el.offsetHeight || r.height;
     return {
-      id: el.dataset.tap, group: el.dataset.group || null, frame: !!el.closest('.bar'),
+      // frame: 화면 틀(위쪽 띠)과 같은 일을 하는 곳(안내 캐릭터 = 다시 듣기)은 4개 계산에서 빠져요(DECISIONS 지휘자 결정)
+      id: el.dataset.tap, group: el.dataset.group || null, frame: !!el.closest('.bar') || el.dataset.frame === '1',
       x: Math.round(r.left), y: Math.round(r.top), w: Math.round(w), h: Math.round(hh),
       cx: Math.round(r.left + r.width / 2), cy: Math.round(r.top + r.height / 2),
       off: el.classList.contains('off'), glow: el.classList.contains('glow'),

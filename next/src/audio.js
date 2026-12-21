@@ -89,6 +89,9 @@ export async function preload(world, texts, waitMs = 1500) {
 }
 
 export function setSkip(on) { skip = !!on; if (skip) stop(); }
+// QA: 녹음 대신 정해진 시간(ms) 동안 "말하는 중"으로 있기 (끊기·순서 검사용). 0 이면 끔.
+let fakeMs = 0;
+export function setFakeSpeech(ms) { fakeMs = Math.max(0, Number(ms) || 0); return fakeMs; }
 export function skipping() { return skip; }
 
 export function stop() {
@@ -128,6 +131,12 @@ export function say(world, text, lang) {
     current = me;
     const finish = () => { if (current === me) current = null; me.resolve('done'); };
     duck(true);
+    if (fakeMs) {
+      entry.source = 'fake';
+      const id = setTimeout(finish, fakeMs);
+      me.stop = () => clearTimeout(id);
+      return;
+    }
     const viaTTS = () => {
       if (!('speechSynthesis' in window)) {
         entry.source = 'none';

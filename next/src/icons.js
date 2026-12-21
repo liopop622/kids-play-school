@@ -1,6 +1,9 @@
-// 엔진 화면 틀의 작은 아이콘(집, 별, 트로피, 다시 듣기, 다음, 자물쇠, 귀, 입). 이야기 그림은 next/art 에서 와요.
+// 화면 틀의 아이콘(집, 별, 트로피, 다시 듣기, 다음, 지도, 자물쇠, 귀, 입, 톱니, 재생).
+// next/art 가 icon(name) 을 내보내면 그 3D 아이콘을 쓰고, 없으면 아래 엔진 자체 아이콘을 써요.
+import { icon as artIcon } from './artlib.js';
+
 const S = (body, vb = '0 0 64 64') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" aria-hidden="true">${body}</svg>`;
-export const ICON = {
+const BASE = {
   home: S('<path d="M8 30 32 10l24 20" fill="none" stroke="#2B2440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 28v24h12V40h10v12h12V28" fill="#FF8A5B" stroke="#2B2440" stroke-width="5" stroke-linejoin="round"/>'),
   star: S('<path d="M32 5l8.2 16.7 18.4 2.7-13.3 13 3.1 18.3L32 47l-16.4 8.7 3.1-18.3-13.3-13 18.4-2.7z" fill="#FFC93C" stroke="#E59A00" stroke-width="3" stroke-linejoin="round"/>'),
   starEmpty: S('<path d="M32 5l8.2 16.7 18.4 2.7-13.3 13 3.1 18.3L32 47l-16.4 8.7 3.1-18.3-13.3-13 18.4-2.7z" fill="#EDE3D3" stroke="#CDBFA8" stroke-width="3" stroke-linejoin="round"/>'),
@@ -15,3 +18,20 @@ export const ICON = {
   gear: S('<circle cx="32" cy="32" r="10" fill="none" stroke="#8B7355" stroke-width="6"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M13.6 13.6l7 7M43.4 43.4l7 7M13.6 50.4l7-7M43.4 20.6l7-7" stroke="#8B7355" stroke-width="6" stroke-linecap="round"/>'),
   play: S('<circle cx="32" cy="32" r="28" fill="#fff" fill-opacity=".9"/><path d="M26 18l20 14-20 14z" fill="#FF7A3D"/>'),
 };
+
+// 계약의 아이콘 이름 (art.icon(name))
+export const ART_ICONS = ['home', 'star', 'trophy', 'next', 'replay', 'map', 'lock', 'ear', 'mouth', 'gear', 'play'];
+
+// 빈 별: art 별이 있으면 같은 그림을 흐리게(재질을 맞추려고), 없으면 엔진 빈 별.
+function emptyStar() {
+  const s = artIcon('star');
+  return s ? s.replace(/<svg\b/, '<svg data-empty="1" style="filter:grayscale(1) brightness(1.25) opacity(.45)"') : BASE.starEmpty;
+}
+
+export const ICON = {};
+for (const k of Object.keys(BASE)) {
+  Object.defineProperty(ICON, k, {
+    enumerable: true,
+    get: () => (k === 'starEmpty' ? emptyStar() : (artIcon(k) || BASE[k])),
+  });
+}

@@ -1,4 +1,28 @@
 {
+"en_007d6628": {
+"active": 0.85,
+"asr": "Hello, son. It is warm.",
+"cer": 0.062,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 1.01,
+"score": 0.373,
+"seed_try": 2,
+"sha1": "53080b1c796f",
+"text": "Hello, sun! It is warm.",
+"world": "en"
+},
+"en_00a9b451": {
+"active": 0.77,
+"asr": "Beep, beep, who is behind the rock.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.76,
+"score": 0.06,
+"seed_try": 5,
+"sha1": "7e6080477ade",
+"text": "Beep, beep! Who is behind the rock?",
+"world": "en"
+},
 "en_047458e1": {
 "active": 0.34,
 "asr": "car.",
@@ -23,16 +47,40 @@
 "text": "cat",
 "world": "en"
 },
-"en_08187822": {
-"active": 0.71,
-"asr": "Hello, a son.",
-"cer": 0.25,
+"en_06ccf616": {
+"active": 0.9,
+"asr": "Hunk. Hunk. Something big is by the tree.",
+"cer": 0.065,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.75,
-"score": 0.3,
-"seed_try": 8,
-"sha1": "62d1cd000bb0",
-"text": "Hello, sun!",
+"gap": 0.62,
+"score": 0.065,
+"seed_try": 2,
+"sha1": "bb52b7f2a692",
+"text": "Honk, honk! Something big is by the tree.",
+"world": "en"
+},
+"en_06cd24b0": {
+"active": 0.82,
+"asr": "Look, something jumps in the waves.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.79,
+"score": 0.09,
+"seed_try": 1,
+"sha1": "043c52d19e9b",
+"text": "Look! Something jumps in the waves.",
+"world": "en"
+},
+"en_0e1cda9c": {
+"active": 0.89,
+"asr": "The whale is big. Whoosh!",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.76,
+"score": 0.06,
+"seed_try": 4,
+"sha1": "a43767287ad1",
+"text": "The whale is big. Whoosh!",
 "world": "en"
 },
 "en_10bc2abf": {
@@ -47,6 +95,18 @@
 "text": "apple",
 "world": "en"
 },
+"en_10d6b11d": {
+"active": 0.87,
+"asr": "Little Turtle is home. We did it.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "c46f47e94ae2",
+"text": "Little Turtle is home. We did it!",
+"world": "en"
+},
 "en_1155b76c": {
 "active": 0.56,
 "asr": "Tap and say it.",
@@ -57,6 +117,18 @@
 "seed_try": 4,
 "sha1": "4151cdc1d1d2",
 "text": "Tap and say it!",
+"world": "en"
+},
+"en_123fe8dc": {
+"active": 0.77,
+"asr": "Let's all ride the boat. Ready?",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.94,
+"score": 0.24,
+"seed_try": 12,
+"sha1": "d5177dc0f63f",
+"text": "Let's all ride the boat. Ready?",
 "world": "en"
 },
 "en_16266f55": {
@@ -71,6 +143,67 @@
 "text": "nine",
 "world": "en"
 },
+"en_1b11c424": {
+"active": 0.93,
+"asr": "Mommy Turtle gives a big hug.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.86,
+"score": 0.16,
+"seed_try": 11,
+"sha1": "104f911bf185",
+"spoken": "Mommy, Turtle gives a big hug.",
+"text": "Mommy! Turtle gives a big hug.",
+"world": "en"
+},
+"en_1ec2fc7d": {
+"active": 0.73,
+"asr": "Toot Toot, who is behind the rock.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.81,
+"score": 0.11,
+"seed_try": 4,
+"sha1": "7903dfafc6aa",
+"text": "Toot, toot! Who is behind the rock?",
+"world": "en"
+},
+"en_1f63cc5d": {
+"active": 0.87,
+"asr": "The car and the plane are here. Hooray!",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.98,
+"score": 0.28,
+"seed_try": 4,
+"sha1": "1dfd04952738",
+"text": "The car and the plane are here. Hooray!",
+"world": "en"
+},
+"en_211f202d": {
+"active": 0.89,
+"asr": "The crab says snip, snip.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.71,
+"score": 0.01,
+"seed_try": 11,
+"sha1": "98dc38b7ec03",
+"text": "The crab says snip, snip!",
+"world": "en"
+},
+"en_2361f20b": {
+"active": 0.58,
+"asr": "Kick the ball, bounce.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.58,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "8744ce40eedc",
+"text": "Kick the ball! Bounce!",
+"world": "en"
+},
 "en_296ceff8": {
 "active": 0.95,
 "asr": "Wow, a new place is open.",
@@ -81,6 +214,31 @@
 "seed_try": 2,
 "sha1": "4dcf4667e424",
 "text": "Wow! A new place is open!",
+"world": "en"
+},
+"en_2c0def82": {
+"active": 0.79,
+"asr": "Good job. A big boat.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 1.18,
+"score": 0.48,
+"seed_try": 4,
+"sha1": "71f9f1773698",
+"text": "Good job! A big boat!",
+"world": "en"
+},
+"en_2e6b4ced": {
+"active": 0.82,
+"asr": "Zoom. Look up in the sky.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 11,
+"sha1": "84671eb57214",
+"spoken": "Zoom, Look up in the sky!",
+"text": "Zoom! Look up in the sky!",
 "world": "en"
 },
 "en_2f69f5a5": {
@@ -95,18 +253,6 @@
 "text": "four",
 "world": "en"
 },
-"en_2f7ee53a": {
-"active": 0.42,
-"asr": "turtle.",
-"cer": 0.0,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.0,
-"score": 0.267,
-"seed_try": 0,
-"sha1": "3cdd351b1dea",
-"text": "Turtle!",
-"world": "en"
-},
 "en_307e08c1": {
 "active": 0.92,
 "asr": "Try again.",
@@ -119,16 +265,28 @@
 "text": "Try again!",
 "world": "en"
 },
-"en_31a41e8e": {
-"active": 0.69,
-"asr": "Hi, I am Doldal. Let's play.",
-"cer": 0.053,
+"en_30aa42b7": {
+"active": 0.85,
+"asr": "Snip. Snip. I see a red claw.",
+"cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 1.04,
-"score": 0.393,
-"seed_try": 7,
-"sha1": "4c405eb338aa",
-"text": "Hi! I am Doldol. Let's play!",
+"gap": 0.58,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "4a2ff3ba3f7a",
+"text": "Snip, snip! I see a red claw.",
+"world": "en"
+},
+"en_30fd9733": {
+"active": 0.66,
+"asr": "Turtle Walks to the Sea. Cheer for Turtle.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.37,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "3c9e424ad808",
+"text": "Turtle walks to the sea. Cheer for Turtle!",
 "world": "en"
 },
 "en_348f1364": {
@@ -155,28 +313,113 @@
 "text": "seven",
 "world": "en"
 },
-"en_3bcf4e7e": {
-"active": 0.62,
-"asr": "Toot Toot. Boat.",
-"cer": 0.077,
+"en_36d39c37": {
+"active": 0.67,
+"asr": "Bye-bye, butch. Toot-toot.",
+"cer": 0.105,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 1.39,
-"score": 0.767,
-"seed_try": 1,
-"sha1": "8563c96d843e",
-"text": "Toot, toot! A boat!",
+"gap": 0.85,
+"score": 0.255,
+"seed_try": 5,
+"sha1": "cc5ae6d295c0",
+"text": "Bye-bye, beach! Toot, toot!",
 "world": "en"
 },
-"en_4344be60": {
-"active": 0.85,
-"asr": "Who's on the sand? Look.",
-"cer": 0.056,
+"en_3ae4232a": {
+"active": 0.91,
+"asr": "Yes, big whale.",
+"cer": 0.083,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.46,
-"score": 0.056,
+"gap": 0.74,
+"score": 0.123,
+"seed_try": 9,
+"sha1": "c3f2978538ed",
+"spoken": "Yes, A big whale!",
+"text": "Yes! A big whale!",
+"world": "en"
+},
+"en_3f301a49": {
+"active": 0.81,
+"asr": "Open. Close. A happy shell.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.63,
+"score": 0.0,
 "seed_try": 8,
-"sha1": "17e1b05d67da",
-"text": "Who is on the sand? Look!",
+"sha1": "6fe8b73f3034",
+"text": "Open, close! A happy shell.",
+"world": "en"
+},
+"en_4414d895": {
+"active": 0.56,
+"asr": "Off we go. Bye. Beach.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.5,
+"score": 0.0,
+"seed_try": 6,
+"sha1": "71f54963386a",
+"text": "Off we go! Bye, beach!",
+"world": "en"
+},
+"en_4478d30c": {
+"active": 0.79,
+"asr": "Tap the arrow. Let us go.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.71,
+"score": 0.01,
+"seed_try": 3,
+"sha1": "9d8c5cdf29e1",
+"text": "Tap the arrow. Let us go!",
+"world": "en"
+},
+"en_479fcbd4": {
+"active": 0.52,
+"asr": "You found the bus.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.03,
+"score": 0.053,
+"seed_try": 5,
+"sha1": "94bbfcd78fb2",
+"text": "You found the bus!",
+"world": "en"
+},
+"en_47a4a300": {
+"active": 0.93,
+"asr": "The tree, go swish, swish.",
+"cer": 0.095,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.5,
+"score": 0.095,
+"seed_try": 4,
+"sha1": "0d0fa7aa8fa5",
+"text": "The tree goes swish, swish.",
+"world": "en"
+},
+"en_48f54b35": {
+"active": 0.69,
+"asr": "More friends are here. Hello.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.8,
+"score": 0.1,
+"seed_try": 0,
+"sha1": "34947a188065",
+"text": "More friends are here! Hello!",
+"world": "en"
+},
+"en_493b83a8": {
+"active": 0.82,
+"asr": "Hi, I am Doldal. Let's find my friends.",
+"cer": 0.036,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 1.13,
+"score": 0.466,
+"seed_try": 4,
+"sha1": "3c2b91e0d990",
+"text": "Hi! I am Doldol. Let's find my friends!",
 "world": "en"
 },
 "en_4948523b": {
@@ -191,52 +434,148 @@
 "text": "Splash! Doldol wants to find friends.",
 "world": "en"
 },
-"en_4fcf3c75": {
-"active": 0.91,
-"asr": "Where is the crab? Crab.",
+"en_4c30529b": {
+"active": 0.86,
+"asr": "Wow! Hi Crab.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.66,
-"score": 0.0,
-"seed_try": 5,
-"sha1": "634170ae6982",
-"text": "Where is the crab? Crab!",
+"gap": 0.8,
+"score": 0.1,
+"seed_try": 3,
+"sha1": "d979465e598f",
+"text": "Wow! Hi, crab!",
 "world": "en"
 },
-"en_5438bdd4": {
-"active": 0.75,
-"asr": "Crab, snip, snip.",
-"cer": 0.25,
+"en_4cc0de44": {
+"active": 0.93,
+"asr": "Whale says, come this way.",
+"cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.64,
-"score": 0.25,
-"seed_try": 2,
-"sha1": "444d4b0db17e",
-"text": "Crab. Snip, snip, snip!",
+"gap": 0.7,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "8cce7f9ce934",
+"text": "Whale says, come this way!",
 "world": "en"
 },
-"en_58c6d0ce": {
+"en_4d0e68d7": {
+"active": 0.82,
+"asr": "Fish, boat crab, found my friends.",
+"cer": 0.071,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.75,
+"score": 0.121,
+"seed_try": 4,
+"sha1": "660f8f8ff072",
+"text": "Fish, boat, crab. We found my friends!",
+"world": "en"
+},
+"en_4efbc4f0": {
+"active": 0.83,
+"asr": "Today is a party who is coming.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.73,
+"score": 0.03,
+"seed_try": 5,
+"sha1": "d2cac359e8dd",
+"text": "Today is a party! Who is coming?",
+"world": "en"
+},
+"en_4f6ff189": {
 "active": 0.92,
-"asr": "turtle slow slow slow",
+"asr": "Down we go, under the sea, splash.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
 "gap": 0.62,
 "score": 0.0,
-"seed_try": 4,
-"sha1": "5ce6e7ad9523",
-"text": "Turtle. Slow, slow, slow.",
+"seed_try": 2,
+"sha1": "01565524b726",
+"text": "Down we go, under the sea. Splash!",
 "world": "en"
 },
-"en_5b21e7ad": {
-"active": 0.72,
-"asr": "Down. Down. Now we go. Splash.",
-"cer": 0.091,
+"en_523bd007": {
+"active": 0.39,
+"asr": "Beach Party.",
+"cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.6,
-"score": 0.091,
-"seed_try": 6,
-"sha1": "5355e57baf7c",
-"text": "Down, down, down we go. Splash!",
+"gap": 0.03,
+"score": 0.325,
+"seed_try": 9,
+"sha1": "40cefdf81a5c",
+"text": "Beach Party!",
+"world": "en"
+},
+"en_52506f2e": {
+"active": 0.92,
+"asr": "It flies in the sky. Zoom.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.82,
+"score": 0.12,
+"seed_try": 5,
+"sha1": "0ec78472fd71",
+"text": "It flies in the sky. Zoom!",
+"world": "en"
+},
+"en_5291d465": {
+"active": 0.79,
+"asr": "Uh, pretty shell.",
+"cer": 0.167,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.57,
+"score": 0.167,
+"seed_try": 0,
+"sha1": "850f6d2a2684",
+"text": "A pretty shell!",
+"world": "en"
+},
+"en_52a7d1e5": {
+"active": 0.5,
+"asr": "Splash.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.08,
+"score": 0.107,
+"seed_try": 1,
+"sha1": "10934ad373fb",
+"text": "Splash!",
+"world": "en"
+},
+"en_52b28c81": {
+"active": 0.57,
+"asr": "Great. Big plane.",
+"cer": 0.071,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.74,
+"score": 0.111,
+"seed_try": 5,
+"sha1": "56b2f98dadb5",
+"text": "Great! A big plane!",
+"world": "en"
+},
+"en_53223f66": {
+"active": 0.81,
+"asr": "Hooray, Mommy Turtle.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 1.13,
+"score": 0.43,
+"seed_try": 5,
+"sha1": "b72da483198f",
+"text": "Hooray! Mommy Turtle!",
+"world": "en"
+},
+"en_54934727": {
+"active": 0.81,
+"asr": "Where's the whale?",
+"cer": 0.067,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.74,
+"score": 0.107,
+"seed_try": 1,
+"sha1": "00a32cd2e560",
+"text": "Where is the whale?",
 "world": "en"
 },
 "en_5b5b0e9a": {
@@ -251,16 +590,17 @@
 "text": "Say it with me!",
 "world": "en"
 },
-"en_5d9e8570": {
+"en_5dd61afa": {
 "active": 0.9,
-"asr": "fish swish swish swish",
+"asr": "Splash. So much fun.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.62,
+"gap": 0.6,
 "score": 0.0,
-"seed_try": 1,
-"sha1": "2f68b53a9d51",
-"text": "Fish. Swish, swish, swish!",
+"seed_try": 3,
+"sha1": "d6f8e222dd8a",
+"spoken": "Splash, So much fun!",
+"text": "Splash! So much fun!",
 "world": "en"
 },
 "en_5fd56df9": {
@@ -275,16 +615,28 @@
 "text": "bus",
 "world": "en"
 },
-"en_63e68a06": {
-"active": 0.34,
-"asr": "crab.",
+"en_65de2c7c": {
+"active": 0.86,
+"asr": "Vroom. Hello, car.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.0,
-"score": 0.424,
+"gap": 0.76,
+"score": 0.06,
 "seed_try": 0,
-"sha1": "dbd9e9214283",
-"text": "Crab!",
+"sha1": "b9c69fc4b6d9",
+"text": "Vroom! Hello, car!",
+"world": "en"
+},
+"en_667e879e": {
+"active": 0.81,
+"asr": "Where is the car?",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.39,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "f7b37cd62318",
+"text": "Where is the car?",
 "world": "en"
 },
 "en_670001f6": {
@@ -299,6 +651,31 @@
 "text": "whale",
 "world": "en"
 },
+"en_6a31096c": {
+"active": 0.84,
+"asr": "Splash friends are to the beach.",
+"cer": 0.188,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.66,
+"score": 0.188,
+"seed_try": 7,
+"sha1": "f9b2aff99c06",
+"spoken": "Splash, Friends are coming to the beach.",
+"text": "Splash! Friends are coming to the beach.",
+"world": "en"
+},
+"en_6ab35847": {
+"active": 0.62,
+"asr": "Hoosh, look at the big water.",
+"cer": 0.043,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.58,
+"score": 0.043,
+"seed_try": 10,
+"sha1": "be8b8c5bcebe",
+"text": "Whoosh! Look at the big water!",
+"world": "en"
+},
 "en_78556c69": {
 "active": 0.59,
 "asr": "train.",
@@ -311,6 +688,126 @@
 "text": "train",
 "world": "en"
 },
+"en_7949cba9": {
+"active": 0.8,
+"asr": "Blub. Blub. Hello, turtle.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.91,
+"score": 0.21,
+"seed_try": 5,
+"sha1": "ddf1b3821d11",
+"text": "Blub, blub! Hello, Turtle!",
+"world": "en"
+},
+"en_795e44a8": {
+"active": 0.87,
+"asr": "Where is the fish?",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.45,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "70e4dde40660",
+"text": "Where is the fish?",
+"world": "en"
+},
+"en_7b34569a": {
+"active": 0.89,
+"asr": "Fish says blub blub.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.6,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "ba2b101bafc7",
+"text": "Fish says blub, blub!",
+"world": "en"
+},
+"en_7c4b2ebb": {
+"active": 0.94,
+"asr": "Wow! What a big voice.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.8,
+"score": 0.1,
+"seed_try": 5,
+"sha1": "3a1d007d12e9",
+"text": "Wow! What a big voice!",
+"world": "en"
+},
+"en_7ca44637": {
+"active": 0.72,
+"asr": "I can swim. Look.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.94,
+"score": 0.24,
+"seed_try": 6,
+"sha1": "28a4e96e3529",
+"text": "I can swim! Look!",
+"world": "en"
+},
+"en_7ec5d327": {
+"active": 0.76,
+"asr": "Thank you, friends. See you.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 1.51,
+"score": 0.81,
+"seed_try": 1,
+"sha1": "1a67d1866478",
+"text": "Thank you, friends! See you!",
+"world": "en"
+},
+"en_836206d5": {
+"active": 0.65,
+"asr": "Splash Turtle is in the sea.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.59,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "f0c1611a6a6f",
+"text": "Splash! Turtle is in the sea!",
+"world": "en"
+},
+"en_86454202": {
+"active": 0.92,
+"asr": "Car, plane, bus. What a fun party.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.52,
+"score": 0.0,
+"seed_try": 4,
+"sha1": "d7cfdef84903",
+"text": "Car, plane, bus. What a fun party!",
+"world": "en"
+},
+"en_87a50d29": {
+"active": 0.95,
+"asr": "I see pink legs, who is behind the rock.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.5,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "ca86caf2aad3",
+"text": "I see pink legs. Who is behind the rock?",
+"world": "en"
+},
+"en_881fb202": {
+"active": 0.8,
+"asr": "Look at the seaweed. A big shell.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.84,
+"score": 0.14,
+"seed_try": 3,
+"sha1": "07ee6a5954de",
+"text": "Look at the seaweed. A big shell!",
+"world": "en"
+},
 "en_888603c3": {
 "active": 0.78,
 "asr": "three.",
@@ -321,6 +818,30 @@
 "seed_try": 2,
 "sha1": "a7e34bf66450",
 "text": "three",
+"world": "en"
+},
+"en_8aa894b8": {
+"active": 0.87,
+"asr": "Octopus waves. Hi.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.44,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "b743cb8766f1",
+"text": "Octopus waves. Hi!",
+"world": "en"
+},
+"en_8d2c8ceb": {
+"active": 0.69,
+"asr": "Toot. Toot. My boat.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.82,
+"score": 0.12,
+"seed_try": 4,
+"sha1": "2556e1683a3b",
+"text": "Toot, toot! My boat!",
 "world": "en"
 },
 "en_8f12b0ff": {
@@ -347,40 +868,78 @@
 "text": "crab",
 "world": "en"
 },
-"en_943b7d5d": {
-"active": 0.61,
-"asr": "Crab snip.",
+"en_904ad23a": {
+"active": 0.87,
+"asr": "Snip. Home is in the sea.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.7,
+"gap": 0.58,
 "score": 0.0,
-"seed_try": 4,
-"sha1": "a991b7ef5aad",
-"text": "Crab! Snip!",
+"seed_try": 11,
+"sha1": "a07e8ffb6844",
+"spoken": "Snip, Home is in the sea.",
+"text": "Snip! Home is in the sea.",
 "world": "en"
 },
-"en_998634c3": {
-"active": 0.84,
-"asr": "Who? Slow. Slow",
-"cer": 0.353,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.68,
-"score": 0.353,
-"seed_try": 6,
-"sha1": "bf882474b0bb",
-"text": "Who is slow, slow, slow?",
-"world": "en"
-},
-"en_9bc42fed": {
-"active": 0.82,
-"asr": "Fish, crab turtle. We found my friends. Splash.",
+"en_91050cde": {
+"active": 0.74,
+"asr": "Beep, beep, a little red car.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.78,
-"score": 0.08,
-"seed_try": 0,
-"sha1": "538bae39113b",
-"text": "Fish, crab, turtle. We found my friends! Splash!",
+"gap": 0.65,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "21fd61486d1d",
+"text": "Beep, beep! A little red car.",
+"world": "en"
+},
+"en_93233ffc": {
+"active": 0.75,
+"asr": "Snip. I can dance.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.55,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "260d4e926f06",
+"text": "Snip! I can dance.",
+"world": "en"
+},
+"en_96b7214a": {
+"active": 0.82,
+"asr": "Where's the plane?",
+"cer": 0.067,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.73,
+"score": 0.097,
+"seed_try": 14,
+"sha1": "95fcd5c0e7eb",
+"text": "Where is the plane?",
+"world": "en"
+},
+"en_9d45a27f": {
+"active": 0.73,
+"asr": "A ball. Bounce, bounce.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.99,
+"score": 0.29,
+"seed_try": 3,
+"sha1": "ab0a112c01c8",
+"text": "A ball! Bounce, bounce!",
+"world": "en"
+},
+"en_9eb6a1ef": {
+"active": 0.52,
+"asr": "Let's say it together.",
+"cer": 0.056,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.04,
+"score": 0.107,
+"seed_try": 3,
+"sha1": "b3b0e5adba15",
+"spoken": "Let's say it together!",
+"text": "Let us say it together!",
 "world": "en"
 },
 "en_a135fb64": {
@@ -395,40 +954,77 @@
 "text": "Coral Reef",
 "world": "en"
 },
-"en_a325287f": {
-"active": 0.68,
-"asr": "Fish swish.",
+"en_a5c64a6b": {
+"active": 0.85,
+"asr": "Splash, let's help little turtle.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.51,
+"gap": 0.65,
 "score": 0.0,
 "seed_try": 9,
-"sha1": "c4a8e80beb48",
-"text": "Fish! Swish!",
+"sha1": "4b94c652ac77",
+"spoken": "Splash, Let's help Little Turtle.",
+"text": "Splash! Let's help Little Turtle.",
 "world": "en"
 },
-"en_aa74a572": {
-"active": 0.83,
-"asr": "Wow. Turtle. Hi, Turtle.",
+"en_a6a08ec9": {
+"active": 0.72,
+"asr": "Look, many legs wiggle.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.7,
-"score": 0.0,
-"seed_try": 1,
-"sha1": "6d6c1d5409d9",
-"text": "Wow! Turtle! Hi, turtle!",
+"gap": 1.17,
+"score": 0.47,
+"seed_try": 4,
+"sha1": "5e3946c0bfc0",
+"text": "Look! Many legs. Wiggle!",
 "world": "en"
 },
-"en_ac9999eb": {
-"active": 0.75,
-"asr": "Good job, Crab Crab.",
-"cer": 0.118,
+"en_a80d1d13": {
+"active": 0.89,
+"asr": "Zoom can fly high.",
+"cer": 0.067,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 1.04,
-"score": 0.458,
+"gap": 0.68,
+"score": 0.067,
 "seed_try": 2,
-"sha1": "e537ede5f71b",
-"text": "Good job! Crab! Hi, crab!",
+"sha1": "eab291b2965e",
+"text": "Zoom! I can fly high.",
+"world": "en"
+},
+"en_aa21c9de": {
+"active": 0.48,
+"asr": "Hello!",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.0,
+"score": 0.136,
+"seed_try": 3,
+"sha1": "45119a068f9f",
+"text": "Hello!",
+"world": "en"
+},
+"en_acada87e": {
+"active": 0.47,
+"asr": "Where is the bus?",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.04,
+"score": 0.15,
+"seed_try": 2,
+"sha1": "9a8200eece31",
+"text": "Where is the bus?",
+"world": "en"
+},
+"en_add506a1": {
+"active": 0.93,
+"asr": "I see a big shell in the seaweed.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.74,
+"score": 0.04,
+"seed_try": 7,
+"sha1": "9eecbb61b78a",
+"text": "I see a big shell in the seaweed!",
 "world": "en"
 },
 "en_aeb44395": {
@@ -455,6 +1051,18 @@
 "text": "fish",
 "world": "en"
 },
+"en_b267ecec": {
+"active": 0.88,
+"asr": "wiggle wiggle seaweed dances.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "3f3428638474",
+"text": "Wiggle, wiggle! Seaweed dances.",
+"world": "en"
+},
 "en_b286ba10": {
 "active": 0.78,
 "asr": "it is locked.",
@@ -465,6 +1073,18 @@
 "seed_try": 3,
 "sha1": "f029e27bd9f9",
 "text": "It is locked.",
+"world": "en"
+},
+"en_b586b4ea": {
+"active": 0.87,
+"asr": "Zoom, the plane says, hi.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.75,
+"score": 0.05,
+"seed_try": 2,
+"sha1": "c7d78efd5d0d",
+"text": "Zoom! The plane says hi!",
 "world": "en"
 },
 "en_b5bda71f": {
@@ -479,16 +1099,16 @@
 "text": "turtle",
 "world": "en"
 },
-"en_b8b4e029": {
-"active": 0.88,
-"asr": "Where is the fish? Fish.",
+"en_b97ab8bf": {
+"active": 0.77,
+"asr": "Yes, the car is here.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.75,
-"score": 0.05,
-"seed_try": 1,
-"sha1": "1afe03f9c0b6",
-"text": "Where is the fish? Fish!",
+"gap": 0.59,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "8c3a89f5ec62",
+"text": "Yes! The car is here!",
 "world": "en"
 },
 "en_ba2719ef": {
@@ -503,6 +1123,18 @@
 "text": "one",
 "world": "en"
 },
+"en_bb037506": {
+"active": 0.95,
+"asr": "Oh no, little turtle is lost.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.51,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "c4476be7ad47",
+"text": "Oh no! Little Turtle is lost.",
+"world": "en"
+},
 "en_bb323378": {
 "active": 0.32,
 "asr": "duck.",
@@ -515,16 +1147,16 @@
 "text": "duck",
 "world": "en"
 },
-"en_bb44fa31": {
-"active": 0.9,
-"asr": "fish crab turtle my friends",
+"en_bb66cb10": {
+"active": 0.73,
+"asr": "The fish jumps. Splash.",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.57,
+"gap": 0.61,
 "score": 0.0,
-"seed_try": 0,
-"sha1": "df9937170a7a",
-"text": "Fish, crab, turtle. My friends!",
+"seed_try": 1,
+"sha1": "addbc5aa5244",
+"text": "The fish jumps! Splash!",
 "world": "en"
 },
 "en_bd01f454": {
@@ -551,18 +1183,6 @@
 "text": "two",
 "world": "en"
 },
-"en_be68ecd6": {
-"active": 0.74,
-"asr": "Yes. Hi. Fish.",
-"cer": 0.308,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 1.34,
-"score": 0.948,
-"seed_try": 2,
-"sha1": "6545d58499ce",
-"text": "Yes! Fish! Hi, fish!",
-"world": "en"
-},
 "en_bebfab0e": {
 "active": 0.67,
 "asr": "octopus.",
@@ -575,16 +1195,40 @@
 "text": "octopus",
 "world": "en"
 },
-"en_c64d33b5": {
-"active": 0.89,
-"asr": "Where is the turtle? Turtle.",
-"cer": 0.0,
+"en_bf5836c1": {
+"active": 0.63,
+"asr": "Snip. Oh doldo.",
+"cer": 0.4,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.73,
+"score": 0.43,
+"seed_try": 0,
+"sha1": "ab1e8027f619",
+"text": "Snip! Hello, Doldol!",
+"world": "en"
+},
+"en_c1244a18": {
+"active": 0.82,
+"asr": "Where's the boat?",
+"cer": 0.071,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
 "gap": 0.68,
-"score": 0.0,
-"seed_try": 5,
-"sha1": "c6cba8be5a02",
-"text": "Where is the turtle? Turtle!",
+"score": 0.071,
+"seed_try": 10,
+"sha1": "68a3bf294228",
+"text": "Where is the boat?",
+"world": "en"
+},
+"en_c7dd1f82": {
+"active": 0.72,
+"asr": "Big hello. Splash.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 1.41,
+"score": 0.71,
+"seed_try": 4,
+"sha1": "7c9862885a53",
+"text": "Big hello! Splash!",
 "world": "en"
 },
 "en_ca3007ab": {
@@ -599,6 +1243,42 @@
 "text": "six",
 "world": "en"
 },
+"en_cc20e756": {
+"active": 0.89,
+"asr": "Where is mommy, turtle?",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.69,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "f1f7bc8fd9a7",
+"text": "Where is Mommy Turtle?",
+"world": "en"
+},
+"en_ccb04461": {
+"active": 0.63,
+"asr": "Friends are here. Say hello.",
+"cer": 0.083,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.77,
+"score": 0.153,
+"seed_try": 5,
+"sha1": "df0db124c7e1",
+"text": "My friends are here! Say hello!",
+"world": "en"
+},
+"en_ccb3216e": {
+"active": 0.83,
+"asr": "A boat goes on the water. Toot toot.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.6,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "016adb6020a3",
+"text": "A boat goes on the water. Toot, toot!",
+"world": "en"
+},
 "en_cccb0055": {
 "active": 0.83,
 "asr": "plane.",
@@ -609,6 +1289,18 @@
 "seed_try": 1,
 "sha1": "65ee6928eea9",
 "text": "plane",
+"world": "en"
+},
+"en_cfc9ab84": {
+"active": 0.69,
+"asr": "Beep, beep, party time.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.74,
+"score": 0.04,
+"seed_try": 10,
+"sha1": "631b8f13e0bc",
+"text": "Beep, beep! Party time!",
 "world": "en"
 },
 "en_d2252db4": {
@@ -623,6 +1315,18 @@
 "text": "Deep Sea",
 "world": "en"
 },
+"en_d4c1e094": {
+"active": 0.85,
+"asr": "Little turtle goes home.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.82,
+"score": 0.12,
+"seed_try": 2,
+"sha1": "dead6756cd6c",
+"text": "Little Turtle Goes Home",
+"world": "en"
+},
 "en_d4fa8470": {
 "active": 0.47,
 "asr": "8.",
@@ -633,18 +1337,6 @@
 "seed_try": 4,
 "sha1": "c5e8651efadb",
 "text": "eight",
-"world": "en"
-},
-"en_d9465487": {
-"active": 0.77,
-"asr": "Who in the water look?",
-"cer": 0.105,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.62,
-"score": 0.105,
-"seed_try": 4,
-"sha1": "a3c1dc0dae14",
-"text": "Who is in the water? Look!",
 "world": "en"
 },
 "en_d9889f50": {
@@ -683,6 +1375,18 @@
 "text": "boat",
 "world": "en"
 },
+"en_dfe2184a": {
+"active": 0.76,
+"asr": "Where is my home?",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.79,
+"score": 0.09,
+"seed_try": 2,
+"sha1": "38bf5cdf0949",
+"text": "Where is my home?",
+"world": "en"
+},
 "en_e004bfb2": {
 "active": 0.61,
 "asr": "Hello. See friends.",
@@ -719,6 +1423,18 @@
 "text": "sun",
 "world": "en"
 },
+"en_e5a6937e": {
+"active": 0.59,
+"asr": "Go!",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.12,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "7426514b9e84",
+"text": "Go!",
+"world": "en"
+},
 "en_e668bd09": {
 "active": 0.45,
 "asr": "dog.",
@@ -731,17 +1447,113 @@
 "text": "dog",
 "world": "en"
 },
-"en_f5eb4e06": {
-"active": 0.39,
-"asr": "Fish.",
+"en_eba2b720": {
+"active": 0.45,
+"asr": "Where is the crab?",
 "cer": 0.0,
 "cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.1,
-"score": 0.323,
-"seed_try": 1,
-"sha1": "263ea42c02c7",
-"text": "Fish!",
+"gap": 0.03,
+"score": 0.192,
+"seed_try": 0,
+"sha1": "e384c5df2776",
+"text": "Where is the crab?",
 "world": "en"
+},
+"en_eeb96292": {
+"active": 0.8,
+"asr": "The bus, big and long, honk honk.",
+"cer": 0.077,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.56,
+"score": 0.077,
+"seed_try": 1,
+"sha1": "ef4d59dfe5a1",
+"text": "The bus is big and long. Honk, honk!",
+"world": "en"
+},
+"en_f0a01108": {
+"active": 0.87,
+"asr": "Down, down, turtle can swim.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.54,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "77107dafa032",
+"text": "Down, down. Turtle can swim!",
+"world": "en"
+},
+"en_f1499467": {
+"active": 0.91,
+"asr": "Look at the waves. Blub, blub.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.82,
+"score": 0.12,
+"seed_try": 4,
+"sha1": "d9e838770d7a",
+"text": "Look at the waves. Blub, blub!",
+"world": "en"
+},
+"en_f58abf80": {
+"active": 0.69,
+"asr": "Great. High octopus.",
+"cer": 0.143,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.64,
+"score": 0.143,
+"seed_try": 2,
+"sha1": "8735dfec7ea1",
+"text": "Great! Hi, octopus!",
+"world": "en"
+},
+"en_f94e4a9f": {
+"active": 0.84,
+"asr": "Yes. Ha, fish.",
+"cer": 0.111,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.73,
+"score": 0.141,
+"seed_try": 4,
+"sha1": "fc49e899be55",
+"text": "Yes! Hi, fish!",
+"world": "en"
+},
+"en_feb3e937": {
+"active": 0.88,
+"asr": "Where's the octopus?",
+"cer": 0.059,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.42,
+"score": 0.059,
+"seed_try": 2,
+"sha1": "c33eff0cf239",
+"text": "Where is the octopus?",
+"world": "en"
+},
+"en_fef34c01": {
+"active": 0.87,
+"asr": "Octopus points. Home is there.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.87,
+"score": 0.17,
+"seed_try": 5,
+"sha1": "093e4f67289b",
+"text": "Octopus points. Home is there!",
+"world": "en"
+},
+"ko_02452a90": {
+"active": 0.86,
+"asr": "바다 건너 친구들이 기다려요 같이 인사해요",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.48,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "d7837ce81521",
+"text": "바다 건너 친구들이 기다려요. 같이 인사해요!",
+"world": "ko"
 },
 "ko_04da1d85": {
 "active": 0.41,
@@ -791,6 +1603,30 @@
 "text": "강아지",
 "world": "ko"
 },
+"ko_0aa27adb": {
+"active": 0.75,
+"asr": "길쭉하고 노란 과일이 바나나예요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.19,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "38e95191dc2d",
+"text": "길쭉하고 노란 과일이 바나나예요.",
+"world": "ko"
+},
+"ko_0ae38aff": {
+"active": 0.78,
+"asr": "곰을 소풍에 불러줄까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.13,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "9bcaa767fb02",
+"text": "곰을 소풍에 불러 줄까?",
+"world": "ko"
+},
 "ko_0af8e7a2": {
 "active": 0.48,
 "asr": "이",
@@ -801,6 +1637,30 @@
 "seed_try": 2,
 "sha1": "879032449ca3",
 "text": "이",
+"world": "ko"
+},
+"ko_0fd85d96": {
+"active": 0.87,
+"asr": "곰돌이 찾았다. 정말 잘했어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.66,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "1c01f982a78f",
+"text": "곰돌이 찾았다! 정말 잘했어요!",
+"world": "ko"
+},
+"ko_116500f5": {
+"active": 0.82,
+"asr": "꽥꽥! 나는 오리야! 안녕!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.56,
+"score": 0.0,
+"seed_try": 4,
+"sha1": "cc8312d03ca3",
+"text": "꽥꽥! 나는 오리야, 안녕!",
 "world": "ko"
 },
 "ko_12f8f43a": {
@@ -815,6 +1675,30 @@
 "text": "일",
 "world": "ko"
 },
+"ko_131a0be5": {
+"active": 0.87,
+"asr": "사다리를 쭉 고양이가 내려왔어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.4,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "de1174666360",
+"text": "사다리를 쭉! 고양이가 내려왔어요.",
+"world": "ko"
+},
+"ko_1371d843": {
+"active": 0.86,
+"asr": "둥실둥실 바다를 건너가요 빵빵",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.49,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "7c0a4aeb8187",
+"text": "둥실둥실, 바다를 건너가요. 빵빵!",
+"world": "ko"
+},
 "ko_14da36b5": {
 "active": 0.44,
 "asr": "3",
@@ -825,6 +1709,42 @@
 "seed_try": 6,
 "sha1": "aa3dfb19594a",
 "text": "삼",
+"world": "ko"
+},
+"ko_17160eaf": {
+"active": 0.87,
+"asr": "안녕. 정유장 친구들과 신나게 가요.",
+"cer": 0.071,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.51,
+"score": 0.071,
+"seed_try": 1,
+"sha1": "710823194609",
+"text": "안녕, 정류장! 친구들과 신나게 가요.",
+"world": "ko"
+},
+"ko_195b691e": {
+"active": 0.84,
+"asr": "냠냠, 바나나 맛있대요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "c6ab5a3040c2",
+"text": "냠냠! 바나나 맛있대요!",
+"world": "ko"
+},
+"ko_1a0a2218": {
+"active": 0.81,
+"asr": "야옹! 고양이를 태워줄까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.66,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "33ee48972d9d",
+"text": "야옹! 고양이를 태워 줄까?",
 "world": "ko"
 },
 "ko_1bfcd3fc": {
@@ -851,6 +1771,42 @@
 "text": "빵빵이와 동물 친구들",
 "world": "ko"
 },
+"ko_1d95a29b": {
+"active": 0.83,
+"asr": "코끼리가 바나나를 쏙 먹었어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.3,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "08038230fccf",
+"text": "코끼리가 바나나를 쏙 먹었어요.",
+"world": "ko"
+},
+"ko_1dc8d1cc": {
+"active": 0.82,
+"asr": "멍멍 강아지를 태워줄까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.84,
+"score": 0.14,
+"seed_try": 3,
+"sha1": "e7c1285501f0",
+"text": "멍멍! 강아지를 태워 줄까?",
+"world": "ko"
+},
+"ko_1e572cec": {
+"active": 0.87,
+"asr": "고양이가 웃어요. 빵빵! 정류장으로 가요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.7,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "4a0e158862d0",
+"text": "고양이가 웃어요. 빵빵, 정류장으로 가요.",
+"world": "ko"
+},
 "ko_1f3e2ba2": {
 "active": 0.52,
 "asr": "칠",
@@ -875,6 +1831,42 @@
 "text": "다시 해 볼까?",
 "world": "ko"
 },
+"ko_217165c4": {
+"active": 0.57,
+"asr": "다음 장으로 넘겨볼까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.09,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "fe174b8949ed",
+"text": "다음 장으로 넘겨 볼까?",
+"world": "ko"
+},
+"ko_21dae32f": {
+"active": 0.86,
+"asr": "쿵쿵! 나도 같이 놀래요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "05fae980293f",
+"text": "쿵쿵! 나도 같이 놀래요.",
+"world": "ko"
+},
+"ko_2248a557": {
+"active": 0.87,
+"asr": "어머나 고양이가 나무에서 못 내려와요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "02da87cf998c",
+"text": "어머나! 고양이가 나무에서 못 내려와요.",
+"world": "ko"
+},
 "ko_23d1be0e": {
 "active": 0.53,
 "asr": "컴",
@@ -885,6 +1877,18 @@
 "seed_try": 1,
 "sha1": "378b817e5bb1",
 "text": "곰",
+"world": "ko"
+},
+"ko_24289792": {
+"active": 0.86,
+"asr": "냠냠. 커다란 사과? 고마워요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.48,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "1c5195a02e6e",
+"text": "냠냠! 커다란 사과, 고마워요!",
 "world": "ko"
 },
 "ko_2482b9a0": {
@@ -911,18 +1915,6 @@
 "text": "오리",
 "world": "ko"
 },
-"ko_272d654d": {
-"active": 0.86,
-"asr": "야옹 고양이 도도 탔어요 잘했어요",
-"cer": 0.077,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.53,
-"score": 0.077,
-"seed_try": 0,
-"sha1": "ff0bd68f4065",
-"text": "야옹! 고양이도 탔어요. 잘했어요!",
-"world": "ko"
-},
 "ko_28d1c5ed": {
 "active": 0.44,
 "asr": "콩",
@@ -947,6 +1939,42 @@
 "text": "구",
 "world": "ko"
 },
+"ko_321ae493": {
+"active": 0.76,
+"asr": "도시락 바구니가 가득해요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.12,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "d0975c9dc16a",
+"text": "도시락 바구니가 가득해요!",
+"world": "ko"
+},
+"ko_339e1566": {
+"active": 0.77,
+"asr": "같이 해보자!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.37,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "429a71758392",
+"text": "같이 해 보자!",
+"world": "ko"
+},
+"ko_33ca3c19": {
+"active": 0.88,
+"asr": "야옹 고양이 찾았다. 잘했어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.69,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "e65ea6bf0b18",
+"text": "야옹! 고양이 찾았다! 잘했어요!",
+"world": "ko"
+},
 "ko_33e4abbf": {
 "active": 0.59,
 "asr": "소방차",
@@ -959,16 +1987,28 @@
 "text": "소방차",
 "world": "ko"
 },
-"ko_34157e02": {
-"active": 0.83,
-"asr": "빵빵 강아지가 탔어요.",
+"ko_34c75f6c": {
+"active": 0.82,
+"asr": "진칸이 커다란 차가 트럭이에요.",
+"cer": 0.077,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.25,
+"score": 0.077,
+"seed_try": 1,
+"sha1": "a17038dcc4c3",
+"text": "짐칸이 커다란 차가 트럭이에요.",
+"world": "ko"
+},
+"ko_381b2fc4": {
+"active": 0.77,
+"asr": "코끼리가 공을 뻥 차요.",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.66,
+"gap": 0.59,
 "score": 0.0,
-"seed_try": 2,
-"sha1": "8689b7d68757",
-"text": "빵빵! 강아지가 탔어요!",
+"seed_try": 1,
+"sha1": "98391781bb8c",
+"text": "코끼리가 공을 뻥! 차요.",
 "world": "ko"
 },
 "ko_38d8bee1": {
@@ -981,6 +2021,42 @@
 "seed_try": 0,
 "sha1": "b78f5a062df2",
 "text": "어른이 들어가는 곳이에요. 숫자를 들은 순서대로 누르세요.",
+"world": "ko"
+},
+"ko_38dea5ac": {
+"active": 0.85,
+"asr": "빵빵! 오늘은 친구들을 도와줘요",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.68,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "6023d0abd64a",
+"text": "빵빵! 오늘은 친구들을 도와줘요.",
+"world": "ko"
+},
+"ko_3a61ff1e": {
+"active": 0.76,
+"asr": "코가 길쭉한 친구가 코끼리예요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.1,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "1eee6cca36d3",
+"text": "코가 길쭉한 친구가 코끼리예요.",
+"world": "ko"
+},
+"ko_3bf95463": {
+"active": 0.87,
+"asr": "멍멍 고마워 강아지가 버스에 탔어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.51,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "1bdc5ead473c",
+"text": "멍멍, 고마워! 강아지가 버스에 탔어요.",
 "world": "ko"
 },
 "ko_3c64ef3a": {
@@ -1019,6 +2095,18 @@
 "text": "알록달록 시장",
 "world": "ko"
 },
+"ko_41758634": {
+"active": 0.81,
+"asr": "덤불 위로 동글동글 귀가 보여요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.15,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "ac3261f10fcf",
+"text": "덤불 위로 동글동글 귀가 보여요.",
+"world": "ko"
+},
 "ko_41b374ba": {
 "active": 0.39,
 "asr": "배",
@@ -1029,6 +2117,78 @@
 "seed_try": 3,
 "sha1": "3a9e244e21ef",
 "text": "배",
+"world": "ko"
+},
+"ko_41c1c8dd": {
+"active": 0.87,
+"asr": "빵빵! 인사 소리가 바닥까지 들려요.",
+"cer": 0.071,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.84,
+"score": 0.211,
+"seed_try": 2,
+"sha1": "999f68b0e19d",
+"text": "빵빵! 인사 소리가 바다까지 들려요!",
+"world": "ko"
+},
+"ko_42dc4847": {
+"active": 0.82,
+"asr": "바스락 덤불이 흔들려요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.56,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "f783a8ccbf25",
+"text": "바스락! 덤불이 흔들려요.",
+"world": "ko"
+},
+"ko_49728429": {
+"active": 0.79,
+"asr": "코끼리에게 바나나를 줄까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.3,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "898fb80976d4",
+"text": "코끼리에게 바나나를 줄까?",
+"world": "ko"
+},
+"ko_4ad930e4": {
+"active": 0.79,
+"asr": "나뭇잎이 살랑살랑 춤춰요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.2,
+"score": 0.0,
+"seed_try": 4,
+"sha1": "2c27e141647d",
+"text": "나뭇잎이 살랑살랑 춤춰요.",
+"world": "ko"
+},
+"ko_4d349203": {
+"active": 0.87,
+"asr": "빵빵이는 사다리가 없어요. 누가 도와줄까요?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.66,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "94432fbcea97",
+"text": "빵빵이는 사다리가 없어요. 누가 도와줄까요?",
+"world": "ko"
+},
+"ko_4dbfb01d": {
+"active": 0.75,
+"asr": "명차 트럭이 집 뒤에서 나왔어요.",
+"cer": 0.077,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.46,
+"score": 0.077,
+"seed_try": 2,
+"sha1": "f4c47bae28aa",
+"text": "영차! 트럭이 집 뒤에서 나왔어요!",
 "world": "ko"
 },
 "ko_4e116b39": {
@@ -1055,18 +2215,6 @@
 "text": "트럭",
 "world": "ko"
 },
-"ko_4f67f50a": {
-"active": 0.7,
-"asr": "정류장에 친구들이 기다려요.",
-"cer": 0.0,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.02,
-"score": 0.0,
-"seed_try": 1,
-"sha1": "73a1a8c72c1d",
-"text": "정류장에 친구들이 기다려요.",
-"world": "ko"
-},
 "ko_50057b3b": {
 "active": 0.62,
 "asr": "툴",
@@ -1079,16 +2227,28 @@
 "text": "둘",
 "world": "ko"
 },
-"ko_55421471": {
-"active": 0.84,
-"asr": "깡충! 토끼도 탔어요. 최고예요.",
+"ko_52057550": {
+"active": 0.83,
+"asr": "깡충 깡충 토끼를 태워줄까?",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.5,
+"gap": 0.87,
+"score": 0.17,
+"seed_try": 3,
+"sha1": "db64d1174294",
+"text": "깡충깡충! 토끼를 태워 줄까?",
+"world": "ko"
+},
+"ko_5575de79": {
+"active": 0.86,
+"asr": "고양이도 탔어요. 이제 다 모였어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
 "score": 0.0,
-"seed_try": 2,
-"sha1": "a60bb7f3a430",
-"text": "깡충! 토끼도 탔어요. 최고예요!",
+"seed_try": 0,
+"sha1": "2322b6e2d5f4",
+"text": "고양이도 탔어요. 이제 다 모였어요!",
 "world": "ko"
 },
 "ko_5739de76": {
@@ -1101,6 +2261,30 @@
 "seed_try": 0,
 "sha1": "7902b5188266",
 "text": "따라 말해 봐!",
+"world": "ko"
+},
+"ko_57de8619": {
+"active": 0.76,
+"asr": "멍멍 고양이야. 힘내!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.79,
+"score": 0.09,
+"seed_try": 1,
+"sha1": "7497a757814e",
+"text": "멍멍! 고양이야, 힘내!",
+"world": "ko"
+},
+"ko_5a50303b": {
+"active": 0.84,
+"asr": "꼬르륵, 코끼리가 배고프대요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.66,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "4620a79714ca",
+"text": "꼬르륵! 코끼리가 배고프대요.",
 "world": "ko"
 },
 "ko_5ac5cad4": {
@@ -1127,6 +2311,18 @@
 "text": "멍멍 하는 친구가 강아지예요.",
 "world": "ko"
 },
+"ko_5d15811e": {
+"active": 0.88,
+"asr": "빵빵 정류장에 왔어요. 누가 기다릴까요?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.56,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "fabb8668ea3f",
+"text": "빵빵! 정류장에 왔어요. 누가 기다릴까요?",
+"world": "ko"
+},
 "ko_5de41620": {
 "active": 0.64,
 "asr": "동물 농장",
@@ -1151,6 +2347,30 @@
 "text": "바나나",
 "world": "ko"
 },
+"ko_62f12fcf": {
+"active": 0.89,
+"asr": "코끼리도 곰도 배불러요. 즐거운 소풍. 끝!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "d3f94642c151",
+"text": "코끼리도 곰도 배불러요. 즐거운 소풍 끝!",
+"world": "ko"
+},
+"ko_645e9194": {
+"active": 0.84,
+"asr": "와, 사과가 커다래졌어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.68,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "7058e747a40d",
+"text": "와! 사과가 커다래졌어요!",
+"world": "ko"
+},
 "ko_652cdbc6": {
 "active": 0.53,
 "asr": "다섯",
@@ -1163,28 +2383,52 @@
 "text": "다섯",
 "world": "ko"
 },
-"ko_6b136a64": {
-"active": 0.51,
-"asr": "야옹!",
+"ko_677c9a75": {
+"active": 0.86,
+"asr": "나무 뒤에서 긴 코가 쑥 뿌우!",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.0,
-"score": 0.078,
-"seed_try": 0,
-"sha1": "3988383428bf",
-"text": "야옹!",
+"gap": 0.57,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "d5e0078b05a3",
+"text": "나무 뒤에서 긴 코가 쑥! 뿌우~",
 "world": "ko"
 },
-"ko_6cd8ab2f": {
-"active": 0.42,
-"asr": "깡충!",
+"ko_696725a9": {
+"active": 0.86,
+"asr": "동글동글 귀 커다란 친구가 곰이에요.",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.03,
-"score": 0.253,
+"gap": 0.39,
+"score": 0.0,
 "seed_try": 0,
-"sha1": "552986295802",
-"text": "깡충!",
+"sha1": "7019f486ca71",
+"text": "동글동글 귀, 커다란 친구가 곰이에요.",
+"world": "ko"
+},
+"ko_69c42799": {
+"active": 0.45,
+"asr": "사과",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.15,
+"score": 0.204,
+"seed_try": 2,
+"sha1": "d452bfd8f355",
+"text": "사과!",
+"world": "ko"
+},
+"ko_6f69c36e": {
+"active": 0.9,
+"asr": "상자가 너무 많아요. 영차영차 무거워요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.49,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "76ff5d5037a4",
+"text": "상자가 너무 많아요. 영차영차, 무거워요!",
 "world": "ko"
 },
 "ko_6f98245d": {
@@ -1199,16 +2443,40 @@
 "text": "코끼리",
 "world": "ko"
 },
-"ko_7ab4656e": {
-"active": 0.41,
-"asr": "멍멍",
+"ko_75adfa31": {
+"active": 0.86,
+"asr": "야옹 무서워요? 도와줘요.",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.0,
-"score": 0.271,
-"seed_try": 5,
-"sha1": "4dc84cc819ab",
-"text": "멍멍!",
+"gap": 0.57,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "da6c4e6be89b",
+"text": "야옹… 무서워요. 도와줘요!",
+"world": "ko"
+},
+"ko_79a24697": {
+"active": 0.75,
+"asr": "빵빵 출발",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.45,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "b1dbd70723e0",
+"text": "빵빵, 출발!",
+"world": "ko"
+},
+"ko_7a95fd0e": {
+"active": 0.65,
+"asr": "빵빵이의 공원 소풍",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.1,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "d8a75998f4e9",
+"text": "빵빵이의 공원 소풍",
 "world": "ko"
 },
 "ko_7b7fecd7": {
@@ -1221,6 +2489,18 @@
 "seed_try": 3,
 "sha1": "cf614e7bd13e",
 "text": "아홉",
+"world": "ko"
+},
+"ko_7d541798": {
+"active": 0.44,
+"asr": "안녕!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.0,
+"score": 0.229,
+"seed_try": 4,
+"sha1": "2e528b2b623c",
+"text": "안녕!",
 "world": "ko"
 },
 "ko_8000de88": {
@@ -1259,16 +2539,28 @@
 "text": "고양이",
 "world": "ko"
 },
-"ko_8306d5cc": {
-"active": 0.53,
-"asr": "깡충 깡충",
-"cer": 0.0,
+"ko_83f0b442": {
+"active": 0.83,
+"asr": "부릉부릉 언덕기를 올라가요. 부릉부릉",
+"cer": 0.125,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.04,
-"score": 0.037,
+"gap": 0.61,
+"score": 0.125,
+"seed_try": 3,
+"sha1": "c9835b6d3668",
+"text": "부릉부릉, 언덕길을 올라가요. 부릉부릉!",
+"world": "ko"
+},
+"ko_84024cbb": {
+"active": 0.82,
+"asr": "호방차 트럭 배 고마워요 친구들",
+"cer": 0.077,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.45,
+"score": 0.077,
 "seed_try": 0,
-"sha1": "6b6ddb5215e0",
-"text": "깡충깡충!",
+"sha1": "bcc379f22f91",
+"text": "소방차, 트럭, 배. 고마워요, 친구들!",
 "world": "ko"
 },
 "ko_840e7573": {
@@ -1281,18 +2573,6 @@
 "seed_try": 5,
 "sha1": "eed72c6613c9",
 "text": "기차",
-"world": "ko"
-},
-"ko_879db4f9": {
-"active": 0.69,
-"asr": "강아지를 태워줄까",
-"cer": 0.0,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.08,
-"score": 0.0,
-"seed_try": 1,
-"sha1": "5876b4457a3c",
-"text": "강아지를 태워 줄까?",
 "world": "ko"
 },
 "ko_88f15f37": {
@@ -1331,40 +2611,16 @@
 "text": "야옹 하는 친구가 고양이예요.",
 "world": "ko"
 },
-"ko_8e8dcc39": {
-"active": 0.62,
-"asr": "누가 손을 흔들어요?",
-"cer": 0.0,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.0,
-"score": 0.0,
-"seed_try": 0,
-"sha1": "4a7391ac58d1",
-"text": "누가 손을 흔들어요.",
-"world": "ko"
-},
-"ko_8efaeaee": {
-"active": 0.82,
-"asr": "빵빵! 내가 빵빵이에요.",
-"cer": 0.111,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.7,
-"score": 0.111,
-"seed_try": 0,
-"sha1": "7f9ec24ef114",
-"text": "빵빵! 내가 빵빵이예요.",
-"world": "ko"
-},
-"ko_8f30ffa2": {
+"ko_8fa13ecd": {
 "active": 0.83,
-"asr": "부릉부릉 빵빵!",
+"asr": "어 길이 끝났어요 바다를 건너야 해요",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.7,
+"gap": 0.6,
 "score": 0.0,
-"seed_try": 0,
-"sha1": "66b5fae87970",
-"text": "부릉부릉, 빵빵!",
+"seed_try": 2,
+"sha1": "98326edbb5b7",
+"text": "어? 길이 끝났어요. 바다를 건너야 해요.",
 "world": "ko"
 },
 "ko_8ff1b3a2": {
@@ -1379,16 +2635,16 @@
 "text": "놀이 공원",
 "world": "ko"
 },
-"ko_96aae10b": {
-"active": 0.85,
-"asr": "부릉부릉 언덕을 올라가요",
+"ko_95fc5d30": {
+"active": 0.87,
+"asr": "깡충, 토끼도 버스에 쏙 탔어요.",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.67,
+"gap": 0.63,
 "score": 0.0,
-"seed_try": 0,
-"sha1": "f397fb53ba9f",
-"text": "부릉부릉, 언덕을 올라가요.",
+"seed_try": 2,
+"sha1": "a04eeebd15f8",
+"text": "깡충! 토끼도 버스에 쏙 탔어요.",
 "world": "ko"
 },
 "ko_96c9c258": {
@@ -1427,6 +2683,90 @@
 "text": "딸기",
 "world": "ko"
 },
+"ko_9c1f465a": {
+"active": 0.78,
+"asr": "뿌우! 배불러요. 고마워요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.4,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "42c1741c48c8",
+"text": "뿌우~ 배불러요. 고마워요!",
+"world": "ko"
+},
+"ko_9c324d23": {
+"active": 0.85,
+"asr": "빵빵! 오늘은 공원으로 소풍 가요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.52,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "975efd629efe",
+"text": "빵빵! 오늘은 공원으로 소풍 가요.",
+"world": "ko"
+},
+"ko_9d196798": {
+"active": 0.83,
+"asr": "대굴대굴 공이 굴러가요.",
+"cer": 0.2,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.48,
+"score": 0.2,
+"seed_try": 0,
+"sha1": "d98264f59ff2",
+"text": "데굴데굴! 공이 굴러가요.",
+"world": "ko"
+},
+"ko_a30b1cbf": {
+"active": 0.85,
+"asr": "빵빵! 자동차야! 안녕!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.7,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "5448efe377c1",
+"text": "빵빵! 자동차야, 안녕!",
+"world": "ko"
+},
+"ko_a4102705": {
+"active": 0.81,
+"asr": "짐을 쉽게 트럭을 불러줄까?",
+"cer": 0.091,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.38,
+"score": 0.091,
+"seed_try": 0,
+"sha1": "f86e0873d1dc",
+"text": "짐을 싣게 트럭을 불러 줄까?",
+"world": "ko"
+},
+"ko_a4955c14": {
+"active": 0.81,
+"asr": "둥둥 배를 불러줄까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.78,
+"score": 0.08,
+"seed_try": 4,
+"sha1": "2425623de10e",
+"text": "둥둥! 배를 불러 줄까?",
+"world": "ko"
+},
+"ko_a6b84a25": {
+"active": 0.78,
+"asr": "사다리가 있는 빨간 차가 소방차예요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.14,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "8f4c8bbb3108",
+"text": "사다리가 있는 빨간 차가 소방차예요.",
+"world": "ko"
+},
 "ko_a7a2e48e": {
 "active": 0.82,
 "asr": "안녕! 어디로 놀러 갈까?",
@@ -1439,28 +2779,148 @@
 "text": "안녕! 어디로 놀러 갈까?",
 "world": "ko"
 },
-"ko_b3c8f6ec": {
-"active": 0.83,
-"asr": "모두 태웠어요. 빵빵! 신나게 출발!",
+"ko_aa5d97e1": {
+"active": 0.81,
+"asr": "야옹 고마워요 소방차",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.47,
-"score": 0.0,
-"seed_try": 3,
-"sha1": "f1ad668c5f7a",
-"text": "모두 태웠어요! 빵빵, 신나게 출발!",
-"world": "ko"
-},
-"ko_c87c4e41": {
-"active": 0.83,
-"asr": "어? 저기 또 친구가 있어요.",
-"cer": 0.0,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.58,
+"gap": 0.62,
 "score": 0.0,
 "seed_try": 0,
-"sha1": "6d6dcdfbedfa",
-"text": "어? 저기 또 친구가 있어요.",
+"sha1": "d60fe9a61032",
+"text": "야옹! 고마워요, 소방차!",
+"world": "ko"
+},
+"ko_ae5c11b6": {
+"active": 0.86,
+"asr": "모두 태웠어요 강아지 토끼 고양이 빵빵",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.46,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "6d90f7ea2ce4",
+"text": "모두 태웠어요! 강아지, 토끼, 고양이. 빵빵!",
+"world": "ko"
+},
+"ko_b551697e": {
+"active": 0.81,
+"asr": "잭 잭 나도 같이 갈래",
+"cer": 0.25,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.43,
+"score": 0.25,
+"seed_try": 3,
+"sha1": "a649a71b717d",
+"text": "짹짹! 나도 같이 갈래.",
+"world": "ko"
+},
+"ko_b75a53d0": {
+"active": 0.86,
+"asr": "상자를 씻고 붕붕 고마워 트럭!",
+"cer": 0.083,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.56,
+"score": 0.083,
+"seed_try": 0,
+"sha1": "67418c96f37b",
+"text": "상자를 싣고, 붕붕! 고마워, 트럭!",
+"world": "ko"
+},
+"ko_ba269b7b": {
+"active": 0.83,
+"asr": "바스락 바스락 누가 있나?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.65,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "2a9b64583d59",
+"text": "바스락바스락! 누가 있나?",
+"world": "ko"
+},
+"ko_bb909b5b": {
+"active": 0.86,
+"asr": "삐 뽀 삐 뽀 소방차를 불러줄까",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.63,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "1830aff57613",
+"text": "삐뽀삐뽀! 소방차를 불러 줄까?",
+"world": "ko"
+},
+"ko_bd99cbf9": {
+"active": 0.88,
+"asr": "부릉부릉 목소리가 정말 씩씩해요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.59,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "118981ac3ec9",
+"text": "부릉부릉! 목소리가 정말 씩씩해요!",
+"world": "ko"
+},
+"ko_bff01afc": {
+"active": 0.88,
+"asr": "곰도 배고프대요. 사과를 크게 만들어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.5,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "ef32be9e08d1",
+"text": "곰도 배고프대요. 사과를 크게 만들어요!",
+"world": "ko"
+},
+"ko_c62667d5": {
+"active": 0.85,
+"asr": "뿌우! 배가 왔어요. 최고예요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.55,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "cf9b923925a0",
+"text": "뿌우! 배가 왔어요. 최고예요!",
+"world": "ko"
+},
+"ko_c6daebbd": {
+"active": 0.82,
+"asr": "강아지, 토끼, 고양이 다 탔어요 같이 외쳐요",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "7f9d5c32b007",
+"text": "강아지, 토끼, 고양이. 다 탔어요! 같이 외쳐요.",
+"world": "ko"
+},
+"ko_c94a8daf": {
+"active": 0.85,
+"asr": "빵빵 강아지 찾았다",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "e246feaadda1",
+"text": "빵빵! 강아지 찾았다!",
+"world": "ko"
+},
+"ko_c9b2ae7b": {
+"active": 0.56,
+"asr": "코끼리를 소풍에 불러줄까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.1,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "33ad64033b84",
+"text": "코끼리를 소풍에 불러 줄까?",
 "world": "ko"
 },
 "ko_ca015aeb": {
@@ -1475,16 +2935,64 @@
 "text": "비행기",
 "world": "ko"
 },
-"ko_cdc430f5": {
-"active": 0.65,
-"asr": "토끼를 태워줄까?",
+"ko_ccb35e76": {
+"active": 0.8,
+"asr": "빵빵이와 도와주는 차",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.09,
+"gap": 0.38,
 "score": 0.0,
-"seed_try": 1,
-"sha1": "a2b29799fcdd",
-"text": "토끼를 태워 줄까?",
+"seed_try": 0,
+"sha1": "b94f84260eb1",
+"text": "빵빵이와 도와주는 차",
+"world": "ko"
+},
+"ko_d13a5d67": {
+"active": 0.78,
+"asr": "해님이 반짝 좋은 날이에요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.56,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "559528d35d0e",
+"text": "해님이 반짝! 좋은 날이에요.",
+"world": "ko"
+},
+"ko_d317186e": {
+"active": 0.84,
+"asr": "삐뽑삐뽑 소방차가 왔어요.",
+"cer": 0.182,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.68,
+"score": 0.182,
+"seed_try": 6,
+"sha1": "1a27d98e14b2",
+"text": "삐뽀삐뽀! 소방차가 왔어요!",
+"world": "ko"
+},
+"ko_d329af6c": {
+"active": 0.9,
+"asr": "상자 밖으로 꼬리가 살랑살랑해요. 야옹!",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.38,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "694a07ca45a7",
+"text": "상자 밖으로 꼬리가 살랑살랑해요. 야옹!",
+"world": "ko"
+},
+"ko_d5170f74": {
+"active": 0.87,
+"asr": "맞아요. 토끼가 깡축 나왔어요.",
+"cer": 0.083,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.083,
+"seed_try": 0,
+"sha1": "6b1deb7dfcf2",
+"text": "맞아요! 토끼가 깡충 나왔어요!",
 "world": "ko"
 },
 "ko_d623e80d": {
@@ -1499,16 +3007,16 @@
 "text": "사자",
 "world": "ko"
 },
-"ko_daebdd13": {
-"active": 0.69,
-"asr": "고양이를 태워줄까?",
+"ko_dd074044": {
+"active": 0.77,
+"asr": "빵빵이가 배에 쏙 올라탔어요.",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.15,
+"gap": 0.05,
 "score": 0.0,
 "seed_try": 0,
-"sha1": "70080dcb7846",
-"text": "고양이를 태워 줄까?",
+"sha1": "cff0ef07490a",
+"text": "빵빵이가 배에 쏙 올라탔어요.",
 "world": "ko"
 },
 "ko_dde6ac13": {
@@ -1523,18 +3031,6 @@
 "text": "셋",
 "world": "ko"
 },
-"ko_df0f81d4": {
-"active": 0.73,
-"asr": "빵빵 출발",
-"cer": 0.0,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.95,
-"score": 0.25,
-"seed_try": 1,
-"sha1": "6458fc65baf7",
-"text": "빵빵! 출발!",
-"world": "ko"
-},
 "ko_dfc4914c": {
 "active": 0.57,
 "asr": "버스 종류장",
@@ -1545,6 +3041,42 @@
 "seed_try": 2,
 "sha1": "4ab61e314a09",
 "text": "버스 정류장",
+"world": "ko"
+},
+"ko_e3e8ee2b": {
+"active": 0.86,
+"asr": "공원에 왔어요 나무도 꽃도 많아요",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.48,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "2661e97aa732",
+"text": "공원에 왔어요. 나무도 꽃도 많아요.",
+"world": "ko"
+},
+"ko_e7d1a434": {
+"active": 0.84,
+"asr": "뿌우! 나도 소풍 갈래요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.75,
+"score": 0.05,
+"seed_try": 2,
+"sha1": "3939111985ec",
+"text": "뿌우~ 나도 소풍 갈래요!",
+"world": "ko"
+},
+"ko_e7f432a3": {
+"active": 0.8,
+"asr": "뿌우! 코끼리가 나왔어요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.64,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "5e7469031dcf",
+"text": "뿌우! 코끼리가 나왔어요!",
 "world": "ko"
 },
 "ko_eafaf115": {
@@ -1559,16 +3091,16 @@
 "text": "여섯",
 "world": "ko"
 },
-"ko_ec46d5d3": {
-"active": 0.85,
-"asr": "강아지, 토끼, 고양이 다 탔어요",
+"ko_ebaecfb1": {
+"active": 0.84,
+"asr": "나무 뒤에 길쭉한 귀가 쫑긋 누구일까요?",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.46,
+"gap": 0.52,
 "score": 0.0,
 "seed_try": 0,
-"sha1": "f703d7be0225",
-"text": "강아지, 토끼, 고양이. 다 탔어요!",
+"sha1": "587c317d076c",
+"text": "나무 뒤에 길쭉한 귀가 쫑긋! 누구일까요?",
 "world": "ko"
 },
 "ko_ed128d76": {
@@ -1607,16 +3139,52 @@
 "text": "사과",
 "world": "ko"
 },
-"ko_fd130ac9": {
-"active": 0.58,
-"asr": "다음 친구도 기다려요.",
+"ko_f90623d8": {
+"active": 0.76,
+"asr": "삐뽀 삐뽀 내가 도와줬지?",
 "cer": 0.0,
 "cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.01,
+"gap": 0.88,
+"score": 0.18,
+"seed_try": 2,
+"sha1": "b521d2fb8928",
+"text": "삐뽀삐뽀! 내가 도와줬지!",
+"world": "ko"
+},
+"ko_f9d36e18": {
+"active": 0.89,
+"asr": "어? 덤불 뒤에서 누가 손을 흔들어요. 멍멍",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.52,
 "score": 0.0,
 "seed_try": 0,
-"sha1": "c1f804b0322d",
-"text": "다음 친구도 기다려요.",
+"sha1": "65e13e6bbdb6",
+"text": "어? 덤불 뒤에서 누가 손을 흔들어요. 멍멍!",
+"world": "ko"
+},
+"ko_fbe7f787": {
+"active": 0.88,
+"asr": "코끼리랑 공놀이예요. 대굴대굴. 뻥!",
+"cer": 0.214,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.58,
+"score": 0.214,
+"seed_try": 3,
+"sha1": "90dbf818ce15",
+"text": "코끼리랑 공놀이해요. 데굴데굴, 뻥!",
+"world": "ko"
+},
+"ko_fd995681": {
+"active": 0.79,
+"asr": "꽥꽥 소풍 좋아요",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.57,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "98d14c72f224",
+"text": "꽥꽥! 소풍 좋아요!",
 "world": "ko"
 },
 "ko_fe9ad544": {
@@ -1631,6 +3199,30 @@
 "text": "눌러서 말해 봐!",
 "world": "ko"
 },
+"ko_ff158e4c": {
+"active": 0.83,
+"asr": "잭 잭 고양이가 못 내려와요.",
+"cer": 0.182,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.66,
+"score": 0.182,
+"seed_try": 6,
+"sha1": "2db66061dd18",
+"text": "짹짹! 고양이가 못 내려와요.",
+"world": "ko"
+},
+"ko_ff173ab7": {
+"active": 0.8,
+"asr": "물 위에 둥둥 뜨는 건 배예요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.07,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "3e39bf03392d",
+"text": "물 위에 둥둥 뜨는 건 배예요.",
+"world": "ko"
+},
 "num_07097ee0": {
 "active": 0.56,
 "asr": "열",
@@ -1643,16 +3235,64 @@
 "text": "열",
 "world": "num"
 },
-"num_0f914306": {
-"active": 0.74,
-"asr": "삐빅! 병아리 넷! 맞았어요!",
+"num_0c1bc8ad": {
+"active": 0.83,
+"asr": "저기 달림이 있어요 안녕",
+"cer": 0.1,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.5,
+"score": 0.1,
+"seed_try": 0,
+"sha1": "7fbe168b1149",
+"text": "저기 달님이 있어요. 안녕!",
+"world": "num"
+},
+"num_0f720f61": {
+"active": 0.86,
+"asr": "달 마을까지 풍선 타고 둥실둥실 가요.",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.82,
-"score": 0.12,
-"seed_try": 4,
-"sha1": "2e6440ffb3b5",
-"text": "삐빅! 병아리 넷, 맞았어요!",
+"gap": 0.15,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "2ae6e1e2b62f",
+"text": "달 마을까지 풍선 타고 둥실둥실 가요.",
+"world": "num"
+},
+"num_139a7d75": {
+"active": 0.81,
+"asr": "바구니에 쿠키가 가득해요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.25,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "f0a35241a4cc",
+"text": "바구니에 쿠키가 가득해요.",
+"world": "num"
+},
+"num_184a7a7e": {
+"active": 0.85,
+"asr": "쉿! 달림이 졸려요 쿨쿨",
+"cer": 0.111,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.71,
+"score": 0.121,
+"seed_try": 3,
+"sha1": "809e0d349562",
+"text": "쉿, 달님이 졸려요. 쿨쿨.",
+"world": "num"
+},
+"num_1c117c0c": {
+"active": 0.81,
+"asr": "로켓에 불이 반짝 켜졌어요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.45,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "e922664dd9b9",
+"text": "로켓에 불이 반짝 켜졌어요!",
 "world": "num"
 },
 "num_215723bc": {
@@ -1667,16 +3307,28 @@
 "text": "다시 해 볼까?",
 "world": "num"
 },
-"num_237fe43f": {
-"active": 0.74,
-"asr": "하나 둘 셋 셋 토끼 셋 최고",
-"cer": 0.111,
+"num_217165c4": {
+"active": 0.77,
+"asr": "다음 장으로 넘겨볼까?",
+"cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.65,
-"score": 0.111,
+"gap": 0.48,
+"score": 0.0,
 "seed_try": 0,
-"sha1": "6074cb463d14",
-"text": "하나, 둘, 셋! 토끼 셋, 최고!",
+"sha1": "42d467ca0a46",
+"text": "다음 장으로 넘겨 볼까?",
+"world": "num"
+},
+"num_232ea3c2": {
+"active": 0.81,
+"asr": "어? 별이 떨어져요 휘익",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.58,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "39530e6628a9",
+"text": "어? 별이 떨어져요. 휘익!",
 "world": "num"
 },
 "num_2482b9a0": {
@@ -1691,16 +3343,76 @@
 "text": "아직 잠겨 있어요.",
 "world": "num"
 },
-"num_2a6dc7f7": {
+"num_25566f4b": {
 "active": 0.82,
-"asr": "삐삐 로켓에 친구들이 타요.",
+"asr": "하나 둘 셋 모두 별을 받았어요.",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.75,
-"score": 0.05,
-"seed_try": 2,
-"sha1": "e2ade7ea0d13",
-"text": "삐삐! 로켓에 친구들이 타요.",
+"gap": 0.7,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "ecc4492a8b96",
+"text": "하나, 둘, 셋! 모두 별을 받았어요!",
+"world": "num"
+},
+"num_25bd4bb9": {
+"active": 0.85,
+"asr": "꽥꽥! 오리들이 로켓에 타고 싶대요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.68,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "195946896af2",
+"text": "꽥꽥! 오리들이 로켓에 타고 싶대요.",
+"world": "num"
+},
+"num_28a34c0f": {
+"active": 0.82,
+"asr": "빈 바구니에요. 별을 담을까요?",
+"cer": 0.083,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.39,
+"score": 0.083,
+"seed_try": 6,
+"sha1": "1bdcca3ee11b",
+"text": "빈 바구니예요. 별을 담을까요?",
+"world": "num"
+},
+"num_29027b44": {
+"active": 0.8,
+"asr": "강아지가 몇 마리일까?",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.36,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "c25fa2a4ca0c",
+"text": "강아지가 몇 마리일까?",
+"world": "num"
+},
+"num_2ec6040c": {
+"active": 0.85,
+"asr": "쿠키를 하나씩 눌러 세워볼까?",
+"cer": 0.083,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.55,
+"score": 0.083,
+"seed_try": 0,
+"sha1": "5962568cc33c",
+"text": "쿠키를 하나씩 눌러 세어 볼까?",
+"world": "num"
+},
+"num_339e1566": {
+"active": 0.69,
+"asr": "같이 해보자.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.09,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "7583b6df6b6b",
+"text": "같이 해 보자!",
 "world": "num"
 },
 "num_348f8c86": {
@@ -1715,6 +3427,30 @@
 "text": "고리 행성",
 "world": "num"
 },
+"num_35668088": {
+"active": 0.83,
+"asr": "쿵쿵 나도 우주에 갈래요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "cce925fd89ac",
+"text": "쿵쿵! 나도 우주에 갈래요.",
+"world": "num"
+},
+"num_3c3ef46a": {
+"active": 0.84,
+"asr": "발사대 위에 별이 떨어져 있어요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.11,
+"score": 0.0,
+"seed_try": 2,
+"sha1": "3663cb0d885b",
+"text": "발사대 위에 별이 떨어져 있어요.",
+"world": "num"
+},
 "num_3ce376a7": {
 "active": 0.56,
 "asr": "넷. 제.",
@@ -1727,28 +3463,76 @@
 "text": "넷",
 "world": "num"
 },
-"num_3e1dbf6b": {
-"active": 0.81,
-"asr": "오리들이 로켓에 타고 싶어요.",
+"num_43844b6b": {
+"active": 0.84,
+"asr": "오리 둘, 병아리 셋, 별 다섯, 달에 왔어요!",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.32,
+"gap": 0.7,
 "score": 0.0,
-"seed_try": 0,
-"sha1": "0c36e24681d4",
-"text": "오리들이 로켓에 타고 싶어요.",
+"seed_try": 1,
+"sha1": "d55b87b8f988",
+"text": "오리 둘, 병아리 셋, 별 다섯. 달에 왔어요!",
 "world": "num"
 },
-"num_4772a260": {
-"active": 0.88,
-"asr": "삐빗 내 로켓이에요.",
-"cer": 0.125,
+"num_43c968ea": {
+"active": 0.85,
+"asr": "토끼들이 별을 들었어요 같이 외쳐요",
+"cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.69,
-"score": 0.125,
-"seed_try": 3,
-"sha1": "2138519061b8",
-"text": "삐삐! 내 로켓이에요.",
+"gap": 0.54,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "178ad2ef11d0",
+"text": "토끼들이 별을 들었어요. 같이 외쳐요!",
+"world": "num"
+},
+"num_44866e7b": {
+"active": 0.82,
+"asr": "하나 둘 셋 병아리도 탔어요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "e7b186c680ec",
+"text": "하나, 둘, 셋. 병아리도 탔어요.",
+"world": "num"
+},
+"num_45aebf0e": {
+"active": 0.82,
+"asr": "토끼를 하나씩 눌러 별을 줄까?",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.23,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "04d5fe98ea6a",
+"text": "토끼를 하나씩 눌러 별을 줄까?",
+"world": "num"
+},
+"num_47cd5f71": {
+"active": 0.73,
+"asr": "삐삐의 우주 소풍",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.33,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "4dd1894c142b",
+"text": "삐삐의 우주 소풍",
+"world": "num"
+},
+"num_47da4cc6": {
+"active": 0.86,
+"asr": "삐삐 목소리가 우주까지 들려요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.74,
+"score": 0.04,
+"seed_try": 1,
+"sha1": "8a51382fe94a",
+"text": "삐삐! 목소리가 우주까지 들려요!",
 "world": "num"
 },
 "num_4b623017": {
@@ -1773,6 +3557,18 @@
 "seed_try": 3,
 "sha1": "15da2b9b9661",
 "text": "여덟",
+"world": "num"
+},
+"num_4e536710": {
+"active": 0.66,
+"asr": "하나 둘 셋 넷 다섯 쿠키 다섯",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.92,
+"score": 0.22,
+"seed_try": 4,
+"sha1": "78a63b054fe9",
+"text": "하나, 둘, 셋, 넷, 다섯! 쿠키 다섯!",
 "world": "num"
 },
 "num_50057b3b": {
@@ -1823,16 +3619,28 @@
 "text": "한 번 더 말해 볼까?",
 "world": "num"
 },
-"num_5f22afc1": {
-"active": 0.71,
-"asr": "5 4 3 2 1 발사",
+"num_636cefc9": {
+"active": 0.87,
+"asr": "깡충 달 마을에 온 걸 환영해요",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.61,
+"gap": 0.86,
+"score": 0.16,
+"seed_try": 4,
+"sha1": "f94bdecdb198",
+"text": "깡충! 달 마을에 온 걸 환영해요.",
+"world": "num"
+},
+"num_6397c4c4": {
+"active": 0.86,
+"asr": "삐삐 떨어진 별을 달 마을에 배달해요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.68,
 "score": 0.0,
-"seed_try": 5,
-"sha1": "91cd1474f605",
-"text": "다섯, 넷, 셋, 둘, 하나, 발사!",
+"seed_try": 0,
+"sha1": "58d519d87776",
+"text": "삐삐! 떨어진 별을 달 마을에 배달해요.",
 "world": "num"
 },
 "num_652cdbc6": {
@@ -1847,28 +3655,88 @@
 "text": "다섯",
 "world": "num"
 },
-"num_6772ac95": {
+"num_65fc8b70": {
 "active": 0.85,
-"asr": "삐삐 모두 태우고 달에 왔어요.",
+"asr": "꼬르륵. 우주에서 배가 고파요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.63,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "0a69df58ed40",
+"text": "꼬르륵! 우주에서 배가 고파요.",
+"world": "num"
+},
+"num_662ebf05": {
+"active": 0.84,
+"asr": "달, 마을에 내렸어요. 깜깜해요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.53,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "26ed6a3d49c8",
+"text": "달 마을에 내렸어요. 깜깜해요.",
+"world": "num"
+},
+"num_6c51b385": {
+"active": 0.84,
+"asr": "별셋 토끼셋 달 마을이 반짝반짝",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.63,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "1f3bab6e3f2a",
+"text": "별 셋, 토끼 셋. 달 마을이 반짝반짝!",
+"world": "num"
+},
+"num_6e679153": {
+"active": 0.84,
+"asr": "삐빗, 힘찬 목소리 최고!",
+"cer": 0.111,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.76,
+"score": 0.171,
+"seed_try": 1,
+"sha1": "b18057ec4d13",
+"text": "삐삐! 힘찬 목소리 최고!",
+"world": "num"
+},
+"num_71663ea6": {
+"active": 0.8,
+"asr": "강아지를 하나씩 짚어봐요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.23,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "902b2a7bef41",
+"text": "강아지를 하나씩 짚어 봐요.",
+"world": "num"
+},
+"num_728cd801": {
+"active": 0.84,
+"asr": "삐삐! 별이 커다래졌어요!",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
 "gap": 0.66,
 "score": 0.0,
 "seed_try": 0,
-"sha1": "eaecef0b8606",
-"text": "삐삐! 모두 태우고 달에 왔어요!",
+"sha1": "edd1b2a38525",
+"text": "삐삐! 별이 커다래졌어요!",
 "world": "num"
 },
-"num_717e0e25": {
+"num_77c24fc8": {
 "active": 0.83,
-"asr": "토끼를 하나씩 눌러 세워볼까?",
-"cer": 0.083,
+"asr": "삐빗 내 로켓이에요 멋지죠?",
+"cer": 0.091,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.62,
-"score": 0.083,
+"gap": 0.67,
+"score": 0.091,
 "seed_try": 0,
-"sha1": "6ca66b957d51",
-"text": "토끼를 하나씩 눌러 세어 볼까?",
+"sha1": "27074506b6cc",
+"text": "삐삐! 내 로켓이에요. 멋지죠?",
 "world": "num"
 },
 "num_7b7fecd7": {
@@ -1883,18 +3751,6 @@
 "text": "아홉",
 "world": "num"
 },
-"num_7ea1e12a": {
-"active": 0.79,
-"asr": "삐삐 오리둘 다 탔어요",
-"cer": 0.0,
-"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.81,
-"score": 0.11,
-"seed_try": 0,
-"sha1": "ffd5b374e1be",
-"text": "삐삐! 오리 둘, 다 탔어요!",
-"world": "num"
-},
 "num_8000de88": {
 "active": 0.5,
 "asr": "하나!",
@@ -1905,6 +3761,54 @@
 "seed_try": 0,
 "sha1": "015438d46de0",
 "text": "하나",
+"world": "num"
+},
+"num_8161edef": {
+"active": 0.88,
+"asr": "슝 로켓이 하늘로 날아가요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.63,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "7c5529f98f31",
+"text": "슝! 로켓이 하늘로 날아가요!",
+"world": "num"
+},
+"num_840b0c71": {
+"active": 0.86,
+"asr": "냠냠! 곰이 쿠키를 맛있게 먹어요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "01c0a7b18248",
+"text": "냠냠! 곰이 쿠키를 맛있게 먹어요.",
+"world": "num"
+},
+"num_856f0a5d": {
+"active": 0.8,
+"asr": "반짝 별이 인사해요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "8bece36eeca3",
+"text": "반짝! 별이 인사해요.",
+"world": "num"
+},
+"num_85ad52d2": {
+"active": 0.88,
+"asr": "곰도 탔어요 출발 준비 같이 외쳐요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.48,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "0ad08d223208",
+"text": "곰도 탔어요. 출발 준비, 같이 외쳐요!",
 "world": "num"
 },
 "num_877de99a": {
@@ -1919,6 +3823,78 @@
 "text": "별을 하나씩 눌러 로켓에 넣자!",
 "world": "num"
 },
+"num_87f46ab9": {
+"active": 0.85,
+"asr": "멍멍 강아지들이 줄을 섰어요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.87,
+"score": 0.17,
+"seed_try": 4,
+"sha1": "4a6ccbe77681",
+"text": "멍멍! 강아지들이 줄을 섰어요.",
+"world": "num"
+},
+"num_88f8d6d2": {
+"active": 0.79,
+"asr": "달림 우리가 왔어요",
+"cer": 0.125,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.63,
+"score": 0.125,
+"seed_try": 1,
+"sha1": "b851a37b2316",
+"text": "달님, 우리가 왔어요!",
+"world": "num"
+},
+"num_8a2b2c4e": {
+"active": 0.87,
+"asr": "멍멍 강아지 둘이 로켓에 탔어요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.72,
+"score": 0.02,
+"seed_try": 3,
+"sha1": "dca4a64f5117",
+"text": "멍멍! 강아지 둘이 로켓에 탔어요.",
+"world": "num"
+},
+"num_8c08e2dd": {
+"active": 0.8,
+"asr": "맞았어요 병아리 셋",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.0,
+"seed_try": 5,
+"sha1": "a5a350fc5d1a",
+"text": "맞았어요! 병아리 셋!",
+"world": "num"
+},
+"num_8e95cda2": {
+"active": 0.9,
+"asr": "하나 둘 오리가 로켓에 쏙쏙",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.65,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "ee56a697df96",
+"text": "하나, 둘. 오리가 로켓에 쏙쏙!",
+"world": "num"
+},
+"num_92890604": {
+"active": 0.83,
+"asr": "딸기넷 다 같이 냠냠 맛있다!",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.76,
+"score": 0.06,
+"seed_try": 0,
+"sha1": "ac7bacbc5531",
+"text": "딸기 넷, 다 같이 냠냠. 맛있다!",
+"world": "num"
+},
 "num_96c9c258": {
 "active": 0.74,
 "asr": "일곱",
@@ -1929,6 +3905,30 @@
 "seed_try": 0,
 "sha1": "bd574e63c4a6",
 "text": "일곱",
+"world": "num"
+},
+"num_97b0716d": {
+"active": 0.41,
+"asr": "반짝",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.08,
+"score": 0.274,
+"seed_try": 2,
+"sha1": "074912bcb995",
+"text": "반짝!",
+"world": "num"
+},
+"num_97d627b0": {
+"active": 0.88,
+"asr": "풍선 4시 삐비를 들어 올려요. 동실",
+"cer": 0.214,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.214,
+"seed_try": 2,
+"sha1": "a2efe8f617d1",
+"text": "풍선 넷이 삐삐를 들어 올려요. 둥실!",
 "world": "num"
 },
 "num_991b73c7": {
@@ -1943,6 +3943,42 @@
 "text": "와, 새 길이 열렸어요!",
 "world": "num"
 },
+"num_9a94bf19": {
+"active": 0.51,
+"asr": "출발!",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.0,
+"score": 0.081,
+"seed_try": 1,
+"sha1": "74a8a5e4dcb5",
+"text": "출발!",
+"world": "num"
+},
+"num_9b3a9f85": {
+"active": 0.84,
+"asr": "삐삐 오리둘 다 쐈어요.",
+"cer": 0.111,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.111,
+"seed_try": 2,
+"sha1": "6dac3e87afcc",
+"text": "삐삐! 오리 둘, 다 셌어요!",
+"world": "num"
+},
+"num_9e7dca5b": {
+"active": 0.84,
+"asr": "삐삐 오늘은 우주로 소풍 가요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "e3c3e2b6498a",
+"text": "삐삐! 오늘은 우주로 소풍 가요.",
+"world": "num"
+},
 "num_a0aa50f4": {
 "active": 0.79,
 "asr": "병아리가 몇 마리일까?",
@@ -1955,16 +3991,52 @@
 "text": "병아리가 몇 마리일까?",
 "world": "num"
 },
-"num_a76c5ec0": {
-"active": 0.69,
-"asr": "안녕 달림",
-"cer": 0.25,
+"num_a1568635": {
+"active": 0.85,
+"asr": "꽥꽥! 나도 달에 갈래요",
+"cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.54,
-"score": 0.25,
-"seed_try": 2,
-"sha1": "8b2a80761edf",
-"text": "안녕, 달님!",
+"gap": 0.69,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "e02a907602eb",
+"text": "꽥꽥! 나도 달에 갈래요.",
+"world": "num"
+},
+"num_a1993fbd": {
+"active": 0.87,
+"asr": "삐삐 오늘은 로켓하고 달에 가요.",
+"cer": 0.077,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.7,
+"score": 0.077,
+"seed_try": 9,
+"sha1": "5e92e08fe488",
+"text": "삐삐! 오늘은 로켓 타고 달에 가요.",
+"world": "num"
+},
+"num_a289cf6a": {
+"active": 0.71,
+"asr": "반짝 안녕 별님",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.8,
+"score": 0.1,
+"seed_try": 3,
+"sha1": "ba5622f99104",
+"text": "반짝! 안녕, 별님!",
+"world": "num"
+},
+"num_a802d623": {
+"active": 0.77,
+"asr": "바구니에 쏙 쏙 쏙",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.4,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "356736964133",
+"text": "바구니에 쏙, 쏙, 쏙!",
 "world": "num"
 },
 "num_a9368b71": {
@@ -1979,28 +4051,172 @@
 "text": "오리를 하나씩 눌러 세어 볼까?",
 "world": "num"
 },
-"num_b181ef53": {
-"active": 0.83,
-"asr": "토끼들도 깡충깡충 왔어요.",
+"num_aa252f3e": {
+"active": 0.85,
+"asr": "모두 탔어요 이제 같이 외쳐요",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.39,
+"gap": 0.45,
 "score": 0.0,
-"seed_try": 0,
-"sha1": "54ec4140ac38",
-"text": "토끼들도 깡충깡충 왔어요.",
+"seed_try": 2,
+"sha1": "19bd4e05d8a6",
+"text": "모두 탔어요. 이제 같이 외쳐요!",
 "world": "num"
 },
-"num_c74969b2": {
-"active": 0.81,
-"asr": "로켓이 날려면 별이 필요해요.",
+"num_aab5a519": {
+"active": 0.78,
+"asr": "삐빅, 별셋 다 주웠어요.",
+"cer": 0.111,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.8,
+"score": 0.211,
+"seed_try": 0,
+"sha1": "9bf551f97bf3",
+"text": "삐삐! 별 셋, 다 주웠어요!",
+"world": "num"
+},
+"num_ac7a9fb9": {
+"active": 0.75,
+"asr": "풍선이 몇 개일까?",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.26,
+"gap": 0.16,
 "score": 0.0,
 "seed_try": 0,
-"sha1": "8bf2c279df5b",
-"text": "로켓이 날려면 별이 필요해요.",
+"sha1": "d38db180d732",
+"text": "풍선이 몇 개일까?",
+"world": "num"
+},
+"num_b77e7188": {
+"active": 0.89,
+"asr": "삐빗 동물 친구들과 우주 소풍 가요",
+"cer": 0.071,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.73,
+"score": 0.101,
+"seed_try": 0,
+"sha1": "502cf5d6ffb3",
+"text": "삐삐! 동물 친구들과 우주 소풍 가요.",
+"world": "num"
+},
+"num_b8375b43": {
+"active": 0.84,
+"asr": "슝슝 우주를 날아요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.68,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "d45db2918d68",
+"text": "슝슝! 우주를 날아요.",
+"world": "num"
+},
+"num_bac8b74a": {
+"active": 0.83,
+"asr": "휘익 별 사이를 날아요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.71,
+"score": 0.01,
+"seed_try": 2,
+"sha1": "a81e44524c97",
+"text": "휘익! 별 사이를 날아요.",
+"world": "num"
+},
+"num_c05a7512": {
+"active": 0.8,
+"asr": "저기 달에서 소풍해요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.34,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "a4a7e0636742",
+"text": "저기 달에서 소풍해요.",
+"world": "num"
+},
+"num_c0798772": {
+"active": 0.85,
+"asr": "딩동 딸기 넷 맞았어요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.78,
+"score": 0.08,
+"seed_try": 3,
+"sha1": "baa6299009f6",
+"text": "딩동! 딸기 넷, 맞았어요!",
+"world": "num"
+},
+"num_c36db630": {
+"active": 0.85,
+"asr": "어? 달의 딸기가 열렸어요.",
+"cer": 0.1,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.54,
+"score": 0.1,
+"seed_try": 0,
+"sha1": "ae211d3c0d05",
+"text": "어? 달에 딸기가 열렸어요.",
+"world": "num"
+},
+"num_c5ae98db": {
+"active": 0.57,
+"asr": "발사!",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.0,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "f25d088660d5",
+"text": "발사!",
+"world": "num"
+},
+"num_c5c9e53a": {
+"active": 0.81,
+"asr": "별셋, 토끼셋 딱 맞아요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.65,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "5c29d1f345c0",
+"text": "별 셋, 토끼 셋. 딱 맞아요!",
+"world": "num"
+},
+"num_cad88577": {
+"active": 0.85,
+"asr": "삐삐 별 사이로 휘익 달에 도착",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "11c2b45ea9c8",
+"text": "삐삐! 별 사이로 휘익, 달에 도착!",
+"world": "num"
+},
+"num_cc680810": {
+"active": 0.78,
+"asr": "달에 내려서 쿠키를 꺼냈어요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.2,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "3c024b947a10",
+"text": "달에 내려서 쿠키를 꺼냈어요.",
+"world": "num"
+},
+"num_cce742fe": {
+"active": 0.87,
+"asr": "슝 로켓이 우주로 날아가요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.55,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "1aa82fd7e8b1",
+"text": "슝! 로켓이 우주로 날아가요.",
 "world": "num"
 },
 "num_cd7cd59a": {
@@ -2015,6 +4231,30 @@
 "text": "삐삐의 로켓 출발",
 "world": "num"
 },
+"num_cd9e9a3e": {
+"active": 0.68,
+"asr": "달 마을 별이 없어졌대요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.09,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "7e1efff12a28",
+"text": "달 마을 별이 없어졌대요.",
+"world": "num"
+},
+"num_d07e63b5": {
+"active": 0.87,
+"asr": "어? 로켓이 날려면 별이 필요해요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "546a5418e02c",
+"text": "어? 로켓이 날려면 별이 필요해요.",
+"world": "num"
+},
 "num_d25da2d7": {
 "active": 0.82,
 "asr": "하나씩 짚으며 같이 세워봐요.",
@@ -2025,6 +4265,30 @@
 "seed_try": 0,
 "sha1": "262d384c29f8",
 "text": "하나씩 짚으며 같이 세어 봐요.",
+"world": "num"
+},
+"num_d8151505": {
+"active": 0.84,
+"asr": "손가락으로 하나씩 같이 세워봐요.",
+"cer": 0.071,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.49,
+"score": 0.071,
+"seed_try": 0,
+"sha1": "da978aeb33da",
+"text": "손가락으로 하나씩 같이 세어 봐요.",
+"world": "num"
+},
+"num_d95f2436": {
+"active": 0.85,
+"asr": "달 마을이 반짝반짝 밝아졌어요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.44,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "c36d9732dae7",
+"text": "달 마을이 반짝반짝 밝아졌어요!",
 "world": "num"
 },
 "num_dad014dc": {
@@ -2039,18 +4303,6 @@
 "text": "달 마을",
 "world": "num"
 },
-"num_db9c83d8": {
-"active": 0.84,
-"asr": "어? 병아리들도 같이 가고 싶대요.",
-"cer": 0.0,
-"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.58,
-"score": 0.0,
-"seed_try": 1,
-"sha1": "f66706849f1b",
-"text": "어? 병아리들도 같이 가고 싶대요.",
-"world": "num"
-},
 "num_dcb1842a": {
 "active": 0.69,
 "asr": "로켓 발사대",
@@ -2061,6 +4313,18 @@
 "seed_try": 0,
 "sha1": "1ba697b9f56a",
 "text": "로켓 발사대",
+"world": "num"
+},
+"num_dd5af8f7": {
+"active": 0.83,
+"asr": "달 토끼들이 별을 기다려요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.43,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "1336053d8d1e",
+"text": "달 토끼들이 별을 기다려요.",
 "world": "num"
 },
 "num_dde6ac13": {
@@ -2075,6 +4339,30 @@
 "text": "셋",
 "world": "num"
 },
+"num_dfbc63f4": {
+"active": 0.87,
+"asr": "삐삐 강아지 둘 정답이에요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.67,
+"score": 0.0,
+"seed_try": 3,
+"sha1": "56f85283b44f",
+"text": "삐삐! 강아지 둘, 정답이에요!",
+"world": "num"
+},
+"num_eac30cdb": {
+"active": 0.73,
+"asr": "딸기가 몇 개일까?",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.28,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "d532768d129b",
+"text": "딸기가 몇 개일까?",
+"world": "num"
+},
 "num_eafaf115": {
 "active": 0.57,
 "asr": "여섯",
@@ -2085,6 +4373,18 @@
 "seed_try": 2,
 "sha1": "3412584a5ceb",
 "text": "여섯",
+"world": "num"
+},
+"num_ede4a24f": {
+"active": 0.76,
+"asr": "삐삐 로켓도 준비 끝",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.69,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "ad6610cdc38e",
+"text": "삐삐! 로켓도 준비 끝!",
 "world": "num"
 },
 "num_eec7fa60": {
@@ -2099,16 +4399,88 @@
 "text": "삐삐! 친구들과 로켓 타고 달에 가요.",
 "world": "num"
 },
-"num_f7a091ca": {
+"num_ef8a79b2": {
+"active": 0.87,
+"asr": "딩동댕 풍선 4시예요",
+"cer": 0.222,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.85,
+"score": 0.372,
+"seed_try": 6,
+"sha1": "f66a5d8cd4f7",
+"text": "딩동댕! 풍선 넷이에요!",
+"world": "num"
+},
+"num_efd3a766": {
 "active": 0.84,
-"asr": "슝! 달까지 날아가요!",
+"asr": "풍선이 둥실둥실 날아가요.",
 "cer": 0.0,
 "cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.62,
+"gap": 0.36,
 "score": 0.0,
+"seed_try": 1,
+"sha1": "424eef126a10",
+"text": "풍선이 둥실둥실 날아가요.",
+"world": "num"
+},
+"num_eff9386f": {
+"active": 0.82,
+"asr": "강아지 둘 쿠키 다섯 딸기넷 맛있는 소풍",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.73,
+"score": 0.03,
 "seed_try": 3,
-"sha1": "9ea75b071636",
-"text": "슝! 달까지 날아가요!",
+"sha1": "2a08dfdf9b5f",
+"text": "강아지 둘, 쿠키 다섯, 딸기 넷. 맛있는 소풍!",
+"world": "num"
+},
+"num_f1153ba9": {
+"active": 0.79,
+"asr": "별을 하나씩 눌러주어 볼까?",
+"cer": 0.091,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.2,
+"score": 0.091,
+"seed_try": 0,
+"sha1": "f6ebb51483b6",
+"text": "별을 하나씩 눌러 주워 볼까?",
+"world": "num"
+},
+"num_f7ed9b15": {
+"active": 0.74,
+"asr": "삐삐의 별 배달",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.4,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "6f083a4ee483",
+"text": "삐삐의 별 배달",
+"world": "num"
+},
+"num_fa01c61e": {
+"active": 0.85,
+"asr": "하나씩 짚으며 천천히 세워봐요.",
+"cer": 0.077,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.43,
+"score": 0.077,
+"seed_try": 0,
+"sha1": "1e00dc565589",
+"text": "하나씩 짚으며 천천히 세어 봐요.",
+"world": "num"
+},
+"num_fb61065f": {
+"active": 0.86,
+"asr": "삐빗 하늘에서 별이 떨어졌어요.",
+"cer": 0.077,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.61,
+"score": 0.077,
+"seed_try": 0,
+"sha1": "4c6ee91e31ea",
+"text": "삐삐! 하늘에서 별이 떨어졌어요.",
 "world": "num"
 },
 "num_fe9ad544": {
@@ -2121,6 +4493,18 @@
 "seed_try": 0,
 "sha1": "8beecfcdeb74",
 "text": "눌러서 말해 봐!",
+"world": "num"
+},
+"num_ffb0682a": {
+"active": 0.85,
+"asr": "삐약 삐약 병아리들도 같이 가고 싶대요.",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.7,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "a94f911470ca",
+"text": "삐약삐약! 병아리들도 같이 가고 싶대요.",
 "world": "num"
 }
 }

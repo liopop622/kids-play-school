@@ -13,6 +13,7 @@ export default {
     if (!lv) return nav.go('home');
     const w = getWorld(lv.world);
     const L = lines(w?.lang);
+    if (w?.lang === 'en') view.classList.add('lang-en');
     frame({ home: 'tap', onHome: () => nav.go('home') });
     refreshStars(true);
     const slots = [0, 1, 2].map(() => h('span', { class: 'slot', html: ICON.starEmpty }));

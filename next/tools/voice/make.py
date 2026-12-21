@@ -28,6 +28,7 @@ SR_OUT, KBPS = 24000, 48
 # 소리 내어 읽을 때만 바꿀 말 (키·화면 글자는 그대로). 발음이 어색한 낱말이 생기면 여기에.
 SPOKEN = {
     # 'Doldol': 'Dole-dole',
+    'Let us say it together!': "Let's say it together!",  # 'it'을 자주 빼먹음 (라운드 2)
 }
 CFG_VER = 3
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +45,20 @@ def spoken(text):
     for a, b in SPOKEN.items():
         text = text.replace(a, b)
     return text
+
+
+def variants(text, lang):
+    """읽을 문장 후보. Supertonic 2는 영어 문장 맨 앞의 짧은 감탄("Splash!", "Yes!", "Beep, beep!")이나
+    반복 낱말을 빼먹는 일이 잦아요. 그래서 원문과 함께 '!'/'?' 뒤를 쉼표로 이은 판도 후보로 번갈아 만들어요
+    (화면 글자·키는 그대로, 소리만 조금 덜 끊어 읽음). 받아쓰기 점수로 더 나은 쪽을 골라요."""
+    import re
+    t = spoken(text)
+    out = [t]
+    if lang == 'en' and re.search(r'[!?]\s+\S', t):
+        alt = re.sub(r'([A-Za-z]+)!\s+(?=\S)', r'\1, ', t, count=2)
+        if alt != t:
+            out.append(alt)
+    return out
 
 
 def norm_chars(t):
@@ -229,7 +244,9 @@ def main():
             first = (m.get('seed_try', 0) + 1) if redo else 0
             for tries in range(first, first + a.tries):
                 np.random.seed((base + tries * 7919) & 0x7fffffff)
-                wav, dur = tts(spoken(text), lang, styles[v], STEPS, speed)
+                vs = variants(text, lang)
+                say_text = vs[tries % len(vs)]
+                wav, dur = tts(say_text, lang, styles[v], STEPS, speed)
                 w = wav[0, :int(tts.sample_rate * float(dur[0]))].astype(np.float64)
                 if not (np.max(np.abs(w)) > 0.03):
                     continue
@@ -242,7 +259,7 @@ def main():
                 if checker is not None:
                     c, hyp = checker.score(resample_poly(w, 2, 3).astype(np.float32), text, lang)
                     sc += min(c, 1.5) * (0.4 if short else 1.0)
-                cand = (sc, tries, w, c, hyp, act, gap)
+                cand = (sc, tries, w, c, hyp, act, gap, say_text)
                 if best is None or sc < best[0]:
                     best = cand
                 good = (c is None or c <= (0.5 if short else 0.08)) and act >= 0.5 and gap <= 0.7
@@ -251,7 +268,7 @@ def main():
             if best is None:
                 print(f'  !! 실패: {key} {text}', flush=True)
                 continue
-            sc, tries, w, c, hyp, act, gap = best
+            sc, tries, w, c, hyp, act, gap, say_text = best
             if redo and sc >= m.get('score', 9):
                 print(f'  (그대로) {key} {text}  지금 {m.get("score")} ≤ 새 {sc:.2f}', flush=True)
                 continue
@@ -262,6 +279,8 @@ def main():
             manifest[key] = {'text': text, 'world': world, 'cfg': sig, 'seed_try': tries, 'score': round(sc, 3),
                              'cer': None if c is None else round(c, 3), 'asr': hyp, 'active': round(act, 2), 'gap': round(gap, 2),
                              'sha1': hashlib.sha1(open(mp3, 'rb').read()).hexdigest()[:12]}
+            if say_text != text:
+                manifest[key]['spoken'] = say_text
             made += 1
             print(f'  {key}  {text}  [시도 {tries + 1}, 점수 {sc:.2f}' + ('' if c is None else f', CER {c:.2f} → {hyp}') + ']', flush=True)
 

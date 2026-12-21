@@ -7,7 +7,7 @@
 // 엔진 화면이 실제로 말하는 곳(next/src/screens/*.js)과 맞춘 목록:
 //   홈·부모 잠금(world=null → 'ko'): lines.ko.hello, lines.ko.gate (+ 잠금 숫자 '일'~'구', 한 자씩 말할 때 대비)
 //   지도: lines[lang].locked · 판 고르기: region.name · 판 완료: outro, lines[lang].unlock
-//   판: title, intro, outro, 장면 say/ask/hint/praise/word, props[].tap.say, lines[lang] retry·sayCue·sayAgain·tapCue·numbers
+//   판: title, intro, outro, 장면 say/ask/hint/praise/word, onCorrect.say, props[].tap.say, lines[lang]의 모든 글자 키(retry·sayCue·sayAgain·tapCue·together·nextCue…)·numbers
 //   은행 낱말(word): schema.md "녹음 파일은 vkey(world, word)로 자동" → 미리 만들어 둠
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,7 +29,8 @@ if (exists('content/lines.js')) {
 
 // 장면·판 안에서 소리로 읽는 필드 / 읽지 않는 필드 (모르는 글자 필드는 --check 에서 잡음)
 const SPOKEN = new Set(['title', 'intro', 'outro', 'say', 'ask', 'hint', 'praise', 'word']);
-const SILENT = new Set(['id', 'world', 'region', 'bg', 'pic', 'type', 'anim', 'fx', 'answer', 'subject', 'flip']);
+const SILENT = new Set(['id', 'world', 'region', 'bg', 'pic', 'type', 'anim', 'fx', 'answer', 'subject', 'flip',
+  'sticker', 'hideBehind', 'target', 'to', 'k']); // 그림·소품 id (schema.md)
 
 const out = new Map();
 const unknown = [];
@@ -54,7 +55,9 @@ function walk(world, lang, node, where) {
 }
 function commonLines(world, lang) {
   const L = LINES[lang === 'en' ? 'en' : 'ko'] || {};
-  for (const k of ['retry', 'sayCue', 'sayAgain', 'tapCue', 'locked', 'unlock']) add(world, lang, L[k], `lines.${lang}.${k}`);
+  // 엔진 공통 대사는 키를 하나하나 적지 않고 모두 뽑아요(엔진이 together·nextCue처럼 새 키를 더해도 빠지지 않게).
+  // hello·gate는 홈·부모 잠금에서만(월드 없이 'ko') 말해요.
+  for (const [k, v] of Object.entries(L)) if (typeof v === 'string' && k !== 'hello' && k !== 'gate') add(world, lang, v, `lines.${lang}.${k}`);
   (L.numbers || []).forEach((n, i) => add(world, lang, n, `lines.${lang}.numbers[${i}]`));
 }
 

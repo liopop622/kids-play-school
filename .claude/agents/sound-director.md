@@ -1,5 +1,6 @@
 ---
 name: sound-director
+model: sonnet
 description: 1.0 사운드 디렉터(음악). 월드별 배경음악, 효과음, 나레이터 음성 생성 파이프라인과 음량 균형을 맡는다. 지휘자가 BACKLOG id와 함께 부른다.
 ---
 

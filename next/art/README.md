@@ -1,42 +1,63 @@
 # next/art — 그림 모듈
 
 계약 원본: `production/CONTRACTS.md` "그림". 스타일 규칙: `production/art/STYLE.md`. 모아 보기: `production/art/sheet.html` (정적 서버로 저장소 루트를 열고 `/production/art/sheet.html`).
+캡처: `node production/art/capture.mjs <페이지?쿼리> <출력.png> [폭] [높이]` (Playwright, deviceScaleFactor 2).
 
 ## 엔진이 쓰는 것 (`index.js`)
 
 ```js
-import { pic, host, scene, ids } from './art/index.js';
+import { pic, host, scene, icon, sceneGround, sceneGroundAt, ids, sceneIds, iconNames } from './art/index.js';
 pic('dog')            // SVG 문자열, viewBox 0 0 200 200. 없는 id → null
 host('ko', 'happy')   // 주인공, viewBox 0 0 200 200. worldId: ko|en|num, mood: idle|talk|happy|think (그 밖 → idle)
 scene('bus-stop')     // 배경, viewBox 0 0 1600 1000. 없는 id → null
-ids                   // pic id 목록 (정렬)
+icon('trophy')        // UI 아이콘, viewBox 0 0 100 100. 없는 name → null (엔진 자체 아이콘으로)
+sceneGround('beach')  // 0.85 — 바닥선 높이 (배경 viewBox 높이 비율). 없는 id → 0.85
+sceneGroundAt('beach', w, h) // 무대 칸 w×h(px)에 xMidYMid slice로 깔았을 때 칸 위에서의 비율 (0~1)
 ```
 
-추가로 `sceneIds`(배경 id 목록), `MOODS`를 내보낸다. 결과는 id별로 메모해 두니 여러 번 불러도 된다.
+### 바닥선 쓰는 법 (중요)
+- `sceneGround`는 **배경 그림 기준** 값이에요. 무대가 1.6:1보다 넓으면(가로 화면) slice가 배경 위아래를 잘라서 그 값을 칸의 %로 그대로 쓰면 소품이 떠요.
+- 엔진은 `ground:true` 소품의 `top`을 `sceneGroundAt(bg, 칸폭, 칸높이) × 100%`로 두세요. 세로 화면(칸이 1.6:1보다 좁음)에서는 `sceneGround`와 같아요.
+- 그림의 바닥(발·바퀴)은 pic viewBox의 y 176 = 높이의 88%. 엔진의 `translate(-50%, -88%)`와 맞아요.
+- 배경마다 바닥선 근처 가운데(x 520~1080, 바닥선 ±70)에는 큰 물체가 없어요. 주제 표지(정류장·발사대 탑·조개 아치 등)는 그 뒤나 옆에 있어요.
 
-- 모든 SVG는 `<defs>`를 자기 안에 갖고, 그라데이션 id 앞에 그림 이름(`kdog-`, `kbus-` 등)을 붙여 한 화면에 여러 그림이 있어도 섞이지 않는다. 같은 그림이 여러 번 나와도 정의가 같아 안전하다.
-- SVG class: pic = `art`, host = `art host host-<world> mood-<mood>`, scene = `art scene scene-<id>`.
-- 애니메이션용 그룹: `.eyes`(눈 전체), `.pupil`(눈동자), `.mouth`, `.brows`(돌돌이), `.wheel`(빵빵이·자동차·트럭 바퀴), `.ant`(삐삐 안테나), `.face`.
-  - 바퀴 회전은 SVG 좌표 기준이 기울어진 평면 안이라 `transform-box: fill-box; transform-origin: center`로 돌린다.
-- 필터를 쓰지 않는다 (아이폰 성능). 크기는 CSS로 자유롭게.
+### UI 아이콘 (`icon(name)`)
+name: `home star star-empty trophy next play replay map lock ear mouth gear` (`iconNames`).
+- `star-empty`는 계약 밖 추가(빈 별). `replay` = 다시 듣기(스피커), `next`·`play` = 둥근 버튼 자체(초록·주황 공 + 흰 기호)라 바깥 버튼 배경 없이 써도 돼요.
+- 정면 그림, 선 테두리 없음, 아래 두께(진한 밀어낸 면)로 입체. 40px에서도 읽혀요 (`production/art/round-2-icons.png`).
+- 완료 화면의 큰 별·트로피는 `icon('star')`, `icon('trophy')`를 160px 이상으로 써도 돼요(벡터).
 
-## 지금 있는 그림 (M0 라운드 1)
+### PWA 아이콘
+`icons/192.png`, `icons/512.png`, `icons/180.png`(apple-touch). 엔진 요청 이름과 같은 복사본도 있어요: `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. 원본 페이지 `production/art/appicon.html`.
 
-- pic (25): apple, ball, banana, bear, boat, bus, car, cat, chick, crab, dog, dolphin, duck, elephant, fish, moon, octopus, rabbit, robot, rocket, star, sun, truck, turtle, whale
-  - `bus` = 빵빵이 평소 얼굴, `dolphin` = 돌돌이, `robot` = 삐삐 (낱말 그림으로도 씀)
+## 규칙
+
+- 모든 SVG는 `<defs>`를 자기 안에 갖고, 그라데이션 id 앞에 그림 이름(`kdog-`, `kbus-`, `kic-star-` 등)을 붙여 한 화면에 여러 그림이 있어도 섞이지 않아요. 같은 그림이 여러 번 나와도 정의가 같아 안전해요.
+- SVG class: pic = `art`, host = `art host host-<world> mood-<mood>`, scene = `art scene scene-<id>`, icon = `art icon icon-<name>`.
+- 애니메이션용 그룹: `.eyes`(눈 전체), `.pupil`(눈동자), `.mouth`, `.brows`(돌돌이), `.wheel`(빵빵이·자동차·트럭·기차·소방차 바퀴), `.ant`(삐삐 안테나), `.face`.
+  - 바퀴 회전은 기울어진 평면 안이라 `transform-box: fill-box; transform-origin: center`로 돌려요.
+- 필터를 쓰지 않아요 (아이폰 성능). 크기는 CSS로 자유롭게. 전체 SVG 문자열 합계 약 740KB(메모해서 한 번만 만듦).
+
+## 지금 있는 그림 (M0 라운드 2)
+
+- pic (46): airplane apple ball balloon banana basket bear bird boat box bus bus-full bush car cat chick cloud cloud-big cookie crab dog dolphin duck elephant firetruck fish house lion moon octopus palm rabbit robot rock rocket seaweed shell star strawberry sun train tree truck turtle wave whale
+  - `bus` = 빵빵이 평소 얼굴, `dolphin` = 돌돌이, `robot` = 삐삐 (낱말 그림으로도 씀). `bus-full` = 빵빵이 몸 + 창문에 강아지·토끼·고양이 (happy)
+  - 가림 그림(hideBehind): bush tree box house wave rock cloud(= cloud-big) seaweed palm — 아래가 땅에 붙고 가로 150~180이라 동물 하나를 덮어요
 - host: ko 빵빵이(노란 꼬마 버스), en 돌돌이(돌고래), num 삐삐(로봇) × idle·talk·happy·think
-- scene (6): bus-stop, town-road, beach, under-sea, launch-pad, space
-
-아직 없음 (`next/content/NEEDS.md` 기준): train, airplane, firetruck, lion, strawberry, cookie, balloon, 지역 2~4 배경(farm, market, park, reef, island, deep-sea, moon-town, star-field, ring-planet).
+- scene (15): bus-stop town-road beach under-sea launch-pad space farm market park reef island deep-sea moon-town star-field ring-planet
+- icon (12): 위 목록
 
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
-| `kit.js` | 팔레트(`C`, `WORLD`), 색 계산, 재질 그라데이션(`kit(name)`), 눈·입·눈썹, 다리, 3/4 상자 투영(`box3`, `roundBox`), 그림자 |
-| `pics.js` | 낱말 그림 |
-| `hosts.js` | 주인공 3명 |
-| `scenes.js` | 배경 |
+| `kit.js` | 팔레트(`C`, `WORLD`), 색 계산, 재질 그라데이션(`kit(name)`), 눈·입·눈썹, 다리, 3/4 상자 투영(`box3`, `roundBox` v2), 그림자, `scaleAt` |
+| `pics.js` | 낱말 그림 (라운드 1 + 고친 것) |
+| `pics2.js` | 라운드 2 새 그림·가림 그림 |
+| `hosts.js` | 주인공 3명 (+ `bus(mood, riders)` 창문 탑승) |
+| `scenes.js` | 배경 15개 + `GROUND`(바닥선) + 배경 조각(집·나무·덤불·구름·행성…) |
+| `icons.js` | UI 아이콘 |
 | `index.js` | 계약 함수 |
+| `icons/` | PWA 아이콘 PNG |
 
-새 그림을 더할 때: `pics.js`에 함수 하나 + `PICS`에 등록 → sheet.html 캡처로 확인 → STYLE.md 7절 고유색에 색 추가.
+새 그림을 더할 때: `pics2.js`에 함수 하나 + `PICS2`에 등록 → sheet.html 캡처로 확인 → STYLE.md 7절 고유색에 색 추가.

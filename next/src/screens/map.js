@@ -12,6 +12,7 @@ export default {
   async mount(view, p, nav) {
     const w = getWorld(p.world);
     if (!w) return nav.go('home');
+    if (w.lang === 'en') view.classList.add('lang-en');
     frame({ home: 'tap', onHome: () => nav.go('home') });
     audio.music(w.bgm || w.id);
     const prog = store.progress().levels;
@@ -33,6 +34,6 @@ export default {
       }, { label: r.name });
       path.append(card);
     });
-    view.append(h('h1', { class: 'title' }, w.name), path);
+    view.append(h('h1', { class: 'title' }, w.nameLocal || w.name), path);
   },
 };

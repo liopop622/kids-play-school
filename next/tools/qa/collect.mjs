@@ -20,6 +20,7 @@ export function levelTexts(lv) {
   (lv.scenes || []).forEach((s, i) => {
     const w = `장면${i + 1}`;
     add(w + '.say', s.say); add(w + '.ask', s.ask); add(w + '.hint', s.hint); add(w + '.praise', s.praise); add(w + '.word', s.word);
+    add(w + '.onCorrect.say', s.onCorrect?.say);
     (s.props || []).forEach((p, k) => p.tap && add(`${w}.props[${k}].tap.say`, p.tap.say));
   });
   return out;

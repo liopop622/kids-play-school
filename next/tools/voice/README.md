@@ -39,3 +39,6 @@ python3 next/tools/voice/measure.py > /tmp/measure.md
 - 키: `world + '_' + FNV-1a 32비트(UTF-8)` = `next/src/vkey.js` 그대로 import.
 - 홈·부모 잠금은 월드 없이 말해서 `'ko'` 키로 만들어요 (`main.js sayFor`).
 - 부모 잠금 숫자(`일, 오, 구` 같은 3개 조합)는 조합이 많아 통째로는 안 만들고, 낱자 9개만 만들어 둬요.
+  엔진(`next/src/screens/gate.js`)이 안내 한 줄 뒤에 숫자를 한 자씩 `'일'`~`'구'`로 따로 말해요 → 이 9개 파일로 전부 덮여요.
+- 엔진 공통 대사(`next/src/lines.js`, 작가판 `next/content/lines.js`)는 글자 키를 모두 뽑아요(hello·gate는 홈·부모 잠금에서 'ko'로만). 엔진이 새 키(`together`, `nextCue` 등)를 더해도 빠지지 않아요.
+- 판 파일의 새 글자 필드는 `--check`가 잡아요. 그림·소품 id(`sticker`, `hideBehind`, `target`, `to`, `k`)는 읽지 않는 필드로 등록돼 있어요.

@@ -11,24 +11,26 @@
   .hc{background:#fff;border-radius:24px;padding:8px;text-align:center;font-size:13px;color:#8B7355}
   .hc svg{width:170px;height:170px;display:block}
   .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .hc svg.icon{width:110px;height:110px}
   .scenes .cell svg{width:100%;height:auto}
   .cards{display:flex;gap:14px;flex-wrap:wrap}
   .card{width:300px;height:110px;border-radius:24px;display:flex;align-items:center;gap:14px;padding:0 18px;box-sizing:border-box;color:#fff;font-weight:800;font-size:24px}
   .chip{width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
   .chip svg{width:72px;height:72px}
-  .small{display:flex;gap:6px;align-items:flex-end}
+  .small{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
   .small svg{width:56px;height:56px}
 </style></head>
 <body>
 <h1>그림 모아 보기</h1>
 <div id="meta" style="color:#8B7355"></div>
 <h2>주인공 (idle · talk · happy · think)</h2><div id="hosts"></div>
-<h2>낱말 그림</h2><div class="grid" id="pics"></div>
+<h2>낱말 그림 · 가림 그림</h2><div class="grid" id="pics"></div>
+<h2>UI 아이콘 (icon(name))</h2><div class="row" id="icons"></div><div class="row" id="iconsSmall" style="margin-top:10px"></div>
 <h2>작게 (56px, 고르기 버튼 크기 확인)</h2><div class="small" id="small"></div>
 <h2>월드 카드 (UI 색 확인)</h2><div class="cards" id="cards"></div>
 <h2>배경</h2><div class="scenes" id="scenes"></div>
 <script type="module">
-import { pic, host, scene, ids, sceneIds, MOODS } from '../../next/art/index.js';
+import { pic, host, scene, ids, sceneIds, MOODS, icon, iconNames } from '../../next/art/index.js';
 import { WORLD } from '../../next/art/kit.js';
 const names = { ko: '빵빵이', en: '돌돌이', num: '삐삐' };
 let h = '';
@@ -37,11 +39,13 @@ for (const w of ['ko', 'en', 'num']) {
 }
 document.getElementById('hosts').innerHTML = h;
 document.getElementById('pics').innerHTML = ids.map(id => `<div class="cell">${pic(id)}<div>${id}</div></div>`).join('');
+document.getElementById('icons').innerHTML = iconNames.map(n => `<div class="hc" style="width:120px"><div style="width:110px;height:110px;margin:auto">${icon(n)}</div><div>${n}</div></div>`).join('');
+document.getElementById('iconsSmall').innerHTML = iconNames.map(n => `<div style="width:52px;height:52px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center"><div style="width:36px;height:36px">${icon(n)}</div></div>`).join('');
 document.getElementById('small').innerHTML = ids.map(id => pic(id)).join('');
 document.getElementById('cards').innerHTML = [['ko', '빵빵 마을'], ['en', 'Word Sea'], ['num', '숫자 우주']].map(([w, n]) =>
   `<div class="card" style="background:linear-gradient(135deg,${WORLD[w].c1},${WORLD[w].c2});box-shadow:0 10px 24px ${WORLD[w].c2}55"><div class="chip">${host(w, 'idle')}</div>${n}</div>`).join('');
 document.getElementById('scenes').innerHTML = sceneIds.map(id => `<div class="cell">${scene(id)}<div>${id}</div></div>`).join('');
-document.getElementById('meta').textContent = `그림 ${ids.length}개 · 주인공 3명 × 4표정 · 배경 ${sceneIds.length}개`;
+document.getElementById('meta').textContent = `그림 ${ids.length}개 · 주인공 3명 × 4표정 · 아이콘 ${iconNames.length}개 · 배경 ${sceneIds.length}개 (M0 라운드 2)`;
 document.body.dataset.ready = '1';
 </script>
 </body></html>

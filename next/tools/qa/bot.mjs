@@ -37,7 +37,11 @@ export class Bot {
   // 실제 좌표 누르기. 그 자리에 다른 것이 덮고 있으면 실패.
   async tap(id) {
     const t = await this.q((id) => {
-      const x = window.__QA.targets().find((t) => t.id === id && !t.off);
+      let x = window.__QA.targets().find((t) => t.id === id && !t.off);
+      if (x && (x.cy < 0 || x.cy > innerHeight || x.cx < 0 || x.cx > innerWidth)) { // 화면 밖이면 사람처럼 스크롤해서 보이게
+        document.querySelector(`[data-tap="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center', inline: 'center' });
+        x = window.__QA.targets().find((t) => t.id === id && !t.off);
+      }
       if (!x) return { err: 'none', all: window.__QA.targets().map((t) => t.id) };
       const el = document.elementFromPoint(x.cx, x.cy);
       const hit = el && el.closest('[data-tap]');
@@ -103,23 +107,64 @@ export class Bot {
     await this.tap(answerId);
   }
 
+  // 정답 연출 확인: 문제 장면마다 'show' 기록이 있어야 하고, onCorrect 를 적었으면 그대로 해야 해요.
+  async checkShow(i, sc, t0) {
+    if (!['pick', 'count', 'say'].includes(sc.type)) return;
+    const shows = await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'show' && e.scene === i && e.t >= t0), { i, t0 });
+    const at = `${this.label}: 장면${i + 1}(${sc.type})`;
+    if (!shows.length) throw new BotError(`${at} 정답 뒤 장면 연출(show)이 없었어요`);
+    const s = shows[shows.length - 1];
+    const oc = sc.onCorrect;
+    if (!oc) {
+      if (sc.type === 'pick' && !s.anim) throw new BotError(`${at} onCorrect 가 없으면 엔진 기본 연출(jump/pop/land)이 있어야 하는데 없어요`);
+      return;
+    }
+    const prob = [];
+    if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && sc.type === 'say')) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
+    if (oc.anim === 'board' && s.to !== String(oc.to ?? oc.target)) prob.push(`board 목표 ${s.to} (적힌 값 ${oc.to ?? oc.target})`);
+    if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);
+    if ((oc.anim === 'pop' || oc.anim === 'jump') && oc.to && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
+    if (oc.fx && s.fx !== oc.fx) prob.push(`fx ${s.fx} (적힌 값 ${oc.fx})`);
+    if (oc.fx && !s.fxTarget) prob.push('fx 를 받을 소품이 없었어요');
+    if (prob.length) throw new BotError(`${at} 정답 연출이 판 데이터와 달라요: ${prob.join(' / ')}`);
+  }
+
+  // 숨은 소품(hideBehind)은 문제를 내는 동안 가림 그림 뒤에 숨어 있어야 해요
+  async checkHidden(i, sc) {
+    const hidden = (sc.props || []).filter((p) => p.hideBehind).map((p) => String(p.k || p.pic));
+    if (!hidden.length) return;
+    const st = await this.q(() => window.__QA.stage());
+    for (const k of hidden) {
+      const p = st?.props.find((x) => x.k === k);
+      if (!p) throw new BotError(`${this.label}: 장면${i + 1} 숨은 소품 '${k}' 이 무대에 없어요`);
+      if (!p.hid || !p.cover) throw new BotError(`${this.label}: 장면${i + 1} '${k}' 이 가림 그림 뒤에 숨어 있지 않아요 (hid=${p.hid}, cover=${p.cover})`);
+    }
+  }
+
   // 판 하나를 끝까지. 돌려줌: { problems, starsExpected }
   async playLevel(lv) {
     let starsExpected = 1; // 판 끝 별
     let chooseScenes = 0;
+    let tPrev = await this.q(() => Date.now() - 50);
     for (let i = 0; i < lv.scenes.length; i++) {
       const sc = lv.scenes[i];
       const type = sc.type || 'story';
+      const t0 = tPrev; // 앞 장면이 끝난 때부터 (빠른 장면은 봇이 보기 전에 연출까지 끝나기도 해서)
       await this.waitFor(`장면${i + 1} 시작`, (i) => window.__QA.scene()?.index === i, i);
       if (type === 'story') {
         await this.phase(i, ['next']);
         await this.checkRules(` 장면${i + 1}`);
-        if (this.path === 'idle') await sleep(IDLE * 2 + 100);
-        if (this.path === 'correct') { const p = (sc.props || []).find((p) => p.tap); if (p) await this.tap('prop:' + p.pic); }
+        if (this.path === 'idle') {
+          await sleep(IDLE * 2 + 100);
+          const cue = await this.q((t0) => window.__QA.log().events.some((e) => e.ev === 'next-cue' && e.t >= t0), t0);
+          if (!cue) throw new BotError(`${this.label}: 장면${i + 1} 이야기 장면에서 8초 동안 가만히 있었는데 '다음' 버튼을 소리로 권하지 않았어요`);
+        }
+        if (this.path === 'correct') { const p = (sc.props || []).find((p) => p.tap); if (p) await this.tap('prop:' + (p.k || p.pic)); }
         await this.tap('next');
       } else if (type === 'pick') {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
+        await this.checkHidden(i, sc);
         const wrong = sc.choices.filter((c) => c !== sc.answer).map((c) => 'choice:' + c);
         await this.choose(i, 'choice:' + sc.answer, wrong);
         starsExpected++; chooseScenes++;
@@ -170,6 +215,8 @@ export class Bot {
         throw new BotError(`${this.label}: 장면${i + 1} 모르는 유형 '${type}'`);
       }
       await this.waitLeave(i);
+      await this.checkShow(i, sc, t0);
+      tPrev = await this.q(() => Date.now() - 5);
     }
     await this.waitScreen('complete');
     return { starsExpected, chooseScenes };

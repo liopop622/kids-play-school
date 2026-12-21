@@ -14,9 +14,10 @@ export function allLines(data) {
   const push = (world, text, where) => { if (typeof text === 'string' && text.trim()) out.push([world, text, where]); };
   push('ko', ko.hello, '홈 인사');
   push('ko', ko.gate, '부모 입구');
+  ['일', '이', '삼', '사', '오', '육', '칠', '팔', '구'].forEach((t, i) => push('ko', t, `부모 입구 숫자 ${i + 1}`));
   for (const w of data.worlds) {
     const l = w.lang === 'en' ? en : ko;
-    for (const k of ['retry', 'sayCue', 'sayAgain', 'tapCue', 'unlock', 'locked']) push(w.id, l[k], `엔진 대사 ${w.id}.${k}`);
+    for (const k of ['retry', 'sayCue', 'sayAgain', 'tapCue', 'together', 'nextCue', 'unlock', 'locked']) push(w.id, l[k], `엔진 대사 ${w.id}.${k}`);
     for (const r of w.regions || []) push(w.id, r.name, `지역 이름 ${r.id}`);
     let maxN = 0;
     for (const id of (w.regions || []).flatMap((r) => r.levels || [])) {

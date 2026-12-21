@@ -1,5 +1,6 @@
 ---
 name: art-director
+model: sonnet
 description: 1.0 아트 디렉터. 스타일 가이드를 세우고 캐릭터·탈것·동물·배경·지도·UI·스티커 그림을 만들고 스스로 점검한다. 지휘자가 BACKLOG id와 함께 부른다.
 ---
 

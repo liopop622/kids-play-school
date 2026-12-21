@@ -1,5 +1,6 @@
 ---
 name: content-writer
+model: sonnet
 description: 1.0 이야기 작가. 36판 이야기 데이터, 단어·숫자 은행, 모든 대사(나레이션·힌트·칭찬)를 쓴다. 지휘자가 BACKLOG id와 함께 부른다.
 ---
 

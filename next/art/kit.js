@@ -112,6 +112,11 @@ export function kit(name) {
         `<stop offset=".3" stop-color="#3A2F5A" stop-opacity="0"/></linearGradient>`);
     },
     // 여러 색으로 된 물건(공)에 덮는 공통 입체 음영
+    // 면이 살짝 부풀어 보이게 덮는 음영 (roundBox 면마다, 면 안에서만)
+    get puff() {
+      return add(P + 'pf', `<radialGradient id="${P}pf" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".26"/>` +
+        `<stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".8" stop-color="#2A1532" stop-opacity=".04"/><stop offset="1" stop-color="#2A1532" stop-opacity=".16"/></radialGradient>`);
+    },
     get over() {
       return add(P + 'ov', `<radialGradient id="${P}ov" cx=".38" cy=".34" r=".72" fx=".3" fy=".24"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>` +
         `<stop offset=".35" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset=".6" stop-color="#2A1532" stop-opacity="0"/>` +
@@ -241,15 +246,31 @@ export function box3(o) {
   };
 }
 
-// 둥근 상자 한 덩어리: 가장자리 = 밝은 모서리(빛 받는 둥근 모서리), 면 3개는 안쪽으로 inset
+// 둥근 상자 한 덩어리 (STYLE 3절 "둥근 장난감 모서리", v2):
+//  1) 외곽 실루엣을 굵은 round stroke로 칠해 모서리를 둥글린다. 실루엣 색은 위 밝게 → 아래 진하게(세로 그라데이션)라
+//     위 모서리는 빛을 받고 아래 모서리는 그늘져 "둥글게 말린 모서리"로 읽힌다.
+//  2) 면 3개는 inset 안쪽에 rx 큰 둥근 사각으로.
+//  3) 빛 받는 위 모서리 2개(앞-위, 옆-위)에 흰 광택선, 아래 모서리에 진한 접힘선.
 // paint: {side, front, top} 각 면 채움. extra: {side, front, top} 지역좌표 안의 그림 문자열
 export function roundBox(K, o, c, extra = {}, opt = {}) {
   const b = box3(o);
-  const { L, W, H } = o; const i = opt.inset ?? 2.5; const rr = opt.r ?? 7;
-  const edge = opt.edge || light(c, 0.2);
-  let s = `<polygon points="${b.hull()}" fill="${edge}" stroke="${edge}" stroke-width="${opt.round ?? 7}" stroke-linejoin="round"/>`;
-  s += `<g transform="${b.top}">${rect(i, i, L - 2 * i, W - 2 * i, rr, opt.topFill || K.plane(light(c, 0.3), 0.25, 0.05, -90))}${extra.top || ''}</g>`;
-  s += `<g transform="${b.front}">${rect(i, i, W - 2 * i, H - 2 * i, rr, opt.frontFill || K.plane(light(c, 0.1), 0.2, 0.12))}${extra.front || ''}</g>`;
-  s += `<g transform="${b.side}">${rect(i, i, L - 2 * i, H - 2 * i, rr, opt.sideFill || K.plane(c, 0.18, 0.2))}${extra.side || ''}</g>`;
+  const { L, W, H } = o; const rw = opt.round ?? 10; const i = opt.inset ?? Math.max(2.5, rw * 0.32); const rr = opt.r ?? 8;
+  const eg = K.lin([[0, light(c, 0.42)], [0.5, light(c, 0.12)], [1, shade(c, 0.28)]], 0, 1, 'eg' + c.slice(1));
+  let s = `<polygon points="${b.hull()}" fill="${eg}" stroke="${eg}" stroke-width="${rw}" stroke-linejoin="round"/>`;
+  const pf = (w, h) => opt.puff === false ? '' : rect(i, i, w - 2 * i, h - 2 * i, rr, K.puff);
+  s += `<g transform="${b.top}">${rect(i, i, L - 2 * i, W - 2 * i, rr, opt.topFill || K.plane(light(c, 0.3), 0.25, 0.05, -90))}${pf(L, W)}${extra.top || ''}</g>`;
+  s += `<g transform="${b.front}">${rect(i, i, W - 2 * i, H - 2 * i, rr, opt.frontFill || K.plane(light(c, 0.1), 0.2, 0.14))}${pf(W, H)}${extra.front || ''}</g>`;
+  s += `<g transform="${b.side}">${rect(i, i, L - 2 * i, H - 2 * i, rr, opt.sideFill || K.plane(c, 0.18, 0.22))}${pf(L, H)}${extra.side || ''}</g>`;
+  if (opt.bevel !== false) {
+    const P = (u, v, h) => b.p(u, v, h).map(r1).join(',');
+    const k = Math.min(rr, L * 0.2, W * 0.2, H * 0.2);
+    // 앞-위 모서리, 옆-위 모서리 (빛 쪽) 광택선: 끝은 둥근 모서리 안쪽에서 멈춘다
+    s += `<polyline points="${P(0, W - k, H)} ${P(0, 0, H)} ${P(L - k, 0, H)}" fill="none" stroke="#FFFFFF" stroke-width="${r1(Math.max(1.6, rw * 0.26))}" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+    // 앞-옆 세로 모서리: 가까운 모서리라 가장 밝게
+    s += `<polyline points="${P(0, 0, H - k)} ${P(0, 0, k)}" fill="none" stroke="#FFFFFF" stroke-width="${r1(Math.max(1.4, rw * 0.2))}" stroke-linecap="round" opacity=".35"/>`;
+  }
   return s;
 }
+
+// 그림 전체를 바닥 기준점(cx, cy) 둘레로 키우거나 줄인다 (STYLE 1절 "차지하는 크기" 맞춤용)
+export const scaleAt = (body, k, cx = 100, cy = 176) => `<g transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})">${body}</g>`;

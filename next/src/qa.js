@@ -12,12 +12,13 @@ import { vkey } from './vkey.js';
 
 export function installQA({ go, screenId }) {
   const QA = {
-    version: 1,
+    version: 2,
     screen: () => screenId(),
     scene: () => (screenId() === 'play' && live.scene ? { ...live.scene } : null),
     targets: () => ui.targets(),
     skipAudio: (on = true) => { audio.setSkip(on); return audio.skipping(); },
     fakeMic: (result) => mic.setFake(result),
+    fakeSpeech: (ms) => { audio.setSkip(false); return audio.setFakeSpeech(ms); }, // 말하기마다 ms 걸림(실제 소리 없음)
     clock: (iso) => { const r = store.setClock(iso); ui.refreshStars(); return { ...r, today: store.dayOf() }; },
     reset: () => {
       store.resetAll();
@@ -43,6 +44,22 @@ export function installQA({ go, screenId }) {
     art: (kind, ...a) => art.has(kind, ...a),
     artLoaded: () => art.artLoaded(),
     artIds: () => art.artIds(),
+    // 무대 배치(검사용): 무대·보기 칸 크기, 바닥선, 소품마다 위치·크기·숨음 상태
+    stage: () => {
+      const st = document.querySelector('.stage');
+      if (!st) return null;
+      const R = (el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
+      const tray = document.querySelector('.tray');
+      return {
+        vw: innerWidth, vh: innerHeight, stage: R(st), tray: tray ? R(tray) : null, ground: live.ground || null,
+        host: (() => { const e = st.querySelector('.stage-host'); return e && !e.hidden ? R(e) : null; })(),
+        props: [...st.querySelectorAll('.prop')].map((el) => ({ k: el.dataset.k, pic: el.dataset.pic, ground: el.classList.contains('ground'),
+          hid: el.classList.contains('hid'), popped: el.classList.contains('popped'), cover: !!el.querySelector('.cover'), ...R(el) })),
+        count: [...st.querySelectorAll('.count-item')].map(R),
+        choices: [...document.querySelectorAll('.choice')].map(R),
+      };
+    },
+    font: async () => { try { await document.fonts.ready; return { jua: document.fonts.check('20px Jua', '가'), baloo: document.fonts.check('20px "Baloo 2"', 'A') }; } catch { return null; } },
     gateCode: () => (live.gate ? live.gate.slice() : null),
     vkey,
     voiceURL: (world, text) => audio.voiceURL(world, text),

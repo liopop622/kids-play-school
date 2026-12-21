@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden}
+</style></head><body><script type="module">
+// PWA 아이콘: 하늘 그라데이션 + 언덕 + 빵빵이(happy). 정사각 꽉 채움(모서리는 기기가 둥글림).
+import { host } from '../../next/art/index.js';
+const h = host('ko', 'happy').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="width:100vw;height:100vh;display:block">
+<defs><linearGradient id="bgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8FF"/><stop offset=".62" stop-color="#CDEBFF"/><stop offset="1" stop-color="#FFF1D8"/></linearGradient>
+<linearGradient id="bghill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDA7A"/><stop offset="1" stop-color="#5DB24F"/></linearGradient>
+<radialGradient id="bgsun"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".6" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>
+<rect width="200" height="200" fill="url(#bgsky)"/><circle cx="40" cy="38" r="26" fill="url(#bgsun)"/>
+<path d="M0 150 C50 130 150 130 200 150 L200 200 L0 200 Z" fill="url(#bghill)"/>
+<g transform="translate(100 118) scale(.84) translate(-104 -118)">${h}</g></svg>`;
+document.body.dataset.ready = '1';
+</script></body></html>

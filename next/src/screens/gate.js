@@ -1,10 +1,11 @@
-// 부모 입구: 말해 주는(그리고 글로 보여 주는) 숫자 3개를 순서대로 누르기. 틀리면 홈으로.
+// 부모 입구: 말해 주는(그리고 글로 보여 주는) 숫자 3개를 순서대로 누르기. 틀리면 처음 화면으로.
+// 숫자는 한 자씩 따로 말해요(낱자 음성 파일 '일'~'구' 재사용).
 import { h, btn, frame, anim } from '../ui.js';
-import * as audio from '../audio.js';
 import { lines } from '../content.js';
 import { live } from '../live.js';
+import { wait } from '../timing.js';
 
-const WORD = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+export const WORD = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
 
 export default {
   id: 'gate',
@@ -30,9 +31,13 @@ export default {
         }
       }));
     }
-    view.append(h('div', { class: 'gate' }, h('h1', { class: 'title' }, '어른 확인'), hint, pad));
+    view.append(h('div', { class: 'gate' }, h('div', { class: 'gate-head' }, h('h1', { class: 'title' }, '어른 확인'), hint), pad));
     const L = lines('ko');
     await nav.say(null, L.gate);
-    await nav.say(null, code.map((k) => WORD[k]).join(', '));
+    for (const k of code) {
+      if (nav.signal.aborted) return;
+      await nav.say(null, WORD[k]);
+      await wait(250, nav.signal);
+    }
   },
 };

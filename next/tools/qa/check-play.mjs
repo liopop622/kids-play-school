@@ -31,7 +31,9 @@ async function runPath(browser, url, { set, path, list, rules, sink, viewport = 
       if (st.resume) prob.push('판을 끝냈는데 resume 이 남아 있어요');
       const rating = st.progress?.levels?.[it.id]?.stars;
       if (path !== 'wrong' && rating !== 3) prob.push(`판 별점 ${rating} (실수 없이 끝냈으니 3)`);
-      if (path === 'wrong' && chooseScenes > 0 && rating === 3) prob.push('2번씩 틀렸는데 판 별점이 3이에요');
+      // 판 별점(DECISIONS): 반짝임 도움 받은 문제 0개 = 3, 1개 이상 = 2 (최소 2)
+      if (path === 'wrong' && chooseScenes > 0 && rating !== 2) prob.push(`문제마다 2번씩 틀려 반짝임 도움을 받았으니 판 별점 2 (받은 값 ${rating})`);
+      if (path === 'wrong' && chooseScenes === 0 && rating !== 3) prob.push(`반짝임 도움을 받은 문제가 없으니 판 별점 3 (받은 값 ${rating})`);
       if (prob.length) res.errors.push(`${label} ${it.id}: ${prob.join(' / ')}`);
       else res.ok++;
       res.ms = (res.ms || 0) + (Date.now() - t0);
@@ -69,13 +71,22 @@ async function homeHold(browser, url, it, sink) {
 }
 
 // 부모 입구: 숫자 3개 순서대로 → 부모 화면, 틀리면 못 들어감. 모두 열기·기록 지우기.
-async function parentGate(browser, url, sink, rules) {
+async function parentGate(browser, url, sink, rules, viewport = IPHONE) {
   const errs = [];
-  const { ctx, page } = await newApp(browser, url, { sink });
-  const bot = new Bot(page, { path: 'correct', label: '[부모]', rules });
+  const { ctx, page } = await newApp(browser, url, { sink, viewport });
+  const bot = new Bot(page, { path: 'correct', label: viewport === IPHONE ? '[부모]' : '[부모/가로]', rules });
   try {
     await bot.waitScreen('start');
     await bot.tap('parent'); await bot.waitScreen('gate');
+    // 숫자 1~9 모두 화면 안에 있고 다른 것에 가려지지 않아야 해요 (T-016 아이폰 가로)
+    const pad = await page.evaluate(() => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => {
+      const t = window.__QA.targets().find((x) => x.id === 'pad:' + k);
+      if (!t) return `${k}: 없음`;
+      if (t.y < 0 || t.y + t.h > innerHeight + 1 || t.x < 0 || t.x + t.w > innerWidth + 1) return `${k}: 화면 밖 (${t.x},${t.y} ${t.w}x${t.h})`;
+      const hit = document.elementFromPoint(t.cx, t.cy)?.closest('[data-tap]')?.dataset.tap;
+      return hit === 'pad:' + k ? null : `${k}: '${hit}' 에 가려짐`;
+    }).filter(Boolean));
+    if (pad.length) errs.push('숫자 버튼 문제: ' + pad.join(', '));
     let code = await page.evaluate(() => window.__QA.gateCode());
     const wrongKey = [1, 2, 3, 4, 5, 6, 7, 8, 9].find((k) => k !== code[0]);
     await bot.tap('pad:' + wrongKey); await sleep(700);
@@ -147,7 +158,8 @@ export default async function run({ browser, url, sink }) {
   const sm = sets.find(([s]) => s === 'sample')?.[1] || [];
   const target = first || sm[0];
   if (target) {
-    const [h, g, s] = await Promise.all([homeHold(browser, url, target, sink), parentGate(browser, url, sink, rules), storage(browser, url, target, sink)]);
+    const [h, g, s, gl] = await Promise.all([homeHold(browser, url, target, sink), parentGate(browser, url, sink, rules), storage(browser, url, target, sink), parentGate(browser, url, sink, rules, IPHONE_LAND)]);
+    gl.forEach((e) => rep.fail('[부모/가로] ' + e)); if (!gl.length) rep.info('[부모/가로] 아이폰 가로에서도 숫자 1~9 모두 눌림');
     h.forEach((e) => rep.fail('[집 버튼] ' + e)); if (!h.length) rep.info('[집 버튼] 짧게 누르면 그대로, 길게 누르면 나감 + 이어하기 저장');
     g.forEach((e) => rep.fail('[부모] ' + e)); if (!g.length) rep.info('[부모] 숫자 입구·모두 열기·기록 지우기(두 번 확인)');
     s.forEach((e) => rep.fail('[저장] ' + e)); if (!s.length) rep.info('[저장] 새로고침·다음 날 뒤 별·진행 유지, 오늘 별 0');

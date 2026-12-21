@@ -57,7 +57,7 @@ try {
       await waitPhase(i, ['next']);
       rec.listenMs = Date.now() - ts;
       const p = (sc.props || []).find((x) => x.tap);
-      if (p) { await sleep(800); await tap('prop:' + p.pic); await sleep(2200); }
+      if (p) { await sleep(800); await tap('prop:' + (p.k || p.pic)); await sleep(2200); }
       await sleep(1000);
       await tap('next');
     } else if (sc.type === 'pick') {

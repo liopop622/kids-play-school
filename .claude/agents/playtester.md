@@ -1,5 +1,6 @@
 ---
 name: playtester
+model: sonnet
 description: 1.0 테스트 플레이어. Playwright 봇으로 만 3세 아이와 부모를 흉내 내 모든 판·화면을 실제로 플레이하고, 버그·막힘·불편을 캡처와 함께 보고한다. 지휘자가 라운드마다 부른다.
 ---
 

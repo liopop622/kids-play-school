@@ -27,9 +27,8 @@ export function checkUnlocks() {
   return opened;
 }
 
-// 판 별점 0~3: 끝내면 1, 틀린 횟수가 적을수록 더 (0번 3, 1~2번 2, 그 이상 1)
-export function rating(mistakes) {
-  if (mistakes <= 0) return 3;
-  if (mistakes <= 2) return 2;
-  return 1;
+// 판 별점 (DECISIONS 지휘자 결정): 끝까지 하면 최소 2.
+// 정답 반짝임 도움(같은 문제 2번 틀림)을 받은 문제 수로 정해요: 0개 = 3, 1개 이상 = 2. 탐색으로 누른 오답은 벌점이 아니에요.
+export function rating(helped) {
+  return (helped | 0) <= 0 ? 3 : 2;
 }

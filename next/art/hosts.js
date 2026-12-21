@@ -13,8 +13,35 @@ function wheel(K, cx, cy, r, cap) {
 
 // 빵빵이: 노란 꼬마 버스. 짧고 통통한 장난감 비율(길이:높이 = 1.55:1), 주황 치마, 둥근 앞유리에 눈, 범퍼 위 입.
 // 타요와 다르게: 파랑 아님, 행선지 표시판·번호 없음, 지붕에 주황 둥근 등 1개.
-export function bus(mood = 'idle') {
-  const K = kit('bus');
+// 창문 속 동물 얼굴 (bus-full). 옆면 지역좌표, 창문 (x, y, w, h) 안에 잘라 넣는다
+function rider(K, kind, x, y, w, h) {
+  const cx = x + w / 2, cy = y + h * 0.64, r = w * 0.36;
+  const cp = K.clip(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`, 'win' + kind);
+  let s = '';
+  if (kind === 'dog') {
+    const b = '#D98E4A', er = '#8C5432', cr = '#F7E6C8';
+    s += ell(cx - r * 0.95, cy - r * 0.1, r * 0.36, r * 0.72, K.ball(er, { tag: 'rde' }), rot(18, cx - r * 0.95, cy)) + ell(cx + r * 0.95, cy - r * 0.1, r * 0.36, r * 0.72, K.ball(er, { tag: 'rde' }), rot(-18, cx + r * 0.95, cy));
+    s += ell(cx, cy, r, r * 0.94, K.ball(b, { tag: 'rdh' })) + ell(cx - r * 0.12, cy + r * 0.42, r * 0.5, r * 0.36, K.ball(cr, { tag: 'rdm' })) + ell(cx - r * 0.2, cy + r * 0.26, r * 0.2, r * 0.15, '#3A2F45');
+  } else if (kind === 'rabbit') {
+    const b = '#F2EEF4', pk = '#F7B0C0';
+    s += ell(cx - r * 0.42, cy - r * 1.35, r * 0.3, r * 0.9, K.ball(b, { tag: 'rre' }), rot(-8, cx - r * 0.42, cy - r * 1.35)) + ell(cx + r * 0.42, cy - r * 1.35, r * 0.3, r * 0.9, K.ball(b, { tag: 'rre' }), rot(10, cx + r * 0.42, cy - r * 1.35));
+    s += ell(cx - r * 0.42, cy - r * 1.3, r * 0.14, r * 0.62, pk, `opacity=".75" ${rot(-8, cx - r * 0.42, cy - r * 1.3)}`);
+    s += ell(cx, cy, r, r * 0.92, K.ball(b, { tag: 'rrh' })) + ell(cx - r * 0.14, cy + r * 0.32, r * 0.14, r * 0.1, pk);
+  } else {
+    const b = '#9AA4C8', pk = '#F6A6B6', cr = '#F4F0F6';
+    s += path(`M${cx - r * 0.95} ${cy - r * 0.2} L${cx - r * 0.7} ${cy - r * 1.25} L${cx - r * 0.1} ${cy - r * 0.78} Z`, K.ball(b, { tag: 'rce' })) + path(`M${cx + r * 0.95} ${cy - r * 0.2} L${cx + r * 0.7} ${cy - r * 1.25} L${cx + r * 0.1} ${cy - r * 0.78} Z`, K.ball(b, { tag: 'rce' }));
+    s += path(`M${cx - r * 0.78} ${cy - r * 0.5} L${cx - r * 0.66} ${cy - r * 1.0} L${cx - r * 0.34} ${cy - r * 0.74} Z`, pk, 'opacity=".8"');
+    s += ell(cx, cy, r, r * 0.88, K.ball(b, { tag: 'rch' })) + ell(cx - r * 0.12, cy + r * 0.38, r * 0.44, r * 0.3, K.ball(cr, { tag: 'rcm' })) + path(`M${cx - r * 0.24} ${cy + r * 0.2} L${cx} ${cy + r * 0.2} L${cx - r * 0.12} ${cy + r * 0.34} Z`, pk);
+  }
+  s += eyes(K, [{ x: cx - r * 0.42, y: cy - r * 0.12, r: r * 0.24 }, { x: cx + r * 0.3, y: cy - r * 0.14, r: r * 0.22 }], [-0.3, 0.05]);
+  s += ell(cx + r * 0.52, cy + r * 0.3, r * 0.22, r * 0.14, K.blush);
+  // 유리 반사: 얼굴 위를 살짝 덮는 비스듬한 빛 (창 안에서만)
+  s += `<path d="M${x + 3} ${y} L${x + 12} ${y} L${x + 3} ${y + h * 0.6} Z" fill="#fff" opacity=".22"/>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${K.glass}"/>` + `<g clip-path="${cp}">${s}</g>`;
+}
+
+export function bus(mood = 'idle', riders = null) {
+  const K = kit(riders ? 'busfull' : 'bus');
   const y = WORLD.ko.c1, o = WORLD.ko.c2;
   const L = 112, W = 62, H = 82;
   const O = [72, 163];
@@ -25,7 +52,8 @@ export function bus(mood = 'idle') {
     rect(3, H - 24, L - 6, 21, 7, K.plane(o, 0.2, 0.2)) +
     rect(3, H - 26, L - 6, 3.5, 2, light(o, 0.45), 'opacity=".8"') +
     // 창문
-    [10, 36, 62, 86].map(x => rect(x, 9, 20, 26, 6, K.glass) + `<path d="M${x + 3} ${12} L${x + 10} 12 L${x + 4} 26 Z" fill="#fff" opacity=".28"/>`).join('') +
+    (riders ? riders.map((k, i) => rider(K, k, 8 + i * 34, 5, 30, 32)).join('') :
+    [10, 36, 62, 86].map(x => rect(x, 9, 20, 26, 6, K.glass) + `<path d="M${x + 3} ${12} L${x + 10} 12 L${x + 4} 26 Z" fill="#fff" opacity=".28"/>`).join('')) +
     // 문 (앞쪽)
     '' +
     // 띠
@@ -40,7 +68,7 @@ export function bus(mood = 'idle') {
     rect(1, H - 11, W - 2, 9, 4.5, K.chrome) +
     `<g class="face">` + mouth(K, W / 2, 50, 20, mood) + `</g>`;
   const top = rect(16, 12, 40, 34, 8, light(y, 0.5), 'opacity=".7"') + rect(64, 12, 32, 34, 8, light(y, 0.5), 'opacity=".7"');
-  s += roundBox(K, b, y, { side, front, top }, { r: 10, round: 12 });
+  s += roundBox(K, b, y, { side, front, top }, { r: 16, round: 22 });
   // 지붕 등
   const bx = box3(b); const lamp = bx.p(12, W / 2, H);
   s += ell(lamp[0], lamp[1] + 2, 10, 4, K.ao);
@@ -49,7 +77,7 @@ export function bus(mood = 'idle') {
   // 눈 (앞유리 위, 앞면 평면에 붙임) + 눈썹
   const sk = K.glassU(4, 7, W - 8, 34);
   s += `<g transform="${bx.front}">` + eyes(K, [{ x: 17, y: 23, r: 10 }, { x: 44, y: 23, r: 10 }], [0.25, 0.08], mood, sk) + `</g>`;
-  return K.svg(s, '0 0 200 200', 'art host host-ko mood-' + mood);
+  return K.svg(s, '0 0 200 200', riders ? 'art' : 'art host host-ko mood-' + mood);
 }
 
 // 돌돌이: 청록 돌고래. 몸 전체 3/4, 물결 위로 뛰어오른 자세. 배는 밝은 크림, 등 긴 광택 줄.
@@ -108,7 +136,7 @@ export function robot(mood = 'idle') {
   const body = { O: [104, 156], A: AR, B: BR, L: 36, W: 46, H: 44 };
   s += roundBox(K, body, w, {
     front: `<circle cx="23" cy="20" r="8" fill="${K.ball(v, { tag: 'btn' })}"/>` + rect(12, 32, 22, 4, 2, nv, 'opacity=".35"'),
-  }, { r: 10, round: 12 });
+  }, { r: 13, round: 18 });
   // 팔 (가까운 쪽)
   s += path('M60 118 C54 128 54 140 58 148 C62 152 68 150 68 144 C66 136 68 128 72 122 Z', K.cyl(w, -10));
   s += ell(60, 148, 7, 6, K.ball(v, { tag: 'hand' }));
@@ -119,7 +147,7 @@ export function robot(mood = 'idle') {
   s += roundBox(K, head, w, {
     front: rect(6, 7, 54, 40, 13, K.glassU(6, 7, 54, 40)),
     side: `<circle cx="22" cy="28" r="12" fill="${K.ball(v, { tag: 'ear' })}"/>`,
-  }, { r: 14, round: 16 });
+  }, { r: 18, round: 24 });
   // 안테나
   const at = hx.p(18, 33, 58);
   s += `<path d="M${at[0]} ${at[1]} L${at[0] + 2} ${at[1] - 20}" stroke="${shade(w, 0.25)}" stroke-width="3.4" stroke-linecap="round"/>`;

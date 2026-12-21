@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:16px;background:linear-gradient(#FFF8EC,#FFEFD6);font-family:system-ui;color:#8B7355;width:1200px}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}.c{background:#fff;border-radius:24px;padding:10px;text-align:center;font-size:13px}
+.c svg{width:120px;height:120px;display:block}.s svg{width:40px;height:40px}.b{background:#fff;border-radius:20px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(80,50,20,.08)}
+</style></head><body><div class="row" id="a"></div><div class="row" id="b"></div><script type="module">
+import { icon, iconNames } from '../../next/art/index.js';
+a.innerHTML = iconNames.map(n => `<div class="c">${icon(n)}<div>${n}</div></div>`).join('');
+b.innerHTML = iconNames.map(n => `<div class="b s">${icon(n)}</div>`).join('');
+document.body.dataset.ready='1';
+</script></body></html>

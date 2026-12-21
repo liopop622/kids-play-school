@@ -1,14 +1,17 @@
 // 월드 3개 × 지역 4개. 지역 순서 = 학습 단계 순서 (1 → 2 → 2 → 3).
 // 모양은 production/CONTRACTS.md "콘텐츠" 절. 필드 설명은 ./schema.md.
 // region.stage 는 계약에 더한 선택 필드(학습 단계, 엔진은 무시해도 됨).
+// colors 는 production/art/STYLE.md "월드 색" 표가 원본이에요(바꾸면 둘 다).
+// name = 홈(한국어 화면) 카드 이름, nameLocal = 월드 안(지도·판 고르기) 제목, 그 월드 언어로.
 
 export const WORLDS = [
   {
     id: 'ko',
     name: '빵빵 마을',
+    nameLocal: '빵빵 마을',
     host: '빵빵이',
     lang: 'ko',
-    colors: ['#FFC23C', '#FF7A3D'],
+    colors: ['#FFC93C', '#FF8A3D'],
     bgm: 'ko',
     regions: [
       { id: 'ko-1', name: '버스 정류장', bg: 'bus-stop', stage: 1, levels: ['ko-1-1', 'ko-1-2', 'ko-1-3'] },
@@ -20,9 +23,10 @@ export const WORLDS = [
   {
     id: 'en',
     name: '영어 바다',
+    nameLocal: 'Word Sea',
     host: 'Doldol',
     lang: 'en',
-    colors: ['#5AD1F0', '#1F7FD1'],
+    colors: ['#2EC9C3', '#3478E0'],
     bgm: 'en',
     regions: [
       { id: 'en-1', name: 'Sunny Beach', bg: 'beach', stage: 1, levels: ['en-1-1', 'en-1-2', 'en-1-3'] },
@@ -34,9 +38,10 @@ export const WORLDS = [
   {
     id: 'num',
     name: '숫자 우주',
+    nameLocal: '숫자 우주',
     host: '삐삐',
     lang: 'ko',
-    colors: ['#A77BFF', '#4B2BA8'],
+    colors: ['#9A7BF2', '#4A3FA8'],
     bgm: 'num',
     regions: [
       { id: 'num-1', name: '로켓 발사대', bg: 'launch-pad', stage: 1, levels: ['num-1-1', 'num-1-2', 'num-1-3'] },

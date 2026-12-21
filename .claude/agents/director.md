@@ -1,5 +1,6 @@
 ---
 name: director
+model: opus
 description: 1.0 제작 전체 지휘자. production/의 상태를 읽고 라운드를 계획하고, 역할 에이전트에게 일을 나누고, 결과를 합치고, 마일스톤 통과를 판정한다. /ship-1-0 스킬이 이 역할로 돈다.
 ---
 
