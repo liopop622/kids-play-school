@@ -19,7 +19,7 @@ description: 1.0 엔진 개발자. 화면 틀, 이야기 엔진, 문제 유형, 
 `window.__QA`에 최소한 다음을 둔다: `screen()`(현재 화면 id), `scene()`(판 id·장면 번호·문제 유형·정답 대상), `targets()`(누를 수 있는 요소와 크기), `skipAudio(on)`(녹음 재생 즉시 끝냄), `fakeMic(result)`(소리 있음/없음/거부), `clock(dateISO)`(날짜 바꾸기), `reset()`.
 
 ## 자동 검사 (`npm run check`)
-`production/DEFINITION-OF-1.0.md`의 B 표를 하나씩 스크립트로 만든다(`next/tools/qa/`). Playwright는 이미 설치되어 있다(`require('playwright')`, 설치 다시 하지 말 것). 검사는 실패 이유를 사람이 읽을 수 있게 출력한다.
+`production/DEFINITION-OF-1.0.md`의 B 표를 하나씩 스크립트로 만든다(`next/tools/qa/`). Playwright는 `package.json` devDependencies에 선언되어 있다. 클라우드 환경엔 전역으로 이미 설치되어 있으니 다시 설치하지 말고, 새 환경에서는 `npm run setup`. 검사는 실패 이유를 사람이 읽을 수 있게 출력한다.
 
 ## 끝낼 때
 바꾼 것, 확인한 방법(검사 출력), 남은 문제를 짧게 보고한다. 검사를 끄거나 건너뛰어 통과시키지 않는다.

@@ -1,0 +1,181 @@
+{
+  "level": "ko-1-1",
+  "react": 1500,
+  "scenes": [
+    {
+      "i": 1,
+      "type": "story",
+      "listenMs": 7784,
+      "ms": 12181
+    },
+    {
+      "i": 2,
+      "type": "pick",
+      "listenMs": 3414,
+      "ms": 7865
+    },
+    {
+      "i": 3,
+      "type": "pick",
+      "listenMs": 3215,
+      "ms": 8448
+    },
+    {
+      "i": 4,
+      "type": "story",
+      "listenMs": 2512,
+      "ms": 6913
+    },
+    {
+      "i": 5,
+      "type": "pick",
+      "listenMs": 4318,
+      "ms": 9377
+    },
+    {
+      "i": 6,
+      "type": "story",
+      "listenMs": 3562,
+      "ms": 7955
+    }
+  ],
+  "latency": [
+    {
+      "label": "start",
+      "ms": 54
+    },
+    {
+      "label": "world:ko",
+      "ms": 4
+    },
+    {
+      "label": "region:ko-1",
+      "ms": 4
+    },
+    {
+      "label": "level:ko-1-1",
+      "ms": 8
+    },
+    {
+      "label": "next",
+      "ms": 367
+    },
+    {
+      "label": "choice:dog",
+      "ms": 12
+    },
+    {
+      "label": "choice:rabbit",
+      "ms": 16
+    },
+    {
+      "label": "next",
+      "ms": 369
+    },
+    {
+      "label": "choice:cat",
+      "ms": 8
+    },
+    {
+      "label": "next",
+      "ms": 364
+    }
+  ],
+  "menuMs": 6116,
+  "levelMs": 52877,
+  "totalMs": 64995,
+  "said": [
+    {
+      "text": "안녕! 어디로 놀러 갈까?",
+      "source": "mp3",
+      "t": 0
+    },
+    {
+      "text": "버스 정류장",
+      "source": "mp3",
+      "t": 4048
+    },
+    {
+      "text": "빵빵이와 동물 친구들",
+      "source": "mp3",
+      "t": 6164
+    },
+    {
+      "text": "빵빵! 동물 친구들을 태우러 가요.",
+      "source": "mp3",
+      "t": 8278
+    },
+    {
+      "text": "정류장에 친구들이 기다려요.",
+      "source": "mp3",
+      "t": 11701
+    },
+    {
+      "text": "누가 손을 흔들어요.",
+      "source": "mp3",
+      "t": 18341
+    },
+    {
+      "text": "강아지를 태워 줄까?",
+      "source": "mp3",
+      "t": 19900
+    },
+    {
+      "text": "빵빵! 강아지가 탔어요!",
+      "source": "mp3",
+      "t": 23288
+    },
+    {
+      "text": "다음 친구도 기다려요.",
+      "source": "mp3",
+      "t": 26213
+    },
+    {
+      "text": "토끼를 태워 줄까?",
+      "source": "mp3",
+      "t": 27780
+    },
+    {
+      "text": "깡충! 토끼도 탔어요. 최고예요!",
+      "source": "mp3",
+      "t": 30956
+    },
+    {
+      "text": "부릉부릉, 언덕을 올라가요.",
+      "source": "mp3",
+      "t": 34665
+    },
+    {
+      "text": "어? 저기 또 친구가 있어요.",
+      "source": "mp3",
+      "t": 41574
+    },
+    {
+      "text": "고양이를 태워 줄까?",
+      "source": "mp3",
+      "t": 44079
+    },
+    {
+      "text": "야옹! 고양이도 탔어요. 잘했어요!",
+      "source": "mp3",
+      "t": 47419
+    },
+    {
+      "text": "강아지, 토끼, 고양이. 다 탔어요!",
+      "source": "mp3",
+      "t": 50965
+    },
+    {
+      "text": "모두 태웠어요! 빵빵, 신나게 출발!",
+      "source": "mp3",
+      "t": 59974
+    }
+  ],
+  "sources": {
+    "mp3": 17
+  },
+  "missingSfx": [],
+  "errors": [],
+  "audio": "voice url ok",
+  "video": "production/playtests/round-1/video/realtime-ko-1-1-iphone-p.webm"
+}

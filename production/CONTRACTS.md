@@ -7,11 +7,13 @@
 
 - `next/content/worlds.js`: `export const WORLDS = [{ id: 'ko'|'en'|'num', name, host, lang: 'ko'|'en', colors: [c1, c2], bgm, regions: [{ id, name, bg, levels: [levelId, ...] }] }]`
 - `next/content/levels/<levelId>.js`: `export default { id, world, region, order, title, intro, outro, tags: { subject, stage, items: [] }, scenes: [ ...6개 ] }`
-- 장면: `{ bg, props: [{ pic, x, y, s, flip? }], say, type, ... }`
+- 지역에 `stage`(1~3, 선택). 판에 `sticker`(그림 id, 선택).
+- 장면: `{ bg, props: [{ pic, x, y, s, flip?, ground? }], say, type, onCorrect?, ... }` — x·y는 장면 너비·높이의 %, s는 크기 배율, `ground:true`면 엔진이 바닥선에 세움, `pic:'host'`는 그 월드 주인공. `anim`: bounce·jump·wiggle·shake·spin·go, `fx`: go·launch·splash·grow·fill
+- `onCorrect`(라운드 2에서 엔진·작가가 확정): 정답 뒤 장면 연출, 예 `{ pic:'dog', to:'bus', anim:'board' }`, `{ fx:'fill', target:'rocket' }`
   - `type: 'story'` 이야기만 (누를 수 있는 props에 `tap: { say, anim }`)
   - `type: 'pick'` 듣고 고르기: `ask, answer, choices: [pic×3], hint, praise`
   - `type: 'say'` 따라 말하기: `word, times, fx, praise`
-  - `type: 'count'` 세기: `pic, n, ask, praise` (+ `choices: [숫자×3]` 있으면 개수 고르기)
+  - `type: 'count'` 세기: `pic, n, ask, praise, hint?` (+ `choices: [숫자×3]` 있으면 개수 고르기)
   - `type: 'spell' | 'sort' | 'find'` 는 M2에서 정해요
 - 학습 단어·숫자 은행: `next/content/bank.js`: `export const BANK = { ko: { 1: [{ word, pic, cat }] , 2: [...], 3: [...] }, en: {...}, num: {...} }`, `cat`은 vehicle·animal·food·body·color·shape·thing
 - 화면에서 읽는 모든 문장(say, ask, hint, praise, intro, outro, title, tap.say, word)은 그 월드의 언어로만.

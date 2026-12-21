@@ -18,7 +18,7 @@ description: 1.0 사운드 디렉터(음악). 월드별 배경음악, 효과음,
 
 ## 나레이터 음성
 - `next/content/`의 모든 문장을 자동으로 뽑아(빠진 문장 0개) 월드별 목소리로 생성한다. 영어 월드는 영어 목소리만.
-- 기존 `next/tools/voice/make-supertonic.py`(무료 Supertonic 2, huggingface.co 허용됨)를 재사용·개선할 수 있다. 결정 3번이 다르면 그 방식으로.
+- 생성 도구는 `next/tools/voice/`(`lines.mjs` 문장 뽑기, `make.py` Supertonic 2 생성, `asr_check.py` 받아쓰기 검사; 사용법은 그 폴더 README). 모델은 저장소 밖 `/tmp/supertonic/`에 받는다(huggingface.co, `HF_HUB_DISABLE_XET=1`). 결정 3번이 다르면 그 방식으로.
 - 속도는 보통보다 약간 느리게. 음량을 표준화(LUFS 맞춤)하고 앞뒤 무음을 다듬는다.
 - 문장이 바뀌면 그 문장만 다시 만든다.
 
