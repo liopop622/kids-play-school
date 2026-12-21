@@ -5,7 +5,7 @@ import { PICS } from './pics.js';
 import { PICS2 } from './pics2.js';
 import { PICS3 } from './pics3.js';
 import { bus, dolphin, robot, busPlain } from './hosts.js';
-import { SCENES, GROUND } from './scenes.js';
+import { SCENES, GROUND, buildScene } from './scenes.js';
 export { icon, iconNames } from './icons.js';
 export { worldMap, mapSpots } from './maps.js';
 export { hero } from './hero.js';
@@ -31,9 +31,12 @@ export function host(worldId, mood = 'idle') {
   return memo('h:' + worldId + ':' + m, () => f(m));
 }
 
-export function scene(bgId) {
-  const f = SCENES[bgId];
-  return f ? memo('s:' + bgId, f) : null;
+// scene(bgId, {decor:false}) — 세기 장면용: 셀 수 있어 보이는 큰 장식(해·구름·행성·달·큰 별·별꽃·불가사리)을 뺀 배경.
+// 하늘의 작은 흰 반짝이 점은 남는다(별 모양이 아님). 같은 bgId·옵션은 같은 문자열(메모).
+export function scene(bgId, opts) {
+  if (!SCENES[bgId]) return null;
+  const decor = !(opts && opts.decor === false);
+  return memo('s:' + bgId + (decor ? '' : ':nd'), () => buildScene(bgId, decor));
 }
 
 export const ids = Object.keys(ALL).sort();

@@ -1,5 +1,5 @@
 // (4) 끝까지 플레이 + (5) 화면 규칙 + 저장·집 버튼·부모 입구 작은 검사들. 아이폰 390×844.
-import { Report, newApp, IPHONE, IPHONE_LAND, sleep } from './lib.mjs';
+import { Report, newApp, IPHONE, IPHONE_LAND, sleep, STRICT } from './lib.mjs';
 import { collect } from './collect.mjs';
 import { Bot, BotError, FAST } from './bot.mjs';
 
@@ -13,7 +13,7 @@ async function runPath(browser, url, { set, path, list, rules, sink, viewport = 
   const label = `[${set}/${path}${viewport === IPHONE_LAND ? '/가로' : ''}]`;
   const { ctx, page } = await newApp(browser, url, { viewport, query, sink });
   const bot = new Bot(page, { path, label, rules });
-  const res = { label, ok: 0, errors: [] };
+  const res = { label, ok: 0, errors: [], timings: [] };
   try {
     await bot.start();
     for (const it of list) {
@@ -43,6 +43,7 @@ async function runPath(browser, url, { set, path, list, rules, sink, viewport = 
     res.errors.push(e instanceof BotError ? e.message : `${label} 봇 오류: ${e.message.split('\n')[0]}`);
     try { await page.screenshot({ path: `/tmp/qa-fail-${set}-${path}.png` }); res.errors.push(`${label} 화면 캡처: /tmp/qa-fail-${set}-${path}.png`); } catch { /* */ }
   }
+  res.timings = bot.timings;
   res.engine = await page.evaluate(() => window.__QA.log().violations).catch(() => []);
   await ctx.close();
   return res;
@@ -150,7 +151,7 @@ export default async function run({ browser, url, sink }) {
   for (const [set, list] of sets) {
     if (!list.length) { rep.fail(`${set}: 돌릴 판이 없어요`); continue; }
     const query = set === 'sample' ? { sample: '1' } : {};
-    for (const path of ['correct', 'wrong', 'idle']) jobs.push(runPath(browser, url, { set, path, list, rules, sink, query: path === 'idle' ? { ...query, giveup: '1' } : query }));
+    for (const path of set === 'content' ? ['correct', 'explore', 'wrong', 'idle'] : ['correct', 'wrong', 'idle']) jobs.push(runPath(browser, url, { set, path, list, rules, sink, query: path === 'idle' ? { ...query, giveup: '1' } : query }));
   }
   const first = (sets[0] || [])[1]?.[0];
   if (first) jobs.push(runPath(browser, url, { set: sets[0][0], path: 'correct', list: [first], rules, sink, viewport: IPHONE_LAND }));
@@ -158,6 +159,21 @@ export default async function run({ browser, url, sink }) {
   for (const r of results) {
     for (const e of r.errors) rep.fail(e);
     rep.info(`${r.label} 판 ${r.ok}개 끝까지${r.ms ? ` (${(r.ms / 1000).toFixed(1)}초, 시간 배율 ${FAST})` : ''}`);
+  }
+  // 판 길이(DECISIONS): 필수 경로(문제만) 2분↑, 모두 눌러 보는 아이 3분↑. 대사 녹음 길이 + 누르는 시간 + 연출로 추정.
+  {
+    const by = (p) => results.find((r) => r.label === `[content/${p}]`)?.timings || [];
+    const req = by('correct'), exp = by('explore');
+    const lines = [];
+    for (const r of req) {
+      const e = exp.find((x) => x.level === r.level);
+      const bad = [];
+      if (r.estSec < 120) bad.push(`필수 경로 ${r.estSec}초 (2분 이상이어야 해요)`);
+      if (e && e.estSec < 180) bad.push(`모두 눌러 보면 ${e.estSec}초 (3분 이상이어야 해요)`);
+      if (bad.length) { const m = `판 길이 ${r.level}: ${bad.join(', ')}`; STRICT.lengthFails ? rep.fail(m) : rep.warn(m); }
+      lines.push(`${r.level} ${r.estSec}초/${e ? e.estSec : '?'}초`);
+    }
+    if (lines.length) rep.info(`판 길이 추정(필수 경로/탐험, 아이 속도·녹음 길이 기준): ${lines.join(' · ')}${STRICT.lengthFails ? '' : ' — M1 은 경고만, M2 부터 실패'}`);
   }
   const sm = sets.find(([s]) => s === 'sample')?.[1] || [];
   const target = first || sm[0];

@@ -139,6 +139,13 @@ export default async function run({ browser, url, sink }) {
       (data.levels[id]?.scenes || []).forEach((sc, i) => { if (sc.type === 'count') counts.push({ id, i, sc }); });
     }
     const fmt = [];
+    let decorOk = false;
+    {
+      const { ctx, page } = await newApp(browser, url, { sink });
+      decorOk = await page.evaluate(() => window.__QA.decorOffSupported());
+      await ctx.close();
+      if (!decorOk && counts.length) rep.warn('art 에 세기용 배경 끄기(scene(bgId,{decor:false}) 또는 sceneDecor(bgId,false))가 없어요 — 세기 장면 하늘의 별·구름이 셀 물건과 헷갈릴 수 있어요 (아트에게)');
+    }
     for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND]]) {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
       let bad = 0;
@@ -163,13 +170,98 @@ export default async function run({ browser, url, sink }) {
             for (const it of st.count) for (const o of obstacles) if (ov(inset(it), o.r) && !hits.includes(o.name)) hits.push(o.name);
             if (hits.length) { rep.fail(`${at}: 세기 물건이 ${hits.join(', ')} 와 겹쳐요 (세기 줄 ${st.countLayout ? st.countLayout.rows + '줄 ' + st.countLayout.cs + 'px' : '?'})`); bad++; }
             if (st.count.some((r) => r.x < S.x - 1 || r.x + r.w > S.x + S.w + 1)) { rep.fail(`${at}: 세기 물건이 무대 밖으로 나가요`); bad++; }
+            // T-033 세기 물건끼리 겹침 0 (상자 기준, 1px 여유) + 한 물건도 무대 밖으로 안 나감
+            for (let x = 0; x < st.count.length; x++) for (let y = x + 1; y < st.count.length; y++) {
+              const A = st.count[x], B = st.count[y];
+              const ix = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), iy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+              if (ix > 1 && iy > 1) { rep.fail(`${at}: 세기 물건끼리 겹쳐요 (${x + 1}번 ↔ ${y + 1}번, ${Math.round(ix)}x${Math.round(iy)}px 겹침, 세기 줄 ${st.countLayout?.rows}줄 ${st.countLayout?.cs}px)`); bad++; x = 99; break; }
+            }
+            if (st.countLayout?.squeezed) rep.warn(`${at}: 소품을 피할 빈 바닥이 64px 도 안 돼 무대 전체 폭에 놓았어요 (소품 줄이기·빼기 필요, 작가에게)`);
+            // T-032 세는 그림과 같은 그림이 소품으로 따로 있으면 안 됨 + 배경의 큰 장식(별 등)도 빼야 함
+            if (st.props.some((p) => p.pic === c.sc.pic)) { rep.fail(`${at}: 세는 그림 '${c.sc.pic}' 과 같은 그림이 무대 소품에 또 있어요 (아이가 같이 세요)`); bad++; }
+            if (c.sc.pic && decorOk && !st.decorOff) { rep.fail(`${at}: 세기 장면 배경에 큰 장식이 그대로 있어요 (scene(bg,{decor:false}) 를 안 썼어요)`); bad++; }
             if (st.count.some((r) => r.w < 63.5)) { rep.fail(`${at}: 세기 물건이 64px 보다 작아요 (${Math.min(...st.count.map((r) => r.w))}px)`); bad++; }
             if (st.countLayout) fmt.push(`${dev} ${c.id}#${c.i + 1}:${st.countLayout.rows}줄/${st.countLayout.cs}px`);
           } catch (e) { rep.fail(`${at}: 확인 중 멈춤 ${e.message.split('\n')[0]}`); bad++; }
         }
       } catch (e) { rep.fail(`[${dev}] 세기 겹침 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
-      if (!bad) rep.info(`세기 물건 ↔ 소품·주인공 겹침 0 (${dev}, 세기 장면 ${counts.length}곳)`);
+      if (!bad) rep.info(`세기 물건끼리·소품·주인공 겹침 0, 세는 그림 중복 없음${decorOk ? ', 배경 장식 끔' : ''} (${dev}, 세기 장면 ${counts.length}곳)`);
+    }
+  }
+
+  // T-033 소품이 무대 밖으로 잘림 0: 모든 장면, 아이폰 세로·가로, 아이패드 세로 (눈에 보이는 몸통이 무대 안에 있어야 해요; 엔진이 x 를 자동 보정하고 못 하면 실패)
+  {
+    const scenes = [];
+    for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (data.levels[id]?.scenes || []).forEach((sc, i) => scenes.push({ id, i, sc }));
+    let shifted = 0;
+    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', { width: 1024, height: 1366 }]].map(async ([dev, vp]) => {
+      const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
+      let bad = 0;
+      try {
+        await page.evaluate(() => window.__QA.fakeMic('denied')); // 말하기 장면이 저절로 끝나 화면이 넘어가지 않게(누르기 방식)
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        for (const c of scenes) {
+          const at = `[${dev}] ${c.id} 장면${c.i + 1}`;
+          await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+          await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.ready; }, c.i, { timeout: 15000 });
+          const st = await page.evaluate(() => window.__QA.stage());
+          if (!st) { rep.fail(`${at}: 무대를 읽는 사이 화면이 넘어갔어요`); bad++; continue; }
+          const S = st.stage;
+          for (const p of st.props) {
+            const v = p.vis;
+            const cut = [];
+            if (v.x < S.x - 2) cut.push(`왼쪽 ${S.x - v.x}px`);
+            if (v.x + v.w > S.x + S.w + 2) cut.push(`오른쪽 ${v.x + v.w - S.x - S.w}px`);
+            if (v.y < S.y - 2) cut.push(`위 ${S.y - v.y}px`);
+            if (v.y + v.h > S.y + S.h + 2) cut.push(`아래 ${v.y + v.h - S.y - S.h}px`);
+            if (cut.length) { rep.fail(`${at}: 소품 '${p.k}' 이 무대 밖으로 잘려요 (${cut.join(', ')}) — 자동 보정으로도 안 들어와요 (무대 폭 ${S.w}px 보다 크거나 y 가 가장자리)`); bad++; }
+            if (p.shift) shifted++;
+          }
+        }
+      } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
+      if (!bad) rep.info(`소품이 무대 밖으로 잘리는 곳 0 (${dev}, 장면 ${scenes.length}곳)`);
+    }));
+    rep.info(`엔진이 x 를 무대 안으로 자동 보정한 소품 ${shifted}개 (3기기 합)`);
+  }
+
+  // T-033 빠른 연타(0.15초 간격)도 눌린 만큼 모두 세고, 번호를 차례로 부르고, 번호표가 맨 앞에 보임
+  {
+    const c = firstWith(data, (s) => s.type === 'count' && !s.choices && s.n >= 3);
+    if (!c) rep.warn('눌러서 세는 장면(n≥3)이 없어 빠른 연타 검사를 못 했어요');
+    else {
+      const { ctx, page } = await newApp(browser, url, { sink, query: { fast: '1' } });
+      const at = `${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
+      try {
+        await page.evaluate(() => window.__QA.fakeSpeech(250)); // 번호 하나 말하는 데 0.25초
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+        await page.waitForFunction((i) => { const s = window.__QA.scene(); return s?.index === i && s.phase === 'ask'; }, c.i, { timeout: 20000 });
+        await page.evaluate(() => window.__QA.clearLog());
+        const ts = await page.evaluate(() => window.__QA.targets().filter((t) => t.group === 'count').sort((a, b) => Number(a.id.split(':')[1]) - Number(b.id.split(':')[1])));
+        for (const t of ts) { await page.mouse.click(t.cx, t.cy); await sleep(150); }
+        const got = await page.evaluate(() => window.__QA.scene().counted);
+        if (got !== c.sc.n) rep.fail(`${at}: 0.15초 간격으로 ${c.sc.n}번 눌렀는데 ${got}개만 셌어요`);
+        const st = await page.evaluate(() => window.__QA.stage());
+        const hid = st.badges.filter((b) => !b.onTop);
+        if (st.badges.length !== c.sc.n) rep.fail(`${at}: 번호표가 ${st.badges.length}개 (기대 ${c.sc.n})`);
+        if (hid.length) rep.fail(`${at}: 번호표 ${hid.map((b) => b.text).join(', ')} 가 다른 그림 뒤에 가려졌어요`);
+        const outside = st.badges.filter((b) => b.x < b.box.x - 4 || b.x + b.w > b.box.x + b.box.w + 4 || b.y + b.h > b.box.y + b.box.h + 4);
+        if (outside.length) rep.fail(`${at}: 번호표가 물건 상자 밖으로 나가 다른 물건을 가려요 (${outside.map((b) => b.text).join(', ')})`);
+        await page.waitForFunction(() => window.__QA.scene()?.phase === 'praise', null, { timeout: 8000 }).catch(() => {});
+        const said = await page.evaluate(() => window.__QA.log().said.map((x) => x.text));
+        const nums = await page.evaluate(() => { const c = window.__QA.content(); const L = c.lines?.ko || c.lines; return L?.numbers || null; });
+        if (nums) {
+          const seq = said.filter((t) => nums.includes(t));
+          const want = nums.slice(0, c.sc.n);
+          if (seq.slice(0, c.sc.n).join() !== want.join()) rep.fail(`${at}: 번호 부르기가 순서대로가 아니에요 (들린 것 ${seq.join('/')} — 기대 ${want.join('/')})`);
+        }
+        if (!rep.fails.some((m) => m.startsWith(at))) rep.info(`빠른 연타: 0.15초 간격 ${c.sc.n}번 모두 세고 번호 차례로 부름, 번호표 맨 앞 (${at})`);
+      } catch (e) { rep.fail(`${at} 빠른 연타 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
     }
   }
 

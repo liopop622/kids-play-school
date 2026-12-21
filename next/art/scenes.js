@@ -110,13 +110,18 @@ function lamp(K, x, y, h = 300) {
     path(`M${x + 24} ${y - h - 30} L${x + 64} ${y - h - 30} Q${x + 60} ${y - h - 14} ${x + 44} ${y - h - 12} Q${x + 28} ${y - h - 14} ${x + 24} ${y - h - 30} Z`, K.ball('#FFE680', { tag: 'lmp' }));
 }
 
+// decor=false(세기 장면): 셀 수 있어 보이는 큰 장식(해·구름·행성·달·큰 별·별꽃·불가사리)을 뺀다. scene(id,{decor:false})
+let DECOR = true;
+const D = (s) => (DECOR ? s : '');
+export function buildScene(id, decor = true) { const f = SCENES[id]; if (!f) return null; DECOR = decor !== false; try { return f(); } finally { DECOR = true; } }
+
 function stars(K, n, y1, s0 = 7, big = 0.12) {
   seed = s0;
-  const st = K.rad([[0, '#FFFFFF', 1], [0.35, '#FFF6D0', 0.75], [1, '#FFF6D0', 0]], {}, 'st');
+  const st = K.rad([[0, '#FFFFFF', 1], [0.35, '#F2F6FF', 0.75], [1, '#F2F6FF', 0]], {}, 'st');
   let s = '';
   for (let i = 0; i < n; i++) {
     const x = rnd() * 1600, y = rnd() * y1, r = 2 + rnd() * 4.5;
-    if (rnd() < big) { const R = r * 2.6; s += ell(x, y, R * 2.2, R * 2.2, st) + `<path d="M${x} ${y - R * 1.6} Q${x + R * 0.25} ${y - R * 0.25} ${x + R * 1.6} ${y} Q${x + R * 0.25} ${y + R * 0.25} ${x} ${y + R * 1.6} Q${x - R * 0.25} ${y + R * 0.25} ${x - R * 1.6} ${y} Q${x - R * 0.25} ${y - R * 0.25} ${x} ${y - R * 1.6} Z" fill="#FFFBEA"/>`; }
+    if (rnd() < big) { const R = Math.min(r * 1.9, 9); s += ell(x, y, R * 2.2, R * 2.2, st) + `<path d="M${x} ${y - R * 1.6} Q${x + R * 0.25} ${y - R * 0.25} ${x + R * 1.6} ${y} Q${x + R * 0.25} ${y + R * 0.25} ${x} ${y + R * 1.6} Q${x - R * 0.25} ${y + R * 0.25} ${x - R * 1.6} ${y} Q${x - R * 0.25} ${y - R * 0.25} ${x} ${y - R * 1.6} Z" fill="#FFFFFF"/>`; }
     else s += ell(x, y, r * 2.2, r * 2.2, st);
   }
   return s;
@@ -152,8 +157,7 @@ function boulder(K, x, y, s, c) {
 // 바닥선 0.84 (y 840) = 가까운 인도 연석. 정류장은 가운데(x 570~1020), 표지판 x 1075.
 function townBase(K, opt = {}) {
   let s = rect(0, 0, 1600, 1000, 0, K.lin([[0, '#7EC8FF'], [0.42, '#BDE5FF'], [0.66, '#FFF1D8']], 0, 1, 'sky'));
-  s += sun(K, 300, 170, 64);
-  s += cloud(K, 640, 140, 1.1) + cloud(K, 1200, 100, 0.9, 0.95) + cloud(K, 1470, 240, 0.7, 0.9) + cloud(K, 110, 320, 0.6, 0.85);
+  s += D(sun(K, 300, 170, 64) + cloud(K, 640, 140, 1.1) + cloud(K, 1200, 100, 0.9, 0.95) + cloud(K, 1470, 240, 0.7, 0.9) + cloud(K, 110, 320, 0.6, 0.85));
   // 원경: 먼 산 + 먼 마을 실루엣
   s += hill(K, 'M0 560 C140 470 300 450 460 520 C600 430 820 420 980 500 C1120 430 1340 430 1600 520 L1600 700 L0 700 Z', '#AFCFE6', 'far');
   s += hill(K, 'M0 610 C200 540 420 540 600 590 C780 520 1020 520 1200 580 C1360 530 1500 540 1600 570 L1600 700 L0 700 Z', '#B8E0C8', 'h1');
@@ -265,8 +269,7 @@ function townRoad() {
 function beach() {
   const K = kit('sc-beach');
   let s = rect(0, 0, 1600, 1000, 0, K.lin([[0, '#6FCBF0'], [0.38, '#B8E8FA'], [0.54, '#F2FBFF']], 0, 1, 'sky'));
-  s += sun(K, 300, 170, 64);
-  s += cloud(K, 720, 140, 1.0) + cloud(K, 1260, 110, 0.85) + cloud(K, 1490, 250, 0.6, 0.9) + cloud(K, 90, 330, 0.55, 0.8);
+  s += D(sun(K, 300, 170, 64) + cloud(K, 720, 140, 1.0) + cloud(K, 1260, 110, 0.85) + cloud(K, 1490, 250, 0.6, 0.9) + cloud(K, 90, 330, 0.55, 0.8));
   // 원경: 먼 섬 + 등대 + 돛단배
   s += hill(K, 'M1040 548 C1100 490 1230 476 1330 548 Z', '#9FD3B6', 'isl') + hill(K, 'M1290 548 C1330 520 1400 516 1450 548 Z', '#B3DCC6', 'isl2');
   s += rect(1166, 418, 30, 120, 10, K.cyl('#FFFFFF')) + rect(1166, 440, 30, 16, 0, '#E8574C') + rect(1166, 476, 30, 16, 0, '#E8574C') + rect(1166, 512, 30, 14, 0, '#E8574C');
@@ -311,7 +314,7 @@ function beach() {
   s += ell(450, 900, 40, 8, '#3A2A4A', 'opacity=".14"') + `<g clip-path="${K.clip('<circle cx="450" cy="866" r="36"/>', 'bball')}">` + rect(410, 826, 80, 80, 0, '#FFFFFF') + path('M450 866 L410 826 L450 826 Z', '#FF5A4E') + path('M450 866 L490 840 L490 880 Z', '#3D8BEB') + path('M450 866 L430 906 L470 906 Z', '#FFC93C') + `<circle cx="450" cy="866" r="36" fill="${K.over}"/></g>` + specDot(K, 436, 850, 10, 5, -30, 0.7);
   // 조개·불가사리 (근경)
   const star5 = (x, y, r, c) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p.push(r1(x + Math.cos(a) * rr) + ' ' + r1(y + Math.sin(a) * rr * 0.7)); } return `<path d="M${p.join(' L')}Z" fill="${K.ball(c, { tag: 'sf' + c.slice(1) })}" stroke="${K.ball(c, { tag: 'sf' + c.slice(1) })}" stroke-width="8" stroke-linejoin="round"/>`; };
-  s += star5(300, 950, 34, '#FF8A5B') + star5(1430, 930, 28, '#FFB45A');
+  s += D(star5(300, 950, 34, '#FF8A5B') + star5(1430, 930, 28, '#FFB45A'));
   s += ell(420, 966, 22, 15, K.ball('#FFB3A7', { tag: 'sh' })) + ell(1340, 972, 20, 14, K.ball('#FFD6A0', { tag: 'sh2' })) + ell(170, 900, 14, 10, K.ball('#FFFFFF', { tag: 'sh3' }));
   // 모서리 야자수 잎 (근경 틀)
   const leaf = (x, y, a, l, c) => `<g ${rot(a, x, y)}>` + path(`M${x} ${y} C${x + l * 0.3} ${y - 40} ${x + l * 0.7} ${y - 40} ${x + l} ${y + 10} C${x + l * 0.7} ${y - 10} ${x + l * 0.3} ${y - 6} ${x} ${y} Z`, K.ball(c, { tag: 'pl' + c.slice(1), cy: 0.2 })) + `</g>`;
@@ -401,7 +404,7 @@ function launchPad() {
   const K = kit('sc-pad');
   let s = spaceSky(K, true);
   s += stars(K, 46, 460, 7, 0.15);
-  s += planet(K, 1440, 180, 92, '#FF9AC8', '#FFE2B8', 'p1') + planet(K, 330, 210, 66, '#7FD6FF', null, 'p2') + ell(760, 110, 26, 26, K.ball('#FFD43F', { tag: 'p3' }));
+  s += D(planet(K, 1440, 180, 92, '#FF9AC8', '#FFE2B8', 'p1') + planet(K, 330, 210, 66, '#7FD6FF', null, 'p2') + ell(760, 110, 26, 26, K.ball('#FFD43F', { tag: 'p3' })));
   // 원경: 먼 보랏빛 언덕 + 기지 돔·레이더
   s += hill(K, 'M0 680 C240 590 460 600 640 660 C820 590 1100 590 1300 650 C1420 620 1520 630 1600 650 L1600 820 L0 820 Z', '#9C86D8', 'ph');
   const dome = (x, y, r, c) => path(`M${x - r} ${y} A${r} ${r} 0 0 1 ${x + r} ${y} Z`, K.ball(c, { tag: 'dm' + c.slice(1), cy: 0.3 })) + rect(x - r * 0.3, y - r * 0.42, r * 0.6, r * 0.24, r * 0.1, '#FFE680', 'opacity=".85"');
@@ -443,9 +446,9 @@ function space() {
   s += stars(K, 110, 760, 11, 0.12);
   // 별똥별
   s += `<path d="M380 120 L560 200" stroke="${K.lin([[0, '#FFFFFF', 0], [1, '#FFFFFF', 0.9]], 1, 0, 'shoot')}" stroke-width="6" stroke-linecap="round"/>` + ell(560, 200, 9, 9, '#FFFBEA');
-  s += planet(K, 900, 300, 130, '#FF9AC8', '#FFE2B8', 'p1') + planet(K, 300, 240, 70, '#5CB8FF', null, 'p2');
-  s += path('M262 214 C280 200 300 210 296 230 C290 250 262 246 262 214 Z', '#6CC04A', 'opacity=".8"') + path('M316 262 C330 250 350 258 344 276 Z', '#6CC04A', 'opacity=".8"');
-  s += planet(K, 1380, 520, 40, '#FFD43F', null, 'p3') + planet(K, 1320, 150, 26, '#7FE0C8', null, 'p4');
+  s += D(planet(K, 900, 300, 130, '#FF9AC8', '#FFE2B8', 'p1') + planet(K, 300, 240, 70, '#5CB8FF', null, 'p2'));
+  if (DECOR) s += path('M262 214 C280 200 300 210 296 230 C290 250 262 246 262 214 Z', '#6CC04A', 'opacity=".8"') + path('M316 262 C330 250 350 258 344 276 Z', '#6CC04A', 'opacity=".8"');
+  s += D(planet(K, 1380, 520, 40, '#FFD43F', null, 'p3') + planet(K, 1320, 150, 26, '#7FE0C8', null, 'p4'));
   // 먼 달 언덕
   s += hill(K, 'M0 760 C200 700 380 700 520 740 C700 690 900 690 1060 730 C1240 690 1440 700 1600 730 L1600 820 L0 820 Z', '#7F6FD0', 'mh');
   // 달 표면
@@ -474,7 +477,7 @@ function frontGrass(K) {
 }
 function daySky(K) {
   let s = rect(0, 0, 1600, 1000, 0, K.lin([[0, '#7EC8FF'], [0.42, '#BDE5FF'], [0.66, '#FFF1D8']], 0, 1, 'sky'));
-  return s + sun(K, 300, 170, 64) + cloud(K, 660, 140, 1.05) + cloud(K, 1220, 100, 0.9, 0.95) + cloud(K, 1470, 250, 0.65, 0.9) + cloud(K, 110, 320, 0.55, 0.85);
+  return s + D(sun(K, 300, 170, 64) + cloud(K, 660, 140, 1.05) + cloud(K, 1220, 100, 0.9, 0.95) + cloud(K, 1470, 250, 0.65, 0.9) + cloud(K, 110, 320, 0.55, 0.85));
 }
 function farHills(K, c1 = '#AFCFE6', c2 = '#B8E0C8') {
   return hill(K, 'M0 580 C160 490 320 480 480 540 C640 460 840 450 1000 520 C1160 450 1360 460 1600 540 L1600 720 L0 720 Z', c1, 'far') +
@@ -591,7 +594,7 @@ function reef() {
 function island() {
   const K = kit('sc-island');
   let s = rect(0, 0, 1600, 1000, 0, K.lin([[0, '#6FCBF0'], [0.38, '#B8E8FA'], [0.54, '#F2FBFF']], 0, 1, 'sky'));
-  s += sun(K, 300, 170, 64) + cloud(K, 700, 140, 1.0) + cloud(K, 1260, 110, 0.85) + cloud(K, 120, 320, 0.55, 0.8);
+  s += D(sun(K, 300, 170, 64) + cloud(K, 700, 140, 1.0) + cloud(K, 1260, 110, 0.85) + cloud(K, 120, 320, 0.55, 0.8));
   s += rect(0, 548, 1600, 452, 0, K.lin([[0, '#5AC8D8'], [0.4, '#34B4CC'], [1, '#2A92CC']], 0, 1, 'water'));
   s += hill(K, 'M200 548 C240 520 300 520 340 548 Z', '#9FD3B6', 'isl') + hill(K, 'M1300 548 C1340 516 1420 516 1460 548 Z', '#B3DCC6', 'isl2');
   // 섬: 모래 언덕 + 풀
@@ -637,8 +640,10 @@ function deepSea() {
 function moonTown() {
   const K = kit('sc-moontown');
   let s = spaceSky(K, false) + stars(K, 70, 600, 13, 0.14);
+  if (DECOR) {
   s += planet(K, 1240, 200, 100, '#5CB8FF', null, 'earth');
   s += path('M1190 160 C1220 130 1260 150 1250 190 C1240 220 1196 214 1190 160 Z', '#6CC04A', 'opacity=".85"') + path('M1270 230 C1290 210 1320 220 1310 250 Z', '#6CC04A', 'opacity=".85"');
+  }
   s += hill(K, 'M0 740 C200 680 380 690 520 720 C700 670 900 670 1060 710 C1240 670 1440 680 1600 710 L1600 820 L0 820 Z', '#7F6FD0', 'mh');
   s += path('M0 790 C300 750 600 742 800 752 C1000 762 1300 744 1600 766 L1600 1000 L0 1000 Z', K.lin([[0, '#DCD5FF'], [0.4, '#B8ACF0'], [1, '#8E7FD8']], 0, 1, 'moon'));
   const dome = (x, y, r, c, door) => {
@@ -662,11 +667,11 @@ function starField() {
   const K = kit('sc-starfield');
   let s = spaceSky(K, true) + stars(K, 60, 520, 17, 0.25);
   const bigStar = (x, y, r) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.48 : r; p.push(r1(x + Math.cos(a) * rr) + ' ' + r1(y + Math.sin(a) * rr)); } return ell(x, y, r * 2.2, r * 2.2, K.rad([[0, '#FFF3B0', 0.5], [1, '#FFF3B0', 0]], {}, 'bsg')) + `<path d="M${p.join(' L')}Z" fill="${K.ball('#FFD43F', { tag: 'bs' })}" stroke="${K.ball('#FFD43F', { tag: 'bs' })}" stroke-width="${r * 0.3}" stroke-linejoin="round"/>`; };
-  s += bigStar(800, 220, 70) + bigStar(400, 300, 36) + bigStar(1250, 260, 44);
+  s += D(bigStar(800, 220, 70) + bigStar(400, 300, 36) + bigStar(1250, 260, 44));
   s += hill(K, 'M0 700 C240 610 460 620 640 680 C820 610 1100 610 1300 670 C1420 640 1520 650 1600 670 L1600 820 L0 820 Z', '#8E76D0', 'ph') + haze(K, 600, 820, '#FFD0B0', 0.3, 'phz');
   s += path('M0 790 C300 750 600 742 800 752 C1000 762 1300 744 1600 766 L1600 1000 L0 1000 Z', K.lin([[0, '#B9A8F0'], [1, '#7F6FD0']], 0, 1, 'field'));
   const sflower = (x, y, k, c) => { let t = `<g transform="translate(${x} ${y}) scale(${k})">` + path('M-2 0 L-2 -60 L2 -60 L2 0 Z', '#5FC08A') + ell(-10, -26, 12, 5, '#5FC08A', rot(-30, -10, -26)); const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 9 : 20; p.push(r1(Math.cos(a) * rr) + ' ' + r1(-70 + Math.sin(a) * rr)); } return t + ell(0, -70, 34, 34, K.rad([[0, c, 0.5], [1, c, 0]], {}, 'sfg' + c.slice(1))) + `<path d="M${p.join(' L')}Z" fill="${K.ball(c, { tag: 'sfl' + c.slice(1) })}" stroke="${K.ball(c, { tag: 'sfl' + c.slice(1) })}" stroke-width="6" stroke-linejoin="round"/></g>`; };
-  [[120, 840, 1, '#FFD43F'], [260, 870, 0.8, '#FF9AC8'], [420, 830, 0.7, '#7FE0FF'], [1180, 836, 0.7, '#FFD43F'], [1330, 870, 0.9, '#FF9AC8'], [1480, 840, 1, '#7FE0FF'], [200, 980, 1.3, '#FFD43F'], [1420, 990, 1.3, '#FFD43F']].forEach(a => s += sflower(...a));
+  (DECOR ? [[120, 840, 1, '#FFD43F'], [260, 870, 0.8, '#FF9AC8'], [420, 830, 0.7, '#7FE0FF'], [1180, 836, 0.7, '#FFD43F'], [1330, 870, 0.9, '#FF9AC8'], [1480, 840, 1, '#7FE0FF'], [200, 980, 1.3, '#FFD43F'], [1420, 990, 1.3, '#FFD43F']] : []).forEach(a => s += sflower(...a));
   // 수정 바위 (가운데 뒤)
   const cry = (x, y, h, c) => path(`M${x - h * 0.2} ${y} L${x - h * 0.24} ${y - h * 0.7} L${x} ${y - h} L${x + h * 0.24} ${y - h * 0.7} L${x + h * 0.2} ${y} Z`, K.lin([[0, light(c, 0.4)], [0.5, c], [1, shade(c, 0.2)]], 1, 0, 'cy' + c.slice(1)));
   s += cry(760, 760, 180, '#9AE0FF') + cry(840, 764, 130, '#C59BFF') + cry(700, 766, 110, '#FFB3D0');
@@ -681,7 +686,7 @@ function ringPlanet() {
     `<path d="M-100 500 C300 280 1300 200 1700 360" fill="none" stroke="#FFE2B8" stroke-width="26" stroke-linecap="round" opacity=".9"/>` +
     `<path d="M-100 548 C300 330 1300 250 1700 410" fill="none" stroke="#FFC4A0" stroke-width="14" stroke-linecap="round" opacity=".7"/>`;
   s += planet(K, 820, 600, 150, '#9A7BF2', '#FFE2B8', 'rp', -8);
-  s += planet(K, 360, 170, 50, '#7FE0C8', null, 'm1') + planet(K, 1300, 140, 34, '#FFD43F', null, 'm2');
+  s += D(planet(K, 360, 170, 50, '#7FE0C8', null, 'm1') + planet(K, 1300, 140, 34, '#FFD43F', null, 'm2'));
   s += hill(K, 'M0 720 C240 650 460 660 640 700 C820 640 1100 640 1300 690 C1420 660 1520 670 1600 690 L1600 820 L0 820 Z', '#D98BC0', 'rh');
   s += path('M0 790 C300 750 600 742 800 752 C1000 762 1300 744 1600 766 L1600 1000 L0 1000 Z', K.lin([[0, '#FFD0E2'], [0.4, '#F2A6C8'], [1, '#C97AB0']], 0, 1, 'ground'));
   s += crater(K, 220, 900, 90, '#F2A6C8') + crater(K, 1380, 920, 110, '#F2A6C8') + crater(K, 800, 980, 60, '#E898BE');

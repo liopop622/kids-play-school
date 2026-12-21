@@ -8,13 +8,13 @@ import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
 import * as mic from '../mic.js';
 import * as store from '../store.js';
-import { pic, host, scene as sceneArt, ground as groundOf } from '../artlib.js';
+import { pic, host, scene as sceneArt, ground as groundOf, decorOffSupported } from '../artlib.js';
 import { level as loadLevel, world as getWorld, lines } from '../content.js';
 import { checkUnlocks, rating } from '../progress.js';
 import { T, wait, guard, Aborted } from '../timing.js';
 import { live } from '../live.js';
 import { ev } from '../qalog.js';
-import { bodyOf, bodyRect } from '../bbox.js';
+import { bodyOf, bodyRect, visRect } from '../bbox.js';
 
 export const IDLE_MS = 8000;
 export const MAX_REPROMPT = 3;
@@ -96,7 +96,7 @@ export default {
     };
     mood('idle');
 
-    const setLive = (o) => { live.scene = { ...(live.scene || {}), ...o }; };
+    const setLive = (o) => { if (signal.aborted) return; live.scene = { ...(live.scene || {}), ...o }; };
 
     // ---- 바닥선: 배경은 가운데 기준으로 잘리니(slice) 실제 무대 크기로 바닥 높이를 계산해요 ----
     function layout() {
@@ -108,10 +108,34 @@ export default {
       const pct = Math.max(55, Math.min(97, ((gy * k - off) / H) * 100));
       stage.style.setProperty('--ground', pct.toFixed(2) + '%');
       live.ground = { pct: +pct.toFixed(2), units: gy };
+      clampProps();
       layoutCount();
     }
+    // 소품이 무대 밖으로 잘리지 않게: 눈에 보이는 몸통이 무대 안(양옆 1%)에 들어오도록 x 를 자동으로 보정해요(margin-left).
+    // 아이폰 세로처럼 좁은 무대에서 가장자리 소품(종려나무·강아지·로켓)이 잘리는 걸 막아요. 작가 데이터는 그대로.
+    function clampProps() {
+      const W = stage.clientWidth;
+      if (!W) return;
+      const sr = stage.getBoundingClientRect();
+      const f = sr.width / W || 1;
+      const pad = Math.max(2, W * 0.01);
+      const els = [...propsEl.querySelectorAll('.prop')];
+      for (const el of els) { el.style.removeProperty('margin-left'); delete el.dataset.shift; }
+      for (const el of els) {
+        if (/\b(gone|landing|fx-\w+)\b/.test(el.className)) continue;
+        const b = visRect(el, w.id);
+        if (!b.w) continue;
+        const l = (b.x - sr.left) / f, r = l + b.w / f;
+        let dx = 0;
+        if (b.w / f > W - 2 * pad) dx = W / 2 - (l + r) / 2;
+        else if (l < pad) dx = pad - l;
+        else if (r > W - pad) dx = W - pad - r;
+        if (Math.abs(dx) > 0.5) { el.style.marginLeft = dx.toFixed(1) + 'px'; el.dataset.shift = String(Math.round(dx)); }
+      }
+    }
     // 세기 물건: 주인공·다른 소품(그림 몸통)과 겹치지 않는 가장 넓은 빈 바닥 구간에만 놓아요.
-    // 자리가 모자라면 줄 수를 늘리고 작게(최소 64px). 장면 크기가 바뀌면 다시 계산.
+    // 물건끼리도 절대 겹치지 않아요(줄 사이·물건 사이 틈). 자리가 모자라면 줄 수를 늘리고 작게(최소 64px).
+    // 64px 로도 안 들어가면 소품과 겹치더라도 무대 전체 폭에 놓아요(live.count.squeezed, 검사가 잡아요). 장면 크기가 바뀌면 다시 계산.
     let countCfg = null; // { n, items, box, sizes }
     function countSizes(n, rows) {
       if (rows === 1) return [n];
@@ -120,6 +144,7 @@ export default {
       for (let i = 0; i < n % rows; i++) sizes[i]++; // 남는 것은 뒷줄부터
       return sizes;
     }
+    const COUNT_GAP = 8, COUNT_ROW_GAP = 6, COUNT_SINK = 0.12; // 줄 전체를 상자 12% 내려서 그림 발(88%)이 바닥선에 닿게
     function layoutCount() {
       if (!countCfg) return;
       const W = stage.clientWidth, H = stage.clientHeight;
@@ -131,27 +156,41 @@ export default {
       const add = (b) => obs.push({ l: b.x - sr.left, r: b.x + b.w - sr.left, t: b.y - sr.top, b: b.y + b.h - sr.top });
       for (const el of propsEl.querySelectorAll('.prop')) if (!el.classList.contains('gone') && !el.classList.contains('landing')) add(bodyRect(el, w.id));
       if (!hostEl.hidden) { const r = hostEl.getBoundingClientRect(); add({ x: r.left, y: r.top, w: r.width, h: r.height }); }
-      const gap = 6, M = 5, lo = W * 0.02, hi = W * 0.98;
+      const M = 5, lo = W * 0.02, hi = W * 0.98;
       const u = Math.max(64, Math.min(H * 0.3, W * 0.36)); // style.css --u 와 같은 식
       const csMax = Math.max(64, u * 0.85);
       const baseRows = n > 5 ? 2 : 1;
+      const spanAt = (rows, cs) => {
+        const bottom = gy + cs * COUNT_SINK, top = bottom - (rows * cs + (rows - 1) * COUNT_ROW_GAP);
+        const blocked = obs.filter((o) => o.b > top + 2 && o.t < bottom - 2).map((o) => [o.l - M, o.r + M]).sort((a, b) => a[0] - b[0]);
+        let cur = lo, widest = [lo, lo];
+        for (const [l, r] of blocked) { if (l > cur && l - cur > widest[1] - widest[0]) widest = [cur, l]; cur = Math.max(cur, r); }
+        if (hi > cur && hi - cur > widest[1] - widest[0]) widest = [cur, hi];
+        return widest;
+      };
       let best = null;
       for (let rows = baseRows; rows <= Math.min(3, n); rows++) {
         const sizes = countSizes(n, rows), per = Math.max(...sizes);
-        let cs = csMax, span = [lo, hi];
-        for (let it = 0; it < 4; it++) {
-          const top = gy - cs * (1 + 0.7 * (rows - 1));
-          const blocked = obs.filter((o) => o.b > top + 2 && o.t < gy - 2).map((o) => [o.l - M, o.r + M]).sort((a, b) => a[0] - b[0]);
-          let cur = lo, widest = [lo, lo];
-          for (const [l, r] of blocked) { if (l > cur && l - cur > widest[1] - widest[0]) widest = [cur, l]; cur = Math.max(cur, r); }
-          if (hi > cur && hi - cur > widest[1] - widest[0]) widest = [cur, hi];
-          span = widest;
-          const fit = (span[1] - span[0] - gap * (per - 1)) / per;
+        let cs = csMax, span = spanAt(rows, cs);
+        for (let it = 0; it < 6; it++) {
+          const fit = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
           if (fit >= cs - 0.5) break;
           cs = Math.max(0, fit);
+          span = spanAt(rows, Math.max(64, cs));
         }
-        const score = Math.min(csMax, cs) * (1 - 0.15 * (rows - baseRows));
-        if (!best || score > best.score) best = { rows, sizes, cs: Math.max(64, Math.min(csMax, cs)), span, score };
+        const fitNow = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
+        cs = Math.min(cs, fitNow, csMax);
+        const score = cs * (1 - 0.15 * (rows - baseRows));
+        if (cs >= 63.5 && (!best || score > best.score)) best = { rows, sizes, cs, span, score };
+      }
+      let squeezed = false;
+      if (!best) { // 소품을 피해서는 64px 가 안 나와요: 무대 전체 폭에 64px 이상으로(소품과 겹칠 수 있음)
+        squeezed = true;
+        for (let rows = baseRows; rows <= Math.min(3, n); rows++) {
+          const sizes = countSizes(n, rows), per = Math.max(...sizes);
+          const fit = (hi - lo - COUNT_GAP * (per - 1)) / per;
+          if (fit >= 64 || rows === Math.min(3, n)) { best = { rows, sizes, cs: Math.max(64, Math.min(csMax, fit)), span: [lo, hi] }; break; }
+        }
       }
       overlay.style.setProperty('--cs', best.cs.toFixed(1) + 'px');
       const pw = Math.min(W, Math.max(best.span[1] - best.span[0], best.cs));
@@ -160,13 +199,13 @@ export default {
         countCfg.sizes = best.sizes;
         box.innerHTML = '';
         let i = 0;
-        best.sizes.forEach((m, r) => {
-          const row = h('div', { class: 'count-row' + (r < best.sizes.length - 1 ? ' back' : '') });
+        best.sizes.forEach((m) => {
+          const row = h('div', { class: 'count-row' });
           for (let q = 0; q < m; q++) row.append(items[i++]);
           box.append(row);
         });
       }
-      live.count = { rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round) };
+      live.count = { rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed };
     }
     // 보기 카드 크기: 보기 칸(남은 공간)에 비례. 세로는 3장이 한 줄, 가로(낮은 화면)는 3장이 한 열.
     function layoutTray() {
@@ -270,9 +309,15 @@ export default {
       if ((a === 'pop' || a === 'jump') && !actor) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       let fxTarget = null;
       if (fx) fxTarget = dest || findK(oc?.target) || findK(oc?.to) || actor || propsEl.querySelector('.prop.is-host') || biggest();
-      const info = { anim: a, actor: actor?.dataset.k || null, to: dest?.dataset.k || null, fx: fx || null, fxTarget: fxTarget?.dataset.k || null, say: !!oc?.say };
+      // also: 정답 뒤 다른 소품도 함께 움직여요 [{ k, anim?, to? }] (예: 소방차가 오면 나무 위 고양이가 내려와 소방차 옆으로)
+      const alsoList = (Array.isArray(oc?.also) ? oc.also : []).filter((x) => x && x.k != null);
+      const info = { anim: a, actor: actor?.dataset.k || null, to: dest?.dataset.k || null, fx: fx || null, fxTarget: fxTarget?.dataset.k || null, say: !!oc?.say,
+        also: alsoList.map((x) => ({ k: String(x.k), anim: x.anim || null, to: x.to != null ? String(x.to) : null, found: !!findK(x.k) && (x.to == null || !!findK(x.to)) })) };
       setLive({ show: info });
       ev('show', { scene: st.index, ...info });
+
+      const alsoP = Promise.all(alsoList.map((x, i) => runAlso(x, i)));
+      alsoP.catch(() => {});
 
       // 무대 소품 actor 가 dest 로 들어가요(탐)
       const ride = async (el) => {
@@ -321,6 +366,32 @@ export default {
         await wait(600, signal);
       }
       if (fx) await runFx(fxTarget, fx);
+      await guard(alsoP, signal);
+    }
+    // also 한 칸: to 가 있으면 그 소품 옆(바닥선 위)으로 걸어가고, 없으면 anim 으로 신나게 움직여요
+    async function runAlso(x, i) {
+      const el = findK(x.k);
+      if (!el) return;
+      await wait(150 + i * 120, signal);
+      const inner = el.querySelector('.inner');
+      const dest = x.to != null ? findK(x.to) : null;
+      if (dest && dest !== el) {
+        const A = visRect(el, w.id), D = visRect(dest, w.id), sr = rectOf(stage);
+        const fromLeft = A.x + A.w / 2 < D.x + D.w / 2;
+        let tx = fromLeft ? D.x - A.w * 0.5 : D.x + D.w + A.w * 0.5;
+        tx = Math.max(sr.left + A.w / 2 + 4, Math.min(sr.right - A.w / 2 - 4, tx));
+        const dx = tx - (A.x + A.w / 2), dy = D.y + D.h - (A.y + A.h);
+        el.style.zIndex = '3';
+        const ms = T(950);
+        el.querySelector('.peek')?.animate([{ translate: '0px 0px' }, { translate: `${dx.toFixed(1)}px ${(dy - 0).toFixed(1)}px` }], { duration: ms, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' });
+        anim(inner, 'a-jump', 800);
+        await wait(950, signal);
+        anim(inner, 'a-bounce', 700);
+        await wait(300, signal);
+      } else {
+        anim(inner, 'a-' + (ANIMS.includes(x.anim) ? x.anim : 'jump'), 800);
+        await wait(700, signal);
+      }
     }
 
     // stars:false = 주인공이 대신 보여 준 정답(별 없음, 기록 없음)
@@ -512,8 +583,19 @@ export default {
         let doneCounting;
         const counting = new Promise((r) => { doneCounting = r; });
         const items = [];
-        const countIt = async (it) => {
-          if (it.classList.contains('counted')) { anim(it.firstElementChild, 'a-wiggle', 500); return; }
+        // 번호 부르기는 줄을 세워 차례로(빠르게 연달아 눌러도 눌린 만큼 모두 세고, 소리가 서로 끊지 않음). 눌린 물건의 번호표는 바로 붙어요.
+        let pendingSay = 0, sayChain = Promise.resolve();
+        const speakCount = (m) => {
+          pendingSay++;
+          sayChain = sayChain.then(async () => {
+            try { await say(L.numbers[m - 1] || String(m)); }
+            catch (e) { if (!(e instanceof Aborted)) throw e; }
+            finally { pendingSay--; }
+          });
+          return sayChain;
+        };
+        const countIt = (it) => {
+          if (it.classList.contains('counted')) { anim(it.firstElementChild, 'a-wiggle', 500); return Promise.resolve(); }
           idle?.pause();
           counted++;
           it.classList.add('counted');
@@ -523,9 +605,11 @@ export default {
           setLive({ counted });
           ev('count', { k: counted });
           const mine = counted;
-          try { await say(L.numbers[mine - 1] || String(mine)); } catch { return; }
-          if (mine === n) doneCounting(it);
-          else if (counted < n) idle?.arm();
+          return speakCount(mine).then(() => {
+            if (signal.aborted) return;
+            if (mine === n) doneCounting(it);
+            else if (pendingSay === 0 && counted < n) idle?.arm();
+          });
         };
         const idle = hasChoices ? null : idler(() => say(sc.ask), async () => {
           // 3번 권해도 조용: 주인공이 같이 세어 줘요(별 없음)
@@ -662,7 +746,7 @@ export default {
       const inner = h('div', { class: 'inner' + (pr.flip ? ' flip' : ''), html: isHost ? host(w.id, st.mood) : pic(pr.pic) });
       const el = h('div', {
         class: 'prop' + (pr.ground ? ' ground' : '') + (isHost ? ' is-host' : '') + (pr.hideBehind ? ' hid' : ''),
-        'data-k': k, 'data-pic': pr.pic,
+        'data-k': k, 'data-pic': pr.pic, 'data-cover': pr.hideBehind || null,
         style: { left: pr.x + '%', top: pr.ground ? null : pr.y + '%', '--s': s,
           '--peek-y': Number(pr.peek) > 0 ? -Math.min(0.4, Number(pr.peek)) * 100 + '%' : null, // 숨은 소품이 가림 그림 위로 보이는 비율
           '--cover-s': Number(pr.coverS) > 0 ? Math.min(2, Number(pr.coverS)) : null }, // 가림 그림만 키움
@@ -716,7 +800,9 @@ export default {
       propsEl.className = 'props';
       propsEl.style.removeProperty('--fx');
       st.sc = sc; st.index = i; st.queued = null; st.tapped = new Set();
-      bgEl.innerHTML = sceneArt(sc.bg);
+      // 세기 장면은 셀 물건과 같아 보이는 큰 장식(별 등)이 없는 배경으로(art scene(bg,{decor:false}))
+      const noDecor = sc.type === 'count';
+      bgEl.innerHTML = sceneArt(sc.bg, noDecor ? { decor: false } : undefined);
       propsEl.innerHTML = '';
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));
       // 주인공이 무대에 소품으로 나오면 구석 안내 캐릭터는 숨겨요(한 화면에 두 번 나오지 않게)
@@ -726,7 +812,13 @@ export default {
       setDots({ n: lv.scenes.length, i });
       setReplay(null);
       live.scene = { level: lv.id, world: w.id, index: i, n: i + 1, total: lv.scenes.length, type: sc.type || 'story',
-        answer: null, choices: null, phase: 'render', wrong: 0, reprompts: 0, helped: st.helped, show: null };
+        answer: null, choices: null, phase: 'render', wrong: 0, reprompts: 0, helped: st.helped, show: null,
+        bg: sc.bg, decorOff: noDecor && decorOffSupported(), ready: false };
+      // ready: 이 장면의 무대 그림(배경·소품·배치)이 화면에 다 올라와 자리가 잡힌 뒤 true. 봇은 이걸 기다려요(장면 전환 경쟁 방지).
+      const mine = i;
+      const markReady = () => { if (live.scene && live.scene.index === mine && st.index === mine && !live.scene.ready) { layout(); live.scene = { ...live.scene, ready: true }; } };
+      requestAnimationFrame(() => requestAnimationFrame(markReady));
+      setTimeout(markReady, 200);
       stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter');
     }
 

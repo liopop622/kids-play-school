@@ -25,3 +25,16 @@ export function bodyRect(el, worldId) {
   const cx = r.left + ((flip ? 100 - b.cx : b.cx) / 100) * r.width, cy = r.top + (b.cy / 100) * r.height;
   return { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
 }
+// 눈에 보이는 자리(화면 좌표): 숨은 소품은 가림 그림(.cover)의 몸통, 아니면 그림 몸통. 무대 밖 잘림 검사·보정이 써요.
+export function visRect(el, worldId) {
+  const cover = el.querySelector(':scope > .cover');
+  if (cover) {
+    const r = cover.getBoundingClientRect();
+    const b = bodyOf(cover.querySelector('svg'), 'cover:' + (el.dataset.cover || ''));
+    if (!b) return { x: r.left, y: r.top, w: r.width, h: r.height };
+    const bw = (Math.min(100, b.w) / 100) * r.width, bh = (Math.min(100, b.h) / 100) * r.height;
+    const cx = r.left + (b.cx / 100) * r.width, cy = r.top + (b.cy / 100) * r.height;
+    return { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
+  }
+  return bodyRect(el, worldId);
+}

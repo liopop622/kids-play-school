@@ -31,7 +31,7 @@ export const BANK = {
   en: {
     1: [
       { word: 'car', pic: 'car', cat: 'vehicle' },
-      { word: 'bus', pic: 'bus', cat: 'vehicle' },
+      { word: 'bus', pic: 'bus-blue', cat: 'vehicle' },
       { word: 'boat', pic: 'boat', cat: 'vehicle' },
       { word: 'train', pic: 'train', cat: 'vehicle' },
       { word: 'plane', pic: 'airplane', cat: 'vehicle' },

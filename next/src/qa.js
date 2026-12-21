@@ -9,7 +9,7 @@ import { qalog } from './qalog.js';
 import { live } from './live.js';
 import { setScale } from './timing.js';
 import { vkey } from './vkey.js';
-import { bodyRect } from './bbox.js';
+import { bodyRect, visRect } from './bbox.js';
 
 export function installQA({ go, screenId }) {
   const QA = {
@@ -45,6 +45,7 @@ export function installQA({ go, screenId }) {
     level: async (id) => level(id),
     art: (kind, ...a) => art.has(kind, ...a),
     artLoaded: () => art.artLoaded(),
+    decorOffSupported: () => art.decorOffSupported(),
     artIds: () => art.artIds(),
     // 무대 배치(검사용): 무대·보기 칸 크기, 바닥선, 소품마다 위치·크기·숨음 상태
     stage: () => {
@@ -57,14 +58,29 @@ export function installQA({ go, screenId }) {
         host: (() => { const e = st.querySelector('.stage-host'); return e && !e.hidden ? R(e) : null; })(),
         props: [...st.querySelectorAll('.prop')].map((el) => ({ k: el.dataset.k, pic: el.dataset.pic, ground: el.classList.contains('ground'),
           hid: el.classList.contains('hid'), popped: el.classList.contains('popped'), cover: !!el.querySelector('.cover'), ...R(el),
-          body: (() => { const b = bodyRect(el, live.scene?.world); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; })() })),
+          body: (() => { const b = bodyRect(el, live.scene?.world); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; })(),
+          // vis: 눈에 보이는 자리(숨은 소품은 가림 그림), shift: 엔진이 무대 안으로 옮긴 x(px)
+          vis: (() => { const b = visRect(el, live.scene?.world); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; })(),
+          shift: Number(el.dataset.shift || 0) })),
         count: [...st.querySelectorAll('.count-item')].map(R), countLayout: live.count || null,
+        // 세기 번호표: 물건 상자와 번호표 자리, 번호표 한가운데에서 맨 위에 보이는 것이 번호표인지
+        badges: [...st.querySelectorAll('.count-item .badge')].map((b) => { const r = b.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return { ...R(b), text: b.textContent, onTop: top === b || b.contains(top), box: R(b.parentElement) }; }),
+        bg: live.scene?.bg || null, decorOff: !!live.scene?.decorOff,
         choices: [...document.querySelectorAll('.choice')].map(R),
       };
     },
     font: async () => { try { await document.fonts.ready; return { jua: document.fonts.check('20px Jua', '가'), baloo: document.fonts.check('20px "Baloo 2"', 'A') }; } catch { return null; } },
     gateCode: () => (live.gate ? live.gate.slice() : null),
     vkey,
+    // 말한 대사(qalog.said) 전체가 실제로 걸릴 시간(ms). from 은 qalog.said 의 시작 번호(기본 0). 녹음 길이 기준, 소리는 내지 않음.
+    speechMs: async (from = 0, dedupe = false) => {
+      let said = qalog.said.slice(from);
+      if (dedupe) said = said.filter((x, i) => !(i && said[i - 1].text === x.text && said[i - 1].world === x.world)); // 빠른 배율에서 겹쳐 나온 같은 대사 한 번만
+      let ms = 0, est = 0;
+      for (const x of said) { const r = await audio.voiceMs(x.world, x.text, C.worlds.find((w) => w.id === x.world)?.lang || 'ko'); ms += r.ms; if (r.src !== 'mp3') est++; }
+      return { n: said.length, ms, estimated: est, next: qalog.said.length };
+    },
     voiceURL: (world, text) => audio.voiceURL(world, text),
   };
   window.__QA = QA;

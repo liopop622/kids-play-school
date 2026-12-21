@@ -17,6 +17,7 @@ export const STRICT = {
   regionsExpected: atLeast('M2') ? 4 : 1,
   voiceMissingFails: atLeast('M1'),
   sfxMissingFails: atLeast('M2'),
+  lengthFails: atLeast('M2'), // 판 길이(필수 경로 2분↑·탐험 3분↑)는 M1 에선 경고, M2 부터 실패 (DECISIONS: 판 길이 기준)
 };
 
 export function playwright() {

@@ -103,6 +103,11 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         if (s.type !== 'story') rep.warn(`${a} props[${k}].tap: 이야기 장면이 아니라서 누를 수 없어요(무시됨)`);
       }
     });
+    // 세기 장면: 세는 그림과 같은 그림이 소품으로 따로 있으면 아이가 같이 세요 (T-032)
+    if (s.type === 'count' && isStr(s.pic)) {
+      const dup = (s.props || []).filter((p) => p.pic === s.pic || p.hideBehind === s.pic).map((p) => String(p.k || p.pic));
+      if (dup.length) rep.fail(`${a}: 세는 그림 '${s.pic}' 과 같은 그림이 소품으로 무대에 따로 있어요 (${dup.join(', ')}) — 아이가 그것까지 세요. 소품을 빼거나 다른 그림으로 바꿔 주세요`);
+    }
     // 정답 연출 onCorrect
     const oc = s.onCorrect;
     if (oc != null) {
@@ -122,6 +127,16 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         }
         if (oc.fx != null && oc.to == null && oc.target == null && !ks.size) rep.fail(`${a} onCorrect.fx: 효과를 받을 소품이 장면에 없어요`);
         if (oc.say != null && !isStr(oc.say)) rep.fail(`${a} onCorrect.say: 문장(글자) 필요`);
+        if (oc.also != null) {
+          if (!Array.isArray(oc.also)) rep.fail(`${a} onCorrect.also: [{ k, anim?, to? }] 배열이어야 해요`);
+          else oc.also.forEach((x, j) => {
+            if (!x || typeof x !== 'object' || x.k == null) { rep.fail(`${a} onCorrect.also[${j}]: k(소품 이름)가 필요해요`); return; }
+            if (!ks.has(String(x.k))) rep.fail(`${a} onCorrect.also[${j}].k '${x.k}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
+            if (x.to != null && !ks.has(String(x.to))) rep.fail(`${a} onCorrect.also[${j}].to '${x.to}': 이 장면에 그런 소품(k)이 없어요`);
+            if (x.anim != null && !ANIMS.has(x.anim)) rep.fail(`${a} onCorrect.also[${j}].anim '${x.anim}' (허용: ${[...ANIMS].join('·')})`);
+            if (x.anim == null && x.to == null) rep.warn(`${a} onCorrect.also[${j}]: anim 도 to 도 없어요(기본 jump)`);
+          });
+        }
       }
     }
     if (s.dots != null && typeof s.dots !== 'boolean') rep.fail(`${a} dots: true/false`);

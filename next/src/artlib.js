@@ -36,14 +36,22 @@ export function host(world, mood = 'idle') {
 function slice(svg) {
   return svg.replace(/<svg\b([^>]*)>/, (m, a) => (/preserveAspectRatio=/.test(a) ? m : `<svg${a} preserveAspectRatio="xMidYMid slice">`));
 }
-export function scene(bg) {
-  const s = call('scene', bg);
+// 세기 장면은 셀 수 있어 보이는 큰 장식(별·구름·해·달 등)을 뺀 배경을 써요: art 계약 scene(bgId, { decor:false }) 또는 sceneDecor(bgId, false).
+export function decorOffSupported() {
+  try { return !!art && (typeof art.sceneDecor === 'function' || (typeof art.scene === 'function' && art.scene.length >= 2)); } catch { return false; }
+}
+export function scene(bg, opts) {
+  let s = null;
+  if (opts && opts.decor === false && decorOffSupported()) s = typeof art.sceneDecor === 'function' ? call('sceneDecor', bg, false) : call('scene', bg, { decor: false });
+  s = s || call('scene', bg);
   if (s) return slice(s);
   qalog.missingArt.add('scene:' + bg);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-missing="1">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E4DC"/><stop offset="1" stop-color="#CFC8BC"/></linearGradient></defs>
 <rect width="1600" height="1000" fill="url(#g)"/><rect y="720" width="1600" height="280" fill="#BDB6AB"/></svg>`;
 }
+// 시작 화면 큰 일러스트(art 의 hero(), viewBox 자유). 없으면 null → 주인공 3명.
+export function hero() { return call('hero'); }
 // UI 아이콘 (계약: icon(name), viewBox 0 0 100 100). 없으면 null → 엔진 자체 아이콘.
 export function icon(name) { return call('icon', name); }
 // 배경의 바닥선 높이(scene viewBox 0~1000 단위, 또는 0~1 비율). art 가 sceneGround(bgId) 를 내보내면 그것, 없으면 840(84%).

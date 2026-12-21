@@ -1,10 +1,13 @@
 // 테스트 플레이 봇: 실제 좌표를 눌러(가려진 버튼은 못 누름) 판을 끝까지 진행해요.
 // 길: correct(정답) · wrong(오답 2번 → 정답 반짝 확인 → 정답, 말하기는 조용히) · idle(무반응 → 다시 말하기 3번 확인, 마이크 거부 → 누르기)
+//     explore(탐험하는 아이: correct 와 같되 이야기 장면의 모든 소품을 tap.say 개수만큼 눌러 봄) — 판 길이 재기용
 import { measureRules, judgeRules, sleep } from './lib.mjs';
 
 export const FAST = 0.02;
 const IDLE = 8000 * FAST;
-const MIC = { correct: 'voice', wrong: 'silence', idle: 'denied' };
+const MIC = { correct: 'voice', explore: 'voice', wrong: 'silence', idle: 'denied' };
+// 판 길이 추정(아이 속도): 말한 대사의 녹음 길이 합 + 누를 때마다 반응 시간 + 장면마다 연출 시간. 봇은 빠른 배율로 돌아도 대사 길이는 녹음 그대로 재요.
+export const KID = { tapSec: 1.2, sceneSec: 1.5 };
 
 export class BotError extends Error {}
 
@@ -12,6 +15,8 @@ export class Bot {
   constructor(page, { path, label, rules }) {
     this.page = page; this.path = path; this.label = label; this.rules = rules; // rules: Set 에 위반 문구를 모음
     this.notes = [];
+    this.happy = path === 'correct' || path === 'explore';
+    this.timings = []; // playLevel 마다 { level, path, speechSec, taps, scenes, estSec }
   }
   async q(fn, arg) { return this.page.evaluate(fn, arg); }
   screen() { return this.q(() => window.__QA.screen()); }
@@ -78,9 +83,13 @@ export class Bot {
     await this.tap('level:' + level); await this.waitScreen('play');
   }
 
+  // 장면 idx 가 무대까지 다 그려질 때까지(scene().ready). 빠른 배율에서 무대 그림이 바뀌기 전에 소품을 보려던 경쟁을 막아요(T-037).
+  async ready(idx) {
+    await this.waitFor(`장면${idx + 1} 무대 준비(ready)`, (i) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || (s && (s.index > i || (s.index === i && s.ready === true))); }, idx);
+  }
   async phase(idx, phases, extra = '') {
     await this.waitFor(`장면${idx + 1} 상태 ${phases.join('|')}${extra}`,
-      ({ idx, phases }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || (s && s.index === idx && phases.includes(s.phase)); }, { idx, phases });
+      ({ idx, phases }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || (s && s.index === idx && s.ready === true && phases.includes(s.phase)); }, { idx, phases });
     return this.scene();
   }
   async waitLeave(idx) {
@@ -124,6 +133,12 @@ export class Bot {
     if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);
     if ((oc.anim === 'pop' || oc.anim === 'jump') && oc.to && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
     if (oc.fx && s.fx !== oc.fx) prob.push(`fx ${s.fx} (적힌 값 ${oc.fx})`);
+    for (const x of Array.isArray(oc.also) ? oc.also : []) { // also: 다른 소품도 움직여야 해요
+      const got = (s.also || []).find((y) => y.k === String(x.k));
+      if (!got) prob.push(`also '${x.k}' 이 움직이지 않았어요`);
+      else if (!got.found) prob.push(`also '${x.k}'${x.to != null ? ' → ' + x.to : ''} 를 무대에서 못 찾았어요`);
+      else if (x.to != null && got.to !== String(x.to)) prob.push(`also '${x.k}' 가 ${got.to} 로 갔어요 (적힌 값 ${x.to})`);
+    }
     if (oc.fx && !s.fxTarget) prob.push('fx 를 받을 소품이 없었어요');
     if (prob.length) throw new BotError(`${at} 정답 연출이 판 데이터와 달라요: ${prob.join(' / ')}`);
   }
@@ -145,11 +160,13 @@ export class Bot {
     let starsExpected = 1; // 판 끝 별
     let chooseScenes = 0, gaveScenes = 0; // gaveScenes: 3번 뒤 주인공이 대신 보여 준 장면(별 없음)
     let tPrev = await this.q(() => Date.now() - 50);
+    const said0 = await this.q(() => window.__QA.log().said.length);
+    const tLevel = tPrev;
     for (let i = 0; i < lv.scenes.length; i++) {
       const sc = lv.scenes[i];
       const type = sc.type || 'story';
       const t0 = tPrev; // 앞 장면이 끝난 때부터 (빠른 장면은 봇이 보기 전에 연출까지 끝나기도 해서)
-      await this.waitFor(`장면${i + 1} 시작`, (i) => window.__QA.scene()?.index === i, i);
+      await this.ready(i);
       if (type === 'story') {
         await this.phase(i, ['next']);
         await this.checkRules(` 장면${i + 1}`);
@@ -159,6 +176,12 @@ export class Bot {
           if (!cue) throw new BotError(`${this.label}: 장면${i + 1} 이야기 장면에서 8초 동안 가만히 있었는데 '다음' 버튼을 소리로 권하지 않았어요`);
         }
         if (this.path === 'correct') { const p = (sc.props || []).find((p) => p.tap); if (p) await this.tap('prop:' + (p.k || p.pic)); }
+        if (this.path === 'explore') { // 모든 소품을 말 개수만큼
+          for (const p of (sc.props || []).filter((p) => p.tap)) {
+            const n = [].concat(p.tap.say).length;
+            for (let k = 0; k < n; k++) { await this.tap('prop:' + (p.k || p.pic)); await sleep(60); }
+          }
+        }
         await this.tap('next');
       } else if (type === 'pick') {
         await this.phase(i, ['ask']);
@@ -171,7 +194,7 @@ export class Bot {
       } else if (type === 'count' && Array.isArray(sc.choices) && sc.choices.length) {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
-        if (this.path === 'correct') for (let k = 0; k < sc.n; k++) { await this.tap('count:' + k); }
+        if (this.happy) for (let k = 0; k < sc.n; k++) { await this.tap('count:' + k); }
         const wrong = sc.choices.filter((c) => c !== sc.n).map((c) => 'num:' + c);
         await this.choose(i, 'num:' + sc.n, wrong, t0);
         if (this.path === 'idle') gaveScenes++; else starsExpected++;
@@ -192,7 +215,7 @@ export class Bot {
         starsExpected++;
       } else if (type === 'say') {
         const times = sc.times || 1;
-        if (this.path === 'correct') { starsExpected++; }
+        if (this.happy) { starsExpected++; }
         if (this.path === 'wrong') {
           // 조용함 → 한 번 더 권함 → 또 조용 → 넘어감(별 없음)
           const listens = () => this.q(() => window.__QA.log().events.filter((e) => e.ev === 'listen-start').length);
@@ -216,6 +239,11 @@ export class Bot {
       tPrev = await this.q(() => Date.now() - 5);
     }
     await this.waitScreen('complete');
+    // 판 길이 추정: 이 판에서 말한 대사(붙어 있는 같은 대사는 한 번) 녹음 길이 + 눌러 본 횟수 × 반응 시간 + 장면 연출
+    const sp = await this.q(({ said0 }) => window.__QA.speechMs(said0, true), { said0 });
+    const taps = await this.q((t) => window.__QA.log().events.filter((e) => e.ev === 'tap' && e.t >= t).length, tLevel);
+    const speechSec = sp.ms / 1000, estSec = speechSec + taps * KID.tapSec + lv.scenes.length * KID.sceneSec;
+    this.timings.push({ level: lv.id, path: this.path, speechSec: +speechSec.toFixed(1), taps, scenes: lv.scenes.length, estSec: Math.round(estSec), estimated: sp.estimated });
     return { starsExpected, chooseScenes, gaveScenes };
   }
 }

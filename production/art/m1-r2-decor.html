@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:10px;background:#FFF8EC;display:grid;grid-template-columns:repeat(4,390px);gap:8px}
+.c{width:390px;height:244px;border-radius:14px;overflow:hidden}.c svg{width:100%;height:100%;display:block}
+</style></head><body><script type="module">
+import { scene, sceneIds } from '../../next/art/index.js';
+for (const id of ['launch-pad','space','moon-town','star-field','ring-planet','beach','bus-stop','island']) for (const o of [undefined,{decor:false}]) { const d=document.createElement('div'); d.className='c'; d.innerHTML=scene(id,o); document.body.appendChild(d); }
+document.body.dataset.ready='1';
+</script></body></html>

@@ -7,26 +7,33 @@
 import { C, WORLD, kit, ell, path, rect, rot, specDot, roundBox, box3, light, shade, mix, r1 } from './kit.js';
 import { house, tree, pine, shrub, flower, tuft, cloud, sun, hill, haze, planet, coralBranch, brainCoral, fishSil } from './scenes.js';
 
-const VB = '0 0 1000 1600';
+const VB = '0 0 1000 1600', VBL = '0 0 1600 1000';
 const A3 = [0.95, -0.17], B3 = [-0.74, -0.2];
 const SPOTS = {
   ko: [{ x: 0.34, y: 0.85 }, { x: 0.68, y: 0.635 }, { x: 0.32, y: 0.43 }, { x: 0.66, y: 0.215 }],
   en: [{ x: 0.62, y: 0.85 }, { x: 0.3, y: 0.635 }, { x: 0.66, y: 0.43 }, { x: 0.34, y: 0.215 }],
   num: [{ x: 0.36, y: 0.85 }, { x: 0.68, y: 0.635 }, { x: 0.32, y: 0.43 }, { x: 0.64, y: 0.215 }],
 };
-export function mapSpots(worldId) { return SPOTS[worldId] ? SPOTS[worldId].map(p => ({ ...p })) : null; }
+// 가로판(land, viewBox 0 0 1600 1000): 왼쪽→오른쪽 지그재그. 표지가 위로 솟으니 점 y는 .6~.84.
+const SPOTS_L = {
+  ko: [{ x: 0.13, y: 0.84 }, { x: 0.37, y: 0.64 }, { x: 0.62, y: 0.84 }, { x: 0.87, y: 0.64 }],
+  en: [{ x: 0.13, y: 0.5 }, { x: 0.37, y: 0.76 }, { x: 0.62, y: 0.5 }, { x: 0.87, y: 0.76 }],
+  num: [{ x: 0.13, y: 0.84 }, { x: 0.37, y: 0.64 }, { x: 0.62, y: 0.84 }, { x: 0.87, y: 0.64 }],
+};
+const isLand = (o) => o === 'land' || o === 'landscape';
+export function mapSpots(worldId, orient) { const S = isLand(orient) ? SPOTS_L : SPOTS; return S[worldId] ? S[worldId].map(p => ({ ...p })) : null; }
 
 // ---------- 길: 지역 사이를 굽이쳐 잇는 부드러운 곡선 (Catmull-Rom → 베지어) ----------
-function route(worldId) {
-  const sp = SPOTS[worldId].map(p => [p.x * 1000, p.y * 1600]);
-  const pts = [[sp[0][0] + (worldId === 'en' ? 60 : -60), 1700], ...sp];
+function route(worldId, L) {
+  const sp = (L ? SPOTS_L : SPOTS)[worldId].map(p => L ? [p.x * 1600, p.y * 1000] : [p.x * 1000, p.y * 1600]);
+  const pts = L ? [[-80, sp[0][1] + 40], ...sp, [1680, sp[3][1] - 20]] : [[sp[0][0] + (worldId === 'en' ? 60 : -60), 1700], ...sp];
   let d = `M${pts[0].map(r1).join(' ')}`; const samples = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
     // 지역 사이에 길이 크게 S자로 굽도록 가운데에 옆으로 밀린 조절점
     const side = (i % 2 ? 1 : -1) * 150;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6 + side * 0.5, p1[1] + (p2[1] - p0[1]) / 6 - 40];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6 + side * 0.5, p2[1] - (p3[1] - p1[1]) / 6 + 40];
+    const c1 = L ? [p1[0] + (p2[0] - p0[0]) / 6 + 40, p1[1] + (p2[1] - p0[1]) / 6 + side * 0.4] : [p1[0] + (p2[0] - p0[0]) / 6 + side * 0.5, p1[1] + (p2[1] - p0[1]) / 6 - 40];
+    const c2 = L ? [p2[0] - (p3[0] - p1[0]) / 6 - 40, p2[1] - (p3[1] - p1[1]) / 6 - side * 0.4] : [p2[0] - (p3[0] - p1[0]) / 6 + side * 0.5, p2[1] - (p3[1] - p1[1]) / 6 + 40];
     d += ` C${c1.map(r1).join(' ')} ${c2.map(r1).join(' ')} ${p2.map(r1).join(' ')}`;
     for (let t = 0; t <= 1; t += 0.05) { const m = 1 - t; samples.push([m * m * m * p1[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * p2[0], m * m * m * p1[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * p2[1]]); }
   }
@@ -42,7 +49,8 @@ function road(d, o) {
 }
 let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const far = (x, y, R) => R.samples.every(q => Math.hypot(q[0] - x, q[1] - y) > 120) && R.sp.every(q => Math.hypot(q[0] - x, (q[1] - y) * 0.8) > 250);
+let FAR = 250;
+const far = (x, y, R) => R.samples.every(q => Math.hypot(q[0] - x, q[1] - y) > (FAR < 250 ? 90 : 120)) && R.sp.every(q => Math.hypot(q[0] - x, (q[1] - y) * 0.8) > FAR);
 const g = (x, y, s, body) => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">${body}</g>`;
 const shadow = (rx, op = 0.2) => ell(0, 6, rx, rx * 0.14, '#2A1532', `opacity="${op}"`);
 
@@ -105,9 +113,18 @@ function parkMark(K) {
   return s;
 }
 
-function mapKo() {
-  const K = kit('mapko'); const R = route('ko'); seed = 11;
-  let s = rect(0, 0, 1000, 1600, 0, K.lin([[0, '#7EC8FF'], [0.07, '#BDE5FF'], [0.115, '#FFF1D8']], 0, 1, 'sky'));
+function mapKo(L) {
+  const K = kit(L ? 'mapkol' : 'mapko'); const R = route('ko', L); seed = 11; FAR = L ? 200 : 250;
+  const W = L ? 1600 : 1000, H = L ? 1000 : 1600;
+  let s = rect(0, 0, W, H, 0, L ? K.lin([[0, '#7EC8FF'], [0.2, '#BDE5FF'], [0.29, '#FFF1D8']], 0, 1, 'sky') : K.lin([[0, '#7EC8FF'], [0.07, '#BDE5FF'], [0.115, '#FFF1D8']], 0, 1, 'sky'));
+  if (L) {
+    s += sun(K, 220, 100, 52) + cloud(K, 700, 90, 0.9) + cloud(K, 1240, 150, 0.7, 0.95) + cloud(K, 480, 190, 0.55, 0.9) + cloud(K, 1500, 70, 0.55, 0.9);
+    s += hill(K, 'M0 270 C200 200 420 190 620 250 C820 180 1100 180 1300 250 C1440 210 1540 220 1600 240 L1600 360 L0 360 Z', '#AFCFE6', 'fh');
+    s += haze(K, 200, 340, '#FFF6E6', 0.5, 'fhaze');
+    s += rect(0, 250, W, 750, 0, K.lin([[0, '#BFE8A0'], [0.25, '#8FD66E'], [1, '#6CC04A']], 0, 1, 'grass'));
+    for (let i = 0; i < 16; i++) s += ell(rnd() * W, 380 + rnd() * 600, 150 + rnd() * 150, 22 + rnd() * 16, i % 2 ? '#A5E083' : '#5CB43E', 'opacity=".22"');
+    s += ell(1330, 440, 130, 42, '#5AA8E0', 'opacity=".9"') + ell(1322, 430, 106, 28, '#9CD3F5', 'opacity=".7"');
+  } else {
   s += sun(K, 190, 70, 40) + cloud(K, 560, 70, 0.8) + cloud(K, 860, 130, 0.6, 0.95) + cloud(K, 380, 150, 0.5, 0.9);
   s += hill(K, 'M0 190 C120 130 260 120 380 170 C520 110 700 110 840 170 C920 140 960 150 1000 170 L1000 260 L0 260 Z', '#AFCFE6', 'fh');
   s += haze(K, 130, 250, '#FFF6E6', 0.5, 'fhaze');
@@ -116,25 +133,26 @@ function mapKo() {
   for (let i = 0; i < 16; i++) s += ell(rnd() * 1000, 300 + rnd() * 1250, 120 + rnd() * 130, 22 + rnd() * 16, i % 2 ? '#A5E083' : '#5CB43E', 'opacity=".22"');
   // 연못
   s += ell(130, 1180, 110, 40, '#5AA8E0', 'opacity=".9"') + ell(122, 1170, 90, 26, '#9CD3F5', 'opacity=".7"');
-  s += road(R.d, { w: 74, edge: '#C9A06A', body: '#F4DDB0', hi: '#FFF3D6', dash: '#FFFFFF', dashArr: '1 26' });
+  }
+  s += road(R.d, { w: L ? 64 : 74, edge: '#C9A06A', body: '#F4DDB0', hi: '#FFF3D6', dash: '#FFFFFF', dashArr: '1 26' });
   // 장식: 길·표지에서 먼 곳에만
   const items = [];
-  for (let n = 0; n < 150 && items.length < 46; n++) {
-    const x = 30 + rnd() * 940, y = 260 + rnd() * 1300;
+  for (let n = 0; n < 260 && items.length < (L ? 44 : 46); n++) {
+    const x = 30 + rnd() * (W - 60), y = L ? 330 + rnd() * 640 : 260 + rnd() * 1300;
     if (!far(x, y, R)) continue;
-    if (x > 40 && x < 230 && y > 1110 && y < 1260) continue;
+    if (L ? (x > 1180 && x < 1480 && y > 380 && y < 500) : (x > 40 && x < 230 && y > 1110 && y < 1260)) continue;
     const t = rnd(); items.push({ x, y, t });
   }
   items.sort((a, b) => a.y - b.y).forEach(({ x, y, t }, i) => {
-    const sc = 0.32 + (y / 1600) * 0.4;
+    const sc = (0.32 + (y / H) * 0.4) * (L ? 0.9 : 1);
     if (t < 0.22) s += tree(K, x, y, sc * 0.95, i % 3 ? '#5BBE5A' : '#7CCB50');
     else if (t < 0.34) s += pine(K, x, y, sc * 0.8, '#3FAE6A');
     else if (t < 0.5) s += shrub(K, x, y, sc * 0.8, '#5BBE5A');
     else if (t < 0.85) s += flower(K, x, y, ['#FF8FA3', '#FFD43F', '#FFFFFF', '#FF6B6B'][i % 4], 1.1) + flower(K, x + 26, y + 8, ['#FFD43F', '#FF8FA3'][i % 2], 0.9);
     else s += tuft(x, y, 1.1, '#4FA34A');
   });
-  [[busStopMark, 1.35], [farmMark, 1.25], [marketMark, 1.2], [parkMark, 1.0]].forEach(([f, k], i) => { s += g(R.sp[i][0], R.sp[i][1], k, f(K)); });
-  return K.svg(s, VB, 'art map map-ko');
+  [[busStopMark, 1.35], [farmMark, 1.25], [marketMark, 1.2], [parkMark, 1.0]].forEach(([f, k], i) => { s += g(R.sp[i][0], R.sp[i][1], k * (L ? 0.8 : 1), f(K)); });
+  return K.svg(s, L ? VBL : VB, 'art map map-ko' + (L ? ' map-land' : ''));
 }
 
 // ================= 영어 바다 =================
@@ -195,20 +213,21 @@ function deepMark(K) {
   [[-110, -150, 9], [-90, -196, 6], [-128, -230, 5]].forEach(([x, y, r]) => s += ell(x, y, r, r, 'rgba(255,255,255,.5)') + ell(x - r * 0.3, y - r * 0.3, r * 0.3, r * 0.3, '#fff'));
   return s;
 }
-function mapEn() {
-  const K = kit('mapen'); const R = route('en'); seed = 23;
-  let s = rect(0, 0, 1000, 1600, 0, K.lin([[0, '#2A6FD0'], [0.3, '#2E9BE0'], [0.65, '#2EC9C3'], [1, '#8DEBDF']], 0, 1, 'sea'));
+function mapEn(L) {
+  const K = kit(L ? 'mapenl' : 'mapen'); const R = route('en', L); seed = 23; FAR = L ? 200 : 250;
+  const W = L ? 1600 : 1000, H = L ? 1000 : 1600;
+  let s = rect(0, 0, W, H, 0, K.lin([[0, '#2A6FD0'], [0.3, '#2E9BE0'], [0.65, '#2EC9C3'], [1, '#8DEBDF']], 0, 1, 'sea'));
   // 왼쪽 위에서 오는 빛살
   [[120, 160, 60], [260, 220, 40], [400, 180, 30]].forEach(([x, w, h], i) => s += `<path d="M${x} 0 L${x + w * 2.2} 0 L${x + 420 + i * 40} 900 L${x + 150} 900 Z" fill="#FFFFFF" opacity="${0.07 - i * 0.015}"/>`);
   s += ell(130, 40, 220, 90, K.rad([[0, '#FFFFFF', 0.4], [1, '#FFFFFF', 0]], {}, 'glow'));
   // 물결 호
-  for (let i = 0; i < 40; i++) { const x = rnd() * 1000, y = 120 + rnd() * 1450, w = 26 + rnd() * 28; if (!far(x, y, R)) continue; s += `<path d="M${r1(x - w)} ${r1(y)} Q${r1(x - w / 2)} ${r1(y - 12)} ${r1(x)} ${r1(y)} Q${r1(x + w / 2)} ${r1(y + 12)} ${r1(x + w)} ${r1(y)}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="${(0.15 + 0.35 * (y / 1600)).toFixed(2)}"/>`; }
+  for (let i = 0; i < (L ? 46 : 40); i++) { const x = rnd() * W, y = L ? 60 + rnd() * 880 : 120 + rnd() * 1450, w = 26 + rnd() * 28; if (!far(x, y, R)) continue; s += `<path d="M${r1(x - w)} ${r1(y)} Q${r1(x - w / 2)} ${r1(y - 12)} ${r1(x)} ${r1(y)} Q${r1(x + w / 2)} ${r1(y + 12)} ${r1(x + w)} ${r1(y)}" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="${(0.15 + 0.35 * (y / H)).toFixed(2)}"/>`; }
   // 물고기 그림자·거품
-  for (let i = 0; i < 9; i++) { const x = rnd() * 1000, y = 150 + rnd() * 900; if (far(x, y, R)) s += fishSil(x, y, 0.7 + rnd() * 0.5, '#134E9C', 0.16); }
-  for (let i = 0; i < 18; i++) { const x = rnd() * 1000, y = 100 + rnd() * 1100, r = 4 + rnd() * 8; if (far(x, y, R)) s += ell(x, y, r, r, 'rgba(255,255,255,.35)') + ell(x - r * 0.3, y - r * 0.3, r * 0.3, r * 0.3, '#fff', 'opacity=".8"'); }
-  s += road(R.d, { w: 70, edge: '#FFFFFF', edgeOp: 0.7, body: '#F6DFA8', hi: '#FFF6DA', dash: '#E4BE72', dashArr: '2 30', dashOp: 0.9 });
-  [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += g(R.sp[i][0], R.sp[i][1], 1.15, f(K)); });
-  return K.svg(s, VB, 'art map map-en');
+  for (let i = 0; i < 9; i++) { const x = rnd() * W, y = L ? 100 + rnd() * 600 : 150 + rnd() * 900; if (far(x, y, R)) s += fishSil(x, y, 0.7 + rnd() * 0.5, '#134E9C', 0.16); }
+  for (let i = 0; i < 18; i++) { const x = rnd() * W, y = (L ? 60 : 100) + rnd() * (L ? 700 : 1100), r = 4 + rnd() * 8; if (far(x, y, R)) s += ell(x, y, r, r, 'rgba(255,255,255,.35)') + ell(x - r * 0.3, y - r * 0.3, r * 0.3, r * 0.3, '#fff', 'opacity=".8"'); }
+  s += road(R.d, { w: L ? 62 : 70, edge: '#FFFFFF', edgeOp: 0.7, body: '#F6DFA8', hi: '#FFF6DA', dash: '#E4BE72', dashArr: '2 30', dashOp: 0.9 });
+  [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += g(R.sp[i][0], R.sp[i][1], L ? 0.95 : 1.15, f(K)); });
+  return K.svg(s, L ? VBL : VB, 'art map map-en' + (L ? ' map-land' : ''));
 }
 
 // ================= 숫자 우주 =================
@@ -257,30 +276,33 @@ function ringMark(K) {
   s += ell(100, -270, 14, 14, K.ball('#4FD2E0', { tag: 'mn1' })) + ell(-130, -100, 10, 10, K.ball('#FFC93C', { tag: 'mn2' }));
   return s;
 }
-function mapNum() {
-  const K = kit('mapnum'); const R = route('num'); seed = 37;
-  let s = rect(0, 0, 1000, 1600, 0, K.lin([[0, '#1A1650'], [0.5, '#35298A'], [1, '#6A4FC8']], 0, 1, 'sky'));
-  s += ell(720, 420, 520, 190, K.rad([[0, '#C59BFF', 0.38], [1, '#C59BFF', 0]], {}, 'neb'), rot(-30, 720, 420));
-  s += ell(280, 1020, 480, 170, K.rad([[0, '#6FD6FF', 0.24], [1, '#6FD6FF', 0]], {}, 'neb2'), rot(24, 280, 1020));
-  s += ell(560, 1400, 420, 140, K.rad([[0, '#FF9AC8', 0.2], [1, '#FF9AC8', 0]], {}, 'neb3'), rot(-10, 560, 1400));
+function mapNum(L) {
+  const K = kit(L ? 'mapnuml' : 'mapnum'); const R = route('num', L); seed = 37; FAR = L ? 200 : 250;
+  const W = L ? 1600 : 1000, H = L ? 1000 : 1600;
+  let s = rect(0, 0, W, H, 0, K.lin([[0, '#1A1650'], [0.5, '#35298A'], [1, '#6A4FC8']], 0, 1, 'sky'));
+  s += ell(L ? 1100 : 720, L ? 260 : 420, 520, 190, K.rad([[0, '#C59BFF', 0.38], [1, '#C59BFF', 0]], {}, 'neb'), rot(-30, L ? 1100 : 720, L ? 260 : 420));
+  s += ell(L ? 420 : 280, L ? 620 : 1020, 480, 170, K.rad([[0, '#6FD6FF', 0.24], [1, '#6FD6FF', 0]], {}, 'neb2'), rot(24, L ? 420 : 280, L ? 620 : 1020));
+  s += ell(L ? 900 : 560, L ? 900 : 1400, 420, 140, K.rad([[0, '#FF9AC8', 0.2], [1, '#FF9AC8', 0]], {}, 'neb3'), rot(-10, L ? 900 : 560, L ? 900 : 1400));
   const st = K.rad([[0, '#FFFFFF', 1], [0.35, '#FFF6D0', 0.75], [1, '#FFF6D0', 0]], {}, 'st');
-  for (let i = 0; i < 130; i++) {
-    const x = rnd() * 1000, y = rnd() * 1600, r = 2 + rnd() * 4;
+  for (let i = 0; i < (L ? 150 : 130); i++) {
+    const x = rnd() * W, y = rnd() * H, r = 2 + rnd() * 4;
     if (!far(x, y, R) && rnd() < 0.5) continue;
-    if (rnd() < 0.1) { const Q = r * 2.6; s += ell(x, y, Q * 2.2, Q * 2.2, st) + `<path d="M${x} ${y - Q * 1.6} Q${x + Q * 0.25} ${y - Q * 0.25} ${x + Q * 1.6} ${y} Q${x + Q * 0.25} ${y + Q * 0.25} ${x} ${y + Q * 1.6} Q${x - Q * 0.25} ${y + Q * 0.25} ${x - Q * 1.6} ${y} Q${x - Q * 0.25} ${y - Q * 0.25} ${x} ${y - Q * 1.6} Z" fill="#FFFBEA"/>`; }
+    if (rnd() < 0.1) { const Q = Math.min(r * 1.9, 9) / 1.6 * 1; s += ell(x, y, Q * 2.2, Q * 2.2, st) + `<path d="M${x} ${y - Q * 1.6} Q${x + Q * 0.25} ${y - Q * 0.25} ${x + Q * 1.6} ${y} Q${x + Q * 0.25} ${y + Q * 0.25} ${x} ${y + Q * 1.6} Q${x - Q * 0.25} ${y + Q * 0.25} ${x - Q * 1.6} ${y} Q${x - Q * 0.25} ${y - Q * 0.25} ${x} ${y - Q * 1.6} Z" fill="#FFFBEA"/>`; }
     else s += ell(x, y, r * 2.2, r * 2.2, st);
   }
-  s += planet(K, 90, 560, 46, '#4FD2E0', null, 'pa') + planet(K, 900, 1150, 38, '#FFB36B', '#FFE0A8', 'pb', -20) + planet(K, 880, 1500, 28, '#FF8FB8', null, 'pc');
-  s += road(R.d, { w: 64, edge: '#C59BFF', edgeOp: 0.35, body: '#5B49C0', hi: '#9A86F0', dash: '#FFE27A', dashArr: '1 24', dashOp: 0.95 });
-  [[rocketMark, 1.1], [moonTownMark, 1.35], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += g(R.sp[i][0], R.sp[i][1], k, f(K)); });
-  return K.svg(s, VB, 'art map map-num');
+  s += L ? planet(K, 70, 330, 46, '#4FD2E0', null, 'pa') + planet(K, 1530, 520, 34, '#FFB36B', '#FFE0A8', 'pb', -20) + planet(K, 800, 940, 26, '#FF8FB8', null, 'pc') : planet(K, 90, 560, 46, '#4FD2E0', null, 'pa') + planet(K, 900, 1150, 38, '#FFB36B', '#FFE0A8', 'pb', -20) + planet(K, 880, 1500, 28, '#FF8FB8', null, 'pc');
+  s += road(R.d, { w: L ? 56 : 64, edge: '#C59BFF', edgeOp: 0.35, body: '#5B49C0', hi: '#9A86F0', dash: '#FFE27A', dashArr: '1 24', dashOp: 0.95 });
+  [[rocketMark, 1.1], [moonTownMark, 1.35], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += g(R.sp[i][0], R.sp[i][1], k * (L ? 0.78 : 1), f(K)); });
+  return K.svg(s, L ? VBL : VB, 'art map map-num' + (L ? ' map-land' : ''));
 }
 
 const MAPS = { ko: mapKo, en: mapEn, num: mapNum };
 const cache = new Map();
-export function worldMap(worldId) {
+// worldMap(id) = 세로 1000x1600, worldMap(id, 'land') = 가로 1600x1000 (같은 표지·재질, 지역 4곳이 왼쪽→오른쪽 지그재그)
+export function worldMap(worldId, orient) {
   const f = MAPS[worldId];
   if (!f) return null;
-  if (!cache.has(worldId)) cache.set(worldId, f());
-  return cache.get(worldId);
+  const L = isLand(orient), k = worldId + (L ? ':land' : '');
+  if (!cache.has(k)) cache.set(k, f(L));
+  return cache.get(k);
 }

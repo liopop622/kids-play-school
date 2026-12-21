@@ -101,6 +101,8 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .start-hosts { display: flex; gap: 8px; }
 .start-host { width: 96px; height: 96px; animation: bob 2.4s ease-in-out infinite; }
 .start-host:nth-child(2) { animation-delay: .3s; } .start-host:nth-child(3) { animation-delay: .6s; }
+.start-hero { flex: none; width: min(100%, 600px, calc((100dvh - 430px) * 1.43)); min-width: 260px; aspect-ratio: 1000 / 700; border-radius: 28px; overflow: hidden; box-shadow: 0 6px 0 rgba(43,36,64,.12), 0 14px 30px rgba(43,36,64,.14); }
+.start-hero svg { display: block; width: 100%; height: 100%; }
 .start-btn { width: 220px; height: 220px; border-radius: 50%; font-size: 36px; flex-direction: column; background: linear-gradient(135deg, #FFC23C, #FF7A3D); color: #fff; }
 .start-btn svg { width: 96px; height: 96px; }
 .start-parent { position: fixed; right: calc(16px + var(--sar)); bottom: calc(16px + var(--sab)); width: var(--tap); height: var(--tap); background: rgba(255,255,255,.7); }
@@ -185,13 +187,14 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .stage-over > * { pointer-events: auto; }
 .stage-over > .spark, .stage-over > .drop, .stage-over > .puff { pointer-events: none; }
 /* 세기: 타일 없이 무대 바닥 위. 누르면 발밑에 번호 */
-.count-rows { position: absolute; left: 0; right: 0; bottom: calc(100% - var(--ground, 84%)); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-.count-row { display: flex; justify-content: center; align-items: flex-end; gap: 6px; pointer-events: none; }
-.count-row.back { margin-bottom: calc(var(--cs, 72px) * -0.3); transform: scale(.88); transform-origin: 50% 100%; }
-.count-item { position: relative; width: var(--cs, 72px); height: var(--cs, 72px); margin-bottom: calc(var(--cs, 72px) * -0.12); cursor: pointer; pointer-events: auto; }
+.count-rows { position: absolute; left: 0; right: 0; bottom: calc(100% - var(--ground, 84%) - var(--cs, 72px) * 0.12); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; z-index: 1; }
+.count-row { display: flex; justify-content: center; align-items: flex-end; gap: 8px; pointer-events: none; }
+.count-item { position: relative; flex: none; width: var(--cs, 72px); height: var(--cs, 72px); cursor: pointer; pointer-events: auto; }
+.count-item.pop { animation-fill-mode: backwards; } /* 끝난 뒤 transform 이 남아 쌓임 맥락이 되면 번호표가 옆 물건 뒤로 숨어요 */
 .count-item .inner { position: relative; z-index: 1; width: 100%; height: 100%; transition: transform .3s, filter .3s; }
 .count-item.counted .inner { transform: translateY(-6%); filter: drop-shadow(0 0 8px rgba(255,201,60,.95)); }
-.count-item .badge { position: absolute; left: 50%; top: 88%; z-index: 2; transform: translate(-50%, 2px); min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 3px 0 rgba(43,36,64,.15); animation: pop .35s cubic-bezier(.3,1.5,.5,1) both; }
+/* 숫자 배지: 항상 맨 앞(다른 물건·그림에 가려지지 않게), 자기 상자 안 아래쪽 */
+.count-item .badge { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 0; z-index: 6; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 3px 0 rgba(43,36,64,.15); animation: pop .35s cubic-bezier(.3,1.5,.5,1) both; }
 .count-item.glow { animation: glow 1s ease-in-out infinite; filter: drop-shadow(0 0 10px var(--gold)); }
 /* 보기 칸: 남은 공간 가운데, 카드 크기는 칸에 비례 */
 .tray { flex: 1; min-height: 120px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 4px 0; }
@@ -252,6 +255,9 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   .view:not(.view-play):not(.view-levels) .col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .start-wrap { flex-direction: row; flex-wrap: wrap; padding-top: 8px; }
   .start-btn { width: 160px; height: 160px; }
+  .start-wrap.has-hero { flex-wrap: nowrap; gap: 16px; padding: 4px 8px 0; }
+  .start-wrap.has-hero .start-hero { width: min(58%, calc((100dvh - 80px) * 1.43)); min-width: 0; }
+  .start-wrap.has-hero .start-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .done-wrap { flex-direction: row; flex-wrap: wrap; }
 }
 

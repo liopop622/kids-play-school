@@ -88,6 +88,12 @@ export async function preload(world, texts, waitMs = 1500) {
   await Promise.race([Promise.all(urls.map(loadBuffer)), new Promise((r) => setTimeout(r, waitMs))]);
 }
 
+// QA: 이 문장을 실제로 말하면 몇 ms 걸리는지(녹음 길이, 없으면 글자 수 추정). 봇이 판의 실제 길이를 재는 데 써요. 소리는 내지 않아요.
+export async function voiceMs(world, text, lang = 'ko') {
+  const url = voiceURL(world, text);
+  if (url) { const buf = await loadBuffer(url); if (buf) return { ms: Math.round(buf.duration * 1000), src: 'mp3' }; }
+  return { ms: Math.round(estimateMs(text, lang)), src: 'estimate' };
+}
 export function setSkip(on) { skip = !!on; if (skip) stop(); }
 // QA: 녹음 대신 정해진 시간(ms) 동안 "말하는 중"으로 있기 (끊기·순서 검사용). 0 이면 끔.
 let fakeMs = 0;

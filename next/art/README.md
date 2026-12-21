@@ -71,3 +71,13 @@ name: `home star star-empty trophy next play replay map lock ear mouth gear` (`i
 | `icons/` | PWA 아이콘 PNG |
 
 새 그림을 더할 때: `pics2.js`에 함수 하나 + `PICS2`에 등록 → sheet.html 캡처로 확인 → STYLE.md 7절 고유색에 색 추가.
+
+## M1 라운드 2 추가 (T-032, T-036)
+```js
+scene('launch-pad', { decor: false })   // 세기 장면용: 해·구름·행성·달·큰 별·별꽃·불가사리를 뺀 배경. 옵션 없으면 전과 같음
+worldMap('ko', 'land')  // 가로 지도, viewBox 0 0 1600 1000 ('landscape'도 같음). 없는 모양은 세로 1000x1600
+mapSpots('ko', 'land')  // 가로 지도의 표지 발치 4곳 (0~1 비율), 왼쪽→오른쪽 지그재그 (x .13 .37 .62 .87)
+```
+- 배경 하늘의 별은 작은 흰 점·4갈래 반짝이뿐(크기 최대 약 18px). 금색 5각 별은 `decor` 장식에만 있고 `decor:false`에서 사라져요. `decor:false`에도 지면·건물·탑·발사대 같은 고정 배경은 그대로.
+- 가로 지도의 표지(정류장·농장·…)는 세로와 같은 그림이고 크기만 0.8배 안팎. 표지 위로 약 200~260(1000 기준)이 솟으니 누를 원은 점 위 약 68px에 두면 돼요.
+- 엄마 거북 `turtle-big`은 안 만들었어요: 같은 거북 그림을 s 1.3~1.4로 키우면 충분(아기 0.7). 작가가 s로 쓰세요.

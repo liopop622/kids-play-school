@@ -45,8 +45,7 @@ export default {
 
     const shape = () => (innerWidth > innerHeight ? 'landscape' : 'portrait');
     let pm = worldMap(w.id, shape());
-    // 세로로만 그려진 그림 지도는 가로 화면(낮고 넓음)에서 너무 작아져서 카드 지도(2x2)로 대신해요
-    if (pm && shape() === 'landscape' && pm.aspect < 1.1) pm = null;
+    // 가로 화면에서 art 가 가로판을 안 주면(세로 그림만 있으면) 세로 그림 지도를 가운데 맞춤(contain)으로 보여요. 글자 카드 지도로는 바꾸지 않아요.
     if (pm) {
       // ---- 그림 지도: 길·표지는 그림이, 누를 곳·별·자물쇠·주인공 위치는 엔진이 올려요 ----
       const wrap = h('div', { class: 'wmap' });
