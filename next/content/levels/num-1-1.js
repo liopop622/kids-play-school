@@ -57,7 +57,7 @@ export default {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 8, y: 84, s: 0.8, ground: true },
-        { pic: 'rocket', x: 93, y: 82, s: 1.1, ground: true },
+        { pic: 'rocket', x: 93, y: 82, s: 0.95, ground: true },
       ],
       say: '어? 로켓이 날려면 별이 필요해요. 반짝이는 별을 모아요!',
       type: 'count',
