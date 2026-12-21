@@ -1,0 +1,20 @@
+{
+  "device": "ipad-p",
+  "label": "아이패드 세로",
+  "results": {
+    "6": {
+      "name": "중간에 끔",
+      "status": "pass",
+      "notes": [
+        "장면3에서 끄기 전: 별 {\"today\":1,\"total\":1}, resume {\"level\":\"ko-1-1\",\"scene\":2,\"at\":\"2026-12-21T09:31:11.239Z\"}",
+        "새로고침 → start, 별 {\"today\":1,\"total\":1}, resume {\"level\":\"ko-1-1\",\"scene\":2,\"at\":\"2026-12-21T09:31:11.239Z\"}",
+        "홈 누를 곳: resume, world:ko, world:en, world:num → 이어하기 있음",
+        "같은 판 다시 누르면 장면 1부터",
+        "다음 날: 별 {\"today\":0,\"total\":1}, 위쪽 띠 0/1, 인사: 또 왔구나! 오늘도 같이 놀자!"
+      ],
+      "fails": [],
+      "warns": []
+    }
+  },
+  "ms": 1873
+}

@@ -50,7 +50,7 @@
 | `BACKLOG.md` | 지휘자 (다른 역할은 요청 추가만) | 할 일·버그 목록, 우선순위, 담당 |
 | `SCORECARD.md` | 지휘자 (심사 결과로) | 라운드별 품질 점수 |
 | `DECISIONS.md` | 지휘자 | 사용자 결정 기록 |
-| `reviews/`, `playtests/` | 퀄리티·테스트 | 라운드별 보고서와 캡처 |
+| `reviews/`, `playtests/` | 퀄리티·테스트 | 라운드별 보고서(캡처·영상은 git에 넣지 않고 `/mnt/project-files/edu-site/1.0/captures/`에 보관) |
 
 ## 실행 방법
 

@@ -40,7 +40,7 @@ export async function open(browser, url, dev, { query = {}, dsf = 1, sink, video
   const page = await ctx.newPage();
   const s = sink || { errors: [], missingFiles: new Set() };
   watchConsole(page, s);
-  const q = new URLSearchParams(fast ? { skipaudio: '1', fast: '0.02', ...query } : query).toString();
+  const q = new URLSearchParams(fast ? { skipaudio: '1', fast: process.env.QA_FAST || '0.02', ...query } : query).toString();
   await page.goto(url + (q ? '?' + q : ''));
   await page.waitForFunction(() => window.__QA && document.documentElement.dataset.ready === '1', null, { timeout: 15000 });
   return { ctx, page, sink: s };
