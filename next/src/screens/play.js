@@ -457,6 +457,19 @@ export default {
       }
       if (fx) await runFx(fxTarget, fx);
       await guard(alsoP, signal);
+      // swap: 연출이 다 끝난 뒤 소품 k 의 그림을 pic 으로 바꾸고 작게 pop
+      const sw = oc?.swap;
+      if (sw && sw.k != null && sw.pic) {
+        const el = findK(sw.k);
+        if (el) {
+          el.dataset.pic = String(sw.pic);
+          const inner = el.querySelector('.inner');
+          if (inner) { inner.innerHTML = pic(String(sw.pic)); anim(inner, 'a-bounce', 600); }
+          sparkle(el, 6);
+          fitHits();
+          await wait(450, signal);
+        }
+      }
     }
     // also 한 칸: to 가 있으면 그 소품 옆(바닥선 위)으로 걸어가고, 없으면 anim 으로 신나게 움직여요
     async function runAlso(x, i) {

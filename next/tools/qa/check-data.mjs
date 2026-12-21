@@ -111,7 +111,7 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
     // 정답 연출 onCorrect
     const oc = s.onCorrect;
     if (oc != null) {
-      if (typeof oc !== 'object' || Array.isArray(oc)) rep.fail(`${a} onCorrect: { anim?, to?, fx?, target?, say? } 모양이어야 해요`);
+      if (typeof oc !== 'object' || Array.isArray(oc)) rep.fail(`${a} onCorrect: { anim?, to?, fx?, target?, say?, swap? } 모양이어야 해요`);
       else {
         if (s.type === 'story') rep.warn(`${a} onCorrect: 이야기 장면엔 정답이 없어 쓰이지 않아요`);
         if (oc.anim != null && !SHOW.has(oc.anim)) rep.fail(`${a} onCorrect.anim '${oc.anim}' (허용: ${[...SHOW].join('·')})`);
@@ -127,6 +127,12 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         }
         if (oc.fx != null && oc.to == null && oc.target == null && !ks.size) rep.fail(`${a} onCorrect.fx: 효과를 받을 소품이 장면에 없어요`);
         if (oc.say != null && !isStr(oc.say)) rep.fail(`${a} onCorrect.say: 문장(글자) 필요`);
+        if (oc.swap != null) {
+          const sw = oc.swap;
+          if (!sw || typeof sw !== 'object' || Array.isArray(sw) || !isStr(sw.k) || !isStr(sw.pic)) rep.fail(`${a} onCorrect.swap: { k, pic } 모양이어야 해요 (k: 소품 이름, pic: 바꿀 그림 id)`);
+          else if (!ks.has(sw.k)) rep.fail(`${a} onCorrect.swap.k '${sw.k}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
+          // pic 이 next/art 에 있는지는 check-art 가 봐요(artNeeds 가 swap.pic 도 모아요)
+        }
         if (oc.also != null) {
           if (!Array.isArray(oc.also)) rep.fail(`${a} onCorrect.also: [{ k, anim?, to? }] 배열이어야 해요`);
           else oc.also.forEach((x, j) => {

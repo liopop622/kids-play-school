@@ -20,6 +20,7 @@ export function artNeeds(data) {
       (s.props || []).forEach((p) => { if (p.pic !== 'host') add(pics, p.pic, at); if (p.hideBehind) add(pics, p.hideBehind, at + ' 가림'); });
       (s.type === 'pick' ? s.choices || [] : []).forEach((c) => add(pics, c, at));
       if (s.type === 'count') add(pics, s.pic, at);
+      if (s.onCorrect && s.onCorrect.swap) add(pics, s.onCorrect.swap.pic, at + ' onCorrect.swap');
     });
   }
   for (const [id, lv] of Object.entries(data.levels)) if (lv && typeof lv.sticker === 'string') add(pics, lv.sticker, `${id} 스티커`);

@@ -54,6 +54,15 @@
   ]
  },
  {
+  "key": "en_08493ab3",
+  "world": "en",
+  "lang": "en",
+  "text": "Snip! Peekaboo! Hello, crab! Now I have three friends. Hooray!",
+  "from": [
+   "en-1-1.scenes[4].onCorrect.say"
+  ]
+ },
+ {
   "key": "en_0bd2b6a1",
   "world": "en",
   "lang": "en",
@@ -91,21 +100,12 @@
   ]
  },
  {
-  "key": "en_0f1d9e6c",
+  "key": "en_1077b4d1",
   "world": "en",
   "lang": "en",
-  "text": "Thank you, friends! Now I have friends! We play together. Splash, splash! What a happy day!",
+  "text": "Look at the waves! Something goes blub, blub. I see a little fin.",
   "from": [
-   "en-1-1.scenes[5].onCorrect.say"
-  ]
- },
- {
-  "key": "en_0fc2f854",
-  "world": "en",
-  "lang": "en",
-  "text": "Splash! Doldol is alone. Where are my friends? Let us find them!",
-  "from": [
-   "en-1-1.intro"
+   "en-1-1.scenes[1].say"
   ]
  },
  {
@@ -127,30 +127,21 @@
   ]
  },
  {
-  "key": "en_11f63d6c",
-  "world": "en",
-  "lang": "en",
-  "text": "Oh no! Little Turtle is lost. Where is Mommy? Let us find her! She needs help. Come with me!",
-  "from": [
-   "en-1-2.scenes[0].say"
-  ]
- },
- {
-  "key": "en_1565057c",
-  "world": "en",
-  "lang": "en",
-  "text": "Beep, beep! I hear a sound on the sand. Someone is behind the rock. I see one wheel. Who comes?",
-  "from": [
-   "en-1-3.scenes[1].say"
-  ]
- },
- {
   "key": "en_16266f55",
   "world": "en",
   "lang": "en",
   "text": "nine",
   "from": [
    "lines.en.numbers[8]"
+  ]
+ },
+ {
+  "key": "en_1cbfa549",
+  "world": "en",
+  "lang": "en",
+  "text": "Splash! Turtle is in the sea! Good job, friends! Turtle is happy.",
+  "from": [
+   "en-1-2.scenes[2].onCorrect.say"
   ]
  },
  {
@@ -181,21 +172,21 @@
   ]
  },
  {
-  "key": "en_24a9d7a5",
-  "world": "en",
-  "lang": "en",
-  "text": "Honk, honk! Something big is coming. I see a blue roof! It is long and big. Who is it?",
-  "from": [
-   "en-1-3.scenes[4].say"
-  ]
- },
- {
   "key": "en_25fa9777",
   "world": "en",
   "lang": "en",
   "text": "Blub, blub! Hello!",
   "from": [
    "en-1-1.scenes[3].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_271f2b4c",
+  "world": "en",
+  "lang": "en",
+  "text": "I see a big shell in the seaweed. Is it Mommy? Let's look!",
+  "from": [
+   "en-1-2.scenes[5].say"
   ]
  },
  {
@@ -226,12 +217,12 @@
   ]
  },
  {
-  "key": "en_2c327f8d",
+  "key": "en_2dd09f2d",
   "world": "en",
   "lang": "en",
-  "text": "The car and the plane are here. Hooray! Look at all my friends. But who comes next?",
+  "text": "Down we go, under the sea. Splash! The water is blue. Who lives here?",
   "from": [
-   "en-1-3.scenes[3].say"
+   "en-1-1.scenes[3].say"
   ]
  },
  {
@@ -250,6 +241,15 @@
   "text": "Try again!",
   "from": [
    "lines.en.retry"
+  ]
+ },
+ {
+  "key": "en_3214b5d1",
+  "world": "en",
+  "lang": "en",
+  "text": "Zoom! Look up in the sky! I see a tail behind the cloud!",
+  "from": [
+   "en-1-3.scenes[2].say"
   ]
  },
  {
@@ -307,15 +307,6 @@
   ]
  },
  {
-  "key": "en_3a9c8dc3",
-  "world": "en",
-  "lang": "en",
-  "text": "Whoosh! Look at the big water. Something big is there! Can you see it? It is very, very big!",
-  "from": [
-   "en-1-2.scenes[1].say"
-  ]
- },
- {
   "key": "en_3ae4232a",
   "world": "en",
   "lang": "en",
@@ -352,15 +343,6 @@
   ]
  },
  {
-  "key": "en_43d5cf8f",
-  "world": "en",
-  "lang": "en",
-  "text": "Vroom! The car is here. The car brings a friend. Hello, friend! Welcome to the party!",
-  "from": [
-   "en-1-3.scenes[1].onCorrect.say"
-  ]
- },
- {
   "key": "en_4478d30c",
   "world": "en",
   "lang": "en",
@@ -394,15 +376,6 @@
   "text": "Wow! Hi, crab!",
   "from": [
    "en-1-1.scenes[4].praise"
-  ]
- },
- {
-  "key": "en_518b30c5",
-  "world": "en",
-  "lang": "en",
-  "text": "Honk! The bus is here. More friends are here! Hello, hello! Come and play!",
-  "from": [
-   "en-1-3.scenes[4].onCorrect.say"
   ]
  },
  {
@@ -443,15 +416,6 @@
   ]
  },
  {
-  "key": "en_531de086",
-  "world": "en",
-  "lang": "en",
-  "text": "Shell likes the sand.",
-  "from": [
-   "en-1-1.scenes[0].props[2].tap.say[2]"
-  ]
- },
- {
   "key": "en_53223f66",
   "world": "en",
   "lang": "en",
@@ -479,15 +443,6 @@
   ]
  },
  {
-  "key": "en_576c322e",
-  "world": "en",
-  "lang": "en",
-  "text": "Down we go, under the sea. Splash! Look at all the water. Who lives down here?",
-  "from": [
-   "en-1-1.scenes[3].say"
-  ]
- },
- {
   "key": "en_5901aa41",
   "world": "en",
   "lang": "en",
@@ -497,12 +452,12 @@
   ]
  },
  {
-  "key": "en_5a24986b",
+  "key": "en_5afbcb85",
   "world": "en",
   "lang": "en",
-  "text": "Octopus points. Home is there! Thank you, octopus! Let us go that way! Swim, swim!",
+  "text": "Down, down, down. The water is blue. Turtle can swim! Where is home?",
   "from": [
-   "en-1-2.scenes[4].onCorrect.say"
+   "en-1-2.scenes[3].say"
   ]
  },
  {
@@ -524,21 +479,12 @@
   ]
  },
  {
-  "key": "en_5ddce6b1",
+  "key": "en_5dd5bc4e",
   "world": "en",
   "lang": "en",
-  "text": "Turtle walks to the sea. Walk, walk, walk! The sea is not far. Cheer for Turtle!",
+  "text": "Vroom! Hello, car! Thank you for coming. Welcome to the party!",
   "from": [
-   "en-1-2.scenes[2].say"
-  ]
- },
- {
-  "key": "en_5f105f49",
-  "world": "en",
-  "lang": "en",
-  "text": "Whale says, come this way! Follow me! Splash, splash! The whale is so big! Little Turtle says thank you.",
-  "from": [
-   "en-1-2.scenes[1].onCorrect.say"
+   "en-1-3.scenes[1].onCorrect.say"
   ]
  },
  {
@@ -596,30 +542,12 @@
   ]
  },
  {
-  "key": "en_693669df",
-  "world": "en",
-  "lang": "en",
-  "text": "Toot, toot! The boat is here! Hello, boat! Now I have two friends. I am not sad now.",
-  "from": [
-   "en-1-1.scenes[2].onCorrect.say"
-  ]
- },
- {
   "key": "en_6ac8e1eb",
   "world": "en",
   "lang": "en",
   "text": "Splash! A party! But my friends are far away. Who can bring them?",
   "from": [
    "en-1-3.intro"
-  ]
- },
- {
-  "key": "en_6ec9312d",
-  "world": "en",
-  "lang": "en",
-  "text": "I see a big shell in the seaweed! Is it Mommy? Look and see! Is it her?",
-  "from": [
-   "en-1-2.scenes[5].say"
   ]
  },
  {
@@ -632,12 +560,30 @@
   ]
  },
  {
-  "key": "en_782cde1b",
+  "key": "en_7116f649",
   "world": "en",
   "lang": "en",
-  "text": "Splash! Turtle is in the sea! Good job, everyone! Turtle is happy.",
+  "text": "I see pink legs. Wiggle, wiggle! Someone is behind the rock.",
   "from": [
-   "en-1-2.scenes[2].onCorrect.say"
+   "en-1-2.scenes[4].say"
+  ]
+ },
+ {
+  "key": "en_77ab010b",
+  "world": "en",
+  "lang": "en",
+  "text": "Hello, whale! You are so big! Whale says, follow me! Splash, splash!",
+  "from": [
+   "en-1-2.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_77cfbbcd",
+  "world": "en",
+  "lang": "en",
+  "text": "Thank you, friends! We play together now. Splash, splash! What a happy day!",
+  "from": [
+   "en-1-1.scenes[5].onCorrect.say"
   ]
  },
  {
@@ -647,6 +593,15 @@
   "text": "train",
   "from": [
    "bank.en.1[3].word"
+  ]
+ },
+ {
+  "key": "en_78ca6920",
+  "world": "en",
+  "lang": "en",
+  "text": "A boat can't go on sand.",
+  "from": [
+   "en-1-3.scenes[0].props[1].tap.say[2]"
   ]
  },
  {
@@ -695,24 +650,6 @@
   ]
  },
  {
-  "key": "en_7f2b1036",
-  "world": "en",
-  "lang": "en",
-  "text": "Look at the waves! Something jumps. Blub, blub! Can you see a fin? Let us look.",
-  "from": [
-   "en-1-1.scenes[1].say"
-  ]
- },
- {
-  "key": "en_8094b9c3",
-  "world": "en",
-  "lang": "en",
-  "text": "Zoom! The plane is here. The plane brings friends! Wave, friends! What a nice trip!",
-  "from": [
-   "en-1-3.scenes[2].onCorrect.say"
-  ]
- },
- {
   "key": "en_83d57469",
   "world": "en",
   "lang": "en",
@@ -731,12 +668,12 @@
   ]
  },
  {
-  "key": "en_8581ac7d",
+  "key": "en_873c68bb",
   "world": "en",
   "lang": "en",
-  "text": "Snip, snip! I see a red claw. Someone is behind the rock. Who is it? Be quiet. Look and listen.",
+  "text": "My friends are all here! Fish, crab, and boat. Say hello to my friends!",
   "from": [
-   "en-1-1.scenes[4].say"
+   "en-1-1.scenes[5].say"
   ]
  },
  {
@@ -776,15 +713,6 @@
   ]
  },
  {
-  "key": "en_8deea50d",
-  "world": "en",
-  "lang": "en",
-  "text": "Down, down, down. The water is blue. Turtle can swim! Now where is home?",
-  "from": [
-   "en-1-2.scenes[3].say"
-  ]
- },
- {
   "key": "en_8f12b0ff",
   "world": "en",
   "lang": "en",
@@ -809,6 +737,15 @@
   "text": "Snip! Home is in the sea.",
   "from": [
    "en-1-2.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_90aa3e89",
+  "world": "en",
+  "lang": "en",
+  "text": "Oh no! Little Turtle is lost. She wants her mommy. Where is Mommy? Come with me!",
+  "from": [
+   "en-1-2.scenes[0].say"
   ]
  },
  {
@@ -839,21 +776,30 @@
   ]
  },
  {
-  "key": "en_9740738a",
-  "world": "en",
-  "lang": "en",
-  "text": "Snip! Peekaboo, Doldol! Three friends now. Hello, crab! You have a red claw!",
-  "from": [
-   "en-1-1.scenes[4].onCorrect.say"
-  ]
- },
- {
   "key": "en_99a29700",
   "world": "en",
   "lang": "en",
   "text": "Swish, swish, swish!",
   "from": [
    "en-1-3.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_9a78663f",
+  "world": "en",
+  "lang": "en",
+  "text": "Turtle walks to the sea. Walk, walk, walk! Cheer for Turtle!",
+  "from": [
+   "en-1-2.scenes[2].say"
+  ]
+ },
+ {
+  "key": "en_9be3847e",
+  "world": "en",
+  "lang": "en",
+  "text": "Today is a party! But my friends are far away. A boat is too slow. Who can bring them?",
+  "from": [
+   "en-1-3.scenes[0].say"
   ]
  },
  {
@@ -872,6 +818,15 @@
   "text": "A ball! Bounce, bounce!",
   "from": [
    "en-1-1.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_9e934261",
+  "world": "en",
+  "lang": "en",
+  "text": "Whoosh! Something big is in the water. It is very, very big!",
+  "from": [
+   "en-1-2.scenes[1].say"
   ]
  },
  {
@@ -920,6 +875,15 @@
   ]
  },
  {
+  "key": "en_a6800ef3",
+  "world": "en",
+  "lang": "en",
+  "text": "Honk! Hello, bus! Many friends are here. Come and play!",
+  "from": [
+   "en-1-3.scenes[4].onCorrect.say"
+  ]
+ },
+ {
   "key": "en_a6a08ec9",
   "world": "en",
   "lang": "en",
@@ -938,12 +902,12 @@
   ]
  },
  {
-  "key": "en_a8d4c32b",
+  "key": "en_a960230e",
   "world": "en",
   "lang": "en",
-  "text": "Everyone jumps and dances. Party time! What a good day! I am so happy!",
+  "text": "Splash! Doldol is alone. Where are my friends? Let's find them!",
   "from": [
-   "en-1-3.scenes[5].onCorrect.say"
+   "en-1-1.intro"
   ]
  },
  {
@@ -953,15 +917,6 @@
   "text": "Hello!",
   "from": [
    "en-1-1.scenes[5].word"
-  ]
- },
- {
-  "key": "en_ab62a0b4",
-  "world": "en",
-  "lang": "en",
-  "text": "I see pink legs. Wiggle, wiggle! Who is behind the rock? Let us look together.",
-  "from": [
-   "en-1-2.scenes[4].say"
   ]
  },
  {
@@ -1001,21 +956,12 @@
   ]
  },
  {
-  "key": "en_b01dd444",
+  "key": "en_b151d005",
   "world": "en",
   "lang": "en",
-  "text": "Everyone is here! Car, plane, bus. Now the party starts! Let us shout hooray! One, two, three!",
+  "text": "Toot, toot! Hello, boat! Now I have two friends. Yay!",
   "from": [
-   "en-1-3.scenes[5].say"
-  ]
- },
- {
-  "key": "en_b169fea4",
-  "world": "en",
-  "lang": "en",
-  "text": "Mommy! Turtle gives a big hug. Little Turtle is home! Mommy and Little Turtle are happy.",
-  "from": [
-   "en-1-2.scenes[5].onCorrect.say"
+   "en-1-1.scenes[2].onCorrect.say"
   ]
  },
  {
@@ -1043,6 +989,15 @@
   "text": "turtle",
   "from": [
    "bank.en.1[7].word"
+  ]
+ },
+ {
+  "key": "en_b7ee3327",
+  "world": "en",
+  "lang": "en",
+  "text": "Everyone is here! Car, plane, and bus. Let's shout hooray!",
+  "from": [
+   "en-1-3.scenes[5].say"
   ]
  },
  {
@@ -1091,12 +1046,30 @@
   ]
  },
  {
+  "key": "en_bd1196eb",
+  "world": "en",
+  "lang": "en",
+  "text": "Party time! Everyone jumps and dances. What a good day! I am so happy!",
+  "from": [
+   "en-1-3.scenes[5].onCorrect.say"
+  ]
+ },
+ {
   "key": "en_be248829",
   "world": "en",
   "lang": "en",
   "text": "two",
   "from": [
    "lines.en.numbers[1]"
+  ]
+ },
+ {
+  "key": "en_be599e4f",
+  "world": "en",
+  "lang": "en",
+  "text": "Peekaboo! Splash! Hello, fish! You are my first friend. I am so happy.",
+  "from": [
+   "en-1-1.scenes[1].onCorrect.say"
   ]
  },
  {
@@ -1109,21 +1082,21 @@
   ]
  },
  {
+  "key": "en_beee56fa",
+  "world": "en",
+  "lang": "en",
+  "text": "Oh no! I am alone. Where are my friends? Maybe they play peekaboo. Come with me!",
+  "from": [
+   "en-1-1.scenes[0].say"
+  ]
+ },
+ {
   "key": "en_c1244a18",
   "world": "en",
   "lang": "en",
   "text": "Where is the boat?",
   "from": [
    "en-1-1.scenes[2].ask"
-  ]
- },
- {
-  "key": "en_c18e853e",
-  "world": "en",
-  "lang": "en",
-  "text": "Oh no! I am alone. Where are my friends? Maybe they are playing peekaboo! Let us look for them. Come with me!",
-  "from": [
-   "en-1-1.scenes[0].say"
   ]
  },
  {
@@ -1163,6 +1136,15 @@
   ]
  },
  {
+  "key": "en_c9b1cabe",
+  "world": "en",
+  "lang": "en",
+  "text": "Shell, shell, hello!",
+  "from": [
+   "en-1-1.scenes[0].props[2].tap.say[2]"
+  ]
+ },
+ {
   "key": "en_ca3007ab",
   "world": "en",
   "lang": "en",
@@ -1196,24 +1178,6 @@
   "text": "plane",
   "from": [
    "bank.en.1[4].word"
-  ]
- },
- {
-  "key": "en_cd822b44",
-  "world": "en",
-  "lang": "en",
-  "text": "My friends are here! Fish, crab, and the boat on the water. Say hello to my friends! A big hello!",
-  "from": [
-   "en-1-1.scenes[5].say"
-  ]
- },
- {
-  "key": "en_ce399ab2",
-  "world": "en",
-  "lang": "en",
-  "text": "Zoom! Look up in the sky! Something flies. I see a tail behind the cloud! Who is it?",
-  "from": [
-   "en-1-3.scenes[2].say"
   ]
  },
  {
@@ -1262,6 +1226,15 @@
   ]
  },
  {
+  "key": "en_d78cc9b9",
+  "world": "en",
+  "lang": "en",
+  "text": "Snip, snip! I see a red claw. Someone is behind the rock.",
+  "from": [
+   "en-1-1.scenes[4].say"
+  ]
+ },
+ {
   "key": "en_d9889f50",
   "world": "en",
   "lang": "en",
@@ -1286,6 +1259,24 @@
   "text": "boat",
   "from": [
    "bank.en.1[2].word"
+  ]
+ },
+ {
+  "key": "en_dd371ad5",
+  "world": "en",
+  "lang": "en",
+  "text": "Honk, honk! Something big is coming. I see a big blue roof!",
+  "from": [
+   "en-1-3.scenes[4].say"
+  ]
+ },
+ {
+  "key": "en_dfa352ab",
+  "world": "en",
+  "lang": "en",
+  "text": "Mommy! Little Turtle gives a big hug. She is home! Mommy is so happy.",
+  "from": [
+   "en-1-2.scenes[5].onCorrect.say"
   ]
  },
  {
@@ -1325,15 +1316,6 @@
   ]
  },
  {
-  "key": "en_e278e33f",
-  "world": "en",
-  "lang": "en",
-  "text": "Peekaboo! The fish jumps. Splash! My first friend! Hello, fish! I am happy. Thank you for coming out!",
-  "from": [
-   "en-1-1.scenes[1].onCorrect.say"
-  ]
- },
- {
   "key": "en_e5a6937e",
   "world": "en",
   "lang": "en",
@@ -1349,6 +1331,24 @@
   "text": "dog",
   "from": [
    "bank.en.1[10].word"
+  ]
+ },
+ {
+  "key": "en_e684f051",
+  "world": "en",
+  "lang": "en",
+  "text": "Toot, toot! I hear a sound. I see a little flag on the water.",
+  "from": [
+   "en-1-1.scenes[2].say"
+  ]
+ },
+ {
+  "key": "en_e77687d9",
+  "world": "en",
+  "lang": "en",
+  "text": "Beep, beep! I hear a sound on the sand. I see a wheel behind the rock.",
+  "from": [
+   "en-1-3.scenes[1].say"
   ]
  },
  {
@@ -1370,12 +1370,12 @@
   ]
  },
  {
-  "key": "en_ed67cff2",
+  "key": "en_ed9fec1f",
   "world": "en",
   "lang": "en",
-  "text": "Toot, toot! I see a little flag. Who comes on the water? Listen. Toot, toot! It is a big friend.",
+  "text": "Hello, octopus! Home is that way. Thank you! Swim, swim, swim!",
   "from": [
-   "en-1-1.scenes[2].say"
+   "en-1-2.scenes[4].onCorrect.say"
   ]
  },
  {
@@ -1406,15 +1406,6 @@
   ]
  },
  {
-  "key": "en_f419a44a",
-  "world": "en",
-  "lang": "en",
-  "text": "A boat can not go on sand.",
-  "from": [
-   "en-1-3.scenes[0].props[1].tap.say[2]"
-  ]
- },
- {
   "key": "en_f58abf80",
   "world": "en",
   "lang": "en",
@@ -1424,21 +1415,30 @@
   ]
  },
  {
+  "key": "en_f5ccafae",
+  "world": "en",
+  "lang": "en",
+  "text": "The car and the plane are here. Hooray! Look at all my friends. Who comes next?",
+  "from": [
+   "en-1-3.scenes[3].say"
+  ]
+ },
+ {
+  "key": "en_f6f83531",
+  "world": "en",
+  "lang": "en",
+  "text": "Zoom! Hello, plane! You bring more friends. Wave, wave, wave!",
+  "from": [
+   "en-1-3.scenes[2].onCorrect.say"
+  ]
+ },
+ {
   "key": "en_f80654e2",
   "world": "en",
   "lang": "en",
   "text": "I brought a friend too.",
   "from": [
    "en-1-3.scenes[3].props[2].tap.say[2]"
-  ]
- },
- {
-  "key": "en_f84ba1d9",
-  "world": "en",
-  "lang": "en",
-  "text": "Today is a party! But my friends are far away. A boat is too slow. It can not go on sand. Who can bring them?",
-  "from": [
-   "en-1-3.scenes[0].say"
   ]
  },
  {
@@ -3908,6 +3908,15 @@
   ]
  },
  {
+  "key": "num_a13d083d",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요!",
+  "from": [
+   "num-1-3.scenes[5].onCorrect.say"
+  ]
+ },
+ {
   "key": "num_a1568635",
   "world": "num",
   "lang": "ko",
@@ -3959,15 +3968,6 @@
   "text": "풍선이 몇 개일까?",
   "from": [
    "num-1-2.scenes[2].ask"
-  ]
- },
- {
-  "key": "num_ae98c4e1",
-  "world": "num",
-  "lang": "ko",
-  "text": "딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요! 소풍 최고예요.",
-  "from": [
-   "num-1-3.scenes[5].onCorrect.say"
   ]
  },
  {

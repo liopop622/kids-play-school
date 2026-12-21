@@ -94,7 +94,7 @@ export default {
       choices: [3, 4, 5],
       hint: '손가락으로 하나씩 같이 세어 봐요.',
       praise: '딩동! 딸기 넷, 맞았어요!',
-      onCorrect: { anim: 'board', to: 'cake', say: '딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요!', also: [{ k: 'bear', anim: 'bounce' }, { k: 'host', anim: 'jump' }] },
+      onCorrect: { anim: 'board', to: 'cake', swap: { k: 'cake', pic: 'cake-full' }, say: '딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요!', also: [{ k: 'bear', anim: 'bounce' }, { k: 'host', anim: 'jump' }] },
     },
   ],
 };
