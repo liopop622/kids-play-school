@@ -1,5 +1,5 @@
 // next/art/hero.js — 시작 화면 큰 일러스트 (T-022). viewBox 0 0 1000 700. 글자 없음.
-// 세 주인공(빵빵이·돌돌이·삐삐)이 한 마을 풍경에 함께: 왼쪽 길 위 빵빵이, 가운데 바다에서 뛰는 돌돌이, 오른쪽 보랏빛 언덕 위 삐삐 + 별.
+// 세 주인공(빵빵이·돌돌이·삐삐)이 한 마을 풍경에 함께: 왼쪽 길 위 스쿨버스, 가운데 바다에서 뛰는 돌돌이, 오른쪽 보랏빛 언덕 위 삐삐 + 별.
 import { kit, ell, path, rect, specDot, light, shade } from './kit.js';
 import { host } from './index.js';
 import { tree, shrub, flower, cloud, sun, hill, haze, stars, planet, pine } from './scenes.js';
@@ -31,9 +31,9 @@ export function hero() {
   s += tree(K, 40, 560, 0.8) + pine(K, 985, 560, 0.6) + shrub(K, 330, 700, 0.7) + shrub(K, 690, 700, 0.65);
   s += flower(K, 60, 680, '#FF8FA3', 1.3) + flower(K, 92, 690, '#FFD43F', 1.1) + flower(K, 430, 690, '#FFFFFF', 1.2) + flower(K, 600, 692, '#FFD43F', 1.1);
   // 주인공 3명 (그림 아래쪽이 바닥선 88%)
-  s += nest(host('ko', 'happy'), 30, 345, 330);
-  s += nest(host('en', 'happy'), 350, 330, 340);
-  s += nest(host('num', 'happy'), 690, 360, 310);
+  s += nest(host('ko'), 30, 345, 330);
+  s += nest(host('en'), 350, 330, 340);
+  s += nest(host('num'), 690, 360, 310);
   const st = (x, y, R, c, tag) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * 0.5 : R; p.push((x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1)); } const f = K.ball(c, { tag }); return `<path d="M${p.join(' L')}Z" fill="${f}" stroke="${f}" stroke-width="${R * 0.25}" stroke-linejoin="round"/>`; };
   s += st(960, 420, 20, '#FFC93C', 'h1') + st(660, 330, 14, '#FFE27A', 'h2') + st(900, 300, 11, '#FFF1B0', 'h3');
   return K.svg(s, '0 0 1000 700', 'art hero');
