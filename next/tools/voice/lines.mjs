@@ -28,9 +28,9 @@ if (exists('content/lines.js')) {
 }
 
 // 장면·판 안에서 소리로 읽는 필드 / 읽지 않는 필드 (모르는 글자 필드는 --check 에서 잡음)
-const SPOKEN = new Set(['title', 'intro', 'outro', 'say', 'ask', 'hint', 'praise', 'word']);
+const SPOKEN = new Set(['title', 'intro', 'outro', 'say', 'ask', 'hint', 'praise', 'word', 'more']);
 const SILENT = new Set(['id', 'world', 'region', 'bg', 'pic', 'type', 'anim', 'fx', 'answer', 'subject', 'flip',
-  'sticker', 'hideBehind', 'target', 'to', 'k']); // 그림·소품 id (schema.md)
+  'sticker', 'hideBehind', 'target', 'to', 'k', 'items', 'choices']); // 그림·소품 id (schema.md)
 
 const out = new Map();
 const unknown = [];
@@ -42,15 +42,21 @@ function add(world, lang, text, from) {
   if (!out.has(key)) out.set(key, { key, world, lang, text: t, from: [] });
   out.get(key).from.push(from);
 }
-function walk(world, lang, node, where) {
-  if (Array.isArray(node)) return node.forEach((v, i) => walk(world, lang, v, `${where}[${i}]`));
+function walk(world, lang, node, where, key = '') {
+  // 글자 배열(예: tap.say: ['..','..'])은 부모 필드 이름으로 말할 문장인지 판단
+  if (Array.isArray(node)) return node.forEach((v, i) => {
+    if (typeof v === 'string') {
+      if (SPOKEN.has(key)) add(world, lang, v, `${where}[${i}]`);
+      else if (!SILENT.has(key)) unknown.push(`${where}[${i}] = ` + JSON.stringify(v));
+    } else walk(world, lang, v, `${where}[${i}]`, key);
+  });
   if (!node || typeof node !== 'object') return;
   for (const [k, v] of Object.entries(node)) {
     const w = `${where}.${k}`;
     if (typeof v === 'string') {
       if (SPOKEN.has(k)) add(world, lang, v, w);
       else if (!SILENT.has(k)) unknown.push(w + ' = ' + JSON.stringify(v));
-    } else walk(world, lang, v, w);
+    } else walk(world, lang, v, w, k);
   }
 }
 function commonLines(world, lang) {

@@ -28,6 +28,7 @@ SR_OUT, KBPS = 24000, 48
 # 소리 내어 읽을 때만 바꿀 말 (키·화면 글자는 그대로). 발음이 어색한 낱말이 생기면 여기에.
 SPOKEN = {
     # 'Doldol': 'Dole-dole',
+    'Snip, snip! Party!': 'Snip, snip, snip! It is a party!',  # 맨 끝 낱말 빼먹음 (M1 R1)
     'Let us say it together!': "Let's say it together!",  # 'it'을 자주 빼먹음 (라운드 2)
 }
 CFG_VER = 3
