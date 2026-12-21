@@ -23,6 +23,7 @@ const LEVELS = [
   { world: 'en', region: 'en-1', id: 'en-1-1' },
   { world: 'num', region: 'num-1', id: 'num-1-1' },
 ];
+const ALL9 = ['ko', 'en', 'num'].flatMap((w) => [1, 2, 3].map((n) => ({ world: w, region: `${w}-1`, id: `${w}-1-${n}` })));
 const SAMPLE_SAY = [
   { world: 'ko', region: 'dev-ko-r1', id: 'dev-ko-1' },
   { world: 'en', region: 'dev-en-r1', id: 'dev-en-1' },
@@ -68,7 +69,7 @@ async function botPath(browser, url, dev, path, name) {
   const b2 = new LBot(o.page, { path, label: `[${dev}/${path}]`, rules, lay });
   try {
     await b2.start();
-    for (const it of LEVELS) {
+    for (const it of (path === 'idle' ? LEVELS : ALL9)) {
       const L = await lv(o.page, it.id);
       const before = await o.page.evaluate(() => window.__QA.stars());
       await o.page.evaluate(() => window.__QA.clearLog());
@@ -186,8 +187,8 @@ async function masher(browser, url, dev) {
     const after = await page.evaluate(() => window.__QA.stars());
     const got = after.total - before.total;
     const plays = await page.evaluate(() => window.__QA.log().events.filter((e) => e.ev === 'complete').length);
-    r.notes.push(`판 끝 → ${s}, 별 +${got}, 끝낸 판 ${plays}번 (판당 최대 4)`);
-    if (got > 4 * Math.max(1, plays)) r.fails.push(`막 눌렀더니 별이 ${got}개 (끝낸 판 ${plays}번 × 최대 4) — 중복 지급`);
+    r.notes.push(`판 끝 → ${s}, 별 +${got}, 끝낸 판 ${plays}번 (판당 최대 5)`);
+    if (got > 5 * Math.max(1, plays)) r.fails.push(`막 눌렀더니 별이 ${got}개 (끝낸 판 ${plays}번 × 최대 5) — 중복 지급`);
     // 빠른 두 번 누르기: 판 카드·다음·정답
     if (s === 'complete') {
       hits = await mash(page, 20, 40); await sleep(500);

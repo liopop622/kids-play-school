@@ -55,10 +55,10 @@ export default {
     {
       bg: 'town-road',
       props: [
-        { pic: 'host', x: 30, y: 84, s: 1.5, ground: true },
-        { pic: 'car', x: 72, y: 86, s: 0.9, ground: true, tap: { say: '빵빵! 자동차야, 안녕!', anim: 'go' } },
-        { pic: 'bird', x: 58, y: 22, s: 0.6, tap: { say: '짹짹! 나도 같이 갈래.', anim: 'bounce' } },
-        { pic: 'tree', x: 88, y: 80, s: 1.1, ground: true, tap: { say: '나뭇잎이 살랑살랑 춤춰요.', anim: 'wiggle' } },
+        { pic: 'host', x: 26, y: 84, s: 1.3, ground: true },
+        { pic: 'car', x: 58, y: 86, s: 0.7, ground: true, tap: { say: '빵빵! 자동차야, 안녕!', anim: 'go' } },
+        { pic: 'bird', x: 44, y: 22, s: 0.5, tap: { say: '짹짹! 나도 같이 갈래.', anim: 'bounce' } },
+        { pic: 'tree', x: 87, y: 80, s: 0.8, ground: true, tap: { say: '나뭇잎이 살랑살랑 춤춰요.', anim: 'wiggle' } },
       ],
       say: '부릉부릉, 언덕길을 올라가요. 부릉부릉!',
       type: 'story',

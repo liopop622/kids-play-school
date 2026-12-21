@@ -1,0 +1,56 @@
+
+> check
+> node next/tools/qa/check.mjs
+
+
+== npm run check (M0 기준) ==
+
+[경고] 데이터 검사
+   경고:  판 ko-1-3 장면6(say) onCorrect.anim 'board': 따라 말하기엔 날아갈 카드가 없어요(무시됨)
+   판 파일 9/9개 (지역에 적힌 판 기준), M0 기준 1판 이상 · 1.0 목표 36판
+   엔진 견본 판(next/src/dev/sample-level.js)도 계약 모양 통과
+[통과] 그림 빠짐
+   pic 43/43, scene 15/15, host 12/12, icon 11/11
+[통과] 소리 빠짐
+   문장 316개 모두 녹음 있음
+[통과] 끝까지 플레이
+   [content/correct] 판 9개 끝까지 (11.6초, 시간 배율 0.02)
+   [content/wrong] 판 9개 끝까지 (15.0초, 시간 배율 0.02)
+   [content/idle] 판 9개 끝까지 (66.1초, 시간 배율 0.02)
+   [sample/correct] 판 4개 끝까지 (5.1초, 시간 배율 0.02)
+   [sample/wrong] 판 4개 끝까지 (6.3초, 시간 배율 0.02)
+   [sample/idle] 판 4개 끝까지 (27.2초, 시간 배율 0.02)
+   [content/correct/가로] 판 1개 끝까지 (1.7초, 시간 배율 0.02)
+   [부모/가로] 아이폰 가로에서도 숫자 1~9 모두 눌림
+   [집 버튼] 짧게 누르면 그대로, 길게 누르면 나감 + 이어하기 저장
+   [부모] 숫자 입구·모두 열기·기록 지우기(두 번 확인)
+   [저장] 새로고침·다음 날 뒤 별·진행 유지, 오늘 별 0
+[실패] 화면 규칙
+   실패: ko-1-1 장면4 [play] 누를 곳이 겹쳐요: prop:car ↔ prop:tree
+   실패: ko-1-3 장면4 [play] 누를 곳이 겹쳐요: prop:ball ↔ prop:elephant
+   실패: ko-1-3 장면4 [play] 누를 곳이 겹쳐요: prop:ball ↔ prop:bush
+   실패: en-1-2 [play] 누를 곳이 겹쳐요: prop:crab ↔ prop:shell
+   실패: en-1-2 장면1 [play] 누를 곳이 겹쳐요: prop:crab ↔ prop:shell
+   실패: en-1-3 [play] 누를 곳이 겹쳐요: prop:ball ↔ prop:boat
+   실패: en-1-3 [play] 누를 곳이 겹쳐요: prop:ball ↔ prop:palm
+   실패: en-1-3 장면1 [play] 누를 곳이 겹쳐요: prop:ball ↔ prop:boat
+   실패: en-1-3 장면1 [play] 누를 곳이 겹쳐요: prop:ball ↔ prop:palm
+   실패: num-1-2 [play] 누를 곳이 겹쳐요: prop:moon ↔ prop:star
+   실패: num-1-3 [play] 누를 곳이 겹쳐요: prop:basket ↔ prop:bear
+   실패: num-1-3 [play] 누를 곳이 겹쳐요: prop:basket ↔ prop:rocket
+   실패: num-1-3 장면1 [play] 누를 곳이 겹쳐요: prop:basket ↔ prop:bear
+[통과] 무대 배치
+   아이폰 세로 무대 374x523(62%) 소품 단위 135px 보기 109px · 아이폰 가로 무대 588x310(79%) 소품 단위 93px 보기 91px · 아이패드 세로 무대 1008x847(62%) 소품 단위 254px 보기 260px · 아이패드 가로 무대 1164x635(62%) 소품 단위 191px 보기 252px
+   1단계 개수 고르기 = 점 묶음 카드 (num-1-1 장면3)
+   세기 물건: 한 줄, 타일 없이 바닥선 위
+   pic:'host' → 무대에 주인공, 구석 캐릭터 숨김 (ko-1-1 장면1)
+   안내 캐릭터를 누르면 다시 듣기
+   글꼴 Jua·Baloo 2 를 next/fonts 에서 불러옴
+   나레이션 중 소품을 누르면 움직임만, 소품 말은 나레이션 끝난 뒤
+[통과] 콘솔 오류
+   검사 내내 콘솔 오류 0개
+   다른 역할이 아직 안 만든 파일 요청(오류로 세지 않음): next/content/lines.js
+[안내] 아직 없는 검사
+   기기(모든 화면의 잘림·겹침 — 지금은 플레이 무대만 기기 4가지로 봄), 성능(느린 4G), 오프라인, 미니게임 플레이는 다음 마일스톤에서 추가
+
+실패 1개: 화면 규칙 (99.2초)

@@ -15,9 +15,9 @@ export default {
       bg: 'beach',
       props: [
         { pic: 'host', x: 22, y: 64, s: 1.3 },
-        { pic: 'turtle', x: 56, y: 86, s: 0.8, ground: true, tap: { say: 'Where is my home?', anim: 'shake' } },
-        { pic: 'shell', x: 76, y: 88, s: 0.6, ground: true, tap: { say: 'A pretty shell!', anim: 'spin' } },
-        { pic: 'crab', x: 90, y: 87, s: 0.6, ground: true, tap: { say: 'Snip! Home is in the sea.', anim: 'wiggle' } },
+        { pic: 'turtle', x: 48, y: 86, s: 0.7, ground: true, tap: { say: 'Where is my home?', anim: 'shake' } },
+        { pic: 'shell', x: 70, y: 88, s: 0.5, ground: true, tap: { say: 'A pretty shell!', anim: 'spin' } },
+        { pic: 'crab', x: 91, y: 87, s: 0.5, ground: true, tap: { say: 'Snip! Home is in the sea.', anim: 'wiggle' } },
       ],
       say: 'Oh no! Little Turtle is lost.',
       type: 'story',

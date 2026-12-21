@@ -15,9 +15,9 @@ export default {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 20, y: 84, s: 1.3, ground: true },
-        { pic: 'bear', x: 46, y: 84, s: 0.9, ground: true, tap: { say: '쿵쿵! 나도 우주에 갈래요.', anim: 'bounce' } },
-        { pic: 'basket', x: 64, y: 87, s: 0.7, ground: true, tap: { say: '바구니에 쿠키가 가득해요.', anim: 'jump' } },
-        { pic: 'rocket', x: 84, y: 80, s: 1.5, ground: true, tap: { say: '삐삐! 로켓도 준비 끝!', anim: 'shake' } },
+        { pic: 'bear', x: 33, y: 84, s: 0.8, ground: true, tap: { say: '쿵쿵! 나도 우주에 갈래요.', anim: 'bounce' } },
+        { pic: 'basket', x: 58, y: 87, s: 0.55, ground: true, tap: { say: '바구니에 쿠키가 가득해요.', anim: 'jump' } },
+        { pic: 'rocket', x: 88, y: 80, s: 1.0, ground: true, tap: { say: '삐삐! 로켓도 준비 끝!', anim: 'shake' } },
       ],
       say: '삐삐! 오늘은 우주로 소풍 가요.',
       type: 'story',

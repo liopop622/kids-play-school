@@ -15,9 +15,9 @@ export default {
       bg: 'beach',
       props: [
         { pic: 'host', x: 22, y: 64, s: 1.3 },
-        { pic: 'boat', x: 54, y: 64, s: 1.0, tap: { say: 'Toot, toot! My boat!', anim: 'bounce' } },
-        { pic: 'ball', x: 74, y: 87, s: 0.6, ground: true, tap: { say: 'Kick the ball! Bounce!', anim: 'jump' } },
-        { pic: 'palm', x: 90, y: 74, s: 1.3, ground: true, tap: { say: 'The tree goes swish, swish.', anim: 'wiggle' } },
+        { pic: 'boat', x: 42, y: 64, s: 0.8, tap: { say: 'Toot, toot! My boat!', anim: 'bounce' } },
+        { pic: 'ball', x: 66, y: 87, s: 0.5, ground: true, tap: { say: 'Kick the ball! Bounce!', anim: 'jump' } },
+        { pic: 'palm', x: 90, y: 74, s: 0.9, ground: true, tap: { say: 'The tree goes swish, swish.', anim: 'wiggle' } },
       ],
       say: 'Today is a party! Who is coming?',
       type: 'story',

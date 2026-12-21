@@ -15,9 +15,9 @@ export default {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 22, y: 84, s: 1.4, ground: true },
-        { pic: 'basket', x: 52, y: 87, s: 0.8, ground: true, tap: { say: '빈 바구니예요. 별을 담을까요?', anim: 'bounce' } },
-        { pic: 'star', x: 70, y: 24, s: 0.7, tap: { say: '어? 별이 떨어져요. 휘익!', anim: 'spin' } },
-        { pic: 'moon', x: 86, y: 14, s: 0.8, tap: { say: '달 마을 별이 없어졌대요.', anim: 'shake' } },
+        { pic: 'basket', x: 40, y: 87, s: 0.7, ground: true, tap: { say: '빈 바구니예요. 별을 담을까요?', anim: 'bounce' } },
+        { pic: 'star', x: 62, y: 30, s: 0.6, tap: { say: '어? 별이 떨어져요. 휘익!', anim: 'spin' } },
+        { pic: 'moon', x: 88, y: 12, s: 0.7, tap: { say: '달 마을 별이 없어졌대요.', anim: 'shake' } },
       ],
       say: '삐삐! 하늘에서 별이 떨어졌어요.',
       type: 'story',

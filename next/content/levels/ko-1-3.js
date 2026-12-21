@@ -55,10 +55,10 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.2, ground: true },
-        { pic: 'elephant', x: 46, y: 84, s: 1.2, ground: true, tap: { say: '뿌우~ 배불러요. 고마워요!', anim: 'bounce' } },
-        { pic: 'ball', x: 68, y: 87, s: 0.6, ground: true, tap: { say: '코끼리가 공을 뻥! 차요.', anim: 'go' } },
-        { pic: 'bush', x: 88, y: 84, s: 1.0, ground: true, tap: { say: '바스락! 덤불이 흔들려요.', anim: 'shake' } },
+        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
+        { pic: 'elephant', x: 40, y: 84, s: 1.0, ground: true, tap: { say: '뿌우~ 배불러요. 고마워요!', anim: 'bounce' } },
+        { pic: 'ball', x: 67, y: 87, s: 0.5, ground: true, tap: { say: '코끼리가 공을 뻥! 차요.', anim: 'go' } },
+        { pic: 'bush', x: 90, y: 84, s: 0.7, ground: true, tap: { say: '바스락! 덤불이 흔들려요.', anim: 'shake' } },
       ],
       say: '코끼리랑 공놀이해요. 데굴데굴, 뻥!',
       type: 'story',
@@ -91,7 +91,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '와! 사과가 커다래졌어요!',
-      onCorrect: { anim: 'board', to: 'bear', target: 'apple', say: '냠냠! 커다란 사과, 고마워요!' },
+      onCorrect: { anim: 'jump', to: 'bear', target: 'apple', say: '냠냠! 커다란 사과, 고마워요!' },
     },
   ],
 };
