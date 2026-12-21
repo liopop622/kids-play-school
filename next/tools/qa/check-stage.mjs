@@ -146,7 +146,7 @@ export default async function run({ browser, url, sink }) {
       await ctx.close();
       if (!decorOk && counts.length) rep.warn('art 에 세기용 배경 끄기(scene(bgId,{decor:false}) 또는 sceneDecor(bgId,false))가 없어요 — 세기 장면 하늘의 별·구름이 셀 물건과 헷갈릴 수 있어요 (아트에게)');
     }
-    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND]]) {
+    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', DEV['아이패드 세로']]]) {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
       let bad = 0;
       try {
@@ -183,6 +183,12 @@ export default async function run({ browser, url, sink }) {
             { // 세기 물건이 바닥선 위 (하늘에 뜸 금지): 최대 두 줄, 뒷줄 발도 바닥선에서 물건 한 칸 반 안
               const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = st.countLayout?.cs || 64, feet = st.count.map((r) => r.y + r.h * 0.88);
               if ((st.countLayout?.rows || 1) > 2 || Math.min(...feet) < line - cs0 * 1.6) { rep.fail(`${at}: 세기 물건이 바닥선 위에 있지 않고 하늘에 떠요 (${st.countLayout?.rows}줄, 맨 뒷줄 발 ${Math.round(Math.min(...feet))} vs 바닥 ${Math.round(line)}, 물건 ${cs0}px) - 땅 위 한 줄(최대 두 줄)이어야 해요`); bad++; } }
+            { // AK: 땅 위 한 줄(상자 64px 이상)이 들어가는데 두 줄로 놓아 윗줄이 하늘에 뜨면 실패. 윗줄 바닥이 바닥선보다 상자 높이의 0.6배 넘게 위면 "뜬 것".
+              const L = st.countLayout, line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = L?.cs || 64;
+              const upperBottom = Math.min(...st.count.map((r) => r.y + r.h)), above = line - upperBottom;
+              if (L && L.oneRowCs === undefined) { rep.fail(`${at}: 엔진이 live.count.oneRowCs(한 줄로 놓을 수 있는 상자 크기)를 알리지 않아요`); bad++; }
+              else if (L && L.rows > 1 && L.oneRowCs >= 64 && above > cs0 * 0.6) { rep.fail(`${at}: 땅 위 한 줄(${L.oneRowCs}px)이 들어가는데 ${L.rows}줄로 놓아 윗줄이 하늘에 떠요 (윗줄 바닥이 바닥선보다 ${Math.round(above)}px 위, 상자 ${cs0}px 의 0.6배=${Math.round(cs0 * 0.6)}px 한도)`); bad++; }
+              else if (L && L.rows > 1) rep.info(`${at}: 소품 때문에 한 줄 자리가 없어 ${L.rows}줄/${cs0}px (윗줄이 바닥선보다 ${Math.round(above)}px 위) - 소품을 옮기면 한 줄이 돼요`); }
             if (st.countLayout?.squeezed) rep.warn(`${at}: 소품을 피할 빈 바닥이 64px 도 안 돼 무대 전체 폭에 놓았어요 (소품 줄이기·빼기 필요, 작가에게)`);
             // T-032 세는 그림과 같은 그림이 소품으로 따로 있으면 안 됨 + 배경의 큰 장식(별 등)도 빼야 함
             if (st.props.some((p) => p.pic === c.sc.pic)) { rep.fail(`${at}: 세는 그림 '${c.sc.pic}' 과 같은 그림이 무대 소품에 또 있어요 (아이가 같이 세요)`); bad++; }

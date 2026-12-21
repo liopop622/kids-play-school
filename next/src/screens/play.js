@@ -204,6 +204,7 @@ export default {
       }
       return out;
     }
+    const COUNT_MIN_GROUND = 64; // 한 줄이 들어가면(상자 64px = 누를 곳 최소) 한 줄. 70 근처에서 갈리는 판(num-1-1 장면3)도 땅 위 한 줄
     const COUNT_GAP = 8, COUNT_ROW_GAP = 6, COUNT_SINK = 0.12; // 줄 전체를 상자 12% 내려서 그림 발(88%)이 바닥선에 닿게
     function layoutCount() {
       if (!countCfg) return;
@@ -232,7 +233,7 @@ export default {
         if (hi > cur && hi - cur > widest[1] - widest[0]) widest = [cur, hi];
         return widest;
       };
-      let best = null;
+      let best = null, oneRowCs = 0;
       const tryBg = (useBg) => {
       for (let rows = useBg && bgObs.length && n > 5 ? 1 : baseRows; rows <= Math.min(2, n); rows++) { // 땅 위 한 줄, 많으면 두 줄까지
         const sizes = countSizes(n, rows), per = Math.max(...sizes);
@@ -245,7 +246,10 @@ export default {
         }
         const fitNow = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
         cs = Math.min(cs, fitNow, csMax);
-        const score = cs * (1 - 0.15 * (rows - baseRows));
+        if (rows === 1) oneRowCs = Math.max(oneRowCs, cs >= 63.5 ? cs : 0);
+        // 땅 위 한 줄(상자 70px 이상)이 들어가면 그것을 먼저 골라요. 뒷줄은 하늘로 올라가 "떠 있는" 모양이 돼요(AK).
+        // 한 줄이 안 되면 줄이 적은 쪽을 우선하되 큰 상자를 조금 쳐줘요.
+        const score = (cs >= COUNT_MIN_GROUND ? 1000 - rows * 100 : 0) + cs * (1 - 0.15 * (rows - baseRows));
         if (cs >= 63.5 && (!best || score > best.score)) best = { rows, sizes, cs, span, score };
       }
       };
@@ -291,7 +295,7 @@ export default {
           box.append(row);
         });
       }
-      live.count = { rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed, bgOver, bgShapes: bgObs.length, floorPx: Math.round(gy) };
+      live.count = { oneRowCs: Math.round(oneRowCs), rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed, bgOver, bgShapes: bgObs.length, floorPx: Math.round(gy) };
     }
     // 보기 카드 크기: 보기 칸(남은 공간)에 비례. 세로는 3장이 한 줄, 가로(낮은 화면)는 3장이 한 열.
     function layoutTray() {
