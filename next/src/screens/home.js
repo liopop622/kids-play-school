@@ -2,7 +2,7 @@
 import { h, tap, frame } from '../ui.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
-import { host, pic, homeArt } from '../artlib.js';
+import { host, homeArt, levelArt } from '../artlib.js';
 import { ICON } from '../icons.js';
 import { live } from '../live.js';
 import { C, lines, level as loadLevel, world as getWorld } from '../content.js';
@@ -13,19 +13,13 @@ const rank = (id) => (ORDER.indexOf(id) + 1) || 9;
 
 const worldStars = (w) => (w.regions || []).flatMap((r) => r.levels || []).reduce((n, id) => n + (store.levelResult(id)?.stars || 0), 0);
 
-// 판 대표 그림: 판 고르기 카드와 같은 규칙(가장 큰 소품)
-function levelPic(lv, worldId) {
-  // 주인공은 바로 아래에 서 있으니, 주인공이 아닌 소품을 먼저
-  const props = (lv.scenes || []).flatMap((s) => s.props || []).filter((p) => p.pic && p.pic !== 'host');
-  const first = lv.scenes?.find((s) => s.props?.some((p) => p.pic && p.pic !== 'host'))?.props.filter((p) => props.includes(p)) || [];
-  const main = first.slice().sort((a, b) => (b.s || 1) - (a.s || 1))[0]?.pic;
-  return main ? pic(main) : host(worldId, 'happy');
-}
+// 땅 그림은 비율을 지켜 칸을 채워요(art 의 none 대신 slice). 세로 바다(land-en)는 위쪽 물결이 경계라 위 기준, 나머지는 바닥 기준.
+const land$ = (part) => homeArt(part).replace('preserveAspectRatio="none"', `preserveAspectRatio="${part === 'land-en' ? 'xMidYMin' : 'xMidYMax'} slice"`);
 
 function zone(w, onTap) {
   const land = w.id === 'en'
-    ? [h('div', { class: 'zone-land tall', html: homeArt('land-en') }), h('div', { class: 'zone-land wide', html: homeArt('land-en-wide') })]
-    : [h('div', { class: 'zone-land', html: homeArt('land-' + w.id) })];
+    ? [h('div', { class: 'zone-land tall', html: land$('land-en') }), h('div', { class: 'zone-land wide', html: land$('land-en-wide') })]
+    : [h('div', { class: 'zone-land', html: land$('land-' + w.id) })];
   const hit = h('div', { class: 'place' },
     h('div', { class: 'stat place-stars' }, h('span', { class: 'ico', html: ICON.star }), h('b', {}, String(worldStars(w)))));
   tap(hit, 'world:' + w.id, onTap, { label: w.name });
@@ -63,7 +57,7 @@ export default {
         const { lv } = resume;
         const bubble = h('div', { class: 'resume-bubble' },
           h('div', { class: 'bubble-float' },
-            h('div', { class: 'bubble-pic', html: levelPic(lv, w.id) }),
+            h('div', { class: 'bubble-pic', html: levelArt(lv, w.id) }),
             h('div', { class: 'bubble-play', html: ICON.play })));
         tap(bubble, 'resume', () => nav.go('play', { level: lv.id, scene: rs.scene }), { label: lv.title });
         z.classList.add('has-resume');

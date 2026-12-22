@@ -24,6 +24,7 @@ export function artNeeds(data) {
     });
   }
   for (const [id, lv] of Object.entries(data.levels)) if (lv && typeof lv.sticker === 'string') add(pics, lv.sticker, `${id} 스티커`);
+  for (const [id, lv] of Object.entries(data.levels)) if (lv && typeof lv.cover === 'string' && lv.cover !== 'host') add(pics, lv.cover, `${id} cover`);
   for (const [wid, st] of Object.entries(data.bank || {})) for (const [k, items] of Object.entries(st || {})) for (const it of items || []) add(pics, it.pic, `은행 ${wid}.${k}`);
   return { pics, scenes, hosts };
 }

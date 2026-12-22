@@ -82,6 +82,8 @@ export default {
     const propsEl = h('div', { class: 'props' });
     const overlay = h('div', { class: 'stage-over' });
     const hostEl = h('div', { class: 'stage-host bob' });
+    const hostArt = h('div', { class: 'host-art' }); // 그림 + 탄 친구(뒤 층)가 함께 움직이는 상자
+    hostEl.append(hostArt);
     // 안내 캐릭터를 누르면 다시 듣기 (위쪽 띠의 다시 듣기와 같은 일 → 누를 곳 개수에서 빠짐)
     tap(hostEl, 'host', () => { if (!replay()) anim(hostEl.firstElementChild, 'a-wiggle', 500); }, { label: '다시 듣기' });
     hostEl.dataset.frame = '1';
@@ -91,35 +93,46 @@ export default {
     // 말할 때 talk, 정답 happy, 오답 think. 안내 캐릭터와 무대 위 주인공(pic:'host') 모두 바뀌어요.
     const mood = (m) => {
       st.mood = m;
-      hostEl.innerHTML = host(w.id, m);
-      propsEl.querySelectorAll('.prop.is-host .inner').forEach((el) => { el.innerHTML = host(w.id, m); });
+      setArt(hostArt, host(w.id, m));
+      propsEl.querySelectorAll('.prop.is-host .inner').forEach((el) => setArt(el, host(w.id, m)));
       paintRiders();
     };
-    // 버스에 탄 친구(T-039): 창 칸마다 밝은 판 + 작은 얼굴. 장면이 바뀌어도 이어져요(st.riders). bus-full 은 그림에 이미 있어요.
+    // 그림 SVG 만 바꿔 끼워요(탄 친구 층은 그대로)
+    function setArt(box, html) {
+      box.querySelector(':scope > svg')?.remove();
+      box.insertAdjacentHTML('beforeend', html);
+    }
+    // 버스에 탄 친구(T-039, R7): 바탕·자르기 없이 버스 그림보다 "뒤" 층에 그려요(지붕 뒤에서 고개를 내민 모습).
+    // 버스 그림과 같은 부모 안이라 버스가 움직이거나 표정이 바뀌어도 함께 가요. 칸(busWindows)은 그림 상자 기준 0~1, y 는 음수 가능.
+    // 장면이 바뀌어도 이어져요(st.riders). bus-full 은 그림에 이미 있어요.
     function busIdOf(el) { const p = el.dataset?.pic; return p === 'host' ? w.id : p; }
     function paintRiders() {
-      document.querySelectorAll('.riders').forEach((x) => { if (stage.contains(x)) x.remove(); });
-      const targets = [];
-      if (!hostEl.hidden) targets.push([hostEl, w.id]);
-      propsEl.querySelectorAll('.prop').forEach((el) => { if (!el.classList.contains('gone')) targets.push([el, busIdOf(el)]); });
-      for (const [el, id] of targets) {
-        if (id === 'bus-full') continue;
-        const wins = busWindows(id);
-        if (!wins.length || !st.riders.length) continue;
-        const layer = h('div', { class: 'riders' });
-        st.riders.slice(0, wins.length).forEach((rid, i) => {
+      const targets = [[hostArt, hostEl.hidden ? null : w.id]];
+      propsEl.querySelectorAll('.prop').forEach((el) => { targets.push([el.querySelector('.inner'), el.classList.contains('gone') ? null : busIdOf(el)]); });
+      for (const [box, id] of targets) {
+        if (!box) continue;
+        const wins = id && id !== 'bus-full' ? busWindows(id) : [];
+        const riders = st.riders.slice(0, wins.length);
+        const flip = box.classList.contains('flip');
+        const key = riders.length ? `${id}:${flip}:${riders.join()}` : '';
+        const old = box.querySelector(':scope > .riders');
+        if ((old?.dataset.key || '') === key) continue;
+        const had = old ? [...old.children].map((x) => x.dataset.rider) : [];
+        old?.remove();
+        if (!key) continue;
+        const layer = h('div', { class: 'riders', 'data-key': key });
+        riders.forEach((rid, i) => {
           const b = wins[i];
-          layer.append(h('div', { class: 'rider', 'data-rider': rid, style: { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' } },
-            h('div', { class: 'rider-face', html: pic(rid) })));
+          layer.append(h('div', { class: 'rider' + (had.includes(rid) ? '' : ' new'), 'data-rider': rid,
+            style: { left: (flip ? 1 - b.x - b.w : b.x) * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' }, html: pic(rid) }));
         });
-        el.append(layer);
+        box.prepend(layer);
       }
     }
     function addRider(dst, rid) {
       if (!rid || st.riders.includes(rid) || !busWindows(busIdOf(dst)).length) return;
       if (busIdOf(dst) !== 'bus-full' && st.riders.length < busWindows(busIdOf(dst)).length) st.riders.push(rid);
       paintRiders();
-      const last = stage.querySelector('.rider:last-child'); if (last) anim(last, 'a-bounce', 600);
     }
     mood('idle');
     // 중간 장면부터 열어도(이어하기) 앞 장면에서 탄 친구를 창에 채워 둬요: 판 데이터의 앞 장면 onCorrect 에서 계산.
@@ -181,7 +194,7 @@ export default {
     // 세기 물건: 주인공·다른 소품(그림 몸통)과 겹치지 않는 가장 넓은 빈 바닥 구간에만 놓아요.
     // 물건끼리도 절대 겹치지 않아요(줄 사이·물건 사이 틈). 자리가 모자라면 줄 수를 늘리고 작게(최소 64px).
     // 64px 로도 안 들어가면 소품과 겹치더라도 무대 전체 폭에 놓아요(live.count.squeezed, 검사가 잡아요). 장면 크기가 바뀌면 다시 계산.
-    let countCfg = null; // { n, items, box, sizes }
+    let countCfg = null; // { n, pic, items, box, sizes }
     function countSizes(n, rows) {
       if (rows === 1) return [n];
       if (rows === 2 && n > 5) return [5, n - 5]; // 6개부터 뒷줄 5개
@@ -205,6 +218,8 @@ export default {
       return out;
     }
     const COUNT_MIN_GROUND = 64; // 한 줄이 들어가면(상자 64px = 누를 곳 최소) 한 줄. 70 근처에서 갈리는 판(num-1-1 장면3)도 땅 위 한 줄
+    const FLOATING = /^(star|balloon)/; // 하늘에 떠도 되는 세기 그림. 나머지는 두 줄이어도 땅 위
+    const BACK_UP = 0.25; // 땅 두 줄: 뒷줄 발은 바닥선에서 상자 25% 넘게 올라가지 않게
     const COUNT_GAP = 8, COUNT_ROW_GAP = 6, COUNT_SINK = 0.12; // 줄 전체를 상자 12% 내려서 그림 발(88%)이 바닥선에 닿게
     function layoutCount() {
       if (!countCfg) return;
@@ -223,8 +238,16 @@ export default {
       const csMax = Math.max(64, u * 0.85);
       const baseRows = n > 5 ? 2 : 1;
       // useBg: 배경의 서 있는 모양 위에 뒷줄 발이 얹히지 않게. 맨 뒷줄 발(top + cs*0.88)이 그 모양의 발(b)보다 낮아야 해요.
+      // 걷는 동물·음식이 여러 줄이면 줄 묶음을 아래로 내려 뒷줄이 바닥선, 앞줄은 그 아래(무대 끝까지만)에 서요.
+      const grounded = !FLOATING.test(countCfg.pic || '');
+      const bottomOf = (rows, cs, gap = COUNT_ROW_GAP) => {
+        const base = gy + cs * COUNT_SINK;
+        return grounded && rows > 1 ? Math.max(base, Math.min(H - 2, base + (rows - 1) * (cs + gap))) : base;
+      };
+      // 앞줄이 무대 밖으로 안 나가면서 뒷줄이 뜨지 않는 상자 크기(최소 64)
+      const rowCap = (rows) => (grounded && rows > 1 ? Math.max(64, (H - 2 - gy - (rows - 1) * COUNT_ROW_GAP) / (rows - 1 + COUNT_SINK - BACK_UP)) : Infinity);
       const spanAt = (rows, cs, useBg = true) => {
-        const bottom = gy + cs * COUNT_SINK, top = bottom - (rows * cs + (rows - 1) * COUNT_ROW_GAP);
+        const bottom = bottomOf(rows, cs), top = bottom - (rows * cs + (rows - 1) * COUNT_ROW_GAP);
         const backFeet = top + cs * 0.88;
         const blocked = obs.filter((o) => o.b > top + 2 && o.t < bottom - 2).map((o) => [o.l - M, o.r + M])
           .concat(useBg ? bgObs.filter((o) => o.b > backFeet + 4 && o.t < bottom - 2).map((o) => [o.l - M, o.r + M]) : []).sort((a, b) => a[0] - b[0]);
@@ -237,7 +260,8 @@ export default {
       const tryBg = (useBg) => {
       for (let rows = useBg && bgObs.length && n > 5 ? 1 : baseRows; rows <= Math.min(2, n); rows++) { // 땅 위 한 줄, 많으면 두 줄까지
         const sizes = countSizes(n, rows), per = Math.max(...sizes);
-        let cs = csMax, span = spanAt(rows, cs, useBg);
+        const max = Math.min(csMax, rowCap(rows));
+        let cs = max, span = spanAt(rows, cs, useBg);
         for (let it = 0; it < 6; it++) {
           const fit = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
           if (fit >= cs - 0.5) break;
@@ -245,7 +269,7 @@ export default {
           span = spanAt(rows, Math.max(64, cs), useBg);
         }
         const fitNow = (span[1] - span[0] - COUNT_GAP * (per - 1)) / per;
-        cs = Math.min(cs, fitNow, csMax);
+        cs = Math.min(cs, fitNow, max);
         if (rows === 1) oneRowCs = Math.max(oneRowCs, cs >= 63.5 ? cs : 0);
         // 땅 위 한 줄(상자 70px 이상)이 들어가면 그것을 먼저 골라요. 뒷줄은 하늘로 올라가 "떠 있는" 모양이 돼요(AK).
         // 한 줄이 안 되면 줄이 적은 쪽을 우선하되 큰 상자를 조금 쳐줘요.
@@ -259,7 +283,7 @@ export default {
       if (!best && bgObs.length) { tryBg(false); bgOver = !!best; }
       // 건물 모양을 피할 자리가 없어 위에 놓게 된 경우: 뒷줄 발이 건물 윗면에 "올라선" 것처럼 보이지 않게 줄 사이를 벌려요(건물 앞에 놓인 앞줄·건물 위 공중은 괜찮음).
       let rowGap = COUNT_ROW_GAP;
-      if (bgOver && best.rows > 1) {
+      if (bgOver && best.rows > 1 && !grounded) {
         const bottom = gy + best.cs * COUNT_SINK, cxm = (best.span[0] + best.span[1]) / 2;
         const onRoof = (g) => best.sizes.some((m, r) => {
           if (r === best.rows - 1) return false;
@@ -278,11 +302,12 @@ export default {
         for (let rows = baseRows; rows <= Math.min(3, n); rows++) {
           const sizes = countSizes(n, rows), per = Math.max(...sizes);
           const fit = (hi - lo - COUNT_GAP * (per - 1)) / per;
-          if (fit >= 64 || rows === Math.min(3, n)) { best = { rows, sizes, cs: Math.max(64, Math.min(csMax, fit)), span: [lo, hi] }; break; }
+          if (fit >= 64 || rows === Math.min(3, n)) { best = { rows, sizes, cs: Math.max(64, Math.min(csMax, rowCap(rows), fit)), span: [lo, hi] }; break; }
         }
       }
       overlay.style.setProperty('--cs', best.cs.toFixed(1) + 'px');
       box.style.gap = rowGap + 'px';
+      box.style.bottom = (H - bottomOf(best.rows, best.cs, rowGap)).toFixed(1) + 'px';
       const pw = Math.min(W, Math.max(best.span[1] - best.span[0], best.cs));
       Object.assign(box.style, { left: (best.span[0] + (best.span[1] - best.span[0] - pw) / 2).toFixed(1) + 'px', width: pw.toFixed(1) + 'px', right: 'auto' });
       if (countCfg.sizes?.join() !== best.sizes.join()) {
@@ -411,7 +436,7 @@ export default {
 
       // 무대 소품 actor 가 dest 로 들어가요(탐)
       const ride = async (el) => {
-        const svg = el.querySelector('.inner svg');
+        const svg = el.querySelector('.inner > svg');
         const art = svg ? svg.outerHTML : '';
         el.classList.add('gone');
         const rid = el.dataset.pic;
@@ -468,7 +493,7 @@ export default {
         if (el) {
           el.dataset.pic = String(sw.pic);
           const inner = el.querySelector('.inner');
-          if (inner) { inner.innerHTML = pic(String(sw.pic)); anim(inner, 'a-bounce', 600); }
+          if (inner) { setArt(inner, pic(String(sw.pic))); paintRiders(); anim(inner, 'a-bounce', 600); }
           sparkle(el, 6);
           fitHits();
           await wait(450, signal);
@@ -731,7 +756,7 @@ export default {
           tap(it, 'count:' + k, () => { if (gave) return; countIt(it); }, { group: 'count', label: String(k + 1) });
           items.push(it);
         }
-        countCfg = { n, items, box, sizes: null };
+        countCfg = { n, pic: sc.pic, items, box, sizes: null };
         layoutCount();
         if (!hasChoices) {
           setLive({ phase: 'ask', wrong: 0, reprompts: 0 });
@@ -890,7 +915,7 @@ export default {
     function fitHits() {
       for (const el of propsEl.querySelectorAll('.prop')) {
         const hit = el.querySelector(':scope > .hit');
-        const svg = el.querySelector('.inner svg');
+        const svg = el.querySelector('.inner > svg');
         if (!hit || !svg) continue;
         const b = bodyOf(svg, el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : ''));
         if (!b) continue;
