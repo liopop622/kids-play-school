@@ -380,7 +380,7 @@ export default {
         el.style.height = (el.offsetHeight * ((limit - 6) / (b.h / f))).toFixed(1) + 'px';
         b = bodyRect(el, w.id);
       }
-      const up = Math.min((b.y + b.h - sr.top) / f - limit, (b.y - sr.top) / f - 2);
+      const up = Math.min((b.y + b.h - sr.top) / f - limit, (Math.min(b.y, visRect(el, w.id).y) - sr.top) / f - 3);
       if (up > 0) lift(el, -up);
     }
     // 작가가 탈것 위에 얹어 적은 친구(땅에 안 붙인 작은 동물)는 지붕 뒤에 앉혀 머리가 보이게

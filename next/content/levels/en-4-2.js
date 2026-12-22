@@ -91,7 +91,7 @@ export default {
         { pic: 'host', x: 14, y: 64, s: 0.9 },
         { pic: 'cat', x: 34, y: 86, s: 0.7, ground: true, tap: { say: ['Meow! My dog!', 'The cat jumps.', 'Thank you, friends!'], anim: 'jump' } },
         { pic: 'dog', x: 64, y: 86, s: 0.7, ground: true, tap: { say: ['I love the cat.', 'Woof! I was asleep.'], anim: 'bounce' } },
-        { pic: 'whale', x: 82, y: 42, s: 1.0, tap: { say: ['The whale smiles.', 'Bye bye, little dog!', 'Come again soon.'], anim: 'wiggle' } },
+        { pic: 'whale', x: 50, y: 42, s: 1.0, tap: { say: ['The whale smiles.', 'Bye bye, little dog!', 'Come again soon.'], anim: 'wiggle' } },
       ],
       say: 'The whale swims up. The dog rides on top. Splash! The cat hugs her dog. What a good day! The cat claps her paws!',
       type: 'story',
