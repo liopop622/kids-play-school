@@ -387,6 +387,54 @@ export default async function run({ browser, url, sink }) {
               const u = Math.max(64, Math.min(r.S.h * 0.3, r.S.w * 0.36));
               if (r.host.w < u * 0.6) { rep.fail(`${at}: 주인공이 ${r.host.w}px (다른 장면 ${Math.round(u)}px 의 60% 이상이어야 해요)`); bad++; }
             }
+            // T4·T10: 크기 비율(s)과 물 영역
+            {
+              const q = await page.evaluate(() => {
+                const st = window.__QA.stage();
+                return { water: window.__QA.water(), props: st.props,
+                  items: [...document.querySelectorAll('.sort-item')].map((e) => e.offsetWidth), bins: [...document.querySelectorAll('.sort-bin')].map((e) => e.offsetWidth) };
+              });
+              const sof = (k) => Number((c.sc.props || []).find((p) => String(p.k || p.pic) === k)?.s) || 1;
+              const pairs = (list, label, minOf) => {
+                for (const x of list) for (const y of list) {
+                  const want = x.s / y.s;
+                  if (want < 1.25) continue;
+                  const got = x.size / y.size;
+                  if (got < minOf(want)) { rep.fail(`${at}: ${label} 크기 비율이 안 보여요 ('${x.k}' s=${x.s} 는 '${y.k}' s=${y.s} 의 ${want.toFixed(2)}배인데 화면은 ${got.toFixed(2)}배)`); bad++; return; }
+                }
+              };
+              if (c.sc.type === 'find') {
+                pairs(q.props.filter((p) => p.pic !== 'host').map((p) => ({ k: p.k, s: sof(p.k), size: Math.max(p.body.w, p.body.h) })), '소품', (w) => w * 0.9);
+                if (q.water) for (const p of q.props) {
+                  const d = (c.sc.props || []).find((x) => String(x.k || x.pic) === p.k) || {};
+                  if ((d.zone || (d.hideBehind === 'wave' || d.pic === 'boat' ? 'water' : null)) !== 'water') continue;
+                  const foot = p.vis.y + p.vis.h - r.S.y;
+                  if (foot > q.water.bottom + 6 || foot < q.water.top) { rep.fail(`${at}: 물 위의 '${p.k}' 아래끝이 ${Math.round(foot)}px (물 영역 ${q.water.top}~${q.water.bottom})`); bad++; }
+                }
+              } else {
+                const items = c.sc.items.map((it, j) => ({ k: it.pic + j, s: Math.max(0.6, Math.min(1.6, Number(it.s) || 1)), size: q.items[j] }));
+                pairs(items, '분류 물건', (w) => Math.min(1.6, w * 0.95));
+                pairs(c.sc.bins.map((b, j) => ({ k: b.k, s: Number(b.s) || 1, size: q.bins[j] })), '분류 통', (w) => w * 0.9);
+              }
+            }
+            // T15: 흔들리거나 반짝여도 가림 크기와 단서 높이(transform)는 그대로
+            if (c.sc.type === 'find') {
+              const moved = await page.evaluate(() => {
+                const out = [];
+                for (const el of document.querySelectorAll('.prop.hid')) {
+                  const cover = el.querySelector(':scope > .cover'), peek = el.querySelector(':scope > .peek');
+                  for (const a of el.getAnimations({ subtree: true })) if (!a.animationName) a.finish();
+                  const read = () => [cover, peek].map((x) => getComputedStyle(x).transform).join('|');
+                  const before = read();
+                  el.classList.add('glow'); cover.classList.add('a-wiggle');
+                  for (const a of el.getAnimations({ subtree: true })) if (a.animationName) { a.pause(); a.currentTime = 80; }
+                  if (read() !== before) out.push(el.dataset.k);
+                  el.classList.remove('glow'); cover.classList.remove('a-wiggle');
+                }
+                return out;
+              });
+              if (moved.length) { rep.fail(`${at}: 흔들림·반짝임이 가림·단서의 크기/자리를 덮어써요 (${moved.join(', ')})`); bad++; }
+            }
             const want = c.sc.type === 'find' ? c.sc.targets.length : c.sc.items.length + c.sc.bins.length;
             if (r.t.length !== want) { rep.fail(`${at}: 누를 곳이 ${r.t.length}개 (기대 ${want})`); bad++; }
             for (const t of r.t) {
@@ -398,6 +446,14 @@ export default async function run({ browser, url, sink }) {
               const A = r.t[a], B = r.t[b];
               const ix = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), iy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
               if (ix > 1 && iy > 1) { rep.fail(`${at}: '${A.id}' 와 '${B.id}' 가 겹쳐요 (${Math.round(ix)}x${Math.round(iy)}px)`); bad++; }
+            }
+            // T8: 다 찾은 뒤 나온 친구는 옆 소품의 가림에도 20% 넘게 덮이지 않아요
+            if (c.sc.type === 'find') {
+              await page.evaluate(() => window.__QA.clearLog());
+              for (const k of c.sc.targets) { await page.evaluate((k) => document.querySelector(`[data-tap="find:${k}"]`)?.click(), k); await sleep(60); }
+              await page.waitForFunction(() => window.__QA.log().events.some((e) => e.ev === 'after-show'), null, { timeout: 10000 });
+              const popped = await page.evaluate(() => window.__QA.log().events.find((e) => e.ev === 'after-show').popped);
+              for (const p of popped) if (p.covered > 0.2) { rep.fail(`${at}: 나온 '${p.k}' 가 가림에 ${Math.round(p.covered * 100)}% 덮였어요 (20% 까지)`); bad++; }
             }
           } catch (e) { rep.fail(`${at}: 확인 중 멈춤 ${e.message.split('\n')[0]}`); bad++; }
         }

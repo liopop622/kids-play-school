@@ -48,20 +48,37 @@ const coverRect = (cover, id) => {
   const bw = (Math.min(100, b.w) / 100) * r.width, bh = (Math.min(100, b.h) / 100) * r.height;
   return { x: r.left + (b.cx / 100) * r.width - bw / 2, y: r.top + (b.cy / 100) * r.height - bh / 2, w: bw, h: bh };
 };
-// 소품 몸통이 "자기보다 앞에 그려진" 가림 그림에 덮인 비율(0~1, 가장 큰 것). 자기 가림은 층(z-index), 남의 가림은 무대 순서·층으로 앞뒤를 봐요.
+// 그려지는 층 [소품 층, 소품 안 층]. 소품이 자기 쌓임 맥락(transform·z-index)이면 그 안에서만, 아니면(찾기 배치) 자식 z-index 가 무대 층이에요.
+function layerOf(node) {
+  const z = (x) => Number(getComputedStyle(x).zIndex) || 0;
+  const prop = node.closest('.prop'), cs = getComputedStyle(prop);
+  return cs.transform !== 'none' || cs.translate !== 'none' || cs.zIndex !== 'auto' ? [z(prop), z(node)] : [z(node), 0];
+}
+function paintsOver(a, b) {
+  const x = layerOf(a), y = layerOf(b);
+  if (x[0] !== y[0]) return x[0] > y[0];
+  if (x[1] !== y[1]) return x[1] > y[1];
+  return !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+// 소품 몸통이 "자기보다 앞에 그려진" 가림 그림(자기 것·옆 소품 것 모두)에 덮인 비율(0~1, 모두 합쳐 격자로 셈)
 export function coveredRatio(el, worldId) {
   const me = bodyRect(el, worldId);
   if (!area(me)) return 0;
-  const z = (x) => Number(getComputedStyle(x).zIndex) || 0;
-  let worst = 0;
+  const peek = el.querySelector(':scope > .peek');
+  const over = [];
   for (const other of el.parentElement.querySelectorAll('.prop')) {
     const cover = other.querySelector(':scope > .cover');
     if (!cover || other.classList.contains('gone')) continue;
-    const above = other === el ? z(cover) >= z(el.querySelector(':scope > .peek'))
-      : z(other) > z(el) || (z(other) === z(el) && !!(el.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING));
-    if (above) worst = Math.max(worst, area(inter(me, coverRect(cover, other.dataset.cover))) / area(me));
+    if (paintsOver(cover, peek)) over.push(coverRect(cover, other.dataset.cover));
   }
-  return worst;
+  if (!over.length) return 0;
+  const N = 20;
+  let hit = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = me.x + (me.w * (i + 0.5)) / N, y = me.y + (me.h * (j + 0.5)) / N;
+    if (over.some((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)) hit++;
+  }
+  return hit / (N * N);
 }
 // 소품 몸통이 box(무대) 안에 들어온 비율
 export function shownRatio(el, box, worldId) {

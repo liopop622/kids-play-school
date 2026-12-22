@@ -22,9 +22,10 @@ function common(env, { sc, glowFor, showAnswer, item }) {
   let chain = Promise.resolve();
   let wrong = 0, wrongBusy = false, helped = false, over = false, idle = null;
   // 말은 서로 끊지 않게 차례로. 화면을 나가면 조용히 버려요(기다리는 쪽은 done 이 알려 줘요).
-  const speak = (text, face) => {
+  // wanted(): 차례가 왔을 때 false 면 건너뛰어요(이미 다른 것을 집었을 때 밀린 이름)
+  const speak = (text, face, wanted) => {
     chain = chain.then(async () => {
-      if (!text || signal.aborted) return;
+      if (!text || signal.aborted || (wanted && !wanted())) return;
       if (face) mood(face);
       await say(text);
       if (face && !over) mood('idle');
@@ -39,7 +40,8 @@ function common(env, { sc, glowFor, showAnswer, item }) {
   });
   done.catch(() => {});
 
-  async function miss(id, key) {
+  // line: 다시 해 보라는 말 대신 할 말(분류의 안 맞는 물건 이름). '' 이면 말 없이.
+  async function miss(id, key, line = L.retry) {
     if (over) return;
     audio.sfx('wrong');
     if (wrongBusy) return; // 반응하는 동안 연달아 누른 것은 흔들기만
@@ -49,7 +51,7 @@ function common(env, { sc, glowFor, showAnswer, item }) {
     setLive({ wrong, phase: 'feedback' });
     ev('wrong', { id });
     store.logEvent('wrong', { item: item ? item(key) : id });
-    await speak(L.retry, 'think');
+    await speak(line, 'think');
     if (wrong >= 2 && !over) {
       const els = glowFor(key);
       els.forEach((x) => x.classList.add('glow'));
@@ -166,6 +168,7 @@ export async function findType(env, sc) {
   // 세로는 뒷줄(바닥선)·앞줄(그 아래)로 엇갈려 크게, 가로도 같은 방식으로 한 칸씩 번갈아.
   const SLOTS = { 1: [[0.5, 0]], 2: [[0.28, 0], [0.72, 1]], 3: [[0.23, 0], [0.5, 1], [0.77, 0]],
     4: [[0.22, 1], [0.33, 0], [0.70, 1], [0.79, 0]], 5: [[0.17, 0], [0.33, 1], [0.5, 0], [0.67, 1], [0.83, 0]] };
+  // s 는 화면에 보이는 크기(몸통의 긴 쪽)의 비율: 상자 = K * s / 몸통 비율. 가림 그림은 최소 폭을 지키며 따라 커지고 작아져요.
   function layout() {
     const W = stage.clientWidth, H = stage.clientHeight;
     if (!W || !H) return;
@@ -177,32 +180,63 @@ export async function findType(env, sc) {
     const els = [...propsEl.querySelectorAll('.prop')].sort((a, b) => (Number(data(a.dataset.k).x) || 0) - (Number(data(b.dataset.k).x) || 0));
     const n = els.length;
     if (!n) return;
-    const hidden = els.map((el) => data(el.dataset.k)).filter((p) => p.hideBehind);
-    const avg = hidden.reduce((a, p) => a + (Number(p.s) || 1), 0) / (hidden.length || 1);
+    const wb = env.waterBand();
+    live.water = wb ? { top: Math.round(wb.top), bottom: Math.round(wb.bottom) } : null;
+    const minCover = portrait ? 108 : 96, maxCover = portrait ? Math.max(120, W * 0.46) : Math.max(110, W * 0.2);
     const items = els.map((el, i) => {
       const p = data(el.dataset.k), s = Number(p.s) || 1;
       const slot = SLOTS[n]?.[i] || [(i + 0.5) / n, i % 2];
-      const depth = slot[1] ? 1.04 : 0.95;
-      let box;
+      const zone = p.zone || (p.hideBehind === 'wave' || p.pic === 'boat' ? 'water' : null);
+      const me = bodyOf(el.querySelector('.inner > svg'), p.pic + (p.pic === 'host' ? ':' + env.w.id : ''));
+      const ext = me ? Math.min(1, Math.max(me.w, me.h) / 100) : 0.85;
       const cover = el.querySelector(':scope > .cover > svg');
-      if (cover) {
-        const bw = (bodyOf(cover, 'cover:' + el.dataset.cover)?.w || 85) / 100;
-        const cs = Math.min(2, Number(p.coverS) || 1);
-        const rel = Math.max(0.95, Math.min(1.1, Math.sqrt(s / avg)));
-        box = Math.min(u * 1.4, (coverW * rel * depth) / (1.06 * cs * bw));
-      } else if (p.pic === 'host') box = u * Math.max(0.95, Math.min(1.1, s)); // 다른 장면의 주인공과 같은 크기
-      else box = Math.max(90, Math.min(u * 1.2, u * s)) * depth;
-      return { el, slot, box };
+      const cb = cover && bodyOf(cover, 'cover:' + el.dataset.cover);
+      const top = me ? (me.cy - me.h / 2) / 100 : 0.1, bot = me ? (me.cy + me.h / 2) / 100 : 0.88;
+      return { el, p, slot, top, bot, zone: wb && zone === 'water' ? 'water' : null, host: p.pic === 'host', rel: s / ext,
+        cover: !!cover, cbw: (cb?.w || 85) / 100, ctop: cb ? (cb.cy - cb.h / 2) / 100 : 0.2, cbot: cb ? (cb.cy + cb.h / 2) / 100 : 0.9,
+        cs: Math.min(2, Number(p.coverS) || 1), s };
     });
+    const kids = items.filter((x) => !x.host), hid = kids.filter((x) => x.cover);
+    const mean = hid.length ? hid.reduce((a, x) => a + 1.06 * x.cs * x.cbw * x.rel, 0) / hid.length : 1;
+    // K: 숨은 곳 그림 평균 폭 ≈ coverW*1.1, 가장 큰 친구가 상자 u*1.45·무대 폭 절반(가로 1/4)을 넘지 않게
+    const K = Math.min((coverW * 1.1) / mean,
+      (u * 1.45) / Math.max(...kids.map((x) => x.rel), 0.1),
+      (W * (portrait ? 0.5 : 0.24)) / Math.max(...kids.map((x) => x.s), 0.1));
+    for (const x of items) {
+      x.box = x.host ? u * Math.max(0.95, Math.min(1.1, x.s)) : K * x.rel; // 주인공은 다른 장면과 같은 크기
+      x.lift = 0;
+      if (!x.cover) continue;
+      const natural = x.box * 1.06 * x.cs * x.cbw;
+      const width = Math.max(minCover, Math.min(maxCover, natural));
+      const cs = Math.max(0.95, width / (x.box * 1.06 * x.cbw));
+      // 가림이 커지거나 작아진 만큼 숨은 친구도 올리고 내려 보이는 단서(px)를 그대로
+      const peek = Math.max(0.06, (Number(x.p.peek) > 0 ? Math.min(0.4, Number(x.p.peek)) : 0.2) + Math.max(0, 0.88 - x.ctop) * 1.06 * (cs - x.cs));
+      x.cs2 = cs;
+      x.peek = peek;
+      x.el.style.setProperty('--cover-s', cs.toFixed(3));
+      x.el.style.setProperty('--peek-y', (-peek * 100).toFixed(1) + '%');
+    }
     const big = Math.max(...items.map((x) => x.box));
     const front = Math.max(gy, Math.min(H - Math.max(18, big * 0.16), gy + big * 1.05));
-    for (const { el, slot: [fx, row], box } of items) {
+    // 물 위의 것은 좁은 띠 안이라 좌우로 고르게 벌리고 뒤·앞을 번갈아
+    const wet = items.filter((x) => x.zone);
+    wet.forEach((x, j) => { x.slot = [(j + 0.5) / wet.length, j % 2]; });
+    for (const { el, slot: [fx, row], box, zone, cover, cbot, ctop, cs2, peek, top, bot } of items) {
       el.classList.add('find-spot');
+      el.classList.toggle('front', !!row);
+      let y = row ? front : gy;
+      if (zone) { // 물 위: 보이는 아래끝(가림 그림 발)이 물 영역 안. 위로는 무대 밖으로 안 나가게
+        const base = row ? wb.bottom - 2 : wb.top + (wb.bottom - wb.top) * 0.25;
+        const under = cover ? (cbot - 0.88) * 1.06 * cs2 + 0.02 : bot - 0.88;
+        const visTop = cover ? Math.min(top - peek, 0.88 + (ctop - 0.88) * 1.06 * cs2) : top;
+        y = Math.max((0.88 - visTop) * box + 6, base - under * box);
+      }
       const x = Math.max(box * 0.5, Math.min(W - box * 0.5, W * fx));
-      Object.assign(el.style, { left: x.toFixed(1) + 'px', top: (row ? front : gy).toFixed(1) + 'px', height: box.toFixed(1) + 'px', zIndex: row ? '2' : '1' });
+      Object.assign(el.style, { left: (x - box / 2).toFixed(1) + 'px', top: (y - box * 0.88).toFixed(1) + 'px', height: box.toFixed(1) + 'px', zIndex: '' });
       el.classList.toggle('cover-left', fx > 0.6); // 나온 뒤 가림 그림은 무대 안쪽으로 비켜요
     }
-    live.find = { cover: Math.round(coverW), front: Math.round(front), back: Math.round(gy) };
+    live.find = { cover: Math.round(coverW), front: Math.round(front), back: Math.round(gy), k: Math.round(K) };
+    fitHits();
   }
   env.st.relayout = layout;
   layout();
@@ -223,7 +257,7 @@ export async function findType(env, sc) {
 }
 
 export async function sortType(env, sc) {
-  const { stage, overlay, hostEl, setLive, signal, sparkle, mood } = env;
+  const { stage, overlay, hostEl, setLive, signal, sparkle, mood, L } = env;
   const bins = (sc.bins || []).slice(0, 2);
   const items = sc.items || [];
   const need = items.map((it, i) => ({ it, i })).filter((x) => x.it.to != null).map((x) => x.i);
@@ -232,9 +266,20 @@ export async function sortType(env, sc) {
 
   const layer = h('div', { class: 'sort-layer' });
   overlay.append(layer);
-  const binEls = bins.map((b) => h('div', { class: 'sort-bin', 'data-bin': b.k }, h('div', { class: 'inner', html: pic(b.pic) })));
+  const binEls = bins.map((b) => h('div', { class: 'sort-bin', 'data-bin': b.k, 'data-pic': b.pic }, h('div', { class: 'inner', html: pic(b.pic) })));
   const itemEls = items.map((it, i) => h('div', { class: 'sort-item', 'data-item': i, 'data-pic': it.pic }, h('div', { class: 'inner pop', style: { animationDelay: i * 80 + 'ms' }, html: pic(it.pic) })));
   layer.append(...binEls, ...itemEls);
+  env.paintRiders(); // 앞 장면에서 탄 친구
+  // 집은 물건의 이름(item.say). heard[i] = { p: 끝나면 풀리는 약속, pending }
+  let pick = 0;
+  const heard = [];
+  function nameOf(i) {
+    const mine = ++pick;
+    const x = (heard[i] = { pending: true });
+    x.p = ui.speak(items[i].say, 'talk', () => mine === pick || placed.has(i));
+    x.p.then(() => { x.pending = false; });
+    return x.p;
+  }
   const binOf = (k) => binEls.find((x) => x.dataset.bin === String(k)) || null;
 
   const ui = common(env, {
@@ -276,6 +321,16 @@ export async function sortType(env, sc) {
       el.classList.add('in');
       anim(bin.querySelector('.inner'), 'a-bounce', 700);
       sparkle(bin, 6);
+      // bins[].swap: 처음 담기면 통 그림이 바뀌어요. 버스 통이면 동물 친구가 창에 타요.
+      const b = bins[binEls.indexOf(bin)];
+      if (b.swap && bin.dataset.pic !== b.swap) {
+        bin.dataset.pic = b.swap;
+        const box = bin.querySelector('.inner');
+        box.querySelector(':scope > svg')?.remove();
+        box.insertAdjacentHTML('beforeend', pic(b.swap));
+        env.paintRiders();
+      }
+      env.rideIn(bin, items[i].pic);
     }, T(380));
   }
   function aim(el, bin) {
@@ -284,23 +339,27 @@ export async function sortType(env, sc) {
     el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   }
 
-  function reject(i) {
+  // named: 이번에 집을 때 이름을 이미 불렀어요
+  function reject(i, named) {
     const el = itemEls[i];
     el.style.translate = '';
     el.classList.remove('dragging');
     anim(el.querySelector('.inner'), 'a-nudge', 500);
     if (selected === i) select(null);
-    ui.miss('item:' + i, i);
+    // 넣으면 안 되는 것은 자기 말("나는 ~야")과 함께 제자리로(아직 말하는 중이면 겹쳐 말하지 않음)
+    let line = L.retry;
+    if (items[i].to == null && items[i].say) line = named && heard[i]?.pending ? '' : items[i].say;
+    ui.miss('item:' + i, i, line);
   }
 
-  function drop(i, bin) {
+  function drop(i, bin, named) {
     if (ui.over || placed.has(i)) return;
-    if (items[i].to == null || String(items[i].to) !== bin.dataset.bin) { anim(bin.querySelector('.inner'), 'a-nudge', 500); reject(i); return; }
+    if (items[i].to == null || String(items[i].to) !== bin.dataset.bin) { anim(bin.querySelector('.inner'), 'a-nudge', 500); reject(i, named); return; }
     ui.pause();
     select(null);
     put(i, bin);
     mood('happy');
-    const said = ui.speak(items[i].say, 'happy');
+    const said = named && heard[i] ? heard[i].p : nameOf(i);
     if (need.every((j) => placed.has(j))) ui.finish(bin, { kind: 'sort', el: bin });
     else said.then(() => { if (!signal.aborted) ui.arm(); });
   }
@@ -334,6 +393,7 @@ export async function sortType(env, sc) {
         ui.pause();
         select(null);
         el.classList.add('dragging');
+        nameOf(i);
       }
       el.style.translate = `${dx}px ${dy}px`;
     });
@@ -347,7 +407,7 @@ export async function sortType(env, sc) {
       el.classList.remove('dragging');
       const bin = cancel ? null : binAt(el, e.clientX, e.clientY);
       ev('tap', { id: 'item:' + i, drag: true });
-      if (bin) drop(i, bin);
+      if (bin) drop(i, bin, true);
       else { el.style.translate = ''; ui.arm(); }
     };
     el.addEventListener('pointerup', (e) => end(e, false));
@@ -355,9 +415,9 @@ export async function sortType(env, sc) {
     tap(el, 'item:' + i, () => {
       if (ui.over || placed.has(i) || performance.now() - draggedAt < 400) return;
       audio.sfx('tap');
-      if (bins.length === 1 && items[i].to == null) { reject(i); return; } // 넣으면 안 되는 것
+      if (bins.length === 1 && items[i].to == null) { reject(i, false); return; } // 넣으면 안 되는 것
       select(selected === i ? null : i);
-      if (selected != null) anim(el.querySelector('.inner'), 'a-jump', 600);
+      if (selected != null) { anim(el.querySelector('.inner'), 'a-jump', 600); nameOf(i); }
       ui.arm();
     }, { group: 'sort', label: items[i].pic });
   });
@@ -365,7 +425,7 @@ export async function sortType(env, sc) {
     const bin = binEls[n];
     tap(bin, 'bin:' + b.k, () => {
       if (ui.over) return;
-      if (selected != null) { drop(selected, bin); return; }
+      if (selected != null) { drop(selected, bin, true); return; }
       audio.sfx('tap');
       anim(bin.querySelector('.inner'), 'a-wiggle', 500);
       if (b.label) ui.speak(b.label, 'talk');
@@ -379,8 +439,48 @@ export async function sortType(env, sc) {
     if (!W || !H) return;
     // 세로는 통을 바닥선보다 조금 앞(아래)에 놓아 위 하늘을 줄여요
     const gy = (H * (live.ground?.pct ?? 84)) / 100 + (H > W ? H * 0.08 : 0);
-    const B = Math.max(96, Math.min(H * 0.34, W * (bins.length > 1 ? 0.4 : 0.5), 300));
-    const binTop = Math.min(gy - B * 0.88, H - B - 4);
+    // bins[].s: 통 크기 비율(가장 큰 통 = B). 작은 통이 너무 작아지지 않게 큰 통을 키워요
+    const bs = bins.map((b) => Math.max(0.5, Math.min(1.5, Number(b.s) || 1)));
+    const spread = Math.max(...bs) / Math.min(...bs);
+    const B = Math.max(96, Math.min(H * 0.34, W * (bins.length > 1 ? 0.4 : 0.5), 300), Math.min(96 * spread, H * 0.5, W * 0.42));
+    const binTopWant = Math.min(gy - B * 0.88, H - B - 4), binTopMax = H - B - 4;
+
+    const gap = Math.max(10, W * 0.025), shelf = 14, pad = 8;
+    const scales = items.map((it) => Math.max(0.6, Math.min(1.6, Number(it.s) || 1)));
+    const maxS = Math.max(...scales), minS = Math.min(...scales);
+    // 크기 차이(1.6배 이상)는 화면에서도 1.6배 이상: 작은 것이 64px 에 걸려도 큰 것은 그만큼 크게
+    const ratio = maxS / minS;
+    const sizeAt = (u, i) => {
+      const small = Math.max(MIN_SIZE, u * minS);
+      if (ratio < 1.01) return small;
+      const big = Math.max(u * maxS, small * Math.min(ratio, 1.65));
+      return small * (big / small) ** (Math.log(scales[i] / minS) / Math.log(ratio));
+    };
+    const plan = (rowCount, topLimit) => {
+      const per = Math.ceil(items.length / rowCount);
+      const rows = [];
+      for (let a = 0; a < items.length; a += per) rows.push(scales.map((s, i) => i).slice(a, a + per));
+      const room = (ratio >= 1.6 ? binTopMax : binTopWant) - pad - topLimit;
+      const widthOk = (u) => rows.every((r) => r.reduce((n, i) => n + sizeAt(u, i), 0) + gap * (r.length - 1) <= W * 0.96);
+      const heightOk = (u) => rows.reduce((n, r) => n + Math.max(...r.map((i) => sizeAt(u, i))) + shelf + 4, 0) <= room;
+      let lo = 0, hi = Math.min(190, H * 0.22);
+      for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (widthOk(m) && heightOk(m)) lo = m; else hi = m; }
+      const unit = lo;
+      const size = (i) => sizeAt(unit, i);
+      const heights = rows.map((r) => Math.max(...r.map(size)));
+      const widths = rows.map((r) => r.reduce((n, i) => n + size(i), 0) + gap * (r.length - 1));
+      return { rows, unit, size, heights, widths, over: !widthOk(unit) || !heightOk(unit), total: heights.reduce((n, x) => n + x + shelf + 4, 0) };
+    };
+    const choose = (topLimit) => {
+      const one = plan(1, topLimit);
+      if (items.length < 3 || (!one.over && one.unit * minS >= MIN_SIZE + 8)) return one;
+      const two = plan(2, topLimit);
+      if (one.over && two.over) return one.total <= two.total ? one : two;
+      return one.over || (!two.over && two.unit > one.unit) ? two : one;
+    };
+    // 선반은 통 바로 위에(멀면 어디에 넣는지 안 이어져요)
+    const topLimit = 4, p = choose(topLimit);
+    const binTop = Math.min(binTopMax, Math.max(binTopWant, topLimit + p.total + pad));
     // 주인공은 왼쪽 아래 땅에 크게(다른 장면 크기의 60% 이상)
     const u = Math.max(64, Math.min(H * 0.3, W * 0.36));
     if (!hostEl.hidden) {
@@ -388,35 +488,11 @@ export async function sortType(env, sc) {
       Object.assign(hostEl.style, { width: hs + 'px', left: W * 0.015 + 'px', top: H - hs - 6 + 'px' });
     }
     const centers = bins.length > 1 ? [0.26, 0.74] : [0.5];
-    binEls.forEach((el, n) => Object.assign(el.style, { width: B + 'px', height: B + 'px', left: W * centers[n] - B / 2 + 'px', top: binTop + 'px' }));
-
-    const gap = Math.max(10, W * 0.025), shelf = 14, pad = 8;
-    const scales = items.map((it) => Math.max(0.6, Math.min(1.6, Number(it.s) || 1)));
-    const maxS = Math.max(...scales), minS = Math.min(...scales);
-    const plan = (rowCount, topLimit) => {
-      const per = Math.ceil(items.length / rowCount);
-      const rows = [];
-      for (let a = 0; a < items.length; a += per) rows.push(scales.map((s, i) => i).slice(a, a + per));
-      // 가장 작은 것은 64px 아래로 안 줄이므로, 그 몫까지 넣고 폭에 들어가는 단위를 찾아요
-      const fits = (u) => rows.every((r) => r.reduce((n, i) => n + Math.max(MIN_SIZE, u * scales[i]), 0) + gap * (r.length - 1) <= W * 0.96);
-      let lo = 0, hi = 190;
-      for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
-      const byW = lo;
-      const byH = (binTop - pad - topLimit - rows.length * (shelf + 4)) / (rows.length * maxS);
-      const unit = Math.max(0, Math.min(byW, byH, H * 0.22));
-      const size = (i) => Math.max(MIN_SIZE, unit * scales[i]);
-      const heights = rows.map((r) => Math.max(...r.map(size)));
-      const widths = rows.map((r) => r.reduce((n, i) => n + size(i), 0) + gap * (r.length - 1));
-      return { rows, unit, size, heights, widths, over: !fits(unit), total: heights.reduce((n, x) => n + x + shelf + 4, 0) };
-    };
-    const choose = (topLimit) => {
-      const one = plan(1, topLimit);
-      if (items.length < 3 || (!one.over && one.unit * minS >= MIN_SIZE + 8)) return one;
-      const two = plan(2, topLimit);
-      return one.over || two.unit > one.unit ? two : one;
-    };
-    // 선반은 통 바로 위에(멀면 어디에 넣는지 안 이어져요)
-    const topLimit = 4, p = choose(topLimit);
+    // bins[].s: 통 크기 비율(가장 큰 통 = B), 발은 같은 바닥
+    binEls.forEach((el, n) => {
+      const z = Math.max(80, (B * bs[n]) / Math.max(...bs));
+      Object.assign(el.style, { width: z + 'px', height: z + 'px', left: W * centers[n] - z / 2 + 'px', top: binTop + (B - z) * 0.9 + 'px' });
+    });
     let y = Math.max(topLimit, binTop - pad - p.total - Math.min(24, H * 0.04));
     layer.querySelectorAll('.sort-shelf').forEach((x) => x.remove());
     p.rows.forEach((r, n) => {

@@ -22,6 +22,7 @@ export function artNeeds(data) {
       if (s.type === 'count') add(pics, s.pic, at);
       if (s.type === 'sort') [...(s.items || []), ...(s.bins || [])].forEach((x) => add(pics, x.pic, at));
       if (s.onCorrect && s.onCorrect.swap) add(pics, s.onCorrect.swap.pic, at + ' onCorrect.swap');
+      for (const b of s.bins || []) if (b.swap) add(pics, b.swap, at + ' bins.swap');
       if (s.onCorrect && s.onCorrect.enter) add(pics, s.onCorrect.enter.pic, at + ' onCorrect.enter');
     });
   }

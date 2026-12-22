@@ -149,6 +149,7 @@ export class Bot {
       if (!got) prob.push(`also '${x.k}' 이 움직이지 않았어요`);
       else if (!got.found) prob.push(`also '${x.k}'${x.to != null ? ' → ' + x.to : ''} 를 무대에서 못 찾았어요`);
       else if (x.to != null && got.to !== String(x.to)) prob.push(`also '${x.k}' 가 ${got.to} 로 갔어요 (적힌 값 ${x.to})`);
+      if (x.anim === 'ride' && !(done.rode || []).includes(String(x.k))) prob.push(`also '${x.k}' 가 ${x.to} 에 타지 않았어요(ride)`);
     }
     if (oc.fx && !s.fxTarget) prob.push('fx 를 받을 소품이 없었어요');
     if (prob.length) throw new BotError(`${at} 정답 연출이 판 데이터와 달라요: ${prob.join(' / ')}`);
@@ -215,6 +216,7 @@ export class Bot {
   async sort(i, sc, t0) {
     if (this.path === 'idle') { await this.idleGiveUp(i, t0); return; }
     const need = sc.items.map((it, j) => ({ ...it, j })).filter((it) => it.to != null);
+    const said0 = await this.q(() => window.__QA.log().said.length);
     const placedIs = (n) => this.waitFor(`장면${i + 1} ${n}개 넣음`, ({ n, i }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || s.index !== i || s.placed >= n; }, { n, i });
     if (this.path === 'wrong') {
       const bad = sc.items.findIndex((it) => it.to == null);
@@ -227,6 +229,9 @@ export class Bot {
       if (!(await this.glowing(sc.bins.map((b) => 'bin:' + b.k)))) throw new BotError(`${this.label}: 장면${i + 1} 2번 틀렸는데 맞는 통이 반짝이지 않아요`);
     }
     await this.sortRight(need, placedIs);
+    // T6: 넣은 물건(틀린 길이면 안 맞는 물건도)의 item.say 를 말했어야 해요
+    const want = [...need.map((it) => it.say), this.path === 'wrong' ? sc.items.find((it) => it.to == null)?.say : null].filter(Boolean);
+    if (want.length) await this.waitFor(`장면${i + 1} 집은 물건 이름(item.say) 말하기: ${want.join(' / ')}`, ({ want, from }) => { const said = window.__QA.log().said.slice(from).map((x) => x.text); return want.every((t) => said.includes(t)); }, { want, from: said0 }, 5000);
   }
   // 첫 물건은 누르고 누르기, 나머지는 끌어 놓기(두 방법 다 확인)
   async sortRight(need, placedIs) {

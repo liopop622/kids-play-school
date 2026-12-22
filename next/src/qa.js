@@ -34,6 +34,7 @@ export function installQA({ go, screenId }) {
     },
     // ---- 더 있는 것 ----
     giveUp: (on = true) => { live.noGiveUp = !on; return !live.noGiveUp; }, // 3번 다시 말한 뒤 주인공이 대신 보여 주기
+    water: () => live.water || null,
     fast: (factor = 1) => { setScale(factor); return factor; },
     go: (id, p) => go(id, p),
     state: () => store.snapshot(),

@@ -89,6 +89,8 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
       if (p.k != null && !isStr(p.k)) rep.fail(`${a} props[${k}].k: 글자여야 해요`);
       if (ks.has(name)) rep.fail(`${a} props[${k}]: 장면 안 이름 '${name}' 이 겹쳐요 (같은 그림을 두 번 쓰면 k 로 이름을 나눠 주세요)`);
       ks.set(name, p);
+      if (p.zone != null && !['water', 'sand'].includes(p.zone)) rep.fail(`${a} props[${k}].zone: 'water'|'sand'`);
+      if (p.zone != null && s.type !== 'find') rep.warn(`${a} props[${k}].zone: 찾기 장면에서만 써요(다른 장면은 x·y 그대로)`);
       if (p.ground != null && typeof p.ground !== 'boolean') rep.fail(`${a} props[${k}].ground: true/false`);
       if (p.flip != null && typeof p.flip !== 'boolean') rep.fail(`${a} props[${k}].flip: true/false`);
       if (p.hideBehind != null) {
@@ -156,7 +158,8 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
             if (!x || typeof x !== 'object' || x.k == null) { rep.fail(`${a} onCorrect.also[${j}]: k(소품 이름)가 필요해요`); return; }
             if (!ks.has(String(x.k))) rep.fail(`${a} onCorrect.also[${j}].k '${x.k}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
             if (x.to != null && !ks.has(String(x.to))) rep.fail(`${a} onCorrect.also[${j}].to '${x.to}': 이 장면에 그런 소품(k)이 없어요`);
-            if (x.anim != null && !ANIMS.has(x.anim)) rep.fail(`${a} onCorrect.also[${j}].anim '${x.anim}' (허용: ${[...ANIMS].join('·')})`);
+            if (x.anim != null && x.anim !== 'ride' && !ANIMS.has(x.anim)) rep.fail(`${a} onCorrect.also[${j}].anim '${x.anim}' (허용: ${[...ANIMS].join('·')}·ride)`);
+            if (x.anim === 'ride' && (x.to == null || String(x.to) === String(x.k))) rep.fail(`${a} onCorrect.also[${j}]: ride 는 to(탈것 소품 k, 자기 말고)가 필요해요`);
             if (x.anim == null && x.to == null) rep.warn(`${a} onCorrect.also[${j}]: anim 도 to 도 없어요(기본 jump)`);
           });
         }
@@ -189,6 +192,8 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         if (keys.has(b?.k)) rep.fail(`${a} bins[${j}]: k '${b.k}' 가 겹쳐요`);
         keys.add(b?.k);
         if (b?.label != null && !isStr(b.label)) rep.fail(`${a} bins[${j}].label: 글자`);
+        if (b?.s != null && (!isNum(b.s) || b.s < 0.5 || b.s > 1.5)) rep.fail(`${a} bins[${j}].s: 0.5~1.5 크기 비율`);
+        if (b?.swap != null && !isStr(b.swap)) rep.fail(`${a} bins[${j}].swap: 그림 id(글자) — 처음 담기면 바뀔 그림`);
       });
       items.forEach((it, j) => {
         if (!isStr(it?.pic)) rep.fail(`${a} items[${j}]: pic 필요`);
@@ -197,6 +202,7 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         if (it?.to != null && !keys.has(it.to)) rep.fail(`${a} items[${j}].to '${it.to}': 그런 통(bins.k)이 없어요`);
         if (it?.to == null && bins.length > 1) rep.fail(`${a} items[${j}]: 통이 둘이면 모든 물건에 to 가 필요해요`);
       });
+      items.forEach((it, j) => { if (!isStr(it?.say)) rep.warn(`${a} items[${j}]: say 가 없어 집어도 이름을 말하지 않아요`); });
       if (!items.some((it) => it?.to != null)) rep.fail(`${a}: 통에 넣을 물건(to)이 하나도 없어요`);
       for (const b of bins) if (!items.some((it) => it?.to === b?.k)) rep.warn(`${a}: 통 '${b?.k}' 에 넣을 물건이 없어요`);
     }
