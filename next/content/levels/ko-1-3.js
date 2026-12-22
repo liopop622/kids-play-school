@@ -84,10 +84,10 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 12, y: 84, s: 0.9, ground: true },
-        { pic: 'apple', k: 'apple', x: 34, y: 86, s: 0.6, ground: true },
-        { pic: 'bear', x: 58, y: 84, s: 0.8, ground: true },
-        { pic: 'elephant', x: 84, y: 84, s: 0.8, ground: true },
+        { pic: 'host', x: 15, y: 84, s: 0.9, ground: true },
+        { pic: 'basket-apple', k: 'basket', x: 36, y: 87, s: 0.65, ground: true },
+        { pic: 'bear', x: 55, y: 84, s: 0.8, ground: true },
+        { pic: 'elephant', x: 77, y: 84, s: 0.8, ground: true },
       ],
       say: '곰도 배고프대요. 바구니에서 사과를 꺼내 먹여 줘요. 같이 냠냠 해 볼까?',
       type: 'say',
@@ -95,7 +95,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '와! 냠냠 소리가 맛있어요!',
-      onCorrect: { anim: 'jump', target: 'elephant', say: '곰이 사과를 아삭! 코끼리도 냠냠! 다 같이 배불러요.', also: [{ k: 'bear', to: 'apple' }] },
+      onCorrect: { anim: 'jump', target: 'elephant', say: '곰이 사과를 아삭! 코끼리도 냠냠! 다 같이 배불러요.', swap: { k: 'basket', pic: 'basket-empty' }, also: [{ k: 'bear', to: 'basket' }] },
     },
   ],
 };

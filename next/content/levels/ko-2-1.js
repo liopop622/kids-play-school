@@ -13,7 +13,7 @@ export default {
   tags: { subject: 'ko', stage: 2, items: ['dog', 'cat', 'bear', 'ball', 'train', 'turtle'] },
   scenes: [
     {
-      bg: 'farm-rain',
+      bg: 'farm-cloudy',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
         { pic: 'cloud-rain', x: 50, y: 18, s: 0.9, tap: { say: ['우르릉! 곧 비가 올 거예요.', '뚝뚝! 빗방울이 떨어져요.', '까만 구름이 점점 가까이 와요.'], anim: 'shake' } },
@@ -24,7 +24,7 @@ export default {
       type: 'story',
     },
     {
-      bg: 'farm-rain',
+      bg: 'farm-cloudy',
       props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
         { pic: 'dog', x: 38, y: 84, s: 0.65, ground: true, hideBehind: 'bush', peek: 0.1, coverS: 1.15, found: '멍멍! 그~, 강아지!' },
@@ -39,7 +39,7 @@ export default {
       onCorrect: { say: '강아지, 고양이, 곰. 모두 그~ 소리예요!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
-      bg: 'farm-rain',
+      bg: 'farm-cloudy',
       props: [],
       say: '그~ 장난감도 상자에 담아 가요!',
       type: 'sort',
@@ -57,7 +57,7 @@ export default {
       onCorrect: { say: '공, 기차, 거북. 모두 그~ 소리예요!' },
     },
     {
-      bg: 'farm-rain',
+      bg: 'farm-cloudy',
       props: [],
       say: '그~ 소리 친구들을 집에 데려다줘요!',
       type: 'sort',
@@ -86,10 +86,11 @@ export default {
       type: 'story',
     },
     {
-      bg: 'farm',
+      bg: 'farm-cloudy',
       props: [
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'house', x: 50, y: 84, s: 1.1, ground: true },
+        { pic: 'house', x: 54, y: 84, s: 1.0, ground: true },
+        { pic: 'bear', x: 39, y: 93, s: 0.6 },
         { pic: 'dog', x: 72, y: 84, s: 0.55, ground: true },
         { pic: 'cat', x: 88, y: 84, s: 0.55, ground: true },
         { pic: 'cloud-rain', x: 68, y: 18, s: 1.0, k: 'sky' },
@@ -100,7 +101,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '우와! 목소리가 정말 커요!',
-      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'sun' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
+      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'sun' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'bear', anim: 'jump' }, { k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
     },
   ],
 };

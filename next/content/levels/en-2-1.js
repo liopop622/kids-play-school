@@ -27,8 +27,8 @@ export default {
       bg: 'reef',
       props: [
         { pic: 'host', x: 12, y: 46, s: 0.9 },
-        { pic: 'bus-red', x: 32, y: 86, s: 1.3, ground: true, hideBehind: 'rock', peek: 0.3, coverS: 1.5, found: 'A big red bus! It is red like an apple!' },
-        { pic: 'bus-blue', x: 62, y: 86, s: 0.8, ground: true, hideBehind: 'bush-sea', peek: 0.25, coverS: 1.1, found: 'A blue bus! It is blue like the sea!' },
+        { pic: 'bus-red', x: 32, y: 86, s: 1.3, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.8, found: 'A big red bus! It is red like an apple!' },
+        { pic: 'bus-blue', x: 62, y: 86, s: 0.8, ground: true, hideBehind: 'bush-sea', peek: 0.2, coverS: 1.2, found: 'A blue bus! It is blue like the sea!' },
         { pic: 'crab', x: 87, y: 86, s: 0.5, ground: true, hideBehind: 'bush-sea', peek: 0.15, coverS: 1.2, found: 'A little crab! Snip, snip! Hello!' },
       ],
       say: 'We need a ride. Find two buses and a crab!',
@@ -87,8 +87,8 @@ export default {
       bg: 'reef',
       props: [
         { pic: 'host', x: 12, y: 42, s: 0.9 },
-        { pic: 'bus-red', x: 36, y: 70, s: 1.2 },
-        { pic: 'shell', x: 84, y: 84, s: 1.3, ground: true, k: 'school' },
+        { pic: 'bus-red', x: 20, y: 70, s: 0.9 },
+        { pic: 'shell', x: 86, y: 84, s: 1.3, ground: true, k: 'school' },
       ],
       say: 'Our school is the big shell. Call the bus!',
       type: 'say',
@@ -96,7 +96,7 @@ export default {
       times: 3,
       fx: 'splash',
       praise: 'Hooray! What a strong voice!',
-      onCorrect: { target: 'bus-red', say: 'Look! Shell School. The fish are happy. Good morning, school!', also: [{ k: 'bus-red', to: 'school' }] },
+      onCorrect: { target: 'bus-red', say: 'Look! Shell School. The fish are happy. Good morning, school!', to: 62 },
     },
   ],
 };

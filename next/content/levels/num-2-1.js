@@ -16,6 +16,9 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
+        { pic: 'star', k: 's1', x: 32, y: 70, s: 0.45 },
+        { pic: 'star', k: 's2', x: 56, y: 66, s: 0.4 },
+        { pic: 'star', k: 's3', x: 58, y: 93, s: 0.4 },
         { pic: 'box', x: 46, y: 84, s: 0.8, ground: true, tap: { say: ['상자 안이 텅 비었어요.', '달그락! 별이 빠져나갔어요.', '별을 다시 모아야 해요.'], anim: 'shake' } },
         { pic: 'rabbit', x: 68, y: 84, s: 0.7, ground: true, tap: { say: ['깡충! 내 선물 어디 있어요?', '깡충! 나는 삼 번 집에 살아요.', '깡충! 기다릴게요.'], anim: 'jump' } },
         { pic: 'num-3', x: 86, y: 40, s: 0.7, tap: { say: ['이건 숫자 삼이에요.', '삼! 볼록볼록 두 번이에요.', '삼 번 집을 찾아요.'], anim: 'spin' } },
@@ -80,6 +83,10 @@ export default {
     {
       bg: 'moon-town',
       props: [
+        { pic: 'house-3', x: 32, y: 56, s: 1.0 },
+        { pic: 'gift-3', x: 40, y: 67, s: 0.45 },
+        { pic: 'house-5', x: 66, y: 56, s: 1.0 },
+        { pic: 'gift-5', x: 75, y: 67, s: 0.45 },
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'rabbit', x: 36, y: 84, s: 0.6, ground: true, k: 'r1', tap: { say: ['고마워요, 삐삐!', '깡충! 별 선물이에요.', '반짝반짝 예뻐요.'], anim: 'jump' } },
         { pic: 'box', x: 62, y: 84, s: 0.8, ground: true, tap: { say: ['상자에 선물이 도착!', '딩동! 배달이에요.', '열어 볼까? 반짝!'], anim: 'bounce' } },

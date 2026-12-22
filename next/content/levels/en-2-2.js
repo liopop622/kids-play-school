@@ -55,7 +55,7 @@ export default {
       ],
       hint: 'Look at the color. Red to red. Blue to blue.',
       praise: 'Great job! Red and blue!',
-      onCorrect: { say: 'Beep, beep! The buses take them home. Bye bye, red bus! Bye bye, blue bus! See you soon!' },
+      onCorrect: { go: ['red', 'blue'], say: 'Beep, beep! The buses take them home. Bye bye, red bus! Bye bye, blue bus! See you soon!' },
     },
     {
       bg: 'reef',

@@ -27,7 +27,7 @@ export default {
       type: 'story',
     },
     {
-      bg: 'beach',
+      bg: 'beach-wide',
       props: [
         { pic: 'host', zone: 'water', x: 14, y: 64, s: 0.9 },
         { pic: 'fish', x: 36, y: 66, s: 0.6, zone: 'water', hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f1', found: 'A fish! Hi, fish!' },
@@ -71,7 +71,7 @@ export default {
       bg: 'under-sea',
       props: [
         { pic: 'host', x: 20, y: 50, s: 1.0 },
-        { pic: 'crab', x: 66, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
+        { pic: 'crab', x: 66, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.2 },
       ],
       say: 'Snip, snip! I see a red claw. Someone is behind the rock.',
       type: 'pick',

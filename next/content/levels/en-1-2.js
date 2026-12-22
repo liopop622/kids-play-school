@@ -69,7 +69,7 @@ export default {
       bg: 'under-sea',
       props: [
         { pic: 'host', x: 18, y: 50, s: 1.0 },
-        { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
+        { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.2 },
       ],
       say: 'I see pink legs. Wiggle, wiggle! Someone is behind the rock.',
       type: 'pick',

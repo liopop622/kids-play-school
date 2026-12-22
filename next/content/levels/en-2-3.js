@@ -41,13 +41,14 @@ export default {
     {
       bg: 'reef',
       props: [],
+      hostHidden: true,
       say: 'Big fish follow Whale. Little fish follow Crab.',
       type: 'sort',
       items: [
-        { pic: 'fish-red', s: 1.6, to: 'big', say: 'A big red fish! Go to the whale.' },
-        { pic: 'fish-blue', s: 0.65, to: 'little', say: 'A little blue fish! Go to the crab.' },
-        { pic: 'fish-blue', s: 1.6, to: 'big', say: 'A big blue fish! So big!' },
-        { pic: 'fish-red', s: 0.65, to: 'little', say: 'A little red fish! So little!' },
+        { pic: 'fish-red', s: 1.0, to: 'big', say: 'A big red fish! Go to the whale.' },
+        { pic: 'fish-blue', s: 0.6, to: 'little', say: 'A little blue fish! Go to the crab.' },
+        { pic: 'fish-blue', s: 1.0, to: 'big', say: 'A big blue fish! So big!' },
+        { pic: 'fish-red', s: 0.6, to: 'little', say: 'A little red fish! So little!' },
       ],
       bins: [
         { k: 'big', pic: 'whale', s: 1.3 },
@@ -61,7 +62,7 @@ export default {
       bg: 'reef',
       props: [
         { pic: 'host', x: 10, y: 40, s: 0.8 },
-        { pic: 'turtle', x: 24, y: 84, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.15, coverS: 1.15, found: 'A turtle. That is not Mommy. Bye bye, turtle!' },
+        { pic: 'turtle', x: 24, y: 84, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.3, coverS: 1.15, found: 'A turtle. That is not Mommy. Bye bye, turtle!' },
         { pic: 'octopus', x: 52, y: 84, s: 0.65, ground: true, hideBehind: 'bush-sea', peek: 0.15, coverS: 1.1, found: 'An octopus. That is not Mommy. Bye bye!' },
         { pic: 'fish-yellow', x: 83, y: 84, s: 1.4, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.6, k: 'mom', found: 'Mommy! It is a big yellow fish!' },
       ],
