@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;background:#222;font:14px sans-serif;color:#fff;display:grid;grid-template-columns:repeat(4,400px);gap:8px}
+figure{margin:0}svg{width:400px;height:250px;display:block}</style>
+<script type="module">
+// 게임 배경 전체 (1600x1000 그대로). 아래 가장자리 색·위 가장자리 잘림 확인용
+import { scene, sceneIds } from '../../next/art/index.js';
+for (const id of sceneIds) document.body.insertAdjacentHTML('beforeend', `<figure>${scene(id)}<figcaption>${id}</figcaption></figure>`);
+window.ids = sceneIds;
+document.body.dataset.ready = '1';
+</script>

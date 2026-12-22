@@ -76,9 +76,9 @@ export default {
     {
       bg: 'reef',
       props: [
-        { pic: 'host', x: 14, y: 40, s: 1.0 },
-        { pic: 'fish-yellow', x: 66, y: 52, s: 1.2, k: 'mom' },
-        { pic: 'fish-yellow', x: 44, y: 56, s: 0.45, k: 'baby' },
+        { pic: 'host', x: 14, y: 30, s: 1.0 },
+        { pic: 'fish-yellow', x: 80, y: 52, s: 1.2, k: 'mom' },
+        { pic: 'fish-yellow', x: 20, y: 68, s: 0.45, k: 'baby' },
       ],
       say: 'Call Mommy with me!',
       type: 'say',
@@ -86,7 +86,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: 'What a big, happy voice!',
-      onCorrect: { anim: 'jump', target: 'mom', say: 'Mommy swims to her baby. Big Mommy, little baby. A big, big hug! Thank you, friends!', also: [{ k: 'baby', to: 'mom', anim: 'jump' }] },
+      onCorrect: { anim: 'jump', target: 'mom', say: 'Mommy swims to her baby. Big Mommy, little baby. A big, big hug! Thank you, friends!', to: 50, also: [{ k: 'baby', anim: 'jump' }] },
     },
     {
       bg: 'reef',

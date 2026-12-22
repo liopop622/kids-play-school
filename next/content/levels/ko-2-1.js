@@ -88,9 +88,9 @@ export default {
     {
       bg: 'farm-cloudy',
       props: [
-        { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'house', x: 54, y: 84, s: 1.0, ground: true },
-        { pic: 'bear', x: 39, y: 93, s: 0.6 },
+        { pic: 'host', x: 14, y: 84, s: 0.75, ground: true },
+        { pic: 'house', x: 54, y: 84, s: 0.8, ground: true },
+        { pic: 'bear', x: 35, y: 84, s: 0.55, ground: true },
         { pic: 'dog', x: 72, y: 84, s: 0.55, ground: true },
         { pic: 'cat', x: 88, y: 84, s: 0.55, ground: true },
         { pic: 'cloud-rain', x: 68, y: 18, s: 1.0, k: 'sky' },
@@ -101,7 +101,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '우와! 목소리가 정말 커요!',
-      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'sun' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'bear', anim: 'jump' }, { k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
+      onCorrect: { bg: 'farm', target: 'sky', swap: { k: 'sky', pic: 'sun' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'bear', anim: 'jump' }, { k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
     },
   ],
 };

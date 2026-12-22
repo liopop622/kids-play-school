@@ -42,9 +42,9 @@ export default {
       bg: 'reef',
       props: [
         { pic: 'host', x: 10, y: 40, s: 0.8 },
-        { pic: 'fish-red', x: 34, y: 84, s: 0.55, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, k: 'r', found: 'A red fish! Red like an apple.' },
-        { pic: 'fish-blue', x: 60, y: 84, s: 0.55, ground: true, hideBehind: 'bush-sea', peek: 0.12, coverS: 1.25, k: 'b', found: 'A blue fish! Blue like the sea.' },
-        { pic: 'fish-yellow', x: 86, y: 84, s: 0.55, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, k: 'y', found: 'A yellow fish! Yellow like the sun.' },
+        { pic: 'fish-red', x: 34, y: 84, s: 0.55, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.05, k: 'r', found: 'A red fish! Red like an apple.' },
+        { pic: 'fish-blue', x: 60, y: 84, s: 0.55, ground: true, hideBehind: 'bush-sea', peek: 0.12, coverS: 1.05, k: 'b', found: 'A blue fish! Blue like the sea.' },
+        { pic: 'fish-yellow', x: 86, y: 84, s: 0.55, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.05, k: 'y', found: 'A yellow fish! Yellow like the sun.' },
       ],
       say: 'Oh! Three more friends are late. Find the little tails!',
       type: 'find',

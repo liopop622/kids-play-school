@@ -1,5 +1,5 @@
 // 홈: 한 장의 살아 있는 세계. 장소(주인공 포함)를 누르면 그 월드 지도, 이어하기는 주인공 위 말풍선. 누를 곳은 최대 4개.
-import { h, tap, frame } from '../ui.js';
+import { h, tap, btn, frame } from '../ui.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { host, homeArt, levelArt } from '../artlib.js';
@@ -10,6 +10,8 @@ import { C, lines, level as loadLevel, world as getWorld } from '../content.js';
 
 // 세로 화면에서 위→아래: 우주(하늘) → 마을(땅) → 바다. 한 그림으로 이어지게.
 const ORDER = ['num', 'ko', 'en'];
+// 월드 이름표: 무엇을 배우는 곳인지 한눈에 (월드 이름이 아니라 메뉴 이름)
+export const MENU = { ko: '한글 마을', en: '영어 바다', num: '숫자 우주' };
 const rank = (id) => (ORDER.indexOf(id) + 1) || 9;
 
 const worldStars = (w) => (w.regions || []).flatMap((r) => r.levels || []).reduce((n, id) => n + (store.levelResult(id)?.stars || 0), 0);
@@ -22,8 +24,10 @@ function zone(w, onTap) {
     ? [h('div', { class: 'zone-land tall', html: land$('land-en') }), h('div', { class: 'zone-land wide', html: land$('land-en-wide') })]
     : [h('div', { class: 'zone-land', html: land$('land-' + w.id) })];
   const hit = h('div', { class: 'place' },
-    h('div', { class: 'stat place-stars' }, h('span', { class: 'ico', html: ICON.star }), h('b', {}, String(worldStars(w)))));
-  tap(hit, 'world:' + w.id, onTap, { label: w.name });
+    h('div', { class: 'place-sign' },
+      h('span', { class: 'card-title sign-name' }, MENU[w.id] || w.name),
+      h('div', { class: 'stat place-stars' }, h('span', { class: 'ico', html: ICON.star }), h('b', {}, String(worldStars(w))))));
+  tap(hit, 'world:' + w.id, onTap, { label: MENU[w.id] || w.name });
   return h('div', { class: `zone zone-${w.id}` },
     h('div', { class: 'bg-soft', 'aria-hidden': 'true' }, land),
     h('div', { class: 'zone-art', 'aria-hidden': 'true' },
@@ -66,7 +70,10 @@ export default {
       }
       map.append(z);
     }
-    view.append(map);
+    // 설정(부모용): 화면 틀로 세요(누를 곳 4개 규칙 밖). 시작 화면의 부모 버튼과 같은 곳으로.
+    const gear = btn('parent', 'home-gear', ICON.gear, () => nav.go('gate'), { label: '설정' });
+    gear.dataset.frame = '1';
+    view.append(map, gear);
     fitViewBox(map.querySelector('.bubble-pic'));
     const settle = setTimeout(() => { live.homeReady = true; }, 700); // 장면이 나타난 뒤
     nav.signal.addEventListener('abort', () => clearTimeout(settle), { once: true });

@@ -4,7 +4,7 @@
 import { h, btn, frame, anim, refreshStars } from '../ui.js';
 import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
-import { host, pic } from '../artlib.js';
+import { host, pic, scene as sceneArt } from '../artlib.js';
 import { fitViewBox } from '../bbox.js';
 import { level as loadLevel, world as getWorld, region as getRegion, lines } from '../content.js';
 import { regionOpen } from '../progress.js';
@@ -49,6 +49,10 @@ export default {
       ? btn('next', 'done-next', `<span class="hop">${ICON.next}</span>`, press(() => nav.go('play', { level: after })), { label: '다음 이야기' })
       : btn('map', 'done-next to-map', `<span class="hop">${ICON.map}</span>`, press(() => nav.go('map', { world: lv.world })), { label: '지도로' });
     const again = btn('again', 'done-again', ICON.againPlain, press(() => nav.go('play', { level: lv.id })), { label: '한 번 더' });
+    // 방금 한 판의 마지막 배경을 화면 전체에 살짝 흐리게
+    const lastScene = lv.scenes[lv.scenes.length - 1];
+    const bg = p.bg || lastScene?.onCorrect?.bg || lastScene?.bg;
+    if (bg) view.append(h('div', { class: 'stage-bg done-bg' }, h('div', { class: 'bg-pic', 'data-bg': bg, html: sceneArt(bg) })));
     view.append(h('div', { class: 'done-wrap' },
       h('h1', { class: 'title' }, lv.title),
       card,

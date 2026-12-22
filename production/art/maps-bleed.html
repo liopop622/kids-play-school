@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#f0f}#s{width:100vw;height:100vh}#s svg{width:100%;height:100%;display:block}</style>
+<div id="s"></div>
+<script type="module">
+// ?w=ko&o=land : 지도를 화면 전체에 contain 으로 놓고 viewBox 밖 그림이 화면 끝까지 차는지 봄 (&box=1 → viewBox 테두리 표시)
+import { worldMap } from '../../next/art/index.js';
+const q = new URLSearchParams(location.search);
+document.getElementById('s').innerHTML = worldMap(q.get('w') || 'ko', q.get('o') || 'port');
+if (q.get('box')) { const v = document.querySelector('#s svg'); const b = v.viewBox.baseVal; v.insertAdjacentHTML('beforeend', `<rect width="${b.width}" height="${b.height}" fill="none" stroke="#f00" stroke-width="2"/>`); }
+document.body.dataset.ready = '1';
+</script>

@@ -11,7 +11,7 @@ export default {
   id: 'gate',
   exempt: true, // 부모 화면은 누를 곳 개수 규칙에서 빠져요
   async mount(view, p, nav) {
-    frame({ home: 'tap', onHome: () => nav.go('start') });
+    frame({ home: 'tap', onHome: () => nav.go(nav.app.session.started ? 'home' : 'start') });
     const pool = [1, 2, 3, 4, 5, 6, 7, 8, 9];
     const code = [];
     while (code.length < 3) { const k = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; code.push(k); }
@@ -27,7 +27,7 @@ export default {
         } else {
           anim(pad, 'shake', 600);
           pos = 0;
-          setTimeout(() => nav.go('start'), 500);
+          setTimeout(() => nav.go(nav.app.session.started ? 'home' : 'start'), 500);
         }
       }));
     }

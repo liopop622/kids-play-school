@@ -1,0 +1,101 @@
+/* 지도·판 고르기·위쪽 띠·홈 이름표. style.css 다음에 불러와서 덮어써요. */
+
+/* ---- 위쪽 띠: 그림 위에 떠 있는 반투명 흰 칩 (띠 높이는 style.css 그대로) ---- */
+.bar .btn, .bar .stat { background: rgba(255,255,255,.84); }
+/* 진행 점은 흰 알약 바탕. 위아래 여백은 음수 바깥 여백으로 상쇄해 띠 높이를 늘리지 않아요 */
+.bar .dots { background: rgba(255,255,255,.84); border-radius: 999px; padding: 4px 12px; margin: -4px 0; box-shadow: 0 3px 0 rgba(43,36,64,.08); }
+.bar .dots i:not(.done):not(.now) { background: #D9CBB2; }
+
+/* ---- 지도·판 고르기: 화면 끝까지 그림 ---- */
+body[data-screen="map"], body[data-screen="levels"] { overflow: hidden; }
+body[data-screen="map"] #app, body[data-screen="levels"] #app { max-width: none; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.view-map, .view-levels { min-height: 0; gap: 6px; }
+.view-map .title, .view-levels .title, .view.has-wmap .title {
+  position: relative; z-index: 4; flex: none; align-self: center; width: max-content; max-width: 100%; margin: 0;
+  font-size: 24px; padding: 4px 18px; border-radius: 999px; background: rgba(255,255,255,.86); box-shadow: 0 3px 0 rgba(43,36,64,.1);
+}
+
+/* 지도 그림은 viewBox 밖까지 보여요(아트가 사방으로 넉넉히 그려요). 바탕색은 그림이 닿지 않는 곳의 예비 */
+.view-map.has-wmap { padding: 0 8px calc(8px + var(--sab)); }
+.wmap-bg { overflow: visible; border-radius: 0; }
+.wmap-bg > svg { overflow: visible; }
+
+/* ---- 판 고르기 ---- */
+.view-levels { padding: 0 10px calc(8px + var(--sab)); }
+.lv-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--floor, #CFE8F5); pointer-events: none; }
+.lv-pic-bg { position: absolute; left: 0; right: 0; top: 0; height: 100%; filter: saturate(.72) brightness(1.03); transform: translateZ(0); }
+.lv-floor { display: none; position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, var(--floor, #CFE8F5) 48px); filter: saturate(.72) brightness(1.03); }
+.lv-list { position: relative; z-index: 1; flex: 1; min-height: 0; container-type: size; }
+.lv-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.lv-path path { fill: none; stroke-linecap: round; }
+.lv-path .edge { stroke: rgba(255,255,255,.7); stroke-width: 26; }
+.lv-path .dash { stroke: #FFB52E; stroke-width: 8; stroke-dasharray: 1 20; }
+.lv-spot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.lv-disc { position: relative; flex: none; width: var(--d); height: var(--d); border-radius: 50%; background: #fff;
+  box-shadow: 0 7px 0 rgba(43,36,64,.14), 0 12px 24px rgba(43,36,64,.18); }
+.lv-spot.next .lv-disc { box-shadow: 0 0 0 7px var(--gold), 0 0 26px 14px rgba(255,201,60,.75); animation: lv-ring 1.4s ease-in-out infinite; }
+.lv-pic { position: absolute; inset: 11%; filter: var(--sticker); transform-origin: 50% 90%; animation: level-hop 2.8s ease-in-out infinite; }
+.lv-spot:nth-of-type(2) .lv-pic { animation-name: level-sway; }
+.lv-spot:nth-of-type(3) .lv-pic { animation-name: level-float; }
+.lv-num { position: absolute; left: 0; top: 0; z-index: 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--hot); color: #fff; font-size: 22px; box-shadow: 0 0 0 3px #fff, 0 4px 8px rgba(43,36,64,.25); }
+.lv-label { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 100%; padding: 6px 12px; border-radius: 20px;
+  background: rgba(255,255,255,.93); box-shadow: 0 4px 0 rgba(43,36,64,.1); }
+.lv-label .card-title { font-size: 19px; line-height: 1.2; text-align: center; text-shadow: none; color: var(--ink); word-break: keep-all; overflow-wrap: break-word;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lv-label .stars3 .ico { width: 24px; height: 24px; }
+@keyframes lv-ring { 50% { box-shadow: 0 0 0 11px var(--gold), 0 0 34px 18px rgba(255,201,60,.6); } }
+
+/* 세로: 지그재그(1 왼쪽 위 → 2 오른쪽 가운데 → 3 왼쪽 아래). 1과 3은 높이 절반씩이라 안 겹쳐요 */
+@media (orientation: portrait) {
+  .lv-pic-bg { height: 74%; }
+  .lv-floor { display: block; top: calc(74% - 48px); }
+  .lv-list { --d: max(88px, min(40vw, calc(50cqh - 100px), 280px)); }
+  .lv-spot { position: absolute; width: 49%; left: 0; top: 4px; }
+  .lv-spot:nth-of-type(2) { left: 51%; top: calc(50% - (var(--d) + 90px) / 2); }
+  .lv-spot:nth-of-type(3) { top: auto; bottom: 4px; }
+}
+@media (orientation: landscape) {
+  .lv-list { display: flex; justify-content: space-evenly; align-items: flex-end; gap: 12px; --d: max(88px, min(23vw, calc(100cqh - 104px), 300px)); }
+  .lv-spot { width: min(31%, 340px); }
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  .view-map .title, .view-levels .title, .view.has-wmap .title { font-size: 32px; }
+  .lv-label .card-title { font-size: 25px; }
+  .lv-label .stars3 .ico { width: 34px; height: 34px; }
+  .lv-num { width: 50px; height: 50px; font-size: 30px; }
+}
+
+/* ---- 홈: 설정 버튼, 월드 이름표, 경계 섞기 ---- */
+.view-home { position: relative; }
+.home-gear { position: absolute; z-index: 6; left: calc(12px + var(--sal)); top: calc(8px + var(--sat)); width: var(--tap); height: var(--tap); padding: 8px; background: rgba(255,255,255,.92); }
+.place-sign { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
+  padding: 4px 6px 4px 16px; border-radius: 20px; background: #FFF6E2; border: 3px solid #fff; box-shadow: 0 0 0 3px #E59A3D, 0 7px 14px rgba(43,36,64,.25); }
+.zone:last-child .place-sign { bottom: calc(10px + var(--sab)); }
+.zone-en .place-sign { box-shadow: 0 0 0 3px #3F8FD8, 0 7px 14px rgba(43,36,64,.25); }
+.zone-num .place-sign { box-shadow: 0 0 0 3px #7A62C9, 0 7px 14px rgba(43,36,64,.25); }
+.sign-name { font-size: 26px; line-height: 1.3; color: var(--ink); text-shadow: none; }
+.place-sign .place-stars, .zone:last-child .place-sign .place-stars { position: static; font-size: 20px; padding: 2px 10px 2px 4px; box-shadow: none; }
+/* 주인공은 이름표 위에 서요 */
+.zone-host { bottom: 56px; }
+.zone:last-child .zone-host { bottom: calc(58px + var(--sab)); }
+.zone-host, .zone:first-child .zone-host { width: min(56cqw, calc(100cqh - 68px), 360px); }
+.zone:first-child .zone-host { width: min(56cqw, calc(100cqh - var(--top) - 56px), 360px); }
+.has-resume .zone-host { width: min(52cqw, 68cqh, calc(100cqh - 68px), 340px); }
+.has-resume:first-child .zone-host { width: min(52cqw, calc((100cqh - var(--top)) * .72), calc(100cqh - var(--top) - 56px), 340px); }
+@media (orientation: landscape) {
+  .view-home .world-map { --blend: clamp(56px, 10vw, 180px); }
+  .zone-host, .zone:first-child .zone-host, .zone:last-child .zone-host { bottom: max(9%, 68px); width: min(78cqw, calc((100cqh - var(--top)) * .72), 420px); }
+  .has-resume .zone-host, .has-resume:first-child .zone-host { width: min(76cqw, calc((100cqh - var(--top) - 104px) * .82), 400px); }
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  .sign-name { font-size: 36px; }
+  .place-sign .place-stars { font-size: 26px; }
+  .zone-host, .zone:last-child .zone-host { bottom: max(9%, 88px); }
+}
+@media (prefers-reduced-motion: reduce) { .lv-pic, .lv-spot.next .lv-disc { animation: none !important; } }
+/* 큰 세로 화면(아이패드): 위 장소의 이름표가 아래 주인공 머리를 가리지 않게 주인공을 자기 칸 안에 */
+@media (orientation: portrait) and (min-width: 700px) {
+  .zone:not(:first-child) .zone-host { width: min(56cqw, calc(88cqh - 88px), 340px); }
+  .zone.has-resume:not(:first-child) .zone-host { width: min(52cqw, 62cqh, calc(88cqh - 88px)); }
+}

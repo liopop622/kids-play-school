@@ -85,8 +85,8 @@ export default {
       bg: 'farm',
       props: [
         { pic: 'hen', x: 50, y: 72, s: 1.1 },
-        { pic: 'chick', x: 12, y: 66, s: 0.45, k: 'c1' },
-        { pic: 'chick', x: 88, y: 66, s: 0.45, k: 'c2' },
+        { pic: 'chick', x: 7, y: 84, s: 0.45, k: 'c1', ground: true },
+        { pic: 'chick', x: 93, y: 84, s: 0.45, k: 'c2', ground: true },
         { pic: 'chick', x: 19, y: 80, s: 0.45, k: 'c3' },
         { pic: 'chick', x: 37, y: 91, s: 0.45, k: 'baby' },
         { pic: 'chick', x: 63, y: 91, s: 0.45, k: 'f1' },
@@ -98,7 +98,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '어머! 진짜 병아리 같아요!',
-      onCorrect: { target: 'hen', say: '삐약삐약! 병아리들이 엄마를 만났어요!', also: [{ k: 'c1', anim: 'jump' }, { k: 'c2', anim: 'jump' }, { k: 'c3', anim: 'jump' }, { k: 'baby', anim: 'jump' }, { k: 'f1', anim: 'jump' }, { k: 'f2', anim: 'jump' }] },
+      onCorrect: { target: 'hen', say: '삐약삐약! 병아리들이 엄마를 만났어요!', also: [{ k: 'c1', to: 'hen' }, { k: 'c2', to: 'hen' }, { k: 'c3', anim: 'jump' }, { k: 'baby', anim: 'jump' }, { k: 'f1', anim: 'jump' }, { k: 'f2', anim: 'jump' }] },
     },
   ],
 };

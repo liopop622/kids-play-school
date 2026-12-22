@@ -142,7 +142,7 @@ export class Bot {
     if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && sc.type === 'say')) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
     if (oc.anim === 'board' && s.to !== String(oc.to ?? oc.target)) prob.push(`board 목표 ${s.to} (적힌 값 ${oc.to ?? oc.target})`);
     if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);
-    if ((oc.anim === 'pop' || oc.anim === 'jump') && oc.to && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
+    if ((oc.anim === 'pop' || oc.anim === 'jump') && typeof oc.to === 'string' && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
     if (oc.fx && s.fx !== oc.fx) prob.push(`fx ${s.fx} (적힌 값 ${oc.fx})`);
     for (const x of Array.isArray(oc.also) ? oc.also : []) { // also: 다른 소품도 움직여야 해요
       const got = (s.also || []).find((y) => y.k === String(x.k));
@@ -190,10 +190,13 @@ export class Bot {
     const targets = sc.targets.map((k) => 'find:' + k);
     if (this.path === 'wrong') {
       const other = (sc.props || []).map((p) => String(p.k || p.pic)).find((k) => !sc.targets.includes(k) && k !== 'host');
-      await this.tapEmpty(); await this.waitWrong(i, 1);
-      if (other) await this.tap('prop:' + other); else await this.tapEmpty();
-      await this.waitWrong(i, 2);
-      if (!(await this.glowing(targets))) throw new BotError(`${this.label}: 장면${i + 1} 2번 틀렸는데 남은 것이 반짝이지 않아요`);
+      // 배경(빈 곳)은 오답이 아니에요
+      await this.tapEmpty(); await sleep(60);
+      if (await this.q(() => window.__QA.scene()?.wrong)) throw new BotError(`${this.label}: 장면${i + 1} 빈 곳을 눌렀는데 오답으로 셌어요`);
+      if (other) {
+        for (let k = 1; k <= 2; k++) { await this.tap('prop:' + other); await this.waitWrong(i, k); }
+        if (!(await this.glowing(targets))) throw new BotError(`${this.label}: 장면${i + 1} 2번 틀렸는데 남은 것이 반짝이지 않아요`);
+      }
     }
     for (let k = 0; k < targets.length; k++) {
       await this.tap(targets[k]);
