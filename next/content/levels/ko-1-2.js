@@ -50,7 +50,7 @@ export default {
         { pic: 'cat', x: 82, y: 84, s: 0.7, ground: true, tap: { say: ['야옹! 고마워요, 소방차!', '야옹야옹! 이제 안 무서워요.', '야옹! 땅이 제일 좋아요.'], anim: 'jump' } },
         { pic: 'bird', x: 34, y: 22, s: 0.6, tap: { say: ['짹짹! 고양이가 웃어요.', '짹짹짹! 소방차 멋져요.', '짹짹! 모두 박수 짝짝짝!'], anim: 'bounce' } },
       ],
-      say: '야호! 고양이가 내려왔어요. 이제 정류장으로 가요. 어? 또 도와줄 일이 있나 봐요.',
+      say: '야호! 고양이가 내려왔어요. 고양이가 방긋 웃어요. 이제 정류장으로 가요. 어? 또 도와줄 일이 있나 봐요.',
       type: 'story',
     },
     {
@@ -69,7 +69,7 @@ export default {
       ],
       hint: '상자와 공을 트럭에 실어요.',
       praise: '영차! 트럭에 다 실었어요!',
-      onCorrect: { say: '부릉부릉! 고마워, 트럭!' },
+      onCorrect: { say: '부릉부릉! 고마워, 트럭! 짐이 하나도 안 남았어요.' },
     },
     {
       bg: 'beach',
@@ -98,7 +98,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '빵빵! 인사 소리가 바다까지 들려요!',
-      onCorrect: { fx: 'go', target: 'boat', say: '배가 둥실둥실 떠나요. 친구들아, 기다려!', also: [{ k: 'host', anim: 'ride', to: 'boat' }] },
+      onCorrect: { fx: 'go', target: 'boat', say: '배가 둥실둥실 떠나요. 친구들아, 기다려! 빵빵이가 지금 가요.', also: [{ k: 'host', anim: 'ride', to: 'boat' }] },
     },
   ],
 };
