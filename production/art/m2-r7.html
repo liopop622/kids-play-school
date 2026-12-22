@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>M2-R7 새 그림</title>
+<style>
+  body{margin:0;padding:20px;background:#FFF8EC;font-family:system-ui,sans-serif;color:#8B7355;font-size:13px}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;align-items:flex-end}
+  .c{background:#fff;border-radius:20px;padding:6px;text-align:center}
+  .c>div>svg{width:220px;height:220px;display:block}
+  .s>svg{width:56px;height:56px}
+  .sc svg{width:100%;height:auto;display:block}
+</style></head><body>
+<div class="row" id="p"></div><div class="row" id="s"></div><div id="sc" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+<script type="module">
+import { pic, scene } from '../../next/art/index.js';
+const ids = ['butterfly', 'ferris-wheel', 'box-cookie', 'truck-fruit', 'boat-duck', 'box', 'truck', 'boat'];
+document.getElementById('p').innerHTML = ids.map(i => `<div class="c"><div>${pic(i)}</div>${i}</div>`).join('');
+document.getElementById('s').innerHTML = ids.map(i => `<span class="s">${pic(i)}</span>`).join('');
+// 장면: 바닥선 870 에 소품(발 = 상자 88%). x 는 배경 좌표
+const put = (id, x, size, y = 870) => pic(id).replace('<svg ', `<svg x="${x - size / 2}" y="${y - size * 0.88}" width="${size}" height="${size}" `);
+const comp = (bg, props) => scene(bg).replace(/<\/svg>$/, props + '</svg>');
+document.getElementById('sc').innerHTML = [['park', ''], ['park-pond', ''],
+  ['park-pond', put('rabbit', 1094, 170) + put('boat', 720, 260) + put('duck', 720, 100, 760) + put('butterfly', 860, 120, 500)],
+  ['park', put('ferris-wheel', 1010, 330) + put('butterfly', 640, 150, 720)]]
+  .map(([b, pr]) => `<div class="sc">${comp(b, pr)}${b}</div>`).join('');
+document.body.dataset.ready = '1';
+</script></body></html>

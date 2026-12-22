@@ -10,6 +10,7 @@ import { PICS6, BUSBLUE_WINDOWS } from './pics6.js';
 import { PICS7, BUSRED_WINDOWS } from './pics7.js';
 import { PICS8 } from './pics8.js';
 import { PICS9 } from './pics9.js';
+import { PICS10 } from './pics10.js';
 import { scene3, GROUND3 } from './scenes3.js';
 import { busPlain, busWindows as busWin } from './hosts.js';
 import { hostSvg, busFull, BUS_WINDOWS } from './hosts3.js';
@@ -24,7 +25,7 @@ const HOSTS = ['ko', 'en', 'num'];
 export const MOODS = ['idle', 'talk', 'happy', 'think'];
 
 // 주인공도 낱말 그림으로 쓸 수 있게 (bus=빵빵이, dolphin=돌돌이, robot=삐삐 평소 모습). PICS4 = 아트 v3 견본
-const ALL = { ...PICS, ...PICS2, ...PICS3, ...PICS4, ...PICS5, ...PICS6, ...PICS7, ...PICS8, ...PICS9, 'bus-full': busFull, bus: () => hostSvg('ko'), dolphin: () => hostSvg('en'), robot: () => hostSvg('num') };
+const ALL = { ...PICS, ...PICS2, ...PICS3, ...PICS4, ...PICS5, ...PICS6, ...PICS7, ...PICS8, ...PICS9, ...PICS10, 'bus-full': busFull, bus: () => hostSvg('ko'), dolphin: () => hostSvg('en'), robot: () => hostSvg('num') };
 
 const cache = new Map();
 const memo = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
@@ -52,7 +53,7 @@ export const ids = Object.keys(ALL).sort();
 export const sceneIds = [...new Set([...Object.keys(SCENES), ...Object.keys(GROUND3)])];
 
 // 배경의 물 영역 [위 y, 아래 y] (배경 viewBox 높이 비율 0~1). 물가가 없는 배경(온통 물속 포함) → null
-const WATER = { beach: [0.548, 0.778], 'beach-wide': [0.548, 0.96] };
+const WATER = { beach: [0.548, 0.778], 'beach-wide': [0.548, 0.96], 'park-pond': [0.805, 0.938] };
 export function sceneWater(bgId) { return WATER[bgId] ? [...WATER[bgId]] : null; }
 
 // 장면의 바닥선 (0~1, 화면 높이 비율): ground:true 소품의 발·바퀴가 닿는 높이. 없는 id → 0.85

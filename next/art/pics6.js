@@ -76,11 +76,12 @@ function firetruck() {
   return K.svg(s);
 }
 
-function truck() {
-  const K = kit3('p6truck');
+// cargo: 짐칸에 실을 것 (pics10 truck-fruit). 없으면 상자 두 개
+function truck(cargo) {
+  const K = kit3(cargo ? 'p6truckc' : 'p6truck');
   let s = shadow(K, 100, 175, 94, 9);
   const crate = (x, y, w, h, k) => rc(x, y, w, h, 9, K.down(k)) + rc(x + w / 2 - 5, y, 10, h, 2, W, 'opacity=".45"') + gloss(x + 10, y + 9, 6, 3, -32, 0.85);
-  s += crate(18, 68, 44, 50, 'red') + crate(64, 82, 40, 36, 'green');
+  s += cargo || crate(18, 68, 44, 50, 'red') + crate(64, 82, 40, 36, 'green');
   s += rc(10, 104, 108, 50, 14, K.down('yellow')) + rc(10, 104, 108, 11, 5.5, K.ball('yellow'));
   s += [36, 62, 88].map(x => rc(x, 122, 6, 24, 3, P.yellow[2], 'opacity=".55"')).join('');
   s += rc(11, 130, 7, 13, 3.5, K.ball('red'));
@@ -151,7 +152,8 @@ function rocket() {
   return K.svg(s);
 }
 
-function boat() {
+// rider: 갑판에 탄 친구 (선체 뒤에 그려져 몸 아래가 가려짐, pics10 boat-duck)
+function boat(rider = '') {
   const K = kit3('p6boat');
   let s = shadow(K, 100, 175, 90, 8);
   // 돛대 + 돛
@@ -161,6 +163,7 @@ function boat() {
   s += gloss(76, 52, 5, 9, -26, 0.8);
   // 선실 = 얼굴
   s += rc(104, 58, 72, 72, 24, K.down('blue')) + face(K, 141, 93, 58, 52, P.blue[2]) + gloss(118, 64, 8, 3, -18, 0.85);
+  s += rider;
   // 선체
   s += pa('M12 120 C12 114 18 112 26 114 L178 120 C190 120 194 126 190 134 C180 154 166 166 150 168 L56 168 C36 166 18 146 12 120 Z', K.down('red'));
   s += pa('M16 128 C60 134 130 136 192 130 L188 140 C130 148 62 146 22 139 Z', W, 'opacity=".95"');
@@ -310,11 +313,13 @@ const starIn = (K, cx, cy, r, a) => {
 };
 const basketStar = () => basketEmpty(K => starIn(K, 55, 94, 27, -12) + starIn(K, 145, 94, 27, 12) + starIn(K, 100, 85, 31, 0), 'p6basketstar');
 
-function box() {
+// cargo: 안에 담긴 것 (뒤 날개와 앞판 사이, pics10 box-cookie)
+function box(cargo = '') {
   const K = kit3('p6box');
   let s = shadow(K, 100, 175, 90, 9);
   // 뒤 날개, 안쪽
   s += pa('M36 98 L48 68 C50 64 52 63 56 63 L144 63 C148 63 150 64 152 68 L164 98 Z', K.down('brown'));
+  s += cargo;
   // 앞판
   s += rc(30, 92, 140, 84, 12, K.down('orange'));
   s += rc(88, 92, 24, 36, 4, P.cream[2], 'opacity=".85"');

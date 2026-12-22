@@ -120,3 +120,7 @@ busWindows('bus-full')   // [{x,y,w,h}, ...] 0~1, pic 그림 상자(정사각) �
 ## M2 라운드 6
 - 새 id: pic `key`(`pics9.js`), 배경 `island-open`(island 와 배치 같음, 상자만 열림, 바닥선 0.86).
 - 가로 지도는 화면 비율 1.9 이상이면 viewBox 2100×1000 (`mapSpots` 비율은 같음).
+
+## M2 라운드 7
+- `pics10.js`: `butterfly`, `ferris-wheel`(spin 때 받침대는 안 돎), `box-cookie`, `truck-fruit`, `boat-duck`.
+- 배경 `park-pond` (바닥선 0.87, `sceneWater` = [0.805, 0.938]).
