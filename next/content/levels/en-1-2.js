@@ -28,10 +28,10 @@ export default {
     {
       bg: 'beach',
       props: [
-        { pic: 'host', zone: 'water', x: 12, y: 64, s: 0.9 },
-        { pic: 'shell', x: 34, y: 86, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.15, coverS: 1.2, found: 'A pink shell! So pretty!' },
-        { pic: 'crab', x: 60, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, found: 'A little crab! Snip, snip!' },
-        { pic: 'whale', x: 84, y: 64, s: 1.4, zone: 'water', hideBehind: 'wave', peek: 0.1, coverS: 1.25, found: 'A big whale! Whoosh!' },
+        { pic: 'host', zone: 'water', x: 30, y: 64, s: 0.9 },
+        { pic: 'shell', x: 20, y: 86, s: 0.8, ground: true, hideBehind: 'bush', peek: 0.15, coverS: 1.2, found: 'A pink shell! So pretty!' },
+        { pic: 'crab', x: 50, y: 86, s: 0.8, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, found: 'A little crab! Snip, snip!' },
+        { pic: 'whale', x: 84, y: 64, s: 1.4, zone: 'water', hideBehind: 'wave', peek: 0.06, coverS: 1.4, found: 'A big whale! Whoosh!' },
       ],
       say: 'Whoosh! Who can help us? Find three friends!',
       type: 'find',
@@ -52,7 +52,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: 'Wow! What a big voice!',
-      onCorrect: { anim: 'jump', target: 'turtle', fx: 'splash', say: 'Splash! Turtle is in the sea! Good job, friends! Turtle is happy. Swim, little turtle!', also: [{ k: 'host', anim: 'jump' }] },
+      onCorrect: { anim: 'jump', target: 'turtle', fx: 'splash', say: 'Splash! Turtle is in the sea! Good job, friends! Turtle is happy. Swim, little turtle!', also: [{ k: 'turtle', to: 'host' }, { k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'under-sea',
