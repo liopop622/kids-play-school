@@ -1,5 +1,5 @@
 // (홈·지도 흐름, T-029) 이어하기 카드 · 다음 날 첫 방문 인사 · 모두 열기에서 판 없는 지역 숨김 · 이야기 판 길이 늘리기(tap.say 배열, 안 누른 소품 권하기)
-import { Report, newApp, sleep } from './lib.mjs';
+import { Report, newApp, sleep, measureRules, judgeRules } from './lib.mjs';
 import { collect } from './collect.mjs';
 
 const click = async (page, id) => {
@@ -92,34 +92,64 @@ export default async function run({ browser, url, sink }) {
     await ctx.close();
   }
 
-  // 2-2) 판 고르기 대표 그림: 그림이 그려진 곳 전체가 카드 그림 칸 안 4px 이상(세로·가로, 움직임의 가장 높은 순간 포함)
-  for (const vp of [{ width: 390, height: 664 }, { width: 820, height: 1106 }, { width: 750, height: 342 }]) {
+  // 2-2) 지도·판 고르기: 네 귀퉁이까지 그림, 누를 곳·이름표가 화면 안, 판 원판·이름표가 서로 안 겹침 (세로·가로·아이패드·PC)
+  for (const vp of [{ width: 390, height: 664 }, { width: 750, height: 342 }, { width: 820, height: 1106 }, { width: 1440, height: 810 }]) {
     const { ctx, page } = await newApp(browser, url, { sink, viewport: vp });
+    const size = `${vp.width}x${vp.height}`;
     try {
       await click(page, 'start'); await waitScreen(page, 'home');
+      // 그림 위에서 누르기를 끈 배경(.lv-scene)도 elementsFromPoint 로 재려고
+      await page.addStyleTag({ content: '.lv-scene, .lv-scene * { pointer-events: auto !important; }' });
       let n = 0;
-      for (const wd of data.worlds) for (const r of wd.regions || []) {
-        if (!(r.levels || []).some((id) => data.levels[id])) continue;
-        await page.evaluate(({ world, region }) => window.__QA.go('levels', { world, region }), { world: wd.id, region: r.id });
-        await page.waitForFunction(() => document.querySelector('.level-pic svg'), null, { timeout: 8000 });
-        await sleep(600);
-        const cut = await page.evaluate(() => [...document.querySelectorAll('.level-card')].map((card) => {
-          const pic = card.querySelector('.level-pic'), svg = pic.querySelector('svg'), art = card.querySelector('.level-art');
-          const gap = [];
-          for (const t of [0, 0.6, 0.72, 0.86]) { // 뛰기(72%)·흔들기·뜨기의 순간을 멈춰 놓고 재요
-            for (const a of pic.getAnimations()) { a.pause(); a.currentTime = t * Number(a.effect.getTiming().duration); a.effect.updateTiming({ delay: 0 }); }
-            const b = svg.getBBox(), m = svg.getScreenCTM(), R = art.getBoundingClientRect(), C = card.getBoundingClientRect();
-            const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
-            const k = C.width / card.offsetWidth || 1; // 카드 등장(pop) 크기
-            gap.push(Math.min(...pts.map((p) => Math.min(p.x - R.left, R.right - p.x, p.y - R.top))) / k);
-          }
-          return { id: card.querySelector('[data-tap]')?.dataset.tap || card.dataset.tap, gap: Math.round(Math.min(...gap)) };
-        }));
-        n += cut.length;
-        for (const c of cut) if (c.gap < 4) rep.fail(`판 고르기(${vp.width}x${vp.height}) ${c.id}: 대표 그림 둘레 여백 ${c.gap}px (4px 이상)`);
+      const look = async (where, art) => {
+        await sleep(900);
+        const bare = await page.evaluate((art) => [['왼쪽 위', 1, 1], ['오른쪽 위', innerWidth - 2, 1], ['왼쪽 아래', 1, innerHeight - 2], ['오른쪽 아래', innerWidth - 2, innerHeight - 2]]
+          .filter(([, x, y]) => !document.elementsFromPoint(x, y).some((e) => e.matches(art))).map(([name]) => name), art);
+        if (bare.length) rep.fail(`${where}(${size}): 그림이 안 닿는 귀퉁이 ${bare.join(', ')}`);
+        for (const v of judgeRules(await measureRules(page), `(${size}) ${where}`)) rep.fail(v);
+        const out = await page.evaluate(() => [...document.querySelectorAll('#view .title, .lv-disc, .lv-label')].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1;
+        }).map((e) => e.className));
+        if (out.length) rep.fail(`${where}(${size}): 화면 밖 ${out.join(', ')}`);
+        n++;
+      };
+      for (const wd of data.worlds) {
+        await page.evaluate((id) => window.__QA.go('map', { world: id }), wd.id);
+        await waitTap(page, 'region:' + wd.regions[0].id);
+        await look(`지도 ${wd.id}`, '.wmap-bg svg *');
+        for (const r of wd.regions || []) {
+          const have = (r.levels || []).filter((id) => data.levels[id]).slice(0, 3);
+          if (!have.length) continue;
+          await page.evaluate(({ world, region }) => window.__QA.go('levels', { world, region }), { world: wd.id, region: r.id });
+          await waitTap(page, 'level:' + have[0]);
+          await look(`판 고르기 ${r.id}`, '.lv-pic-bg svg *, .lv-floor');
+          const k = await page.evaluate(() => document.querySelectorAll('.lv-pic > svg').length);
+          if (k !== have.length) rep.fail(`판 고르기 ${r.id}(${size}): 대표 그림 ${k}개 (${have.length}개여야 해요)`);
+        }
       }
-      rep.info(`판 고르기 카드 그림 ${n}장 잘림 확인 (${vp.width}x${vp.height})`);
-    } catch (e) { rep.fail('판 고르기 그림 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+      rep.info(`지도·판 고르기 ${n}화면: 귀퉁이까지 그림, 누를 곳·이름표 확인 (${size})`);
+    } catch (e) { rep.fail(`지도·판 고르기 확인 중 멈춤(${size}): ` + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
+
+  // 2-3) 홈: 월드 이름표 3개, 설정 버튼 → 부모 확인 → 집 → 홈
+  {
+    const { ctx, page } = await newApp(browser, url, { sink });
+    try {
+      await click(page, 'start'); await waitScreen(page, 'home');
+      await waitTap(page, 'parent');
+      const signs = await page.evaluate(() => [...document.querySelectorAll('.sign-name')].map((e) => e.textContent).sort());
+      const want = ['숫자 우주', '영어 바다', '한글 마을'];
+      if (signs.join() !== want.join()) rep.fail(`홈 월드 이름표가 ${signs.join(', ') || '없어요'} (${want.join(', ')})`);
+      const gear = await page.evaluate(() => ({ ...window.__QA.targets().find((x) => x.id === 'parent'), label: document.querySelector('[data-tap="parent"]').getAttribute('aria-label') }));
+      if (gear.w < 64 || gear.h < 64 || !gear.frame || gear.label !== '설정') rep.fail(`홈 설정 버튼: ${gear.w}x${gear.h}, frame=${gear.frame}, 이름 ${gear.label}`);
+      await click(page, 'parent'); await waitScreen(page, 'gate');
+      await click(page, 'home'); await waitScreen(page, 'home');
+      await page.evaluate(() => window.__QA.go('parent')); await waitScreen(page, 'parent');
+      await click(page, 'home'); await waitScreen(page, 'home');
+      rep.info('홈 이름표 3개, 설정 → 부모 확인·부모 화면 → 집 → 홈');
+    } catch (e) { rep.fail('홈 이름표·설정 확인 중 멈춤: ' + e.message.split('\n')[0]); }
     await ctx.close();
   }
 

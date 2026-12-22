@@ -7,7 +7,7 @@ export default {
   id: 'parent',
   exempt: true,
   async mount(view, p, nav) {
-    frame({ home: 'tap', onHome: () => nav.go('start') });
+    frame({ home: 'tap', onHome: () => nav.go(nav.app.session.started ? 'home' : 'start') });
     audio.stopMusic();
     const wrap = h('div', { class: 'parent' });
     const render = () => {
