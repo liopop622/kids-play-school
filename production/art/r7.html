@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>R7</title>
+<style>body{margin:0;background:#FFF6E6;font:14px sans-serif;padding:12px}.g{display:flex;flex-wrap:wrap;gap:12px}figure{margin:0;width:260px}.box{position:relative;width:260px;height:260px}.box>svg,.st>svg{width:100%;height:100%;display:block;overflow:visible;position:relative}
+.bus{margin-top:44px}.rider{position:absolute;left:0;top:0}.rider svg{width:100%;height:100%;display:block}.st{position:relative;width:300px;height:220px;overflow:hidden;border-radius:16px}.st .bg{position:absolute;inset:0}.st .bg svg{width:100%;height:100%}.st .p{position:absolute;width:150px;height:150px}.st .p svg{width:100%;height:100%}</style>
+<div id="root"></div>
+<script type="module">
+import { pic, host, scene, busWindows, MOODS } from '../../next/art/index.js';
+const q = new URLSearchParams(location.search).get('p') || 'host';
+const fig = (l, h) => `<figure><div class="box">${h}</div><figcaption>${l}</figcaption></figure>`;
+const busWith = (id, n, svg) => `<div class="bus" style="position:relative;width:260px;height:260px">` +
+  busWindows(id).slice(0, n).map((b, i) => `<div class="rider" style="left:${b.x*100}%;top:${b.y*100}%;width:${b.w*100}%;height:${b.h*100}%">${pic(['dog','rabbit','cat'][i])}</div>`).join('') +
+  `<div style="position:absolute;inset:0">${svg.replace('<svg ', '<svg width="260" height="260" ')}</div></div>`;
+let h = '';
+if (q === 'host') for (const w of ['ko','en','num']) h += '<div class="g">' + MOODS.map(m => fig(w + ' ' + m, `<div style="position:absolute;left:0;right:0;top:${260*.885}px;height:1px;background:#e55"></div>` + host(w, m))).join('') + '</div>';
+else {
+  h += '<div class="g">' + ['wave','basket','basket-empty','moon','moon-sad','moon-sleep','seaweed','turtle','bus-full'].map(i => fig(i, pic(i))).join('') + '</div><div class="g">';
+  for (const [id, svg] of [['bus', host('ko')], ['bus', host('ko','think')], ['bus-blue', pic('bus-blue')]]) for (const n of [1,2,3]) h += `<figure>${busWith(id, n, svg)}<figcaption>${id} ${n}</figcaption></figure>`;
+  h += '</div><div class="g">';
+  for (const [bg, list] of [['under-sea', [['seaweed',10,60],['turtle',140,70]]], ['beach', [['wave',20,70],['wave',140,60]]], ['under-sea', [['wave',70,60]]]]) h += `<div class="st"><div class="bg">${scene(bg)}</div>` + list.map(([i,x,y]) => `<div class="p" style="left:${x}px;top:${y}px">${pic(i)}</div>`).join('') + '</div>';
+  h += '</div>';
+}
+document.getElementById('root').innerHTML = h;
+await Promise.all([...document.querySelectorAll('image')].map(i => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = i.getAttribute('href'); })));
+document.body.dataset.ready = '1';
+</script>

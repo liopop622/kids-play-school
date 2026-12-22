@@ -28,7 +28,7 @@ function face(K, cx, cy, w, h, rim = '#DA3440', rx = 16) {
 }
 
 // ---------------- 탈것 ----------------
-// 파란 버스: 시트 버스 옆모습 (긴 옆면 + 오른쪽 앞유리 얼굴). 옆 창 3칸은 BUSBLUE_WINDOWS
+// 파란 버스: 시트 버스 옆모습 (긴 옆면 + 오른쪽 앞유리 얼굴). 탄 친구 칸(버스 뒤 지붕 위)은 BUSBLUE_WINDOWS
 const BB_WIN = [[21, 72, 27, 34], [53, 72, 27, 34], [85, 72, 27, 34]];
 function busBlue() {
   const K = kit3('p6busblue');
@@ -49,7 +49,8 @@ function busBlue() {
   s += wheel(K, 45, 156, 20) + wheel(K, 102, 156, 20);
   return K.svg(s);
 }
-export const BUSBLUE_WINDOWS = BB_WIN.map(([x, y, w, h]) => ({ x: x / 200, y: y / 200, w: w / 200, h: h / 200 }));
+// 탄 친구: 버스 뒤에서 지붕 위로 고개를 내밀어요. 지붕선(몸 y52, 돌출부 y40)보다 칸 위쪽 60%가 위로.
+export const BUSBLUE_WINDOWS = [[8, 18], [50, 4], [106, 16]].map(([x, y]) => ({ x: x / 200, y: y / 200, w: 0.3, h: 0.3 }));
 
 function firetruck() {
   const K = kit3('p6fire');
@@ -274,6 +275,23 @@ function basket() {
   return K.svg(s);
 }
 
+// 빈 바구니: basket 과 같은 자리·크기. 위가 열려 속이 보임
+function basketEmpty() {
+  const K = kit3('p6basket0');
+  let s = shadow(K, 100, 175, 82);
+  s += ln('M40 106 C40 30 160 30 160 106', K.down('brown'), 15) + ln('M46 92 C52 54 78 46 96 45', P.brown[0], 4);
+  // 속: 어두운 안쪽 + 안쪽 벽 결
+  s += el(100, 108, 82, 21, K.down('orange'));
+  s += el(100, 109, 70, 14, K.lin('in', [[0, P.brown[2]], [1, P.brown[1]]]));
+  s += [58, 79, 100, 121, 142].map(x => ln(`M${x} ${f1(99 + Math.abs(x - 100) * 0.05)} L${x} 112`, P.brown[0], 3.4, 'opacity=".55"')).join('');
+  s += pa('M18 108 C36 138 164 138 182 108 L162 162 C160 172 152 176 142 176 L58 176 C48 176 40 172 38 162 Z', K.down('orange'));
+  s += [144, 160].map((y, i) => ln(`M${38 + i * 3} ${y} L${162 - i * 3} ${y}`, P.orange[2], 4, 'opacity=".6"')).join('');
+  s += [60, 80, 100, 120, 140].map(x => ln(`M${x} 138 L${100 + (x - 100) * 0.9} 172`, P.orange[0], 5, 'opacity=".75"')).join('');
+  // 앞 테두리
+  s += ln('M24 109 C40 136 160 136 176 109', P.orange[2], 17) + ln('M24 108 C40 134 160 134 176 108', P.orange[1], 13) + ln('M36 115 C52 126 74 128 92 128', W, 4, 'opacity=".55"');
+  return K.svg(s);
+}
+
 function box() {
   const K = kit3('p6box');
   let s = shadow(K, 100, 175, 90, 9);
@@ -345,18 +363,24 @@ function rock() {
   return K.svg(s);
 }
 
-// 가림 파도: 아래가 넓고 둥근 물마루 3개 (윗선 y≈68~75). 연한 하늘색 + 흰 거품
+// 가림 파도: 말려 넘어가는 둥근 물마루 3개(윗선 y≈68) + 흰 거품. 아래와 양옆은 투명하게 옅어져 배경 물과 이어짐
 function wave() {
   const K = kit3('p6wave');
-  const humps = [[52, 102, 27], [100, 96, 28], [148, 102, 27]];
-  const back = 'M25 102 L175 102 C185 118 192 140 195 160 C198 172 190 178 178 178 L22 178 C10 178 2 172 5 160 C8 140 15 118 25 102 Z';
-  let s = humps.map(([x, y, r]) => el(x, y, r, r, P.blue[0])).join('');
-  s += pa(back, K.lin('back', [[0, P.blue[0]], [0.4, P.blue[0]], [1, P.blue[1]]]));
-  // 거품: 물마루 윗둘레를 따라
-  s += humps.map(([x, y, r]) => ln(`M${f1(x - (r - 6) * 0.87)} ${y - (r - 6) * 0.5} A${r - 6} ${r - 6} 0 0 1 ${f1(x + (r - 6) * 0.87)} ${y - (r - 6) * 0.5}`, W, 9)).join('');
-  s += pa('M12 146 C30 128 52 128 70 140 C88 128 112 128 130 140 C148 128 170 128 188 146 C194 156 196 166 193 171 C190 176 185 178 178 178 L22 178 C15 178 10 176 7 171 C4 166 6 156 12 146 Z', K.lin('front', [[0, P.glass[2]], [1, P.blue[0]]]));
-  s += ln('M20 143 C34 133 50 133 64 142 M78 142 C92 133 108 133 122 142 M136 142 C150 133 166 133 180 143', W, 5, 'opacity=".95"');
-  s += [[46, 116, 4], [55, 122, 2.6], [150, 116, 3.4], [100, 112, 2.8]].map(([x, y, r]) => el(x, y, r, r, W, 'opacity=".9"')).join('');
+  const fade = (tag, top, mid) => K.lin(tag, [[0, top], [0.42, mid], [0.62, mid, 0.96], [1, mid, 0]]);
+  const foam = (d, dots, w = 10) => ln(d, W, w) + dots.map(([x, y, r]) => el(x, y, r, r, W)).join('');
+  // 뒤 큰 물마루 (오른쪽으로 말림)
+  let s = pa('M26 190 C28 150 52 74 104 68 C140 64 164 84 162 106 C161 118 146 122 138 114 C146 108 146 96 132 94 C118 93 112 108 118 124 C126 146 170 150 180 190 Z', fade('back', P.blue[0], P.blue[1]));
+  s += foam('M62 100 C74 80 90 73 106 72 C134 70 156 84 157 102', [[157, 106, 8], [149, 113, 6.5], [139, 113, 5]], 9);
+  // 양옆 작은 물마루
+  s += pa('M0 178 C14 164 16 112 52 102 C76 96 96 110 93 126 C91 136 80 138 74 132 C80 126 77 118 68 118 C58 119 56 132 66 144 C82 162 108 160 118 190 L0 190 Z', fade('left', P.blue[0], P.blue[1]));
+  s += foam('M25 126 C33 108 46 104 58 104 C74 104 88 112 88 124', [[88, 127, 7], [82, 133, 5.5], [74, 133, 4]], 8);
+  s += pa('M86 190 C90 164 100 116 140 106 C168 100 190 116 187 132 C185 142 174 144 168 138 C174 132 170 124 162 124 C152 125 150 138 158 148 C170 162 190 162 200 184 L200 190 Z', fade('right', P.blue[0], P.blue[1]));
+  s += foam('M112 130 C120 112 134 108 148 108 C168 108 182 118 182 130', [[182, 133, 7], [176, 139, 5.5], [168, 139, 4]], 8);
+  // 앞 잔물결: 옆으로 퍼지며 옅어짐
+  s += pa('M2 166 C22 148 44 150 62 162 C80 146 112 146 132 160 C150 148 178 148 198 166 L194 186 L6 186 Z', K.lin('front', [[0, P.blue[0]], [0.45, P.blue[1], 0.8], [1, P.blue[1], 0]]));
+  s += ln('M16 160 C30 152 42 154 52 160 M84 156 C96 150 108 152 118 158 M150 158 C162 152 174 154 186 161', W, 4.5, 'opacity=".9"');
+  s += ln('M36 176 C48 171 60 172 70 176 M128 174 C140 169 154 170 164 175', W, 3.4, 'opacity=".55"');
+  s += [[48, 82, 4.5], [38, 92, 2.8], [172, 82, 4], [182, 94, 2.6], [100, 54, 3]].map(([x, y, r]) => el(x, y, r, r, W, `stroke="${P.blue[0]}" stroke-width="1.6"`)).join('');
   return K.svg(s);
 }
 
@@ -391,16 +415,40 @@ function sun() {
   return K.svg(s);
 }
 
-// 달님 = 인물 (웃고·울고·졸고·손 흔듦) → 얼굴 있음. 세기에 섞이지 않게 작은 별은 넣지 않음
-function moon() {
-  const K = kit3('p6moon');
+// 달님 = 인물 (웃고·울고·자고) → 얼굴 있음. 세기에 섞이지 않게 작은 별은 넣지 않음. 세 표정 모두 같은 몸·자리
+function moonBody(K) {
   const d = 'M124 22 C72 20 24 58 24 108 C24 152 64 182 112 180 C142 178 166 166 178 146 C142 156 112 134 108 98 C105 68 110 42 124 22 Z';
   let s = pa(d, K.ball('yellow'), `stroke="${P.yellow[1]}" stroke-width="7" stroke-linejoin="round"`);
   s += [[50, 78, 6], [66, 162, 6.5], [112, 166, 5]].map(([x, y, r]) => el(x, y, r, r * 0.9, P.yellow[2], 'opacity=".45"') + el(x + 1, y + 1.5, r * 0.7, r * 0.6, P.yellow[0], 'opacity=".55"')).join('');
-  s += gloss(58, 58, 16, 7.5, -44, 0.85);
+  return s + gloss(58, 58, 16, 7.5, -44, 0.85);
+}
+function moon() {
+  const K = kit3('p6moon');
+  let s = moonBody(K);
   s += eyesG([[52, 108, 8], [86, 108, 8]]);
   s += blush(K, 41, 130, 10) + blush(K, 97, 130, 10);
   s += smile(69, 126, 26, 17);
+  return K.svg(s);
+}
+function moonSad() {
+  const K = kit3('p6moonsad');
+  let s = moonBody(K);
+  s += ln('M40 95 Q48 93 60 85 M78 85 Q90 93 98 95', '#B86E10', 4);
+  s += eyesG([[52, 110, 9], [86, 110, 9]]);
+  s += blush(K, 40, 132, 10) + blush(K, 99, 132, 10);
+  s += `<g class="mouth">` + ln('M58 143 Q69 130 80 143', '#8F2E22', 5) + `</g>`;
+  const tear = (x, y, k) => pa(`M${x} ${y} C${x + 3 * k} ${y + 7 * k} ${x + 9 * k} ${y + 13 * k} ${x + 9 * k} ${y + 19 * k} C${x + 9 * k} ${y + 31 * k} ${x - 9 * k} ${y + 31 * k} ${x - 9 * k} ${y + 19 * k} C${x - 9 * k} ${y + 13 * k} ${x - 3 * k} ${y + 7 * k} ${x} ${y}Z`, K.down('blue'), 'stroke="#FFFFFF" stroke-width="2"') + el(x - 3 * k, y + 19 * k, 2.6 * k, 3.6 * k, W);
+  s += tear(42, 118, 0.95) + tear(97, 118, 0.95) + tear(34, 150, 0.6);
+  return K.svg(s);
+}
+function moonSleep() {
+  const K = kit3('p6moonsleep');
+  let s = moonBody(K);
+  s += `<g class="eyes">` + ln('M42 108 Q52 119 62 108 M76 108 Q86 119 96 108', '#3A2A2A', 4.6) + `</g>`;
+  s += blush(K, 41, 128, 11) + blush(K, 97, 128, 11);
+  s += `<g class="mouth">` + el(69, 137, 6.5, 7.5, '#8F2E22') + el(69, 141, 4, 3, '#FC8F7A') + `</g>`;
+  // 콧방울
+  s += el(91, 143, 12, 12, K.ball('glass'), 'opacity=".9" stroke="#8CCBFF" stroke-width="1.6"') + el(87, 138, 3.4, 2.6, W);
   return K.svg(s);
 }
 
@@ -425,11 +473,11 @@ function seaweed() {
   const K = kit3('p6weed');
   let s = shadow(K, 100, 175, 66, 7);
   const blade = (d, w, k) => ln(d, P[k][2], w + 3) + ln(d, P[k][1], w) + ln(d, P[k][0], w * 0.28, 'opacity=".85" transform="translate(-4 -1)"');
-  s += blade('M66 164 C40 138 72 118 52 92 C40 76 48 62 52 54', 22, 'green');
-  s += blade('M136 164 C160 140 128 122 150 96 C160 82 154 70 150 66', 22, 'green');
-  s += blade('M100 164 C122 132 80 112 102 78 C114 58 96 42 102 26', 28, 'green');
+  s += blade('M66 164 C40 138 72 118 52 92 C40 76 48 62 52 54', 22, 'violet');
+  s += blade('M136 164 C160 140 128 122 150 96 C160 82 154 70 150 66', 22, 'violet');
+  s += blade('M100 164 C122 132 80 112 102 78 C114 58 96 42 102 26', 28, 'violet');
   s += el(100, 166, 62, 12, K.down('cream'), `stroke="${P.cream[2]}" stroke-width="2"`);
-  s += el(44, 164, 11, 8, K.ball('grey')) + el(156, 165, 9, 7, K.ball('pink'));
+  s += el(44, 164, 11, 8, K.ball('grey')) + el(156, 165, 9, 7, K.ball('yellow'));
   s += el(146, 36, 7, 7, K.ball('glass'), `stroke="${P.glass[2]}" stroke-width="1.4"`) + el(160, 20, 5, 5, K.ball('glass'), `stroke="${P.glass[2]}" stroke-width="1.4"`);
   return K.svg(s);
 }
@@ -448,6 +496,6 @@ function shell() {
 
 export const PICS6 = {
   airplane, boat, firetruck, rocket, train, truck, 'bus-blue': busBlue,
-  apple, banana, cake, 'cake-full': cakeFull, cookie, strawberry, ball, balloon, basket, box, house, star,
-  bush, cloud, 'cloud-big': cloud, moon, palm, rock, seaweed, shell, sun, tree, wave,
+  apple, banana, cake, 'cake-full': cakeFull, cookie, strawberry, ball, balloon, basket, 'basket-empty': basketEmpty, box, house, star,
+  bush, cloud, 'cloud-big': cloud, moon, 'moon-sad': moonSad, 'moon-sleep': moonSleep, palm, rock, seaweed, shell, sun, tree, wave,
 };

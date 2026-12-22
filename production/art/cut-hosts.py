@@ -2,6 +2,7 @@
 """캐릭터 시트(next/art/ref/character-sheet.png)에서 주인공 컷을 오려 next/art/hosts/*.webp 로 저장.
 바깥과 이어진 흰색만 지우고(흰 장갑·흰 배는 남김), 가장자리를 1px 안쪽에서 부드럽게 한 뒤 흰 테를 뺀다.
 시트의 바닥 그림자도 지운다(그림자는 SVG 타원으로 다시 그림). 쓰는 법: python3 production/art/cut-hosts.py
+happy·think 는 여기서 오리지 않고 production/art/faces-hosts.py 가 idle 전신에서 만든다(오린 뒤 이어서 실행).
 """
 import pathlib, sys
 import numpy as np
@@ -15,14 +16,8 @@ OUT = ROOT / 'next/art/hosts'
 # 이름: (상자 x0,y0,x1,y1, 확대 배수, 빼는 사각형들(시트 좌표), 가장 큰 덩어리만?)
 CUTS = {
     'ko-idle':   ((0, 100, 500, 625), 2, [(0, 0, 135, 140), (125, 0, 425, 136)], True),
-    'ko-happy':  ((5, 650, 190, 805), 4, [], True),
-    'ko-think':  ((190, 650, 355, 805), 4, [], True),
     'en-idle':   ((535, 130, 1010, 630), 2, [], False),
-    'en-happy':  ((545, 645, 700, 815), 4, [], True),
-    'en-think':  ((700, 645, 852, 815), 4, [], True),
     'num-idle':  ((1070, 118, 1450, 625), 2, [(1070, 0, 1190, 140)], True),
-    'num-happy': ((1045, 645, 1200, 815), 4, [], True),
-    'num-think': ((1208, 645, 1358, 815), 4, [], True),
 }
 
 # 이 시트 y 아래에서만 옅은 그림자를 지움 (위쪽의 흰 부분은 건드리지 않음)
