@@ -50,6 +50,10 @@ export function scene(bgId, opts) {
 export const ids = Object.keys(ALL).sort();
 export const sceneIds = [...new Set([...Object.keys(SCENES), ...Object.keys(GROUND3)])];
 
+// 배경의 물 영역 [위 y, 아래 y] (배경 viewBox 높이 비율 0~1). 물가가 없는 배경(온통 물속 포함) → null
+const WATER = { beach: [0.548, 0.778], 'beach-wide': [0.548, 0.96] };
+export function sceneWater(bgId) { return WATER[bgId] ? [...WATER[bgId]] : null; }
+
 // 장면의 바닥선 (0~1, 화면 높이 비율): ground:true 소품의 발·바퀴가 닿는 높이. 없는 id → 0.85
 export function sceneGround(bgId) {
   return GROUND3[bgId] ?? GROUND[bgId] ?? 0.85;
