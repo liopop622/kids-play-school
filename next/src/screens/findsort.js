@@ -17,7 +17,8 @@ const DRAG_PX = 10;       // 이보다 많이 움직이면 누르기가 아니�
 const MIN_SIZE = 64;
 
 // 두 유형이 같이 쓰는 것: 말 줄 세우기, 오답 반응, 8초 다시 말하기 → 대신 보여 주기
-function common(env, { sc, glowFor, showAnswer, item }) {
+// again: 다시 듣기·첫 질문, idleLine: 8초 조용할 때 (글자 맞추기는 ask·hint, 찾기·분류는 둘 다 say)
+export function common(env, { sc, glowFor, showAnswer, item, again = sc.say, idleLine = again }) {
   const { say, mood, setLive, st, L, idler, signal, setReplay } = env;
   let chain = Promise.resolve();
   let wrong = 0, wrongBusy = false, helped = false, over = false, idle = null;
@@ -82,19 +83,58 @@ function common(env, { sc, glowFor, showAnswer, item }) {
       } catch (e) { settle.reject(e); }
     },
     async start() {
-      idle = idler(() => speak(sc.say, 'talk'), async () => {
+      idle = idler(() => speak(idleLine, 'talk'), async () => {
         help();
         setLive({ phase: 'show' });
         await speak(L.together, 'talk');
         await showAnswer();
       });
-      setReplay(() => speak(sc.say, 'talk'));
+      setReplay(() => speak(again, 'talk'));
       setLive({ phase: 'asking', wrong: 0, reprompts: 0 });
       await speak(sc.say, 'talk');
+      if (again !== sc.say && !over) await speak(again, 'talk');
       if (!over) { setLive({ phase: 'ask' }); idle.arm(); }
       return done;
     },
   };
+}
+
+// 끌기(분류의 물건, 글자 맞추기의 조각): 손가락을 따라오다가 놓으면 onDrop(e, 취소됨).
+// DRAG_PX 안에서 떼면 끌기가 아니라 누르기(tap 이 받아요). justDragged(): 끌기 직후의 click 은 무시.
+export function draggable(env, el, { id, can, onStart, onDrop }) {
+  let start = null, dragging = false, draggedAt = -1e9;
+  el.addEventListener('pointerdown', (e) => {
+    if (!can() || start || e.button > 0) return;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    dragging = false;
+    try { el.setPointerCapture(e.pointerId); } catch { /* */ }
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!start || e.pointerId !== start.id || !can()) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!dragging) {
+      if (Math.hypot(dx, dy) <= DRAG_PX) return;
+      dragging = true;
+      el.classList.add('dragging');
+      onStart();
+    }
+    el.style.translate = `${dx}px ${dy}px`;
+  });
+  const end = (e, cancel) => {
+    if (!start || e.pointerId !== start.id) return;
+    start = null;
+    if (!dragging) return;
+    dragging = false;
+    draggedAt = performance.now();
+    env.st.dragAt = draggedAt;
+    if (!can()) return;
+    el.classList.remove('dragging');
+    ev('tap', { id, drag: true });
+    onDrop(e, cancel);
+  };
+  el.addEventListener('pointerup', (e) => end(e, false));
+  el.addEventListener('pointercancel', (e) => end(e, true));
+  return { justDragged: () => performance.now() - draggedAt < 400 };
 }
 
 export async function findType(env, sc) {
@@ -340,12 +380,17 @@ export async function sortType(env, sc) {
     }
     return null;
   }
+  // 숫자 월드에서는 통 그림을 바꾸지 않아요: 바뀐 그림의 개수(별 셋)가 넣은 수와 달라요. 넣은 것이 그대로 쌓여요.
+  const swapOf = (b) => (env.w.id === 'num' ? null : b.swap);
+  // 버스 지붕의 짐(창에 타는 동물이 아닌 것)은 지붕에 남아요
+  const onRoof = (b, itemPic) => env.willRide(b.pic) && !env.isFriend(itemPic);
   const stays = (i) => {
     const b = binOfItem(items[i]);
-    return !!b && !b.swap && !env.willRide(b.pic) && !slotOf(b.pic, items[i].pic)?.into;
+    return !!b && !swapOf(b) && (!env.willRide(b.pic) || onRoof(b, items[i].pic)) && !slotOf(b.pic, items[i].pic)?.into;
   };
   let spots = []; // 통마다 { x, y, z } (배치 목표값: 움직이는 중에도 같은 자리를 겨눠요)
   let cleared = null; // { repair, enter }
+  let was = null; // 통이 커지기 전 크기
   const gone = new Set();
 
   // 통에 쏙: 통 입구로 날아가며 작아져요
@@ -367,7 +412,7 @@ export async function sortType(env, sc) {
       sparkle(bin, 6);
       // bins[].swap: 처음 담기면 통 그림이 바뀌어요. 버스 통이면 동물 친구가 창에 타요.
       const b = bins[binEls.indexOf(bin)];
-      if (b.swap && bin.dataset.pic !== b.swap) {
+      if (swapOf(b) && bin.dataset.pic !== b.swap) {
         bin.dataset.pic = b.swap;
         const box = bin.querySelector('.inner');
         box.querySelector(':scope > svg')?.remove();
@@ -388,7 +433,9 @@ export async function sortType(env, sc) {
     if (stays(i)) {
       const mates = items.map((it, j) => j).filter((j) => String(items[j].to) === bin.dataset.bin && stays(j));
       const sum = mates.reduce((a, j) => a + itemEls[j].offsetWidth * 0.85, 0);
-      const k = slot ? Math.min(KEEP, (sp.z * slot.w) / (sum || 1)) : KEEP;
+      const grow = was?.[n] ? Math.max(1, sp.z / was[n]) : 1;
+      // 커지기 전 통에서의 배율을 구해 통이 커진 만큼 곱해요(안 그러면 별이 바구니 속에 묻혀요)
+      const k = (slot ? Math.min(KEEP, (sp.z / grow * slot.w) / (sum || 1)) : KEEP) * grow;
       const w = mates.map((j) => itemEls[j].offsetWidth * k * (slot ? 0.85 : 0.95));
       const q = mates.indexOf(i), total = w.reduce((a, x) => a + x, 0);
       const stage_w = stage.clientWidth;
@@ -405,7 +452,7 @@ export async function sortType(env, sc) {
       } else {
         const body = bodyOf(bin.querySelector('.inner > svg'), bin.dataset.pic);
         const head = sp.y + sp.z * (body ? (body.cy - body.h / 2) / 100 : 0.15);
-        ty = Math.max(size * 0.5 + 2, head - size * 0.3);
+        ty = Math.max(size * 0.5 + 2, head - size * (env.willRide(bin.dataset.pic) ? 0.36 : 0.3)); // 버스 지붕에는 발이 닿게
       }
       scale = String(k);
     }
@@ -421,6 +468,8 @@ export async function sortType(env, sc) {
     async clear(how) {
       await wait(450, signal); // 마지막 물건이 들어간 뒤
       cleared = how;
+      // 커지기 전 통 크기를 적어 둬요: 담긴 그림의 자리·크기도 같은 비율로 커져요
+      was = spots.map((sp) => sp.z);
       layer.classList.add('cleared');
       layer.classList.toggle('repair', how.repair);
       layout();
@@ -486,44 +535,18 @@ export async function sortType(env, sc) {
     return null;
   }
   itemEls.forEach((el, i) => {
-    let start = null, dragging = false, draggedAt = 0;
-    el.addEventListener('pointerdown', (e) => {
-      if (ui.over || placed.has(i) || start || e.button > 0) return;
-      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
-      dragging = false;
-      try { el.setPointerCapture(e.pointerId); } catch { /* */ }
+    const drag = draggable(env, el, {
+      id: 'item:' + i,
+      can: () => !ui.over && !placed.has(i),
+      onStart: () => { ui.pause(); select(null); nameOf(i); },
+      onDrop: (e, cancel) => {
+        const bin = cancel ? null : binAt(el, e.clientX, e.clientY);
+        if (bin) drop(i, bin, true);
+        else { el.style.translate = ''; ui.arm(); }
+      },
     });
-    el.addEventListener('pointermove', (e) => {
-      if (!start || e.pointerId !== start.id || placed.has(i)) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!dragging) {
-        if (Math.hypot(dx, dy) <= DRAG_PX) return;
-        dragging = true;
-        ui.pause();
-        select(null);
-        el.classList.add('dragging');
-        nameOf(i);
-      }
-      el.style.translate = `${dx}px ${dy}px`;
-    });
-    const end = (e, cancel) => {
-      if (!start || e.pointerId !== start.id) return;
-      start = null;
-      if (!dragging) return;
-      dragging = false;
-      draggedAt = performance.now();
-      env.st.dragAt = draggedAt;
-      if (placed.has(i) || ui.over) return;
-      el.classList.remove('dragging');
-      const bin = cancel ? null : binAt(el, e.clientX, e.clientY);
-      ev('tap', { id: 'item:' + i, drag: true });
-      if (bin) drop(i, bin, true);
-      else { el.style.translate = ''; ui.arm(); }
-    };
-    el.addEventListener('pointerup', (e) => end(e, false));
-    el.addEventListener('pointercancel', (e) => end(e, true));
     tap(el, 'item:' + i, () => {
-      if (ui.over || placed.has(i) || performance.now() - draggedAt < 400) return;
+      if (ui.over || placed.has(i) || drag.justDragged()) return;
       audio.sfx('tap');
       if (bins.length === 1 && items[i].to == null) { reject(i, false); return; } // 넣으면 안 되는 것
       select(selected === i ? null : i);

@@ -120,3 +120,13 @@ busWindows('bus-full')   // [{x,y,w,h}, ...] 0~1, pic 그림 상자(정사각) �
 ## M2 라운드 6
 - 새 id: pic `key`(`pics9.js`), 배경 `island-open`(island 와 배치 같음, 상자만 열림, 바닥선 0.86).
 - 가로 지도는 화면 비율 1.9 이상이면 viewBox 2100×1000 (`mapSpots` 비율은 같음).
+
+## M2 라운드 7
+- `pics10.js`: `butterfly`, `ferris-wheel`(spin 때 받침대는 안 돎), `box-cookie`, `truck-fruit`, `boat-duck`.
+- 배경 `park-pond` (바닥선 0.87, `sceneWater` = [0.805, 0.938]).
+
+## M2 라운드 8
+- `lion-sleep`, `dog-sleep`(`pics11.js`): 눈 감고 엎드려 자는 그림. 색·머리 크기는 `lion`·`dog` 와 같아요. 정답 때 `swap` 으로 깨어난 그림으로 바꿔 쓰세요. `lionHead(K, sleep)`(pics5), `dogHead(K, sleep)`(pics4).
+- `box-toys`(`pics11.js`): `box` 와 같은 몸에 비행기·공·자동차가 담기고 앞판에 고양이 얼굴 이름표(글자 없음).
+- `ferris-wheel`: 두 층 `.stand`(받침, 뒤) / `.wheel`(바퀴와 칸, 앞). 회전 중심 (100, 88)은 `.wheel` 의 `transform-origin` 으로 그림에 적혀 있어요. 그림 안에 애니메이션은 없어요. `a-spin` 은 `.prop` 이 아니라 `.inner` 에 붙으므로 엔진 CSS 는 `.prop[data-pic=ferris-wheel] .inner.a-spin { animation: none }` + `.prop[data-pic=ferris-wheel] .inner.a-spin .wheel { animation: spin .8s }`.
+- 배경 `book-ko` `book-en` `book-num`(`scene-book.js`): 스티커북의 펼친 책 종이. 세 장 모두 가운데가 밝은 크림이라 num 도 빈 자리는 ko·en 과 같은 회색 실루엣(흰 실루엣·어두운 덮개는 빼야 해요).

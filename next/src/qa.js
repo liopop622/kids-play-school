@@ -14,6 +14,8 @@ import { bodyRect, visRect } from './bbox.js';
 export function installQA({ go, screenId }) {
   const QA = {
     version: 2,
+    // 스티커북: 지금 쪽의 월드와 칸(채움·새것). 검사용.
+    stickerBook: () => (screenId() === 'stickers' && live.book ? { ...live.book } : null),
     screen: () => screenId(),
     // 홈 준비 완료: 홈 화면 애니메이션이 자리 잡은 뒤 true (봇이 기다림)
     screenReady: () => (screenId() === 'home' ? live.homeReady === true : screenId() != null),
@@ -60,6 +62,7 @@ export function installQA({ go, screenId }) {
         vw: innerWidth, vh: innerHeight, stage: R(st), tray: tray ? R(tray) : null, ground: live.ground || null,
         host: (() => { const e = st.querySelector('.stage-host'); return e && !e.hidden ? R(e) : null; })(),
         props: [...st.querySelectorAll('.prop')].map((el) => ({ k: el.dataset.k, pic: el.dataset.pic, ground: el.classList.contains('ground'),
+          water: !!el.dataset.water, front: el.classList.contains('host-front'),
           hid: el.classList.contains('hid'), popped: el.classList.contains('popped'), cover: !!el.querySelector('.cover'), ...R(el),
           body: (() => { const b = bodyRect(el, live.scene?.world); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; })(),
           // vis: 눈에 보이는 자리(숨은 소품은 가림 그림), shift: 엔진이 무대 안으로 옮긴 x(px)
@@ -75,7 +78,7 @@ export function installQA({ go, screenId }) {
           const bins = [...st.querySelectorAll('.sort-bin')];
           return bins.length ? { bins: bins.map(box), items: [...st.querySelectorAll('.sort-item')].map(box) } : null;
         })(),
-        bg: live.scene?.bg || null, decorOff: !!live.scene?.decorOff,
+        bg: live.scene?.bg || null, decorOff: !!live.scene?.decorOff, u: live.scene?.spell?.u ?? null,
         choices: [...document.querySelectorAll('.choice')].map(R),
       };
     },

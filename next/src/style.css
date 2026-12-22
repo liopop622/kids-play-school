@@ -180,7 +180,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* 말하기 단계별 효과(진행 비율 --fx) */
 .props.fx-go .prop .inner { transform: translateX(calc(var(--fx, 0) * 18%)); }
 .props.fx-launch .prop .inner { transform: translateY(calc(var(--fx, 0) * -12%)); }
-.props.fx-grow .prop .inner { transform: scale(calc(1 + var(--fx, 0) * .25)); }
+.props.fx-grow .prop:not([data-pic^="ferris-wheel"]) .inner { transform: scale(calc(1 + var(--fx, 0) * .25)); }
 .props.fx-splash .prop .inner { transform: rotate(calc(var(--fx, 0) * 8deg)); }
 .props.fx-fill .prop .inner { filter: var(--sticker) drop-shadow(0 0 calc(var(--fx, 0) * 14px) rgba(255,201,60,.95)) brightness(calc(1 + var(--fx, 0) * .15)); }
 /* 정답 연출 fx (한 소품에) */
@@ -413,6 +413,19 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 
 /* 탈것에 올라탄 소품(also anim:'ride'): 탈것 .peek 안이라 탈것과 함께 움직여요 */
 .passenger { position: absolute; z-index: 3; pointer-events: none; }
+.passenger.behind { z-index: 0; }
+.prop.host-front { z-index: 4; }
+.prop.seated { transition: none; }
+.prop.carries-tap > .peek { z-index: 3; } /* 탄 친구의 누를 곳이 탈것의 누를 곳보다 위 */
+/* 세기 from(M2 R8): 들어올 자리는 비워 두고, 들어온 것은 하늘색 테두리, 떠난 자리는 점선 윤곽 */
+.count-item.coming { visibility: hidden; }
+.count-item.came .inner { filter: drop-shadow(0 -2.4px 0 #2F9BE8) drop-shadow(2.1px 1.2px 0 #2F9BE8) drop-shadow(-2.1px 1.2px 0 #2F9BE8); }
+.count-item.came.counted .inner { filter: drop-shadow(0 -2.4px 0 var(--gold)) drop-shadow(2.1px 1.2px 0 var(--gold)) drop-shadow(-2.1px 1.2px 0 var(--gold)); }
+.count-item.left { cursor: default; pointer-events: none; }
+.count-item.left > .inner { visibility: hidden; }
+.count-item .leaver { position: absolute; inset: 0; z-index: 3; filter: var(--sticker); }
+.count-item .leaver > svg { width: 100%; height: 100%; display: block; }
+.left-mark { position: absolute; box-sizing: border-box; border: 4px dashed rgba(60,50,100,.85); border-radius: 50%; background: rgba(255,255,255,.45); box-shadow: 0 0 0 3px rgba(255,255,255,.8); animation: pop .35s both; }
 .ride-art { width: 100%; height: 100%; }
 .ride-art.flip > svg { transform: scaleX(-1); }
 /* 버스에 탄 친구 (T-039, R7): 바탕·자르기 없이 버스 그림 뒤 층. 지붕 뒤에서 고개를 내밀어요 */
@@ -623,3 +636,23 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 /* 앞줄의 가림은 비킬 때 아래로 내리지 않아요(화면 밖으로 잘림, W10) */
 .prop.find-spot.front.popped .cover { transform: translate(40%, 0) scale(calc(.68 * var(--cover-s, 1))); }
 .prop.find-spot.front.popped.cover-left .cover { transform: translate(-40%, 0) scale(calc(.68 * var(--cover-s, 1))); }
+
+/* 글자 맞추기(spell.js): 글자판은 무대 위, 장난감 블록 조각은 보기 칸. 흰 테두리 + 아래 그림자로 배경과 구분 */
+.spell-place { position: absolute; pointer-events: none; }
+.spell-board { display: flex; width: max-content; background: #6B4FA8; border: 4px solid #fff; border-radius: 26px; box-shadow: 0 6px 0 rgba(43,36,64,.28), 0 10px 22px rgba(43,36,64,.22); pointer-events: none; }
+.spell-cell { width: var(--cell, 72px); height: var(--cell, 72px); display: grid; place-items: center; border-radius: 22%; background: #FFF6DD; color: var(--ink); font-size: calc(var(--cell, 72px) * .66); line-height: 1; box-shadow: inset 0 -5px 0 rgba(43,36,64,.12); }
+.spell-cell.blank { background: rgba(255,255,255,.14); border: 4px dashed #fff; box-shadow: none; }
+/* 본: 채운 칸(크림 바탕 + 진한 글자)과 확실히 다르게 옅은 흰 글자 */
+.spell-ghost { color: #fff; opacity: .5; pointer-events: none; }
+.spell-cell.glow { animation: glow 1s ease-in-out infinite; border-color: var(--gold); box-shadow: 0 0 0 5px var(--gold), 0 0 22px 8px rgba(255,201,60,.8); }
+.spell-tiles { display: grid; justify-content: center; align-content: center; }
+.spell-tiles.done { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.spell-tile { width: var(--tw, 80px); height: var(--tw, 80px); display: grid; place-items: center; position: relative; border: 5px solid #fff; border-radius: 24%; color: #fff; font-size: calc(var(--tw, 80px) * .6); line-height: 1; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none;
+  box-shadow: inset 0 -8px 0 rgba(43,36,64,.2), 0 6px 0 rgba(43,36,64,.28), 0 10px 18px rgba(43,36,64,.2); text-shadow: 0 3px 0 rgba(43,36,64,.3); transition: translate .38s cubic-bezier(.3,1.2,.5,1), scale .38s; }
+.spell-tile span { pointer-events: none; margin-top: -6px; }
+.spell-tile.c0 { background: #E8563F; } .spell-tile.c1 { background: #2F86D6; } .spell-tile.c2 { background: #2E9E5B; } .spell-tile.c3 { background: #E08A12; }
+.spell-tile.dragging { z-index: 10; scale: 1.1; transition: none; }
+.spell-tile.used { z-index: 10; }
+.spell-tile.gone { visibility: hidden; }
+.spell-tile.glow { animation: glow 1s ease-in-out infinite; box-shadow: 0 0 0 6px var(--gold), 0 0 24px 8px rgba(255,201,60,.8); }
+@media (orientation: landscape) and (max-height: 700px) { .play-wrap.spell .tray { overflow: visible; } }

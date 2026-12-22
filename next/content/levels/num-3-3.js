@@ -1,4 +1,4 @@
-// 숫자 우주 · 별빛 들판 · 3판. 2단계: 모양·분류, 1~10 세기, 숫자 4.
+// 숫자 우주 · 별빛 들판 · 3판. 2단계: 모양·분류, 1~10 세기, 숫자 10.
 // 이야기: 곰의 소풍 바구니가 쏟아짐 → 별과 공을 나눠 담고 쿠키를 세고 친구를 찾아 함께 먹어요.
 export default {
   id: 'num-3-3',
@@ -10,7 +10,7 @@ export default {
   outro: '별빛 소풍 시작! 모두 냠냠 맛있게 먹어요!',
   sticker: 'bear',
   cover: 'basket-star',
-  tags: { subject: 'num', stage: 2, items: [4] },
+  tags: { subject: 'num', stage: 2, items: [10] },
   scenes: [
     {
       bg: 'star-field',
@@ -19,6 +19,10 @@ export default {
         { pic: 'bear', x: 42, y: 84, s: 0.9, ground: true, tap: { say: ['에고, 바구니가 엎어졌어요.', '별하고 공이 섞였어요.', '나눠 담아 줄래요?'], anim: 'shake' } },
         { pic: 'basket-empty', x: 63, y: 84, s: 0.6, ground: true, tap: { say: ['바구니가 텅 비었어요.', '별을 담는 바구니예요.', '톡톡! 가벼워요.'], anim: 'bounce' } },
         { pic: 'box', x: 88, y: 84, s: 0.65, ground: true, tap: { say: ['공을 담는 상자예요.', '데굴데굴 넣어 줘요.', '상자가 기다려요.'], anim: 'bounce' } },
+        { pic: 'star', k: 's1', x: 28, y: 94, s: 0.35 },
+        { pic: 'ball', k: 'b1', x: 52, y: 94, s: 0.35 },
+        { pic: 'star', k: 's2', x: 70, y: 94, s: 0.35 },
+        { pic: 'ball', k: 'b2', x: 80, y: 90, s: 0.3 },
       ],
       say: '삐삐! 곰이 소풍을 가다 넘어졌어요. 짐이 다 섞였어요. 우리가 도와줘요.',
       type: 'story',
@@ -35,11 +39,11 @@ export default {
         { pic: 'ball', to: 'box', say: '공 하나 더!' },
       ],
       bins: [
-        { k: 'basket', pic: 'basket-empty', swap: 'basket-star', label: '별' },
+        { k: 'basket', pic: 'basket-empty', label: '별' },
         { k: 'box', pic: 'box', label: '공' },
       ],
-      hint: '뾰족하면 바구니, 동글면 상자예요.',
-      praise: '딱딱! 정말 잘 나눴어요!',
+      hint: '뾰족하면 바구니, 동글동글하면 상자예요.',
+      praise: '척척! 정말 잘 나눴어요!',
       onCorrect: { say: '별은 바구니에, 공은 상자에. 깔끔해요! 곰이 손뼉을 쳐요.' },
     },
     {
@@ -48,12 +52,12 @@ export default {
       say: '바구니를 다 챙겼어요. 이제 간식을 세어 봐요. 쿠키가 있어요!',
       type: 'count',
       pic: 'cookie',
-      n: 4,
+      n: 10,
       ask: '쿠키는 몇 개일까? 숫자를 골라요.',
-      choices: [4, 2, 6],
+      choices: [10, 8, 6],
       hint: '하나, 둘, 하고 짚으며 세어 봐요.',
-      praise: '맞아요! 숫자 사, 네 개!',
-      onCorrect: { say: '사는 네 개예요. 친구 넷이 하나씩 먹어요!' },
+      praise: '맞아요! 숫자 십, 열 개!',
+      onCorrect: { say: '열 개나 있어요! 친구들이랑 나눠 먹어요!' },
     },
     {
       bg: 'star-field',
@@ -68,7 +72,7 @@ export default {
       targets: ['lion', 'rabbit', 'pig'],
       hint: '덤불, 상자, 바위를 눌러 봐요.',
       praise: '삐삐! 친구를 다 찾았어요!',
-      onCorrect: { say: '곰까지 넷이에요. 쿠키도 네 개! 딱 맞아요.', also: [{ k: 'host', anim: 'jump' }] },
+      onCorrect: { say: '곰까지 친구 넷이에요. 쿠키를 하나씩 줘요!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'star-field',
@@ -77,6 +81,9 @@ export default {
         { pic: 'bear', x: 40, y: 84, s: 0.8, ground: true, tap: { say: ['고마워! 짐이 다 정리됐어.', '여기에 자리를 펼게.', '같이 앉자.'], anim: 'jump' } },
         { pic: 'cookie', x: 62, y: 84, s: 0.5, ground: true, tap: { say: ['바삭바삭 쿠키예요.', '달콤한 냄새가 나요.', '아직 먹지 말아요.'], anim: 'spin' } },
         { pic: 'balloon', x: 82, y: 32, s: 0.8, tap: { say: ['소풍 풍선이 둥실!', '살랑살랑 흔들려요.', '빨간 풍선이에요.'], anim: 'bounce' } },
+        { pic: 'cookie', k: 'k2', x: 30, y: 94, s: 0.35 },
+        { pic: 'cookie', k: 'k3', x: 48, y: 94, s: 0.35 },
+        { pic: 'cookie', k: 'k4', x: 76, y: 94, s: 0.35 },
       ],
       say: '별빛 아래에 돗자리를 폈어요. 곰이 모두를 기다려요.',
       type: 'story',
@@ -84,11 +91,14 @@ export default {
     {
       bg: 'star-field',
       props: [
-        { pic: 'bear', x: 22, y: 84, s: 0.8, ground: true },
-        { pic: 'cookie', x: 52, y: 84, s: 0.45, ground: true },
-        { pic: 'lion', x: 92, y: 84, s: 0.65, ground: true },
-        { pic: 'rabbit', x: 8, y: 84, s: 0.6, ground: true },
-        { pic: 'pig', x: 72, y: 84, s: 0.65, ground: true },
+        { pic: 'bear', x: 14, y: 84, s: 0.65, ground: true },
+        { pic: 'lion', x: 38, y: 84, s: 0.65, ground: true },
+        { pic: 'rabbit', x: 62, y: 84, s: 0.65, ground: true },
+        { pic: 'pig', x: 86, y: 84, s: 0.65, ground: true },
+        { pic: 'cookie', k: 'k1', x: 14, y: 95, s: 0.35 },
+        { pic: 'cookie', k: 'k2', x: 38, y: 95, s: 0.35 },
+        { pic: 'cookie', k: 'k3', x: 62, y: 95, s: 0.35 },
+        { pic: 'cookie', k: 'k4', x: 86, y: 95, s: 0.35 },
       ],
       say: '이제 쿠키를 같이 먹어요. 크게 말해요!',
       type: 'say',
@@ -96,7 +106,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '삐삐! 냠냠 소리가 정말 좋아요!',
-      onCorrect: { target: 'cookie', say: '토끼가 쿠키 앞으로 왔어요. 다 같이 냠냠!', also: [{ k: 'rabbit', to: 'cookie' }, { k: 'lion', anim: 'jump' }, { k: 'pig', anim: 'jump' }, { k: 'bear', anim: 'jump' }] },
+      onCorrect: { target: 'bear', say: '친구마다 쿠키 하나씩! 다 같이 냠냠!', also: [{ k: 'k1', anim: 'ride', to: 'bear' }, { k: 'k2', anim: 'ride', to: 'lion' }, { k: 'k3', anim: 'ride', to: 'rabbit' }, { k: 'k4', anim: 'ride', to: 'pig' }] },
     },
   ],
 };

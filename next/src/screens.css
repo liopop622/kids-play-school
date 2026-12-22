@@ -145,3 +145,92 @@ body[data-screen="map"] #app, body[data-screen="levels"] #app { max-width: none;
 /* 아직 못 받은 별이 흰 이름표에서도 보이게 */
 .lv-label .stars3 .ico svg { filter: drop-shadow(0 0 1.2px rgba(43,36,64,.6)); }
 @media (orientation: landscape) and (max-height: 500px) { .done-wrap { --chrome: 250px; } .done-wrap .title { padding: 1px 14px; box-shadow: none; } }
+
+/* ---- 홈: 스티커북 (하늘에 둥실 뜬 책) ---- */
+.home-book { position: absolute; z-index: 6; top: calc(12px + var(--sat)); left: calc(12px + var(--sal) + var(--tap) + 12px); width: 76px; height: 76px; padding: 0; background: transparent; box-shadow: none; overflow: visible; }
+.home-book > svg { width: 100%; height: 100%; filter: var(--sticker) drop-shadow(0 6px 6px rgba(43,36,64,.3)); animation: floaty 2.6s ease-in-out infinite; }
+.book-peek { position: absolute; width: 58%; height: 58%; right: -24%; bottom: -14%; pointer-events: none; }
+.book-peek svg { width: 100%; height: 100%; filter: var(--sticker) drop-shadow(0 0 6px var(--gold)); animation: book-peek 1.6s ease-in-out infinite; }
+@media (orientation: landscape) { .home-book { left: calc(50% - 38px); } }
+@media (min-width: 700px) and (min-height: 600px) { .home-book { width: 104px; height: 104px; } }
+@media (orientation: landscape) and (min-width: 700px) and (min-height: 600px) { .home-book { left: calc(50% - 52px); } }
+body[data-screen="home"] .stat-total { min-width: 72px; min-height: var(--tap); justify-content: center; pointer-events: auto; cursor: pointer; }
+
+/* ---- 판 완료: 받은 스티커 뒤의 책(스티커북에 모여요) ---- */
+.done-book { position: absolute; right: -24%; bottom: -10%; width: 62%; height: 62%; transform: rotate(10deg); animation: book-fade .4s .7s both; }
+.done-book svg { width: 100%; height: 100%; }
+.done-sticker .sticker { position: relative; }
+
+/* ---- 스티커북 ---- */
+.view-stickers { position: relative; min-height: 0; padding: 0 8px calc(6px + var(--sab)); gap: 4px; display: flex; flex-direction: column; align-items: center; }
+.stage-bg.book-bg { filter: none; }
+.stage-bg.book-bg::after { background: rgba(255,255,255,.32); }
+.view-stickers[data-world="num"] .book-bg::after { background: rgba(20,16,60,.12); }
+.book-bg .bg-pic > svg { animation: book-fade .35s ease-out both; }
+.title.book-title { margin: 0; flex: none; font-size: 24px; padding: 2px 20px; border-radius: 18px; background: #FFF6E2; border: 3px solid #fff; box-shadow: 0 0 0 3px #E59A3D, 0 6px 12px rgba(43,36,64,.22); color: var(--ink); }
+.view-stickers[data-world="en"] .book-title { box-shadow: 0 0 0 3px #3F8FD8, 0 6px 12px rgba(43,36,64,.22); }
+.view-stickers[data-world="num"] .book-title { box-shadow: 0 0 0 3px #7A62C9, 0 6px 12px rgba(43,36,64,.22); }
+.book-sheet { flex: 1; min-height: 0; width: 100%; max-width: 1180px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.st-slot { position: relative; container-type: size; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+/* 가지런한 표가 아니라 손으로 붙인 것처럼 살짝 삐뚤게 */
+.st-slot:nth-child(odd) { translate: 0 -5%; }
+.st-slot:nth-child(even) { translate: 0 5%; }
+.st-art { width: max(64px, min(88cqw, 82cqh, 230px)); aspect-ratio: 1; flex: none; rotate: var(--tilt); }
+.st-art svg { width: 100%; height: 100%; display: block; }
+.st-slot.got .st-art { cursor: pointer; animation: book-in .45s var(--d) cubic-bezier(.3,1.5,.5,1) both; }
+.st-slot.got .st-art svg { filter: drop-shadow(0 -3px 0 #fff) drop-shadow(2.6px 1.5px 0 #fff) drop-shadow(-2.6px 1.5px 0 #fff) drop-shadow(0 6px 5px rgba(43,36,64,.3)); }
+.stage-bg.book-bg.paged::after { background: none; }
+/* 빈 자리: 흰 동그라미 종이에 월드 색 점선 테두리 + 그림 그림자(배경에 묻히지 않게) */
+.st-slot.empty .st-art { scale: .9; border-radius: 50%; background: rgba(255,250,238,.82); border: 3px dashed #C97B1E; padding: 9%; box-sizing: border-box; }
+.st-slot.empty .st-art svg { filter: brightness(0) invert(.36) sepia(.5); opacity: .34; }
+.view-stickers[data-world="en"] .st-slot.empty .st-art { border-color: #2F7FC8; }
+.view-stickers[data-world="num"] .st-slot.empty .st-art { border-color: #6A52B9; }
+.st-slot.got .st-art.boing { animation: boing .8s; }
+.st-slot.fresh .st-art svg { animation: book-shine 1.1s .4s ease-in-out 3; }
+.book-spark { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; background: var(--gold); border: 2px solid #fff; border-radius: 3px; rotate: 45deg; pointer-events: none; opacity: 0; animation: book-spark .9s .5s ease-out 2; }
+.book-tabs { flex: none; display: flex; align-items: flex-end; justify-content: center; gap: clamp(14px, 6vw, 56px); }
+.book-tab.btn { width: 80px; height: 80px; padding: 6px; border-radius: 50%; background: rgba(255,255,255,.78); box-shadow: 0 4px 0 rgba(43,36,64,.14); transition: transform .15s; }
+.book-tab svg { width: 100%; height: 100%; }
+.book-tab.btn.now { background: #fff; box-shadow: 0 0 0 5px var(--gold), 0 8px 14px rgba(43,36,64,.25); transform: translateY(-6px) scale(1.12); }
+@media (min-width: 700px) and (min-height: 600px) {
+  .book-tab.btn { width: 116px; height: 116px; }
+  .title.book-title { font-size: 34px; }
+  .book-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .view-stickers { padding-bottom: calc(10px + var(--sab)); gap: 8px; }
+  /* 아이패드·PC: 스티커를 크게(M2 R8). 제목은 위 띠로 올리고 칸이 화면을 넓게 써요 */
+  .title.book-title { position: fixed; top: calc(12px + var(--sat)); left: 50%; transform: translateX(-50%); z-index: 11; }
+  .view-stickers .book-sheet { max-width: 1560px; }
+  .st-art { width: max(64px, min(98cqw, 96cqh, 320px)); }
+  .st-slot:nth-child(odd) { translate: 0 -2%; }
+  .st-slot:nth-child(even) { translate: 0 2%; }
+  .book-tab.btn { width: 92px; height: 92px; }
+}
+@media (orientation: portrait) and (min-width: 700px) and (min-height: 600px) {
+  .book-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+}
+@media (orientation: landscape) and (min-width: 1100px) and (min-height: 600px) and (min-aspect-ratio: 3/2) {
+  .book-sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+@media (orientation: landscape) and (max-height: 599px) {
+  .book-sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .title.book-title { position: fixed; top: calc(12px + var(--sat)); left: 50%; transform: translateX(-50%); z-index: 11; }
+  .book-tab.btn { width: 68px; height: 68px; }
+}
+@keyframes book-in { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes boing { 0% { transform: scale(1); } 20% { transform: scale(1.22, .82); } 45% { transform: translateY(-22%) scale(.92, 1.12); } 70% { transform: scale(1.12, .9); } 100% { transform: scale(1); } }
+@keyframes book-shine { 50% { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 16px var(--gold)) brightness(1.15); transform: scale(1.12); } }
+@keyframes book-spark { 0% { opacity: 0; transform: translate(calc(var(--dx) * 34cqmin), calc(var(--dy) * 34cqmin)) scale(.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--dx) * 58cqmin), calc(var(--dy) * 58cqmin)) scale(.4); } }
+@keyframes book-peek { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12%) rotate(8deg); } }
+@keyframes book-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .home-book > svg, .book-peek svg { animation: none; } }
+/* 스티커북은 화면 전체를 한 장면으로(넓은 화면에서도 가운데 좁은 기둥이 아니에요), 한 화면에 다 보여요 */
+body[data-screen="stickers"] #app { max-width: none; height: 100vh; height: 100dvh; min-height: 0; }
+body[data-screen="stickers"] { overflow: hidden; }
+
+/* 스티커북 한 쪽이 9자리일 때(지역 3개): 세로 3×3, 가로 5+4(아랫줄은 반 칸 들여서 가운데) */
+.view-stickers .book-sheet.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+@media (orientation: landscape) {
+  .view-stickers .book-sheet.nine { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); max-width: min(1560px, 90vw); }
+  .view-stickers .book-sheet.nine .st-slot { grid-column: span 2; }
+  .view-stickers .book-sheet.nine .st-slot:nth-child(6) { grid-column: 2 / span 2; }
+}

@@ -71,13 +71,14 @@ function judgeLayout(dev, vp, st, sc, rep) {
   // 큰 가로 화면은 크게 (play.js sizeUnits)
   const big = !portrait && vp.width >= 701 && vp.height >= 701;
   const f = !big ? 0.3 : sc.type === 'pick' ? 0.44 : sc.type === 'count' && sc.choices?.length ? 0.38 : ['count', 'find', 'sort'].includes(sc.type) ? 0.3 : 0.4;
-  const u = Math.max(64, Math.min(S.h * f, S.w * 0.36));
+  // 글자 맞추기는 글자판 자리를 내려고 엔진이 소품을 줄일 수 있어요(st.u)
+  const u = sc.type === 'spell' && st.u ? st.u : Math.max(64, Math.min(S.h * f, S.w * 0.36));
   for (const p of st.props) {
     const s = (sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1;
     const want = Math.max(48, s * u);
     if (Math.abs(p.h - want) > 3) rep.fail(`${at} 소품 '${p.k}' 크기 ${p.h}px (s=${s} → ${want.toFixed(0)}px 이어야 해요)`);
     if (!portrait && p.h < 48) rep.fail(`${at} 가로 화면 소품 '${p.k}' 이 ${p.h}px (최소 48px)`);
-    if (p.ground && st.ground) {
+    if (p.ground && st.ground && !p.water) { // 물에 뜨는 것은 바닥선이 아니라 물 안
       const feet = p.y + p.h * 0.88, line = S.y + (S.h * st.ground.pct) / 100;
       if (Math.abs(feet - line) > 3) rep.fail(`${at} ground 소품 '${p.k}' 발이 바닥선에서 ${Math.round(feet - line)}px 떨어져 있어요`);
     }
@@ -175,7 +176,7 @@ export default async function run({ browser, url, sink, part }) {
       await enter(page, c.id, c.i, ['ask']);
       const st = await page.evaluate(() => window.__QA.stage());
       const at = `${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
-      if (st.count.length !== c.sc.n) rep.fail(`${at}: 무대에 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`);
+      if (st.count.length !== Math.max(c.sc.n, c.sc.from || 0)) rep.fail(`${at}: 무대에 세기 물건이 ${st.count.length}개 (기대 ${Math.max(c.sc.n, c.sc.from || 0)})`);
       const ys = st.count.map((r) => r.y);
       const rows = st.countLayout?.rows || 1;
       // 5개 이하는 한 줄. 빈 바닥 구간이 좁아 자리가 없으면 두 줄·작게(T-024)도 괜찮아요.
@@ -226,7 +227,7 @@ export default async function run({ browser, url, sink, part }) {
             await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.phase === 'ask'; }, c.i, { timeout: 15000 });
             await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 3000, polling: 50 }).catch(() => {});
             const st = await page.evaluate(() => window.__QA.stage());
-            if (st.count.length !== c.sc.n) { rep.fail(`${at}: 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`); bad++; continue; }
+            if (st.count.length !== Math.max(c.sc.n, c.sc.from || 0)) { rep.fail(`${at}: 세기 물건이 ${st.count.length}개 (기대 ${Math.max(c.sc.n, c.sc.from || 0)})`); bad++; continue; }
             // W1: 소품(주인공·로켓·상자)의 몸통이 세는 물건 상자의 절반보다 작으면 결과가 안 보여요
             for (const p of st.props) if (st.countLayout && Math.max(p.body.w, p.body.h) < st.countLayout.cs * 0.5) { rep.fail(`${at}: 소품 '${p.k}' 몸통 ${p.body.w}x${p.body.h}px 이 세는 물건(${st.countLayout.cs}px)의 절반보다 작아요`); bad++; }
             const S = st.stage;
@@ -352,7 +353,17 @@ export default async function run({ browser, url, sink, part }) {
             if (cut.length) { rep.fail(`${at}: 소품 '${p.k}' 이 무대 밖으로 잘려요 (${cut.join(', ')}) — 자동 보정으로도 안 들어와요 (무대 폭 ${S.w}px 보다 크거나 y 가 가장자리)`); bad++; }
             if (p.shift) shifted++;
           }
-          if (!['find', 'sort', 'count', 'pick'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
+          // 폰 세로의 이야기·말하기: 탈것이 주인공을 25% 넘게 가리지 않게(소품 순서 = 그리는 순서, host-front 는 주인공이 앞)
+          if (vp.width < 500 && vp.height > vp.width && ['story', 'say', undefined].includes(c.sc.type)) {
+            const i = st.props.findIndex((p) => p.pic === 'host'), me = st.props[i];
+            if (me && !me.front) {
+              const a = me.body;
+              const cover = st.props.slice(i + 1).filter((p) => /^(bus|truck|car|train|firetruck|boat|airplane|rocket|ambulance)(-|$)/.test(p.pic))
+                .reduce((sum, { body: o }) => sum + Math.max(0, Math.min(a.x + a.w, o.x + o.w) - Math.max(a.x, o.x)) * Math.max(0, Math.min(a.y + a.h, o.y + o.h) - Math.max(a.y, o.y)), 0) / (a.w * a.h || 1);
+              if (cover > 0.25) { rep.fail(`${at}: 탈것이 주인공을 ${Math.round(cover * 100)}% 가려요 (25% 이하)`); bad++; }
+            }
+          }
+          if (!['find', 'sort', 'count', 'pick', 'spell'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
         }
       } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
@@ -586,7 +597,7 @@ export default async function run({ browser, url, sink, part }) {
                 tilt: Math.max(0, ...[...document.querySelectorAll('.prop:not(.gone) .peek')].map(angle)) };
             }, null, { timeout: 40000, polling: 20 }).then((h) => h.jsonValue());
             if (c.sc.type === 'say') {
-              if (typeof c.sc.onCorrect?.to === 'number' && !(got.drove?.run >= 0.3)) fail(`달린 거리가 무대 폭의 ${Math.round((got.drove?.run || 0) * 100)}% (30% 이상)`);
+              if (typeof c.sc.onCorrect?.to === 'number' && !got.drove?.pond && !(got.drove?.run >= 0.3)) fail(`달린 거리가 무대 폭의 ${Math.round((got.drove?.run || 0) * 100)}% (30% 이상)`);
               if (got.tilted || got.tilt > 1) fail(`정답 뒤에도 그림이 기울어 있어요 (${got.tilt.toFixed(1)}도)`);
               continue;
             }

@@ -18,7 +18,7 @@ Object.assign(P, {
 
 export const GROUND3 = {
   'town-road': 0.86, beach: 0.85, 'beach-wide': 0.78, 'under-sea': 0.86, 'launch-pad': 0.84, space: 0.86,
-  farm: 0.86, 'farm-rain': 0.86, 'farm-cloudy': 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'island-open': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
+  farm: 0.86, 'farm-rain': 0.86, 'farm-cloudy': 0.86, market: 0.86, park: 0.87, 'park-pond': 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'island-open': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
 };
 
 const r = v => Math.round(v * 10) / 10;
@@ -172,6 +172,22 @@ function openChest(K) {
   // 흘러내린 동전·별, 반짝임
   s += coin(668, 668, 17) + coin(700, 678, 16) + coin(924, 670, 17) + star5(K, 640, 656, 20) + star5(K, 954, 650, 22, 'orange');
   [[648, 500, 17], [960, 522, 14], [716, 440, 11], [900, 432, 13]].forEach(([x, y, q]) => { s += pa(`M${x} ${y - q} Q${x} ${y} ${x + q} ${y} Q${x} ${y} ${x} ${y + q} Q${x} ${y} ${x - q} ${y} Q${x} ${y} ${x} ${y - q}Z`, '#FFFFFF'); });
+  return s;
+}
+
+// 잔잔한 연못: 모래빛 둔덕 + 물 + 잔물결 + 연잎·조약돌·풀 (가운데 (760, 872), 물 y 804~940)
+function pondArt(K) {
+  const shape = 'M424 874 C424 826 560 802 750 804 C960 800 1096 830 1096 872 C1096 918 952 942 752 940 C552 944 424 918 424 874Z';
+  let s = pa(shape, K.down('sand'), `stroke="${P.sand[1]}" stroke-width="34" stroke-linejoin="round"`);
+  s += pa(shape, K.lin('pond', [[0, '#B5DAF7'], [0.35, '#8CCBFF'], [1, '#57A5F8']]));
+  s += ln('M462 850 C530 816 640 814 750 816', '#FFFFFF', 7, 'opacity=".7"');
+  [[520, 884], [690, 838], [886, 900], [960, 852], [700, 912]].forEach(([x, y]) => s += ln(`M${x} ${y} q22 -9 44 0 t44 0`, '#FFFFFF', 5, 'opacity=".65"'));
+  const pad = (x, y, k) => G(x, y, k, pa('M0 0 L40 -8 C34 -22 -34 -24 -42 -4 C-46 16 30 20 42 4Z', K.down('green')) + el(-18, -7, 11, 3.6, '#FFFFFF', 'opacity=".55"'));
+  const bloom = (x, y) => [-24, 0, 24].map(a => el(x + a * 0.5, y - (a ? 6 : 11), 8, 14, K.ball('pink'), turn(a * 1.4, x + a * 0.5, y - 6))).join('') + el(x, y, 8, 5, K.ball('yellow'));
+  s += pad(504, 910, 0.9) + pad(1020, 892, 1) + bloom(1012, 886) + pad(948, 918, 0.6);
+  const reed = (x, y, q) => [-14, 0, 14].map((a, i) => ln(`M${x + a * 0.5} ${y} q${a * 0.3} ${-30 * q} ${a} ${-(i === 1 ? 62 : 44) * q}`, P.green[2], 8)).join('');
+  s += reed(424, 850, 1) + reed(1100, 850, 0.9);
+  [[446, 924, 24], [600, 950, 18], [890, 952, 22], [1078, 924, 26]].forEach(([x, y, w]) => s += el(x, y, w, w * 0.6, K.ball('stone')) + gloss(x - w * 0.35, y - w * 0.25, w * 0.3, w * 0.14));
   return s;
 }
 
@@ -401,26 +417,34 @@ const DRAW = {
     return s;
   },
 
-  park(K, D) {
+  // pond=true → 'park-pond': 같은 구도, 길·돗자리 자리에 잔잔한 연못 (물 y 800~944, sceneWater)
+  park(K, D, pond) {
     let s = daySky(K, D) + farHills(K);
     s += tree(K, 100, 730, 0.8) + pine(K, 230, 732, 0.7) + tree(K, 1480, 726, 0.8) + tree(K, 1010, 724, 0.6) + pine(K, 920, 724, 0.45);
     s += meadow(K, 740);
-    s += full(K, 'M560 740 C620 780 520 820 640 860 C760 900 1000 890 1150 928 C1230 950 1210 978 1130 974 C960 962 760 940 620 900 C460 860 540 790 500 740 Z', 'path', '#FFF6E2', '#FBE0B4');
-    // 그네 (왼쪽, x ≤ 510)
+    if (!pond) s += full(K, 'M560 740 C620 780 520 820 640 860 C760 900 1000 890 1150 928 C1230 950 1210 978 1130 974 C960 962 760 940 620 900 C460 860 540 790 500 740 Z', 'path', '#FFF6E2', '#FBE0B4');
+    // 그네 (왼쪽, x ≤ 510. 연못 판은 왼쪽으로 비킴)
+    const swingAt = s.length;
     s += shadow(K, 300, 862, 230, 18) + ln('M120 856 L180 582 L240 856 M370 856 L430 582 L490 856', P.blue[1], 24) + ln('M128 830 L176 604 M378 830 L426 604', '#FFFFFF', 6, 'opacity=".6"');
     s += rc(152, 560, 306, 34, 17, K.down('blue')) + ln('M266 592 L266 764 M344 592 L344 764', P.dark[0], 7) + rc(244, 756, 122, 26, 13, K.down('yellow'));
+    if (pond) s = s.slice(0, swingAt) + `<g transform="translate(-70 0)">${s.slice(swingAt)}</g>`;
     // 미끄럼틀 (오른쪽)
     s += shadow(K, 1360, 866, 220, 18) + rc(1194, 556, 26, 306, 13, K.down('orange')) + rc(1290, 556, 26, 306, 13, K.down('orange'));
     for (let y = 608; y < 850; y += 52) s += rc(1210, y, 90, 15, 7, K.down('yellow'));
     s += pa('M1312 548 C1404 566 1440 690 1484 826 Q1494 850 1530 844 Q1538 866 1512 868 L1482 868 C1456 862 1440 720 1388 640 C1362 600 1340 596 1312 592 Z', K.down('yellow'));
     s += ln('M1330 566 C1404 588 1440 700 1484 838', '#FFFFFF', 9, 'opacity=".7"') + rc(1178, 532, 156, 38, 19, K.down('red')) + pa('M1186 500 Q1256 420 1326 500 Q1328 510 1314 510 L1198 510 Q1184 510 1186 500Z', K.down('green')) + rc(1196, 500, 14, 36, 7, K.down('white')) + rc(1302, 500, 14, 36, 7, K.down('white'));
     s += tree(K, 690, 788, 1.55);
-    // 소풍 돗자리 (납작)
-    s += pa('M620 898 Q800 882 982 880 Q1000 882 1040 958 Q1042 968 1024 969 L590 986 Q574 984 582 972 Z', K.down('white'));
-    s += ln('M700 894 L676 980 M800 889 L790 976 M900 886 L908 972 M612 926 L1014 910 M596 955 L1030 939', P.red[0], 15, 'opacity=".75"');
-    s += flowers(K, [[200, PINK], [420, WHITE], [1100, WHITE], [1300, PINK], [1420, SUNNY]], 938) + corners(K);
+    if (pond) s += pondArt(K);
+    else {
+      // 소풍 돗자리 (납작)
+      s += pa('M620 898 Q800 882 982 880 Q1000 882 1040 958 Q1042 968 1024 969 L590 986 Q574 984 582 972 Z', K.down('white'));
+      s += ln('M700 894 L676 980 M800 889 L790 976 M900 886 L908 972 M612 926 L1014 910 M596 955 L1030 939', P.red[0], 15, 'opacity=".75"');
+    }
+    s += flowers(K, pond ? [[200, PINK], [330, WHITE], [1200, WHITE], [1300, PINK], [1420, SUNNY]] : [[200, PINK], [420, WHITE], [1100, WHITE], [1300, PINK], [1420, SUNNY]], 938) + corners(K);
     return s;
   },
+
+  'park-pond'(K, D) { return DRAW.park(K, D, true); },
 
   reef(K) {
     let s = sky(K, [[0, '#DEFCF6'], [0.4, '#A4ECE4'], [0.8, '#6FD0E0'], [1, '#58B8E2']]);

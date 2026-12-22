@@ -75,7 +75,7 @@ export function btn(id, cls, inner, fn, opts) {
 
 // ---- 위쪽 띠 ----
 let bar, barHome, barMid, barReplay, starToday, starTotal;
-let homeMode = 'tap', homeFn = null, replayFn = null;
+let homeMode = 'tap', homeFn = null, replayFn = null, trophyFn = null;
 
 export function mountFrame(root) {
   barHome = h('button', { class: 'btn bar-home', type: 'button', 'aria-label': '집', html: ICON.home + '<i class="hold-ring"></i>' });
@@ -85,6 +85,8 @@ export function mountFrame(root) {
   barReplay = btn('replay', 'bar-replay', ICON.replay, () => replayFn && replayFn(), { label: '다시 듣기' });
   starToday = h('div', { class: 'stat stat-today', 'data-qa': 'stars-today' }, h('span', { class: 'ico', html: ICON.star }), h('b', {}, '0'));
   starTotal = h('div', { class: 'stat stat-total', 'data-qa': 'stars-total' }, h('span', { class: 'ico', html: ICON.trophy }), h('b', {}, '0'));
+  // 홈에서만 트로피 칩이 스티커북으로 가는 누를 곳이 돼요(frame 의 onTrophy)
+  starTotal.addEventListener('click', () => { if (trophyFn) { ev('tap', { id: 'trophy' }); trophyFn(); } });
   bar = h('header', { class: 'bar' }, barHome, barMid, h('div', { class: 'bar-right' }, barReplay, starToday, starTotal));
   root.prepend(bar);
   refreshStars();
@@ -109,7 +111,7 @@ function setupHome(b) {
   });
 }
 
-// opts: { show, home: 'tap'|'hold'|'none', onHome, dots: {n, i}, replay: fn|null }
+// opts: { show, home: 'tap'|'hold'|'none', onHome, dots: {n, i}, replay: fn|null, onTrophy: fn|null }
 export function frame(opts = {}) {
   bar.hidden = opts.show === false;
   homeMode = opts.home || 'tap';
@@ -117,6 +119,9 @@ export function frame(opts = {}) {
   barHome.hidden = homeMode === 'none';
   barHome.classList.toggle('hold', homeMode === 'hold');
   setReplay(opts.replay || null);
+  trophyFn = opts.onTrophy || null;
+  if (trophyFn) { starTotal.dataset.tap = 'trophy'; starTotal.setAttribute('role', 'button'); starTotal.setAttribute('aria-label', '스티커북'); }
+  else { delete starTotal.dataset.tap; starTotal.removeAttribute('role'); starTotal.removeAttribute('aria-label'); }
   setDots(opts.dots || null);
   refreshStars();
 }

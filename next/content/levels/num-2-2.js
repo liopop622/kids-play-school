@@ -8,7 +8,7 @@ export default {
   title: '모양 로켓 고치기',
   intro: '삐삐! 로켓이 고장 났어요. 고쳐 주세요!',
   outro: '동그라미, 세모, 네모. 로켓을 다 고쳤어요!',
-  sticker: 'rocket',
+  sticker: 'shape-triangle',
   cover: 'shape-triangle',
   tags: { subject: 'num', stage: 2, items: ['shape-circle', 'shape-triangle', 'shape-square', 8] },
   scenes: [

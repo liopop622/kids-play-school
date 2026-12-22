@@ -6,7 +6,7 @@ import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { scene, worldMap, host } from '../artlib.js';
-import { world as getWorld, lines, regionLevels } from '../content.js';
+import { C, world as getWorld, lines, regionLevels } from '../content.js';
 import { regionOpen } from '../progress.js';
 import { MENU } from './home.js';
 
@@ -30,11 +30,14 @@ export default {
     const [c1, c2] = w.colors || [];
 
     // 보일 지역: (원래 순서 번호 i 를 잠금 계산에 써요)
-    let regs = w.regions.slice(0, 4).map((r, i) => ({ r, i }));
+    // 판이 아직 없는 지역은 지도에서 빼요(눌러도 안 열리는 자물쇠를 아이에게 보여 주지 않게).
+    let regs = w.regions.slice(0, 4).map((r, i) => ({ r, i })).filter(({ r }) => (r.levels || []).length);
     if (store.settings().unlockAll) {
-      const have = await Promise.all(regs.map(async ({ r }) => (await regionLevels(r)).some((x) => x.data)));
-      if (nav.signal.aborted) return;
-      regs = regs.filter((_, k) => have[k]);
+      // 판 파일을 기다리지 않고 바로 그려요(빈 지도가 잠깐 보이지 않게). 읽어 보고 빈 지역이 있으면 그때 다시 그려요.
+      const empty = ({ r }) => (r.levels || []).every((id) => C.levelCache.has(id) && !C.levelCache.get(id));
+      const unread = regs.filter(({ r }) => (r.levels || []).some((id) => !C.levelCache.has(id)));
+      regs = regs.filter((x) => !empty(x));
+      if (unread.length) Promise.all(unread.map(({ r }) => regionLevels(r))).then(() => { if (!nav.signal.aborted && unread.some(empty)) nav.go('map', p); });
     }
     const info = regs.map(({ r, i }) => {
       const open = regionOpen(w, i);
@@ -63,6 +66,7 @@ export default {
       fit.append(h('div', { class: 'wmap-bg', html: pm.svg }));
       const cur = info.find((x) => x.open && !x.done) || [...info].reverse().find((x) => x.open) || info[0];
       const svg = fit.querySelector('svg');
+      for (const m of fit.querySelectorAll('[data-spot]')) if (!regs.some(({ i }) => i === Number(m.dataset.spot))) m.style.display = 'none';
       let lock = null;
       const spots = info.map((x, k) => {
         // 그림에 data-spot 이 있으면 그 지역의 표지, 없으면 발치 점 위의 기본 크기

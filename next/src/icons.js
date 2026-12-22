@@ -17,6 +17,8 @@ const BASE = {
   ear: S('<path d="M22 40c0-20 6-30 16-30s14 8 14 16c0 10-10 12-10 22 0 6-4 10-10 10-6 0-8-4-8-8" fill="#FFD1B8" stroke="#2B2440" stroke-width="4" stroke-linecap="round"/><path d="M32 30c0-6 3-9 7-9s6 3 6 6" fill="none" stroke="#2B2440" stroke-width="4" stroke-linecap="round"/>'),
   mouth: S('<circle cx="32" cy="32" r="28" fill="#FF8A5B"/><path d="M18 30c4 12 24 12 28 0z" fill="#fff" stroke="#2B2440" stroke-width="4" stroke-linejoin="round"/>'),
   gear: S('<circle cx="32" cy="32" r="10" fill="none" stroke="#8B7355" stroke-width="6"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M13.6 13.6l7 7M43.4 43.4l7 7M13.6 50.4l7-7M43.4 20.6l7-7" stroke="#8B7355" stroke-width="6" stroke-linecap="round"/>'),
+  // 스티커북: 별 붙은 두툼한 책
+  book: S('<path d="M12 12a8 8 0 0 1 8-8h32a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H20a4 4 0 0 0 0 8h34" fill="#FF7A8A" stroke="#B8425A" stroke-width="3" stroke-linejoin="round"/><path d="M19 56h35v8H20a4 4 0 0 1-1-8z" fill="#FFF6E2"/><path d="M19 5v51" stroke="#B8425A" stroke-width="3"/><path d="M38 15l4.7 9.5 10.5 1.5-7.6 7.4 1.8 10.5L38 39l-9.4 4.9 1.8-10.5-7.6-7.4 10.5-1.5z" fill="#FFD24A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'),
   play: S('<circle cx="32" cy="32" r="28" fill="#fff" fill-opacity=".9"/><path d="M26 18l20 14-20 14z" fill="#FF7A3D"/>'),
 };
 

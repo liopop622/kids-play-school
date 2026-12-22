@@ -20,7 +20,7 @@ export default {
         { pic: 'whale', x: 72, y: 30, s: 1.2, tap: { say: ['I am a big whale.', 'Big, big, big me!', 'I will help you.'], anim: 'bounce' } },
         { pic: 'crab', x: 86, y: 84, s: 0.45, ground: true, tap: { say: ['I am a little crab.', 'Snip! Little claws.', 'I will help too.'], anim: 'wiggle' } },
       ],
-      say: 'Boo hoo. A little yellow fish is crying. Where is Mommy?',
+      say: 'Boo hoo. A little yellow fish is crying. Where is Mommy? The reef is very big. Let us help her.',
       type: 'story',
     },
     {

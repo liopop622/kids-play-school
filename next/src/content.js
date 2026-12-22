@@ -19,10 +19,6 @@ export async function loadContent({ forceSample = false } = {}) {
     C.source = 'content';
     C.worlds = worlds;
     try { C.bank = (await import('../content/bank.js')).BANK || {}; } catch { C.bank = {}; }
-    try {
-      const L = (await import('../content/lines.js')).LINES;
-      if (L) C.lines = { ko: { ...DEFAULT_LINES.ko, ...(L.ko || {}) }, en: { ...DEFAULT_LINES.en, ...(L.en || {}) } };
-    } catch { /* 엔진 기본 대사 */ }
   } else {
     C.source = 'sample';
     C.worlds = sample.WORLDS;
@@ -47,6 +43,11 @@ export async function level(id) {
   }
   C.levelCache.set(id, lv);
   return lv;
+}
+
+// 판의 스티커 그림 id: sticker, 없으면 듣고 고르기의 정답, 그것도 없으면 첫 낱말.
+export function stickerOf(lv) {
+  return (typeof lv?.sticker === 'string' && lv.sticker) || lv?.scenes?.find((s) => s.type === 'pick')?.answer || lv?.tags?.items?.find((x) => typeof x === 'string') || null;
 }
 
 // 지도에서 "있는 판"만 쓰기 위해 지역의 판 파일을 미리 확인해요.

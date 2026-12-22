@@ -70,6 +70,9 @@ export function water(bg) {
   if (!Array.isArray(a) || a.length < 2) return WATER[bg] || null;
   return a.map((v) => (Number(v) <= 1 ? Number(v) * 1000 : Number(v)));
 }
+// 좌우가 있는 물(연못)의 가로 범위 [왼, 오른] (scene viewBox 0~1600). 바다는 null(전체 폭).
+const WATER_X = { 'park-pond': [424, 1096] };
+export function waterSpan(bg) { return WATER_X[bg] || null; }
 // 배경의 바닥선 높이(scene viewBox 0~1000 단위, 또는 0~1 비율). art 가 sceneGround(bgId) 를 내보내면 그것, 없으면 840(84%).
 export const GROUND_DEFAULT = 840;
 export function ground(bg) {

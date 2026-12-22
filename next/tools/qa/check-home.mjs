@@ -153,6 +153,91 @@ export default async function run({ browser, url, sink }) {
     await ctx.close();
   }
 
+  // 2-4) 스티커북: 홈의 책·트로피 칩으로 들어가기, 빈 책, 받은 만큼 채움, 누르면 낱말, 새로고침 뒤 유지, 기록 지우기 뒤 빔
+  for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 1366, height: 1024 }]) {
+    const { ctx, page } = await newApp(browser, url, { sink, viewport: vp });
+    const size = `${vp.width}x${vp.height}`;
+    const bad = (m) => rep.fail(`스티커북(${size}): ${m}`);
+    try {
+      const enter = async () => { await click(page, 'start'); await waitScreen(page, 'home'); await waitTap(page, 'stickers'); await sleep(700); };
+      const book = async (world) => {
+        await waitTap(page, 'page:' + world); await sleep(150);
+        await click(page, 'page:' + world); await sleep(900);
+        return page.evaluate(() => ({ ...window.__QA.stickerBook(), filled: document.querySelectorAll('.st-slot.got').length, cells: document.querySelectorAll('.st-slot').length }));
+      };
+      const rules = async (where) => { for (const v of judgeRules(await measureRules(page), `(${size}) ${where}`)) rep.fail(v); };
+      // 홈: 책·트로피 칩이 있고(64px 이상), 톱니·이름표·이어하기와 안 겹침
+      await enter();
+      const lv2 = data.levels[levelId];
+      await page.evaluate((id) => localStorage.setItem('kps1.resume', JSON.stringify({ level: id, scene: 2 })), levelId);
+      await page.evaluate(() => window.__QA.go('home')); await waitTap(page, 'resume'); await sleep(900);
+      await rules('홈 + 이어하기');
+      const hits = await page.evaluate(() => {
+        const box = (s) => [...document.querySelectorAll(s)].map((e) => [s, e.getBoundingClientRect()]);
+        const others = [...box('.home-gear'), ...box('.place-sign'), ...box('.resume-bubble'), ...box('.stat')];
+        const b = document.querySelector('.home-book').getBoundingClientRect();
+        const out = others.filter(([, r]) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top).map(([s]) => s);
+        if (b.top < 0 || b.left < 0 || b.right > innerWidth || b.bottom > innerHeight) out.push('화면 밖');
+        return out;
+      });
+      if (hits.length) bad('홈의 책이 겹쳐요: ' + hits.join(', '));
+      await page.evaluate(() => localStorage.removeItem('kps1.resume'));
+      await page.evaluate(() => window.__QA.go('home')); await waitTap(page, 'trophy'); await sleep(300);
+      await click(page, 'trophy'); await waitScreen(page, 'stickers');
+      for (const wd of data.worlds) {
+        const b = await book(wd.id);
+        const n = wd.regions.flatMap((r) => r.levels || []).filter((id) => data.levels[id]).length;
+        if (b.world !== wd.id || b.slots !== n || b.filled !== 0 || b.cells !== n) bad(`빈 책 ${wd.id}: 자리 ${b.slots}/${n}, 채움 ${b.filled}`);
+      }
+      await rules('빈 책');
+      // 판 하나를 끝낸 상태
+      await page.evaluate(({ id, pic }) => {
+        localStorage.setItem('kps1.progress', JSON.stringify({ levels: { [id]: { done: true, stars: 3, plays: 1 } }, regions: {} }));
+        localStorage.setItem('kps1.stickers', JSON.stringify([pic]));
+      }, { id: levelId, pic: lv2.sticker });
+      await page.reload();
+      await page.waitForFunction(() => window.__QA && document.documentElement.dataset.ready === '1');
+      await enter();
+      if (!(await page.evaluate(() => !!document.querySelector('.book-peek')))) bad('새 스티커가 있는데 홈의 책에 표시가 없어요');
+      await click(page, 'stickers'); await waitScreen(page, 'stickers');
+      let b = await book(w.id);
+      if (b.filled !== 1) bad(`판 하나를 끝냈는데 채움 ${b.filled}`);
+      await rules('스티커 1개');
+      await page.evaluate(() => window.__QA.clearLog());
+      await click(page, 'sticker:' + levelId); await sleep(300);
+      const said = await page.evaluate(() => window.__QA.log().said.map((x) => ({ world: x.world, text: x.text })));
+      const words = Object.values(data.bank[w.lang] || {}).flat().map((e) => e.word);
+      if (!said.length) rep.warn(`스티커북(${size}): ${lv2.sticker} 를 눌러도 낱말이 없어요(녹음 없음?)`);
+      else if (said.some((x) => x.world !== w.id || !words.includes(x.text))) bad('스티커 낱말이 은행 밖: ' + said.map((x) => x.text).join(', '));
+      // 다시 펼치면 새것 반짝임은 없고, 새로고침 뒤에도 그대로
+      await page.reload();
+      await page.waitForFunction(() => window.__QA && document.documentElement.dataset.ready === '1');
+      await enter();
+      if (await page.evaluate(() => !!document.querySelector('.book-peek'))) bad('본 스티커인데 홈의 책에 새 표시가 남았어요');
+      await click(page, 'stickers'); await waitScreen(page, 'stickers');
+      b = await book(w.id);
+      if (b.filled !== 1 || b.fresh.length) bad(`새로고침 뒤 채움 ${b.filled}, 새것 ${b.fresh.length} (1, 0 이어야 해요)`);
+      // 부모 "기록 지우기"
+      await page.evaluate(() => window.__QA.go('parent')); await waitTap(page, 'set:unlockAll');
+      await page.evaluate(() => import('./src/store.js').then((s) => s.resetProgress()));
+      await page.evaluate(() => window.__QA.go('stickers'));
+      b = await book(w.id);
+      if (b.filled !== 0) bad(`기록 지우기 뒤에도 스티커 ${b.filled}개`);
+      // 다 모은 책
+      await page.evaluate((all) => {
+        localStorage.setItem('kps1.progress', JSON.stringify({ levels: Object.fromEntries(all.map(([id]) => [id, { done: true, stars: 3, plays: 1 }])), regions: {} }));
+        localStorage.setItem('kps1.stickers', JSON.stringify([...new Set(all.map((x) => x[1]))]));
+      }, Object.values(data.levels).filter(Boolean).map((l) => [l.id, l.sticker]));
+      await page.evaluate(() => window.__QA.go('home'));
+      await page.evaluate(() => window.__QA.go('stickers'));
+      let total = 0;
+      for (const wd of data.worlds) { const x = await book(wd.id); total += x.filled; if (x.filled !== x.slots) bad(`다 모은 책 ${wd.id}: ${x.filled}/${x.slots}`); await rules(`다 모은 책 ${wd.id}`); }
+      await click(page, 'home'); await waitScreen(page, 'home');
+      rep.info(`스티커북(${size}): 빈 책 → 1개 → 새로고침 유지 → 지우기 → ${total}개, 책·트로피 칩으로 들어가기`);
+    } catch (e) { bad('확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
+
   // 3) 판 길이 늘리기(T-017 엔진): tap.say 배열은 누를 때마다 돌아가며, 안 누른 소품이 있으면 다음 버튼 전에 한 번 권함
   {
     const story = (() => {
