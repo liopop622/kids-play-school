@@ -10,6 +10,7 @@ export default {
   intro: '빵빵! 오늘은 공원으로 소풍 가요. 도시락도 많아요!',
   outro: '코끼리도 곰도 배불러요. 다 같이 소풍!',
   sticker: 'basket',
+  cover: 'basket',
   tags: { subject: 'ko', stage: 1, items: ['elephant', 'banana', 'bear', 'apple'] },
   scenes: [
     {
@@ -27,14 +28,14 @@ export default {
       bg: 'park',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'elephant', x: 66, y: 84, s: 0.8, ground: true, hideBehind: 'tree', peek: 0.2 },
+        { pic: 'elephant', x: 66, y: 84, s: 0.8, ground: true, hideBehind: 'tree', peek: 0.16, coverS: 1.2 },
       ],
-      say: '나무 뒤에서 긴 코가 쑥! 뿌우~ 누가 도시락 냄새를 맡았나 봐요. 어떤 친구일까요?',
+      say: '나무 뒤에서 커다란 귀가 펄럭! 뿌우~ 누가 도시락 냄새를 맡았나 봐요. 어떤 친구일까요?',
       type: 'pick',
       ask: '코끼리를 소풍에 불러 줄까?',
       answer: 'elephant',
       choices: ['elephant', 'lion', 'bear'],
-      hint: '코가 길쭉한 친구가 코끼리예요.',
+      hint: '귀가 커다란 친구가 코끼리예요.',
       praise: '뿌우! 코끼리가 나왔어요!',
       onCorrect: { anim: 'pop', target: 'elephant', say: '뿌우~ 나도 소풍 갈래요! 첫 번째 친구예요. 소풍이 점점 즐거워져요.' },
     },
@@ -69,7 +70,7 @@ export default {
       bg: 'park',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'bear', x: 66, y: 84, s: 0.8, ground: true, hideBehind: 'bush', peek: 0.2 },
+        { pic: 'bear', x: 66, y: 84, s: 0.8, ground: true, hideBehind: 'bush', peek: 0.04, coverS: 1.15 },
       ],
       say: '덤불 위로 동글동글 귀가 보여요. 누가 같이 놀고 싶은가 봐요. 어떤 친구일까요?',
       type: 'pick',

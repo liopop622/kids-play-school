@@ -11,6 +11,7 @@ export default {
   intro: '빵빵! 오늘은 친구들을 도와줘요. 어떤 차가 올까요?',
   outro: '소방차, 트럭, 배. 고마워요, 친구들!',
   sticker: 'firetruck',
+  cover: 'firetruck',
   tags: { subject: 'ko', stage: 1, items: ['firetruck', 'truck', 'boat'] },
   scenes: [
     {
@@ -18,7 +19,7 @@ export default {
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
         { pic: 'tree', x: 62, y: 78, s: 1.6, ground: true },
-        { pic: 'cat', x: 58, y: 53, s: 0.7, tap: { say: ['야옹… 무서워요. 도와줘요!', '야옹야옹! 내려갈 수 없어요.', '야옹! 나무가 너무 높아요.'], anim: 'shake' } },
+        { pic: 'cat', x: 59, y: 62, s: 0.7, tap: { say: ['야옹… 무서워요. 도와줘요!', '야옹야옹! 내려갈 수 없어요.', '야옹! 나무가 너무 높아요.'], anim: 'shake' } },
         { pic: 'bird', x: 88, y: 20, s: 0.6, tap: { say: ['짹짹! 고양이가 못 내려와요.', '짹짹! 누가 좀 도와줘요.', '짹짹! 내가 날아서 불러 올까?'], anim: 'bounce' } },
         { pic: 'dog', x: 91, y: 84, s: 0.7, ground: true, tap: { say: ['멍멍! 고양이야, 힘내!', '멍멍! 내가 도와줄게요.', '멍멍! 나는 나무에 못 올라가요.'], anim: 'jump' } },
       ],
@@ -30,7 +31,7 @@ export default {
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
         { pic: 'tree', x: 64, y: 78, s: 1.6, ground: true },
-        { pic: 'cat', x: 60, y: 53, s: 0.7 },
+        { pic: 'cat', x: 61, y: 62, s: 0.7 },
       ],
       say: '빵빵이는 사다리가 없어요. 어쩌지? 멀리서 삐뽀삐뽀 소리가 나요!',
       type: 'pick',

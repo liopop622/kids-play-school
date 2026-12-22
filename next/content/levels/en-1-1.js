@@ -12,6 +12,7 @@ export default {
   intro: "Splash! Doldol is alone. Where are my friends? Let's find them!",
   outro: 'Fish, boat, crab. I am not alone now! Thank you for helping me!',
   sticker: 'fish',
+  cover: 'fish',
   tags: { subject: 'en', stage: 1, items: ['fish', 'boat', 'crab'] },
   scenes: [
     {
@@ -29,7 +30,7 @@ export default {
       bg: 'beach',
       props: [
         { pic: 'host', x: 20, y: 64, s: 1.0 },
-        { pic: 'fish', x: 64, y: 64, s: 0.7, hideBehind: 'wave', peek: 0.2 },
+        { pic: 'fish', x: 64, y: 64, s: 0.7, hideBehind: 'wave', peek: 0.11, coverS: 1.15 },
       ],
       say: 'Look at the waves! Something goes blub, blub. I see a little fin.',
       type: 'pick',
@@ -44,7 +45,7 @@ export default {
       bg: 'beach',
       props: [
         { pic: 'host', x: 20, y: 64, s: 1.0 },
-        { pic: 'boat', x: 70, y: 64, s: 1.0, hideBehind: 'wave', peek: 0.3, coverS: 1.2 },
+        { pic: 'boat', x: 70, y: 64, s: 1.0, hideBehind: 'wave', peek: 0.08, coverS: 1.25 },
       ],
       say: 'Toot, toot! I hear a sound. I see a little flag on the water.',
       type: 'pick',

@@ -84,6 +84,8 @@ export default {
       });
       // 누를 곳·자물쇠·주인공을 표지의 화면 상자에 맞춰요 (크기가 바뀔 때마다)
       const MIN = 96, PAD = 8;
+      // 금색 고리(빛 9px)까지 지도 판 안에: 판 가장자리에서 고리 바깥까지 8px 이상
+      const EDGE = 17;
       const place = () => {
         const W = fit.clientWidth, H = fit.clientHeight, fr = fit.getBoundingClientRect();
         if (!W || !fr.width) return;
@@ -96,8 +98,10 @@ export default {
             rw = Math.max(MIN, r.width * z + PAD * 2); rh = Math.max(MIN, r.height * z + PAD * 2);
             l = (r.left + r.width / 2 - fr.left) * z - rw / 2; t = (r.top + r.height / 2 - fr.top) * z - rh / 2;
           }
-          const L = Math.max(0, l), T = Math.max(0, t);
-          return { px, py, l: L, t: T, r: Math.min(W, l + rw), b: Math.min(H, t + rh) };
+          // 가장자리에 걸리면 줄이지 않고 안으로 밀어요
+          rw = Math.min(rw, W - EDGE * 2); rh = Math.min(rh, H - EDGE * 2);
+          const L = Math.min(Math.max(EDGE, l), W - EDGE - rw), T = Math.min(Math.max(EDGE, t), H - EDGE - rh);
+          return { px, py, l: L, t: T, r: L + rw, b: T + rh };
         });
         // 이웃 누를 곳이 겹치면(나타날 때 살짝 커지는 만큼의 틈 포함) 덜 겹친 방향에서 반씩 물러나요
         const GAP = 10;

@@ -13,6 +13,7 @@ export const P = {
   cream: ['#FFFDF6', '#FFF1DC', '#F0D3B6'],
   pink: ['#FFD3DC', '#FFAFC0', '#F0859E'],
   green: ['#B9EC8C', '#86D45F', '#55B047'],
+  violet: ['#D3A8FF', '#A86CEB', '#7A43C4'],
   dark: ['#8A8696', '#66626F', '#45414F'],
   tyre: ['#6E6A7A', '#4B4756', '#2F2C39'],
   glass: ['#F2FAFF', '#DBEFFD', '#B5DAF7'],

@@ -2,7 +2,7 @@
 import { h, tap, frame } from '../ui.js';
 import { ICON } from '../icons.js';
 import * as store from '../store.js';
-import { scene, pic, host } from '../artlib.js';
+import { scene, levelArt } from '../artlib.js';
 import { world as getWorld, region as getRegion, regionLevels } from '../content.js';
 
 export default {
@@ -23,14 +23,12 @@ export default {
     lvls.slice(0, 3).forEach(({ id, data }, i) => {
       const res = store.levelResult(id);
       const starsRow = h('div', { class: 'stars3' }, [0, 1, 2].map((k) => h('span', { class: 'ico', html: k < (res?.stars || 0) ? ICON.star : ICON.starEmpty })));
-      const props = data.scenes?.find((s) => s.props && s.props.length)?.props || [];
-      const main = props.slice().sort((a, b) => (b.s || 1) - (a.s || 1))[0]?.pic;
-      const art = main === 'host' ? host(w.id, 'happy') : main ? pic(main) : null;
+      // 판마다 작은 장면: 첫 장면 배경 + 크게 보이는 대표 그림(가볍게 움직임). 별은 아래 띠(그림을 안 가림).
       const card = h('div', { class: 'card level-card pop', style: { animationDelay: i * 80 + 'ms' } },
         h('div', { class: 'level-art' },
           h('div', { class: 'level-bg', html: scene(data.scenes[0].bg) }),
-          art ? h('div', { class: 'level-pic', html: art }) : null, starsRow),
-        h('div', { class: 'level-band' }, h('div', { class: 'card-title' }, data.title)),
+          h('div', { class: 'level-pic', html: levelArt(data, w.id), style: { animationDelay: -i * 900 + 'ms' } })),
+        h('div', { class: 'level-band' }, h('div', { class: 'card-title' }, data.title), starsRow),
       );
       tap(card, 'level:' + id, () => nav.go('play', { level: id }), { label: data.title });
       list.append(card);

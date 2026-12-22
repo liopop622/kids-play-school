@@ -11,6 +11,12 @@
 - 주인공에는 `.eyes`·`.wheel` 그룹이 없어요(그림 한 장).
 - 비교 페이지 `production/art/v3-compare.html`. 아래 설명 중 주인공 모습·재질 설명은 v3 이전 것이에요.
 
+## R7 (M1-R6 Q1·Q2·Q6·Q8)
+- 주인공 네 mood는 모두 큰 포즈 전신. happy·think 는 `production/art/faces-hosts.py` 가 idle 에서 얼굴만 바꿔 만든 webp(크기·바닥선 같음). 상반신 표정 컷은 쓰지 않아요.
+- `busWindows(id)`(bus·ko·bus-full·bus-blue): 지붕 뒤 탄 자리 3칸, 0~1 그림 상자 기준, 음수 y 있음. 칸 그림은 바탕 없이 버스 **뒤** 층에, 칸 밖을 자르지 않고 그려요. 아래 "창 안에 밝은 판" 설명은 폐기.
+- 새 id: `basket-empty`, `moon-sad`, `moon-sleep`. `wave` 는 말린 물마루, `seaweed` 는 보라.
+- 확인 페이지 `production/art/r7.html?p=host|new`.
+
 ## 엔진이 쓰는 것 (`index.js`)
 
 ```js

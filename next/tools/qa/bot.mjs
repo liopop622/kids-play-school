@@ -230,10 +230,10 @@ export class Bot {
         if (this.happy) { starsExpected++; }
         if (this.path === 'wrong') {
           // 조용함 → 한 번 더 권함 → 또 조용 → 넘어감(별 없음)
-          const listens = () => this.q(() => window.__QA.log().events.filter((e) => e.ev === 'listen-start').length);
-          const n0 = await listens();
+          // 장면이 시작된 때(t0)부터 셈: 빠른 배율에선 봇이 보기 전에 듣기가 끝나 있기도 해요
+          const listens = () => this.q((t0) => window.__QA.log().events.filter((e) => e.ev === 'listen-start' && e.t >= t0).length, t0);
           await this.waitFor(`장면${i + 1} 두 번 들어 보고 넘어감`, (i) => window.__QA.screen() !== 'play' || window.__QA.scene()?.index !== i || window.__QA.scene()?.phase === 'skip', i, 20000);
-          const n = (await listens()) - n0;
+          const n = await listens();
           if (n < 1 || n > 2) throw new BotError(`${this.label}: 장면${i + 1} 소리가 없을 때 ${n}번 들었어요 (한 번 더 권하고 넘어가야 해서 최대 2번)`);
         }
         if (this.path === 'idle') {

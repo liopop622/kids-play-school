@@ -9,6 +9,9 @@
 import { Report, newApp, IPHONE, IPHONE_LAND, sleep } from './lib.mjs';
 import { collect } from './collect.mjs';
 
+// 하늘에 떠도 되는 세기 그림. 나머지(걷는 동물·음식 등)는 두 줄이어도 땅 위여야 해요.
+const FLOATING = /^(star|balloon)/;
+
 const DEV = {
   '아이폰 세로': IPHONE, '아이폰 가로': IPHONE_LAND,
   '아이패드 세로': { width: 1024, height: 1366 }, '아이패드 가로': { width: 1366, height: 1024 },
@@ -117,7 +120,8 @@ export default async function run({ browser, url, sink }) {
       if (c.sc.n <= 5 && rows === 1 && Math.max(...ys) - Math.min(...ys) > 2) rep.fail(`${at}: 한 줄이라면서 높이가 달라요`);
       const line = st.stage.y + (st.stage.h * (st.ground?.pct || 84)) / 100;
       const feet = st.count.map((r) => r.y + r.h * 0.88);
-      if (Math.max(...feet) < line - 4 || Math.max(...feet) > line + 4) rep.fail(`${at}: 세기 물건이 바닥선 위에 서 있지 않아요 (발 ${feet.map(Math.round).join('/')} vs 바닥 ${Math.round(line)})`);
+      const front = !FLOATING.test(c.sc.pic) && rows > 1; // 땅 두 줄은 앞줄이 바닥선 아래까지
+      if (Math.max(...feet) < line - 4 || (!front && Math.max(...feet) > line + 4)) rep.fail(`${at}: 세기 물건이 바닥선 위에 서 있지 않아요 (발 ${feet.map(Math.round).join('/')} vs 바닥 ${Math.round(line)})`);
       if (rows > 1 && c.sc.n <= 5) rep.info(`${at}: 빈 바닥이 좁아 ${rows}줄·${st.countLayout.cs}px 로 놓음`);
       const tile = await page.evaluate(() => [...document.querySelectorAll('.count-item')].some((e) => { const cs = getComputedStyle(e); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.boxShadow !== 'none'; }));
       if (tile) rep.fail(`${at}: 세기 물건에 타일(배경·그림자 칸)이 있어요`);
@@ -179,10 +183,14 @@ export default async function run({ browser, url, sink }) {
             // T-038 세기 물건은 배경 건물·돔 위가 아니라 바닥선 위 빈 모래에만
             if (st.countLayout?.bgOver) { rep.fail(`${at}: 세기 물건이 배경의 서 있는 모양(건물·돔 등) 위에 얹혀요 (바닥선 ${st.countLayout.floorPx}px, 배경 모양 ${st.countLayout.bgShapes}개) - 아트가 건물을 낮추거나 바닥선을 내려야 해요`); bad++; }
             { const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, feet = st.count.map((r) => r.y + r.h * 0.88);
-              if (Math.max(...feet) > line + 4 || Math.max(...feet) < line - 4) { rep.fail(`${at}: 세기 물건 발이 바닥선에 있지 않아요 (발 ${Math.round(Math.max(...feet))} vs 바닥 ${Math.round(line)})`); bad++; } }
+              const front = !FLOATING.test(c.sc.pic || '') && (st.countLayout?.rows || 1) > 1;
+              if (Math.max(...feet) < line - 4 || (!front && Math.max(...feet) > line + 4) || st.count.some((r) => r.y + r.h > S.y + S.h + 1)) { rep.fail(`${at}: 세기 물건 발이 바닥선에 있지 않아요 (발 ${Math.round(Math.max(...feet))} vs 바닥 ${Math.round(line)})`); bad++; } }
             { // 세기 물건이 바닥선 위 (하늘에 뜸 금지): 최대 두 줄, 뒷줄 발도 바닥선에서 물건 한 칸 반 안
               const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = st.countLayout?.cs || 64, feet = st.count.map((r) => r.y + r.h * 0.88);
               if ((st.countLayout?.rows || 1) > 2 || Math.min(...feet) < line - cs0 * 1.6) { rep.fail(`${at}: 세기 물건이 바닥선 위에 있지 않고 하늘에 떠요 (${st.countLayout?.rows}줄, 맨 뒷줄 발 ${Math.round(Math.min(...feet))} vs 바닥 ${Math.round(line)}, 물건 ${cs0}px) - 땅 위 한 줄(최대 두 줄)이어야 해요`); bad++; } }
+            if (!FLOATING.test(c.sc.pic || '')) { // R7: 걷는 동물·음식은 두 줄이어도 하늘에 뜨면 안 돼요(뒷줄 발이 바닥선에서 상자 30% 넘게 위면 실패)
+              const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = st.countLayout?.cs || 64, up = line - Math.min(...st.count.map((r) => r.y + r.h * 0.88));
+              if (up > cs0 * 0.3) { rep.fail(`${at}: '${c.sc.pic}' 뒷줄이 바닥선보다 ${Math.round(up)}px 위에 떠요 (한도 ${Math.round(cs0 * 0.3)}px) - 걷는 동물·음식은 땅 영역에 놓아야 해요`); bad++; } }
             { // AK: 땅 위 한 줄(상자 64px 이상)이 들어가는데 두 줄로 놓아 윗줄이 하늘에 뜨면 실패. 윗줄 바닥이 바닥선보다 상자 높이의 0.6배 넘게 위면 "뜬 것".
               const L = st.countLayout, line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = L?.cs || 64;
               const upperBottom = Math.min(...st.count.map((r) => r.y + r.h)), above = line - upperBottom;
@@ -201,6 +209,25 @@ export default async function run({ browser, url, sink }) {
       await ctx.close();
       if (!bad) rep.info(`세기 물건끼리·소품·주인공 겹침 0, 세는 그림 중복 없음${decorOk ? ', 배경 장식 끔' : ''} (${dev}, 세기 장면 ${counts.length}곳)`);
     }
+  }
+
+  // R7(Q2): 버스에 탄 친구는 네모 바탕·자르기 없이, 버스 그림과 같은 부모 안에서 그림보다 뒤 층
+  {
+    const c = firstWith(data, (s, lv) => lv.id === 'ko-1-1' && s.type === 'story' && lv.scenes.indexOf(s) >= 3) || { id: 'ko-1-1', i: 3 };
+    const { ctx, page } = await newApp(browser, url, { sink });
+    try {
+      await enter(page, c.id, c.i, ['next', 'ask', 'tapsay', 'listen', 'praise', 'narrate']);
+      const r = await page.evaluate(() => [...document.querySelectorAll('.stage .rider')].map((e) => {
+        const cs = getComputedStyle(e), layer = e.parentElement, art = layer.parentElement.querySelector(':scope > svg');
+        const boxed = cs.backgroundImage !== 'none' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0 || cs.overflow === 'hidden';
+        return { id: e.dataset.rider, boxed, behind: !!art && Number(getComputedStyle(art).zIndex) > Number(getComputedStyle(layer).zIndex) };
+      }));
+      if (!r.length) rep.warn(`${c.id} 장면${c.i + 1}: 버스에 탄 친구가 없어 뒤 층 검사를 못 했어요`);
+      else if (r.some((x) => x.boxed)) rep.fail(`버스에 탄 친구에 네모 바탕·테두리·자르기가 있어요 (${r.filter((x) => x.boxed).map((x) => x.id).join(', ')})`);
+      else if (r.some((x) => !x.behind)) rep.fail('버스에 탄 친구가 버스 그림보다 뒤 층(같은 부모)이 아니에요 - BUS 글자를 덮을 수 있어요');
+      else rep.info(`버스에 탄 친구 ${r.length}명: 바탕 없음, 버스 그림 뒤 층 (${c.id} 장면${c.i + 1})`);
+    } catch (e) { rep.fail('버스 탄 친구 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
   }
 
   // T-038 다 센 뒤 숫자 배지가 공중에 남지 않음: 세기 장면 하나를 풀고 연출이 끝난 뒤 보이는 배지 0

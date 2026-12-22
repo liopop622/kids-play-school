@@ -16,7 +16,7 @@ export function bodyOf(svg, key) {
 // 소품 요소(.prop) 의 몸통을 화면 좌표 사각형으로. 못 재면 상자 전체.
 export function bodyRect(el, worldId) {
   const r = el.getBoundingClientRect();
-  const svg = el.querySelector('.inner svg');
+  const svg = el.querySelector('.inner > svg');
   const key = el.dataset.pic + (el.dataset.pic === 'host' ? ':' + worldId : '');
   const b = bodyOf(svg, key);
   if (!b) return { x: r.left, y: r.top, w: r.width, h: r.height };

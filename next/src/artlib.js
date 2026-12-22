@@ -32,6 +32,12 @@ export function host(world, mood = 'idle') {
   qalog.missingArt.add(`host:${world}:${mood}`);
   return holder(200, 200, true);
 }
+// 판 대표 그림: 판 데이터의 cover(그림 id), 없으면 첫 소품 장면의 가장 큰 소품. 'host' 는 그 월드 주인공.
+export function levelArt(data, worldId) {
+  const props = data.scenes?.find((s) => s.props && s.props.length)?.props || [];
+  const main = data.cover || props.slice().sort((a, b) => (b.s || 1) - (a.s || 1))[0]?.pic;
+  return !main || main === 'host' ? host(worldId, 'happy') : pic(main);
+}
 // 배경은 가운데를 기준으로 잘라서 칸을 꽉 채워요(계약: 잘려도 되게 그림).
 function slice(svg) {
   return svg.replace(/<svg\b([^>]*)>/, (m, a) => (/preserveAspectRatio=/.test(a) ? m : `<svg${a} preserveAspectRatio="xMidYMid slice">`));

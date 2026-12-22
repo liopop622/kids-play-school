@@ -68,6 +68,7 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
   if (lv.region !== r.id) rep.fail(`${at}: region=${lv.region}, 실제 지역 ${r.id}`);
   if (!isNum(lv.order)) rep.fail(`${at}: order 숫자 필요`);
   for (const k of ['title', 'intro', 'outro']) if (!isStr(lv[k])) rep.fail(`${at}: ${k} 없음`);
+  if (lv.cover != null && !isStr(lv.cover)) rep.fail(`${at}: cover 는 그림 id(글자) — 판 고르기 대표 그림`);
   if (lv.sticker != null && !isStr(lv.sticker)) rep.fail(`${at}: sticker 는 그림 id(글자)`);
   const tg = lv.tags || {};
   if (!['ko', 'en', 'num'].includes(tg.subject) || ![1, 2, 3].includes(tg.stage) || !Array.isArray(tg.items)) rep.fail(`${at}: tags {subject, stage 1~3, items[]} 필요`);
@@ -182,7 +183,12 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
 
 export default async function run({ browser, url, sink }) {
   const rep = new Report('데이터 검사');
-  const { data, ctx } = await collect(browser, url, { sink });
+  const { data, page, ctx } = await collect(browser, url, { sink });
+  // cover(판 대표 그림) id 가 next/art 에 있는지
+  for (const [id, lv] of Object.entries(data.levels)) {
+    if (typeof lv?.cover !== 'string' || lv.cover === 'host') continue;
+    if (!(await page.evaluate((c) => window.__QA.art('pic', c), lv.cover))) rep.fail(` 판 ${id}: cover '${lv.cover}' 그림이 next/art 에 없어요`);
+  }
   await ctx.close();
   if (data.source !== 'content') {
     rep.fail('next/content/worlds.js 를 불러오지 못했어요 (견본으로 돌고 있음)');
