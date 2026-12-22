@@ -179,9 +179,12 @@ body[data-screen="home"] .stat-total { min-width: 72px; min-height: var(--tap); 
 .st-art svg { width: 100%; height: 100%; display: block; }
 .st-slot.got .st-art { cursor: pointer; animation: book-in .45s var(--d) cubic-bezier(.3,1.5,.5,1) both; }
 .st-slot.got .st-art svg { filter: drop-shadow(0 -3px 0 #fff) drop-shadow(2.6px 1.5px 0 #fff) drop-shadow(-2.6px 1.5px 0 #fff) drop-shadow(0 6px 5px rgba(43,36,64,.3)); }
-.st-slot.empty .st-art { scale: .86; }
-.st-slot.empty .st-art svg { filter: brightness(0) invert(.42); opacity: .27; }
-.view-stickers[data-world="num"] .st-slot.empty .st-art svg { filter: brightness(0) invert(.9); opacity: .34; }
+.stage-bg.book-bg.paged::after { background: none; }
+/* 빈 자리: 흰 동그라미 종이에 월드 색 점선 테두리 + 그림 그림자(배경에 묻히지 않게) */
+.st-slot.empty .st-art { scale: .9; border-radius: 50%; background: rgba(255,250,238,.82); border: 3px dashed #C97B1E; padding: 9%; box-sizing: border-box; }
+.st-slot.empty .st-art svg { filter: brightness(0) invert(.36) sepia(.5); opacity: .34; }
+.view-stickers[data-world="en"] .st-slot.empty .st-art { border-color: #2F7FC8; }
+.view-stickers[data-world="num"] .st-slot.empty .st-art { border-color: #6A52B9; }
 .st-slot.got .st-art.boing { animation: boing .8s; }
 .st-slot.fresh .st-art svg { animation: book-shine 1.1s .4s ease-in-out 3; }
 .book-spark { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; background: var(--gold); border: 2px solid #fff; border-radius: 3px; rotate: 45deg; pointer-events: none; opacity: 0; animation: book-spark .9s .5s ease-out 2; }
@@ -193,7 +196,20 @@ body[data-screen="home"] .stat-total { min-width: 72px; min-height: var(--tap); 
   .book-tab.btn { width: 116px; height: 116px; }
   .title.book-title { font-size: 34px; }
   .book-sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
-  .view-stickers { padding-bottom: calc(18px + var(--sab)); gap: 14px; }
+  .view-stickers { padding-bottom: calc(10px + var(--sab)); gap: 8px; }
+  /* 아이패드·PC: 스티커를 크게(M2 R8). 제목은 위 띠로 올리고 칸이 화면을 넓게 써요 */
+  .title.book-title { position: fixed; top: calc(12px + var(--sat)); left: 50%; transform: translateX(-50%); z-index: 11; }
+  .view-stickers .book-sheet { max-width: 1560px; }
+  .st-art { width: max(64px, min(98cqw, 96cqh, 320px)); }
+  .st-slot:nth-child(odd) { translate: 0 -2%; }
+  .st-slot:nth-child(even) { translate: 0 2%; }
+  .book-tab.btn { width: 92px; height: 92px; }
+}
+@media (orientation: portrait) and (min-width: 700px) and (min-height: 600px) {
+  .book-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+}
+@media (orientation: landscape) and (min-width: 1100px) and (min-height: 600px) and (min-aspect-ratio: 3/2) {
+  .book-sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
 }
 @media (orientation: landscape) and (max-height: 599px) {
   .book-sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }

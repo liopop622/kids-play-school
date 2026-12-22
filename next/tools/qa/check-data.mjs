@@ -85,6 +85,15 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
     (s.props || []).forEach((p, k) => {
       if (!isStr(p.pic) || !isNum(p.x) || !isNum(p.y) || !isNum(p.s) || p.x < 0 || p.x > 100 || p.y < 0 || p.y > 100 || p.s <= 0) rep.fail(`${a} props[${k}]: pic·x(0~100)·y(0~100)·s(>0) 필요`);
       const name = String(p.k || p.pic);
+      // on(M2 R8): 처음부터 타 있는 친구. 같은 장면의 다른 소품 k 여야 해요(x·y 는 무시).
+      if (p.on != null) {
+        const host = (s.props || []).find((q) => String(q.k || q.pic) === String(p.on));
+        if (!isStr(p.on)) rep.fail(`${a} props[${k}].on: 탈것 소품 k(글자)`);
+        else if (!host || host === p) rep.fail(`${a} props[${k}].on '${p.on}': 이 장면에 그런 다른 소품(k)이 없어요`);
+        else if (host.on != null) rep.fail(`${a} props[${k}].on '${p.on}': 타고 있는 친구 위에는 못 타요`);
+        if (p.hideBehind != null) rep.fail(`${a} props[${k}]: on 과 hideBehind 는 같이 못 써요`);
+        if (s.type === 'find' && (s.targets || []).map(String).includes(name)) rep.fail(`${a} props[${k}]: 찾을 친구는 on 을 못 써요`);
+      }
       if (p.k != null && !isStr(p.k)) rep.fail(`${a} props[${k}].k: 글자여야 해요`);
       if (ks.has(name)) rep.fail(`${a} props[${k}]: 장면 안 이름 '${name}' 이 겹쳐요 (같은 그림을 두 번 쓰면 k 로 이름을 나눠 주세요)`);
       ks.set(name, p);
@@ -265,7 +274,13 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         if (!Array.isArray(s.choices) || s.choices.length !== 3 || new Set(s.choices).size !== 3 || !s.choices.every(Number.isInteger)) rep.fail(`${a}: choices 는 서로 다른 정수 3개`);
         else if (!s.choices.includes(s.n)) rep.fail(`${a}: choices 에 정답 ${s.n} 이 없어요`);
       }
-    }
+      // from(M2 R8): 하나 더/하나 빼기
+      if (s.from != null) {
+        if (!Number.isInteger(s.from) || s.from < 1 || s.from > max) rep.fail(`${a}: from=${s.from} (1~${max})`);
+        else if (Math.abs(s.from - s.n) !== 1) rep.fail(`${a}: from=${s.from} 은 n=${s.n} 과 하나 차이여야 해요`);
+        if (s.choices == null) rep.fail(`${a}: from 은 choices 와 함께만 써요`);
+      }
+    } else if (s.from != null) rep.fail(`${a}: from 은 세기(count) 장면에서만 써요`);
   });
   // 영어 월드는 영어로만
   if (w.lang === 'en') for (const t of levelTexts(lv)) if (HANGUL.test(t.text)) rep.fail(`${at} ${t.where}: 영어 월드 문장에 한글 "${t.text}"`);

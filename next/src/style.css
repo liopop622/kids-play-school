@@ -180,7 +180,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* 말하기 단계별 효과(진행 비율 --fx) */
 .props.fx-go .prop .inner { transform: translateX(calc(var(--fx, 0) * 18%)); }
 .props.fx-launch .prop .inner { transform: translateY(calc(var(--fx, 0) * -12%)); }
-.props.fx-grow .prop .inner { transform: scale(calc(1 + var(--fx, 0) * .25)); }
+.props.fx-grow .prop:not([data-pic^="ferris-wheel"]) .inner { transform: scale(calc(1 + var(--fx, 0) * .25)); }
 .props.fx-splash .prop .inner { transform: rotate(calc(var(--fx, 0) * 8deg)); }
 .props.fx-fill .prop .inner { filter: var(--sticker) drop-shadow(0 0 calc(var(--fx, 0) * 14px) rgba(255,201,60,.95)) brightness(calc(1 + var(--fx, 0) * .15)); }
 /* 정답 연출 fx (한 소품에) */
@@ -414,7 +414,18 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* 탈것에 올라탄 소품(also anim:'ride'): 탈것 .peek 안이라 탈것과 함께 움직여요 */
 .passenger { position: absolute; z-index: 3; pointer-events: none; }
 .passenger.behind { z-index: 0; }
-.prop.host-front { z-index: 2; }
+.prop.host-front { z-index: 4; }
+.prop.seated { transition: none; }
+.prop.carries-tap > .peek { z-index: 3; } /* 탄 친구의 누를 곳이 탈것의 누를 곳보다 위 */
+/* 세기 from(M2 R8): 들어올 자리는 비워 두고, 들어온 것은 하늘색 테두리, 떠난 자리는 점선 윤곽 */
+.count-item.coming { visibility: hidden; }
+.count-item.came .inner { filter: drop-shadow(0 -2.4px 0 #2F9BE8) drop-shadow(2.1px 1.2px 0 #2F9BE8) drop-shadow(-2.1px 1.2px 0 #2F9BE8); }
+.count-item.came.counted .inner { filter: drop-shadow(0 -2.4px 0 var(--gold)) drop-shadow(2.1px 1.2px 0 var(--gold)) drop-shadow(-2.1px 1.2px 0 var(--gold)); }
+.count-item.left { cursor: default; pointer-events: none; }
+.count-item.left > .inner { visibility: hidden; }
+.count-item .leaver { position: absolute; inset: 0; z-index: 3; filter: var(--sticker); }
+.count-item .leaver > svg { width: 100%; height: 100%; display: block; }
+.left-mark { position: absolute; box-sizing: border-box; border: 4px dashed rgba(60,50,100,.85); border-radius: 50%; background: rgba(255,255,255,.45); box-shadow: 0 0 0 3px rgba(255,255,255,.8); animation: pop .35s both; }
 .ride-art { width: 100%; height: 100%; }
 .ride-art.flip > svg { transform: scaleX(-1); }
 /* 버스에 탄 친구 (T-039, R7): 바탕·자르기 없이 버스 그림 뒤 층. 지붕 뒤에서 고개를 내밀어요 */

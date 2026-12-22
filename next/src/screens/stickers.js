@@ -4,7 +4,7 @@
 import { h, tap, btn, frame, anim } from '../ui.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
-import { pic, host, scene as sceneArt } from '../artlib.js';
+import { pic, host, scene as sceneArt, has as hasArt } from '../artlib.js';
 import { fitViewBox } from '../bbox.js';
 import { live } from '../live.js';
 import { C, level as loadLevel, stickerOf } from '../content.js';
@@ -65,7 +65,10 @@ export default {
       cur = i;
       const { w, slots } = books[i];
       view.dataset.world = w.id;
-      const id = w.regions[0].bg;
+      // 아트의 책 배경(book-ko·en·num)이 있으면 그것, 없으면 지금처럼 월드 첫 지역 배경
+      const paged = hasArt('scene', 'book-' + w.id);
+      const id = paged ? 'book-' + w.id : w.regions[0].bg;
+      bg.classList.toggle('paged', paged);
       bg.innerHTML = '';
       bg.append(h('div', { class: 'bg-pic', 'data-bg': id, html: sceneArt(id, { decor: false }) }));
       sign.textContent = MENU[w.id] || w.name;

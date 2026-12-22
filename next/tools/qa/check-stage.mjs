@@ -176,7 +176,7 @@ export default async function run({ browser, url, sink, part }) {
       await enter(page, c.id, c.i, ['ask']);
       const st = await page.evaluate(() => window.__QA.stage());
       const at = `${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
-      if (st.count.length !== c.sc.n) rep.fail(`${at}: 무대에 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`);
+      if (st.count.length !== Math.max(c.sc.n, c.sc.from || 0)) rep.fail(`${at}: 무대에 세기 물건이 ${st.count.length}개 (기대 ${Math.max(c.sc.n, c.sc.from || 0)})`);
       const ys = st.count.map((r) => r.y);
       const rows = st.countLayout?.rows || 1;
       // 5개 이하는 한 줄. 빈 바닥 구간이 좁아 자리가 없으면 두 줄·작게(T-024)도 괜찮아요.
@@ -227,7 +227,7 @@ export default async function run({ browser, url, sink, part }) {
             await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.phase === 'ask'; }, c.i, { timeout: 15000 });
             await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 3000, polling: 50 }).catch(() => {});
             const st = await page.evaluate(() => window.__QA.stage());
-            if (st.count.length !== c.sc.n) { rep.fail(`${at}: 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`); bad++; continue; }
+            if (st.count.length !== Math.max(c.sc.n, c.sc.from || 0)) { rep.fail(`${at}: 세기 물건이 ${st.count.length}개 (기대 ${Math.max(c.sc.n, c.sc.from || 0)})`); bad++; continue; }
             // W1: 소품(주인공·로켓·상자)의 몸통이 세는 물건 상자의 절반보다 작으면 결과가 안 보여요
             for (const p of st.props) if (st.countLayout && Math.max(p.body.w, p.body.h) < st.countLayout.cs * 0.5) { rep.fail(`${at}: 소품 '${p.k}' 몸통 ${p.body.w}x${p.body.h}px 이 세는 물건(${st.countLayout.cs}px)의 절반보다 작아요`); bad++; }
             const S = st.stage;
@@ -597,7 +597,7 @@ export default async function run({ browser, url, sink, part }) {
                 tilt: Math.max(0, ...[...document.querySelectorAll('.prop:not(.gone) .peek')].map(angle)) };
             }, null, { timeout: 40000, polling: 20 }).then((h) => h.jsonValue());
             if (c.sc.type === 'say') {
-              if (typeof c.sc.onCorrect?.to === 'number' && !(got.drove?.run >= 0.3)) fail(`달린 거리가 무대 폭의 ${Math.round((got.drove?.run || 0) * 100)}% (30% 이상)`);
+              if (typeof c.sc.onCorrect?.to === 'number' && !got.drove?.pond && !(got.drove?.run >= 0.3)) fail(`달린 거리가 무대 폭의 ${Math.round((got.drove?.run || 0) * 100)}% (30% 이상)`);
               if (got.tilted || got.tilt > 1) fail(`정답 뒤에도 그림이 기울어 있어요 (${got.tilt.toFixed(1)}도)`);
               continue;
             }

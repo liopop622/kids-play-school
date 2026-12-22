@@ -390,6 +390,7 @@ export async function sortType(env, sc) {
   };
   let spots = []; // 통마다 { x, y, z } (배치 목표값: 움직이는 중에도 같은 자리를 겨눠요)
   let cleared = null; // { repair, enter }
+  let was = null; // 통이 커지기 전 크기
   const gone = new Set();
 
   // 통에 쏙: 통 입구로 날아가며 작아져요
@@ -432,7 +433,9 @@ export async function sortType(env, sc) {
     if (stays(i)) {
       const mates = items.map((it, j) => j).filter((j) => String(items[j].to) === bin.dataset.bin && stays(j));
       const sum = mates.reduce((a, j) => a + itemEls[j].offsetWidth * 0.85, 0);
-      const k = slot ? Math.min(KEEP, (sp.z * slot.w) / (sum || 1)) : KEEP;
+      const grow = was?.[n] ? Math.max(1, sp.z / was[n]) : 1;
+      // 커지기 전 통에서의 배율을 구해 통이 커진 만큼 곱해요(안 그러면 별이 바구니 속에 묻혀요)
+      const k = (slot ? Math.min(KEEP, (sp.z / grow * slot.w) / (sum || 1)) : KEEP) * grow;
       const w = mates.map((j) => itemEls[j].offsetWidth * k * (slot ? 0.85 : 0.95));
       const q = mates.indexOf(i), total = w.reduce((a, x) => a + x, 0);
       const stage_w = stage.clientWidth;
@@ -465,6 +468,8 @@ export async function sortType(env, sc) {
     async clear(how) {
       await wait(450, signal); // 마지막 물건이 들어간 뒤
       cleared = how;
+      // 커지기 전 통 크기를 적어 둬요: 담긴 그림의 자리·크기도 같은 비율로 커져요
+      was = spots.map((sp) => sp.z);
       layer.classList.add('cleared');
       layer.classList.toggle('repair', how.repair);
       layout();

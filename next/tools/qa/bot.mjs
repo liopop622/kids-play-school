@@ -335,6 +335,10 @@ export class Bot {
       } else if (type === 'count' && Array.isArray(sc.choices) && sc.choices.length) {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
+        if (sc.from != null) { // 하나 더/빼기: 묻기 전에 그림이 바뀌어 있어야 해요
+          const got = await this.q(() => ({ all: document.querySelectorAll('.count-item').length, shown: document.querySelectorAll('.count-item:not(.left):not(.coming)').length, left: document.querySelectorAll('.count-item.left .left-mark').length }));
+          if (got.all !== Math.max(sc.n, sc.from) || got.shown !== sc.n || got.left !== Math.max(0, sc.from - sc.n)) throw new BotError(`${this.label}: 장면${i + 1} from ${sc.from} → n ${sc.n}: 남은 그림 ${got.shown}개, 떠난 자리 ${got.left}개`);
+        }
         if (this.happy) for (let k = 0; k < sc.n; k++) { await this.tap('count:' + k); }
         const wrong = sc.choices.filter((c) => c !== sc.n).map((c) => 'num:' + c);
         await this.choose(i, 'num:' + sc.n, wrong, t0);
