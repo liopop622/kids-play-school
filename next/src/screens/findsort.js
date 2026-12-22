@@ -18,7 +18,7 @@ const MIN_SIZE = 64;
 
 // 두 유형이 같이 쓰는 것: 말 줄 세우기, 오답 반응, 8초 다시 말하기 → 대신 보여 주기
 // again: 다시 듣기·첫 질문, idleLine: 8초 조용할 때 (글자 맞추기는 ask·hint, 찾기·분류는 둘 다 say)
-export function common(env, { sc, glowFor, showAnswer, item, again = sc.say, idleLine = again }) {
+export function common(env, { sc, glowFor, showAnswer, item, again = sc.say, idleLine = again, onIdle }) {
   const { say, mood, setLive, st, L, idler, signal, setReplay } = env;
   let chain = Promise.resolve();
   let wrong = 0, wrongBusy = false, helped = false, over = false, idle = null;
@@ -69,8 +69,10 @@ export function common(env, { sc, glowFor, showAnswer, item, again = sc.say, idl
   return {
     speak, miss, done, help,
     get over() { return over; },
-    pause: () => idle.pause(),
-    arm: () => { if (!over) idle.arm(); },
+    pause: () => idle?.pause(),
+    arm: () => { if (!over) idle?.arm(); },
+    // 아이가 스스로 나아갔어요(길 긋기): 다시 말하기 횟수를 처음부터
+    rest: () => idle?.reset(),
     // 다 맞혔어요(또는 주인공이 다 보여 줬어요). 대사가 끝난 뒤 정답 연출.
     async finish(el, ctx, opts) {
       if (over) return;
@@ -83,7 +85,7 @@ export function common(env, { sc, glowFor, showAnswer, item, again = sc.say, idl
       } catch (e) { settle.reject(e); }
     },
     async start() {
-      idle = idler(() => speak(idleLine, 'talk'), async () => {
+      idle = idler(() => { onIdle?.(); return speak(idleLine, 'talk'); }, async () => {
         help();
         setLive({ phase: 'show' });
         await speak(L.together, 'talk');

@@ -65,7 +65,7 @@ export async function newApp(browser, baseURL, { viewport = IPHONE, query = {}, 
 
 // ---- 화면 규칙 (페이지 안에서 직접 재요: 엔진 기록과 별개로) ----
 export const EXEMPT_SCREENS = new Set(['gate', 'parent']);
-const TEXT_OK = '.spell-cell,.spell-tile,.title,.card-title,.region-name,.region-stars,.badge,.choice.num,.start-btn,.stat';
+const TEXT_OK = '.letter-char,.spell-cell,.spell-tile,.title,.card-title,.region-name,.region-stars,.badge,.choice.num,.start-btn,.stat';
 export async function measureRules(page) {
   return page.evaluate(({ TEXT_OK }) => {
     const out = { screen: window.__QA.screen(), targets: window.__QA.targets(), extraText: [], titleLines: 1 };

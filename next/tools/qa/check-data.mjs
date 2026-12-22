@@ -2,7 +2,7 @@
 import { Report, STRICT, MS } from './lib.mjs';
 import { collect, levelTexts, QUESTION_TYPES } from './collect.mjs';
 
-const TYPES_NOW = new Set(['story', 'pick', 'say', 'count', 'find', 'sort', 'spell']);   // 엔진이 지금 돌리는 유형
+const TYPES_NOW = new Set(['story', 'pick', 'say', 'count', 'find', 'sort', 'spell', 'letter', 'trace']);   // 엔진이 지금 돌리는 유형
 const CATS = new Set(['vehicle', 'animal', 'food', 'body', 'color', 'shape', 'thing']);
 const ANIMS = new Set(['bounce', 'jump', 'wiggle', 'shake', 'spin', 'go']);
 const FX = new Set(['go', 'launch', 'splash', 'grow', 'fill']);
@@ -72,8 +72,11 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
   const tg = lv.tags || {};
   if (!['ko', 'en', 'num'].includes(tg.subject) || ![1, 2, 3].includes(tg.stage) || !Array.isArray(tg.items)) rep.fail(`${at}: tags {subject, stage 1~3, items[]} 필요`);
   const sc = lv.scenes || [];
-  if (sc.length !== 6) rep.fail(`${at}: 장면 ${sc.length}개 (정확히 6개)`);
-  const q = sc.filter((s) => QUESTION_TYPES.has(s.type)).length;
+  // 글자 찾기·길 긋기(짧은 놀이)가 섞인 판은 장면이 8개까지
+  const mixed = sc.some((s) => s.type === 'letter' || s.type === 'trace');
+  if (mixed ? sc.length < 6 || sc.length > 8 : sc.length !== 6) rep.fail(`${at}: 장면 ${sc.length}개 (${mixed ? '6~8개' : '정확히 6개'})`);
+  // letter·trace 는 중간에 섞는 짧은 놀이라 문제 수(3~4)에서 빼고 세요
+  const q = sc.filter((s) => QUESTION_TYPES.has(s.type) && s.type !== 'letter' && s.type !== 'trace').length;
   if (q < 3 || q > 4) rep.fail(`${at}: 문제 장면 ${q}개 (3~4개)`);
   sc.forEach((s, i) => {
     const a = `${at} 장면${i + 1}(${s.type})`;
@@ -210,6 +213,26 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
       }
       if (s.on != null && !ks.has(String(s.on))) rep.fail(`${a}: on '${s.on}' 인 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
       if (oc?.anim === 'board') rep.warn(`${a} onCorrect.anim 'board': 글자 맞추기엔 날아갈 카드가 없어요(무시됨)`);
+    }
+    if (s.type === 'letter') {
+      for (const k of ['ask', 'hint', 'praise', 'word', 'pic', 'letter']) if (!isStr(s[k])) rep.fail(`${a}: ${k} 없음`);
+      if (!['balloon', 'bubble', 'star'].includes(s.carrier)) rep.fail(`${a}: carrier '${s.carrier}' (balloon·bubble·star)`);
+      const tl = s.tiles;
+      if (!Array.isArray(tl) || tl.length !== 3 || new Set(tl).size !== 3 || !tl.every((t) => typeof t === 'string' && [...t].length === 1)) rep.fail(`${a}: tiles 는 서로 다른 한 글자 3개`);
+      else {
+        if (!tl.includes(s.letter)) rep.fail(`${a}: letter '${s.letter}' 가 tiles 에 없어요`);
+        for (const t of tl) if (!isStr(s.names?.[t])) rep.fail(`${a}: names['${t}'] (읽는 말)이 없어요`);
+        for (const pair of [['ㅂ', 'ㅁ'], ['b', 'd'], ['p', 'q'], ['6', '9']]) if (pair.every((c) => tl.includes(c))) rep.fail(`${a}: 헷갈리는 글자 ${pair.join('/')} 를 함께 두지 않아요`);
+      }
+    }
+    if (s.type === 'trace') {
+      for (const k of ['ask', 'hint', 'praise', 'mover', 'to']) if (!isStr(s[k])) rep.fail(`${a}: ${k} 없음`);
+      if (!['hill', 'wave', 'zigzag', 'loop', 'line'].includes(s.path)) rep.fail(`${a}: path '${s.path}' (hill·wave·zigzag·loop·line)`);
+      if (!['road', 'water', 'stars'].includes(s.look)) rep.fail(`${a}: look '${s.look}' (road·water·stars)`);
+      for (const k of ['mover', 'to']) if (isStr(s[k]) && !ks.has(s[k])) rep.fail(`${a}: ${k} '${s[k]}' 인 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
+      if (s.mover === s.to) rep.fail(`${a}: mover 와 to 가 같아요`);
+      const m = ks.get(s.mover);
+      if (m && (m.hideBehind || m.on != null)) rep.fail(`${a}: mover 는 숨거나 타 있으면 안 돼요`);
     }
     if (s.type === 'find') {
       if (!isStr(s.hint)) rep.fail(`${a}: hint 없음`);

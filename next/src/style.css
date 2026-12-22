@@ -679,3 +679,45 @@ body.speaking :is(.stage-host > .host-art, .prop.is-host .inner, .passenger[data
 .spell-tile.gone { visibility: hidden; }
 .spell-tile.glow { animation: glow 1s ease-in-out infinite; box-shadow: 0 0 0 6px var(--gold), 0 0 24px 8px rgba(255,201,60,.8); }
 @media (orientation: landscape) and (max-height: 700px) { .play-wrap.spell .tray { overflow: visible; } }
+
+/* 글자 찾기(letter.js): 장면 속에 둥실 떠다니는 풍선·물방울·별 + 나무 팻말. 글자는 굵고 크게, 흰 테두리 + 진한 글자 */
+.letter-float { position: absolute; cursor: pointer; touch-action: manipulation; }
+.letter-art { position: relative; width: 100%; height: 100%; animation: letter-float 3.4s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(43,36,64,.35)); pointer-events: none; }
+.letter-art .letter-char { position: absolute; left: 0; right: 0; top: 0; height: var(--d); display: grid; place-items: center; font-size: calc(var(--d) * .58); line-height: 1; color: #2B2440;
+  -webkit-text-stroke: calc(var(--d) * .09) #fff; paint-order: stroke fill; }
+.letter-float.balloon .letter-char { height: calc(var(--d) * .96); }
+.letter-float.star .letter-char { font-size: calc(var(--d) * .46); top: 6%; }
+.letter-float.glow { animation: glow 1s ease-in-out infinite; }
+.letter-float.glow .letter-art { filter: drop-shadow(0 0 6px var(--gold)) drop-shadow(0 0 14px var(--gold)) drop-shadow(0 0 3px #fff); }
+.letter-float.popped-balloon .letter-art { animation: letter-pop .45s ease-out forwards; }
+@keyframes letter-float { 0%,100% { translate: -3px -5px; rotate: -2deg; } 50% { translate: 3px 6px; rotate: 2deg; } }
+@keyframes letter-pop { 40% { scale: 1.3; opacity: 1; } 100% { scale: 1.6; opacity: 0; } }
+.letter-sign { position: absolute; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.letter-sign .board { display: flex; align-items: center; gap: calc(var(--sw, 80px) * .1); padding: calc(var(--sw, 80px) * .1) calc(var(--sw, 80px) * .16);
+  border: 4px solid #6E431F; border-radius: 16px; background: repeating-linear-gradient(176deg, #E0A763 0 14px, #D29750 14px 17px); box-shadow: 0 6px 0 rgba(43,36,64,.28); }
+.letter-sign .letter-char { min-width: var(--sw, 80px); height: var(--sw, 80px); display: grid; place-items: center; font-size: calc(var(--sw, 80px) * .72); line-height: 1; border-radius: 14px; background: #FFF6DD; color: #2B2440; }
+.letter-sign .sign-pic { width: var(--sw, 80px); height: var(--sw, 80px); }
+.letter-sign .post { width: calc(var(--sw, 80px) * .24); height: calc(var(--sw, 80px) * .42); background: #8A5A2E; border: 3px solid #6E431F; border-top: 0; border-radius: 0 0 6px 6px; }
+.letter-sign.got .letter-char { background: var(--gold); box-shadow: 0 0 0 4px #fff, 0 0 18px 6px rgba(255,201,60,.85); }
+.letter-fly { position: fixed; z-index: 40; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; color: #2B2440; -webkit-text-stroke: 8px #fff; paint-order: stroke fill; transition-property: translate, font-size; transition-timing-function: cubic-bezier(.4,-.2,.6,1); }
+
+/* 길 따라 긋기(trace.js): 넓은 길(road 점선 도로 · water 물결 · stars 별빛), 지나온 곳은 색이 채워져요 */
+.stage.tracing { touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.trace-road { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trace-road path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trace-road.road .t-edge { stroke: #fff; } .trace-road.road .t-bed { stroke: #6C6A78; } .trace-road.road .t-fill { stroke: #FFA630; } .trace-road.road .t-mark { stroke: #fff; }
+.trace-road.water .t-edge { stroke: #fff; } .trace-road.water .t-bed { stroke: #5BBDEB; } .trace-road.water .t-fill { stroke: #1F6FD6; } .trace-road.water .t-mark { stroke: #fff; opacity: .9; }
+.trace-road.stars .t-edge { stroke: #FFF3A8; opacity: .75; filter: drop-shadow(0 0 10px #FFE27A); } .trace-road.stars .t-bed { stroke: #3B2E78; } .trace-road.stars .t-fill { stroke: #8D5BE8; }
+.trace-road.stars .t-star { fill: #B8AEE8; stroke: #fff; stroke-width: 2; }
+.trace-road.stars .t-star.lit { fill: #FFD83C; filter: drop-shadow(0 0 6px #FFE27A); }
+.prop.trace-spot { transform: none; margin: 0; }
+.prop.trace-mover { z-index: 3; }
+.prop.trace-mover > .peek { transform-origin: 50% 80%; transition: transform .12s linear; }
+.prop.trace-mover.fx-go > .peek { transition: transform 1.25s cubic-bezier(.55,0,.85,.35); }
+.prop.trace-mover > .hit { transform: translate(-50%, -50%); }
+.trace-hand { position: absolute; left: 0; top: 0; width: 76px; height: 76px; z-index: 4; filter: drop-shadow(0 4px 6px rgba(43,36,64,.4)); pointer-events: none !important; }
+.letter-art .letter-char.jamo { font-size: calc(var(--d) * .78); }
+.letter-art .letter-char.lower { font-size: calc(var(--d) * .66); }
+.letter-float.star .letter-char.jamo { font-size: calc(var(--d) * .6); }
+.letter-sign .letter-char.jamo { font-size: calc(var(--sw, 80px) * 1); }
+.letter-sign .letter-char.lower { font-size: calc(var(--sw, 80px) * .86); }

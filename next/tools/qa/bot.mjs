@@ -123,7 +123,7 @@ export class Bot {
 
   // 정답 연출 확인: 문제 장면마다 'show' 기록이 있어야 하고, onCorrect 를 적었으면 그대로 해야 해요.
   async checkShow(i, sc, t0) {
-    if (!['pick', 'count', 'say', 'find', 'sort', 'spell'].includes(sc.type)) return;
+    if (!['pick', 'count', 'say', 'find', 'sort', 'spell', 'letter', 'trace'].includes(sc.type)) return;
     const shows = await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'show' && e.scene === i), { i, t0 });
     const at = `${this.label}: 장면${i + 1}(${sc.type})`;
     if (!shows.length) throw new BotError(`${at} 정답 뒤 장면 연출(show)이 없었어요`);
@@ -140,7 +140,7 @@ export class Bot {
     if (!oc) return;
     const prob = [];
     if (oc.enter && s.enter !== String(oc.enter.k || oc.enter.pic)) prob.push(`enter ${s.enter} (적힌 값 ${oc.enter.k || oc.enter.pic})`);
-    if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && (sc.type === 'say' || sc.type === 'spell'))) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
+    if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && ['say', 'spell', 'letter', 'trace'].includes(sc.type))) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
     if (oc.anim === 'board' && s.to !== String(oc.to ?? oc.target)) prob.push(`board 목표 ${s.to} (적힌 값 ${oc.to ?? oc.target})`);
     if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);
     if ((oc.anim === 'pop' || oc.anim === 'jump') && typeof oc.to === 'string' && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
@@ -282,6 +282,40 @@ export class Bot {
     }
   }
 
+  // 길 긋기. correct: 길을 따라 바르게. wrong: 끝을 바로 누르기(순간이동 안 함) → 삐뚤빼뚤 → 중간에 떼기(그 자리) → 거꾸로 긋기(안 돌아감) → 끝까지.
+  // idle: 가만히 → 3번 권하고 주인공이 혼자(별 없음)
+  async trace(i, sc, t0) {
+    if (this.path === 'idle') { await this.idleGiveUp(i, t0); return; }
+    const info = () => this.q(() => window.__QA.scene()?.trace);
+    const at = `${this.label}: 장면${i + 1}(trace)`;
+    const first = await info();
+    const P = first.pts, n = P.length, half = first.width / 2;
+    const prog = async () => (await info())?.progress ?? 1;
+    const m = this.page.mouse;
+    const stroke = async (to, jitter = 0) => {
+      for (let k = 0; k <= to; k++) {
+        const j = jitter && k > 0 && k < n - 1 ? (k % 2 ? jitter : -jitter) : 0;
+        await m.move(P[k][0] + j * 0.7, P[k][1] + j * 0.7, { steps: 2 });
+        await sleep(16);
+      }
+    };
+    if (this.path === 'wrong') {
+      await m.move(...P[n - 1]); await m.down(); await sleep(120); await m.up();
+      const jumped = await prog();
+      if (jumped > 0.6) throw new BotError(`${at} 길 끝을 바로 눌렀는데 ${Math.round(jumped * 100)}% 까지 순간이동했어요`);
+      const mid = Math.floor(n * 0.7);
+      await m.move(...P[0]); await m.down(); await stroke(mid, half * 0.8); await sleep(250); await m.up();
+      const held = await prog();
+      if (held < 0.4 || held >= 0.9) throw new BotError(`${at} 삐뚤빼뚤 70% 까지 그었는데 진행 ${Math.round(held * 100)}%`);
+      await sleep(150);
+      if (Math.abs((await prog()) - held) > 0.02) throw new BotError(`${at} 손을 뗐는데 진행이 달라졌어요`);
+      await m.move(...P[mid]); await m.down(); for (let k = mid; k >= 2; k -= 3) await m.move(...P[k]); await sleep(120); await m.up();
+      if ((await prog()) < held - 0.001) throw new BotError(`${at} 거꾸로 그었더니 되돌아갔어요`);
+    }
+    await m.move(...P[0]); await m.down(); await stroke(n - 1); await sleep(300); await m.up();
+    await this.waitFor(`장면${i + 1} 길 끝까지 감`, (i) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || s.index !== i || s.trace?.progress >= 0.9 || s.phase === 'praise'; }, i, 6000);
+  }
+
   // 판 하나를 끝까지. 돌려줌: { problems, starsExpected }
   async playLevel(lv) {
     let starsExpected = 1; // 판 끝 별
@@ -325,6 +359,17 @@ export class Bot {
         await this.choose(i, 'choice:' + sc.answer, wrong, t0);
         if (this.path === 'idle') gaveScenes++; else starsExpected++;
         chooseScenes++;
+      } else if (type === 'letter') {
+        await this.phase(i, ['ask']);
+        await this.checkRules(` 장면${i + 1}`);
+        await this.choose(i, 'letter:' + sc.letter, sc.tiles.filter((c) => c !== sc.letter).map((c) => 'letter:' + c), t0);
+        if (this.path === 'idle') gaveScenes++; else starsExpected++;
+        chooseScenes++;
+      } else if (type === 'trace') {
+        await this.phase(i, ['ask']);
+        await this.checkRules(` 장면${i + 1}`);
+        await this.trace(i, sc, t0);
+        if (this.path === 'idle') gaveScenes++; else starsExpected++;
       } else if (type === 'find' || type === 'sort' || type === 'spell') {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
