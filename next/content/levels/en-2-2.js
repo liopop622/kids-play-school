@@ -27,7 +27,7 @@ export default {
       bg: 'reef',
       props: [
         { pic: 'host', x: 12, y: 46, s: 0.9 },
-        { pic: 'fish-blue', x: 32, y: 86, s: 0.6, ground: true, hideBehind: 'seaweed', peek: 0.12, coverS: 1.3, k: 'b1', found: 'A blue fish! Hello, blue!' },
+        { pic: 'fish-blue', x: 32, y: 86, s: 0.6, ground: true, hideBehind: 'bush-sea', peek: 0.12, coverS: 1.3, k: 'b1', found: 'A blue fish! Hello, blue!' },
         { pic: 'fish-red', x: 60, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, k: 'r1', found: 'A red fish! Hello, red!' },
         { pic: 'fish-blue', x: 87, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, k: 'b2', found: 'Another blue fish! Blue, blue!' },
       ],
@@ -61,7 +61,7 @@ export default {
       bg: 'reef',
       props: [
         { pic: 'host', x: 10, y: 40, s: 0.8 },
-        { pic: 'fish-yellow', x: 34, y: 84, s: 0.55, ground: true, hideBehind: 'seaweed', peek: 0.12, coverS: 1.25, k: 'y1', found: 'A yellow fish! Yellow like the sun.' },
+        { pic: 'fish-yellow', x: 34, y: 84, s: 0.55, ground: true, hideBehind: 'bush-sea', peek: 0.12, coverS: 1.25, k: 'y1', found: 'A yellow fish! Yellow like the sun.' },
         { pic: 'fish-yellow', x: 60, y: 84, s: 0.55, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, k: 'y2', found: 'Another yellow fish! Hello, yellow!' },
         { pic: 'crab', x: 86, y: 84, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.15, found: 'Snip, snip! A red crab!' },
       ],

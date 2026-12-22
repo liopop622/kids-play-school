@@ -68,21 +68,18 @@ export default {
     },
     {
       bg: 'beach',
-      props: [],
-      say: 'Honk, honk! The bus is here. Who rides the bus?',
-      type: 'sort',
-      items: [
-        { pic: 'dog', to: 'bus', say: 'A dog on the bus!' },
-        { pic: 'cat', to: 'bus', say: 'A cat on the bus!' },
-        { pic: 'duck', to: 'bus', say: 'A duck on the bus!' },
-        { pic: 'bear', to: 'bus', say: 'A bear on the bus!' },
+      props: [
+        { pic: 'host', x: 16, y: 64, s: 1.0 },
+        { pic: 'bus-blue', x: 68, y: 86, s: 1.0, ground: true, hideBehind: 'rock', peek: 0.3, coverS: 1.5 },
       ],
-      bins: [
-        { k: 'bus', pic: 'bus-blue', label: 'bus' },
-      ],
-      hint: 'Put your friends on the blue bus.',
-      praise: 'All on the bus!',
-      onCorrect: { say: 'Honk! Go, bus, go! To the party! Here we come!' },
+      say: 'Honk, honk! Something big is coming. I see a big blue roof!',
+      type: 'pick',
+      ask: 'Where is the bus?',
+      answer: 'bus-blue',
+      choices: ['bus-blue', 'car', 'boat'],
+      hint: 'The bus is big and long. Honk, honk!',
+      praise: 'You found the bus!',
+      onCorrect: { anim: 'pop', target: 'bus-blue', say: 'Honk! Hello, bus! Many friends are here. Come and play!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'beach',

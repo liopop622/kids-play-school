@@ -98,7 +98,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '빵빵! 인사 소리가 바다까지 들려요!',
-      onCorrect: { fx: 'go', target: 'boat', say: '배가 둥실둥실 떠나요. 친구들아, 기다려!' },
+      onCorrect: { fx: 'go', target: 'boat', say: '배가 둥실둥실 떠나요. 친구들아, 기다려!', also: [{ k: 'host', anim: 'ride', to: 'boat' }] },
     },
   ],
 };

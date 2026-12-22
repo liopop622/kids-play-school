@@ -13,7 +13,7 @@ export default {
   outro: 'Fish, boat, crab. I am not alone now! Thank you for helping me!',
   sticker: 'fish',
   cover: 'fish',
-  tags: { subject: 'en', stage: 1, items: ['fish', 'boat', 'crab', 'turtle', 'octopus'] },
+  tags: { subject: 'en', stage: 1, items: ['fish', 'boat', 'crab'] },
   scenes: [
     {
       bg: 'beach',
@@ -29,10 +29,10 @@ export default {
     {
       bg: 'beach',
       props: [
-        { pic: 'host', x: 14, y: 64, s: 0.9 },
-        { pic: 'fish', x: 36, y: 66, s: 0.6, hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f1', found: 'A fish! Hi, fish!' },
-        { pic: 'fish', x: 64, y: 66, s: 0.6, hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f2', found: 'Two fish! Blub, blub!' },
-        { pic: 'fish', x: 88, y: 66, s: 0.6, hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f3', found: 'Three fish! Swim with me!' },
+        { pic: 'host', zone: 'water', x: 14, y: 64, s: 0.9 },
+        { pic: 'fish', x: 36, y: 66, s: 0.6, zone: 'water', hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f1', found: 'A fish! Hi, fish!' },
+        { pic: 'fish', x: 64, y: 66, s: 0.6, zone: 'water', hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f2', found: 'Two fish! Blub, blub!' },
+        { pic: 'fish', x: 88, y: 66, s: 0.6, zone: 'water', hideBehind: 'wave', peek: 0.11, coverS: 1.15, k: 'f3', found: 'Three fish! Swim with me!' },
       ],
       say: 'Look at the waves! Blub, blub. Find the fish!',
       type: 'find',
@@ -70,17 +70,17 @@ export default {
     {
       bg: 'under-sea',
       props: [
-        { pic: 'host', x: 14, y: 46, s: 0.9 },
-        { pic: 'turtle', x: 30, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.15, coverS: 1.15, found: 'A turtle! Hello, turtle!' },
-        { pic: 'crab', x: 58, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.15, coverS: 1.15, found: 'Snip, snip! Hello, crab!' },
-        { pic: 'octopus', x: 85, y: 86, s: 0.6, ground: true, hideBehind: 'seaweed', peek: 0.15, coverS: 1.2, found: 'Wiggle! Hello, octopus!' },
+        { pic: 'host', x: 20, y: 50, s: 1.0 },
+        { pic: 'crab', x: 66, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
       ],
-      say: 'Snip, snip! Who is hiding? Find three friends!',
-      type: 'find',
-      targets: ['turtle', 'crab', 'octopus'],
-      hint: 'Look by the rocks and the seaweed.',
-      praise: 'Wow! Three new friends!',
-      onCorrect: { say: 'Turtle, crab, octopus. Hooray! Now we are all friends. Swim, swim, friends!', also: [{ k: 'host', anim: 'jump' }] },
+      say: 'Snip, snip! I see a red claw. Someone is behind the rock.',
+      type: 'pick',
+      ask: 'Where is the crab?',
+      answer: 'crab',
+      choices: ['crab', 'turtle', 'octopus'],
+      hint: 'The crab says snip, snip!',
+      praise: 'Wow! Hi, crab!',
+      onCorrect: { anim: 'pop', target: 'crab', say: 'Snip! Peekaboo! Hello, crab! Now I have three friends. Hooray!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'under-sea',

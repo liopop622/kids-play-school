@@ -65,7 +65,7 @@ export default {
         { pic: 'apple', to: 'basket', say: '스~, 사과 또 쏙! 가득 찼어요.' },
       ],
       bins: [
-        { k: 'basket', pic: 'basket-empty', label: '스~' },
+        { k: 'basket', pic: 'basket-empty', swap: 'basket-apple', label: '스~' },
       ],
       hint: '스~, 스~, 사과를 끌어 담아요.',
       praise: '영차! 정말 잘 담았어요!',
@@ -77,7 +77,7 @@ export default {
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'cow', x: 40, y: 84, s: 1.0, ground: true, tap: { say: ['음매! 사과 냄새가 좋아요.', '음매! 고마워, 빵빵아.', '음매! 빨리 먹고 싶어요.'], anim: 'jump' } },
         { pic: 'lion', x: 66, y: 84, s: 0.8, ground: true, tap: { say: ['어흥! 내가 바구니를 지켜요.', '어흥! 스~, 사자!', '어흥! 나도 한 입만!'], anim: 'bounce' } },
-        { pic: 'basket', x: 88, y: 84, s: 0.6, ground: true },
+        { pic: 'basket-apple', k: 'basket', x: 88, y: 84, s: 0.6, ground: true },
         { pic: 'bird', x: 84, y: 30, s: 0.6, tap: { say: ['짹짹! 스~, 새!', '짹짹! 빙글빙글 날아요.', '짹! 소야, 맛있게 먹어.'], anim: 'spin' } },
       ],
       say: '냠냠 시간이에요! 모두 소 둘레에 모였어요.',
@@ -88,7 +88,7 @@ export default {
       props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'cow', x: 44, y: 84, s: 1.0, ground: true },
-        { pic: 'basket', x: 68, y: 84, s: 0.7, ground: true },
+        { pic: 'basket-apple', k: 'basket', x: 68, y: 84, s: 0.7, ground: true },
         { pic: 'lion', x: 88, y: 84, s: 0.7, ground: true },
       ],
       say: '소한테 같이 말해요. 사과!',

@@ -16,7 +16,7 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 48, y: 84, s: 1.1, ground: true, tap: { say: ['삐걱삐걱! 고쳐 주세요.', '창문이 빠졌어요.', '날개도 빠졌어요.'], anim: 'shake' } },
+        { pic: 'rocket-broken', k: 'rocket', x: 48, y: 84, s: 1.1, ground: true, tap: { say: ['삐걱삐걱! 고쳐 주세요.', '창문이 빠졌어요.', '날개도 빠졌어요.'], anim: 'shake' } },
         { pic: 'shape-circle', x: 70, y: 32, s: 0.6, tap: { say: ['데굴데굴! 동그라미예요.', '뾰족한 곳이 없어요.', '동그란 창문이에요.'], anim: 'spin' } },
         { pic: 'shape-square', x: 88, y: 84, s: 0.6, ground: true, tap: { say: ['쿵! 네모예요.', '뾰족한 곳이 넷이에요.', '네모난 문이에요.'], anim: 'bounce' } },
       ],
@@ -27,7 +27,7 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'rocket', x: 52, y: 84, s: 1.1, ground: true, tap: { say: ['동그란 창문을 기다려요.', '톡톡! 여기에 붙여 주세요.', '창문으로 달을 볼래요.'], anim: 'bounce' } },
+        { pic: 'rocket-broken', k: 'rocket', x: 52, y: 84, s: 1.1, ground: true, tap: { say: ['동그란 창문을 기다려요.', '톡톡! 여기에 붙여 주세요.', '창문으로 달을 볼래요.'], anim: 'bounce' } },
         { pic: 'shape-circle', x: 76, y: 34, s: 0.8, tap: { say: ['동글동글 동그라미!', '뾰족한 곳이 하나도 없어요.', '달님처럼 동그래요.'], anim: 'spin' } },
         { pic: 'ball', x: 88, y: 84, s: 0.6, ground: true, tap: { say: ['공도 동그라미 모양이에요.', '통통! 데굴데굴!', '동글동글 굴러가요.'], anim: 'jump' } },
       ],
@@ -66,7 +66,7 @@ export default {
       ],
       hint: '똑같은 모양끼리 끌어 놓아요.',
       praise: '딱딱! 정말 잘 맞췄어요!',
-      onCorrect: { say: '날개도 문도 딱 맞아요!' },
+      onCorrect: { enter: { pic: 'rocket-broken', k: 'rocket', x: 50, y: 30, s: 1.2 }, swap: { k: 'rocket', pic: 'rocket' }, say: '날개도 문도 딱 맞아요!' },
     },
     {
       bg: 'star-field',

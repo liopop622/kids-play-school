@@ -1,5 +1,10 @@
 # 그림 요청 (작가 → 아트)
 
+## M2 라운드 2 (심사 T1~T16)
+
+`cloud-rain`, 배경 `farm-rain`, `hen`(엄마 닭), `bush-sea`(불투명한 산호 덤불), `rocket-broken`, `basket-apple`, `cake-ten`, `house-3`, `house-5`, `gift-3`, `gift-3-b`, `gift-5`, `gift-5-b`.
+ko-2-1 마지막 장면은 `farm` 배경의 해를 써요. 세로 화면에서도 보이도록 해는 배경 가운데(x 500~1100)에 있어야 해요.
+
 ## M2 라운드 1 이야기 수정: 색 다른 모양 6개 (num-2-2)
 
 색만 보고 맞추지 않게 같은 모양을 색을 바꿔 써요. 지금 shape-circle(빨강)·shape-triangle(노랑)·shape-square(파랑)와 **모양·크기·질감은 똑같이, 색만** 바꿔 주세요.

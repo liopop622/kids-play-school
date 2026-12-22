@@ -13,10 +13,10 @@ export default {
   tags: { subject: 'ko', stage: 2, items: ['dog', 'cat', 'bear', 'ball', 'train', 'turtle'] },
   scenes: [
     {
-      bg: 'farm',
+      bg: 'farm-rain',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'cloud', x: 50, y: 18, s: 0.9, tap: { say: ['우르릉! 곧 비가 올 거예요.', '뚝뚝! 빗방울이 떨어져요.', '까만 구름이 점점 가까이 와요.'], anim: 'shake' } },
+        { pic: 'cloud-rain', x: 50, y: 18, s: 0.9, tap: { say: ['우르릉! 곧 비가 올 거예요.', '뚝뚝! 빗방울이 떨어져요.', '까만 구름이 점점 가까이 와요.'], anim: 'shake' } },
         { pic: 'pig', x: 52, y: 84, s: 0.7, ground: true, tap: { say: ['꿀꿀! 나는 벌써 갈 준비됐어요.', '꿀꿀! 비 맞으면 추워요.', '꿀꿀! 친구들이 안 보여요.'], anim: 'jump' } },
         { pic: 'house', x: 84, y: 84, s: 1.0, ground: true, tap: { say: ['여기가 따뜻한 집이에요.', '똑똑! 문이 활짝 열렸어요.', '친구들을 기다리고 있어요.'], anim: 'bounce' } },
       ],
@@ -24,7 +24,7 @@ export default {
       type: 'story',
     },
     {
-      bg: 'farm',
+      bg: 'farm-rain',
       props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
         { pic: 'dog', x: 38, y: 84, s: 0.65, ground: true, hideBehind: 'bush', peek: 0.1, coverS: 1.15, found: '멍멍! 그~, 강아지!' },
@@ -39,7 +39,7 @@ export default {
       onCorrect: { say: '강아지, 고양이, 곰. 모두 그~ 소리예요!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
-      bg: 'farm',
+      bg: 'farm-rain',
       props: [],
       say: '그~ 장난감도 상자에 담아 가요!',
       type: 'sort',
@@ -57,7 +57,7 @@ export default {
       onCorrect: { say: '공, 기차, 거북. 모두 그~ 소리예요!' },
     },
     {
-      bg: 'farm',
+      bg: 'farm-rain',
       props: [],
       say: '그~ 소리 친구들을 집에 데려다줘요!',
       type: 'sort',
@@ -75,12 +75,12 @@ export default {
       onCorrect: { say: '모두 집에 쏙! 토끼는 빵빵이가 태워요.' },
     },
     {
-      bg: 'farm',
+      bg: 'farm-rain',
       props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'rabbit', x: 42, y: 84, s: 0.6, ground: true, tap: { say: ['깡충! 나는 빵빵 버스에 탈래요.', '깡충깡충! 버스 안은 뽀송해요.', '토~, 토끼! 내 이름이에요.'], anim: 'jump' } },
         { pic: 'house', x: 78, y: 84, s: 0.9, ground: true, tap: { say: ['집 안에서 멍멍! 야옹!', '곰이 창문으로 손을 흔들어요.', '모두 방긋 웃어요.'], anim: 'bounce' } },
-        { pic: 'cloud', x: 80, y: 18, s: 0.9, tap: { say: ['후드득 후드득! 비가 내려요.', '톡톡! 지붕에 빗소리가 나요.', '구름아, 조금만 내려 줘.'], anim: 'shake' } },
+        { pic: 'cloud-rain', x: 80, y: 18, s: 0.9, tap: { say: ['후드득 후드득! 비가 내려요.', '톡톡! 지붕에 빗소리가 나요.', '구름아, 조금만 내려 줘.'], anim: 'shake' } },
       ],
       say: '후드득! 비가 와요. 그래도 괜찮아요. 모두 따뜻해요!',
       type: 'story',
@@ -92,7 +92,7 @@ export default {
         { pic: 'house', x: 50, y: 84, s: 1.1, ground: true },
         { pic: 'dog', x: 72, y: 84, s: 0.55, ground: true },
         { pic: 'cat', x: 88, y: 84, s: 0.55, ground: true },
-        { pic: 'cloud', x: 68, y: 18, s: 1.0, k: 'sky' },
+        { pic: 'cloud-rain', x: 68, y: 18, s: 1.0, k: 'sky' },
       ],
       say: '이제 해님을 불러요. 크게 외쳐요!',
       type: 'say',
@@ -100,7 +100,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '우와! 목소리가 정말 커요!',
-      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'sun' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
+      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'cloud' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
     },
   ],
 };
