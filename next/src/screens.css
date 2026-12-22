@@ -226,3 +226,11 @@ body[data-screen="home"] .stat-total { min-width: 72px; min-height: var(--tap); 
 /* 스티커북은 화면 전체를 한 장면으로(넓은 화면에서도 가운데 좁은 기둥이 아니에요), 한 화면에 다 보여요 */
 body[data-screen="stickers"] #app { max-width: none; height: 100vh; height: 100dvh; min-height: 0; }
 body[data-screen="stickers"] { overflow: hidden; }
+
+/* 스티커북 한 쪽이 9자리일 때(지역 3개): 세로 3×3, 가로 5+4(아랫줄은 반 칸 들여서 가운데) */
+.view-stickers .book-sheet.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+@media (orientation: landscape) {
+  .view-stickers .book-sheet.nine { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); max-width: min(1560px, 90vw); }
+  .view-stickers .book-sheet.nine .st-slot { grid-column: span 2; }
+  .view-stickers .book-sheet.nine .st-slot:nth-child(6) { grid-column: 2 / span 2; }
+}

@@ -74,6 +74,7 @@ export default {
       sign.textContent = MENU[w.id] || w.name;
       buttons.forEach((t, k) => { t.classList.toggle('now', k === i); t.setAttribute('aria-pressed', String(k === i)); });
       sheet.innerHTML = '';
+      sheet.classList.toggle('nine', slots.length <= 9);
       const news = [];
       slots.forEach((s, k) => {
         const mine = has(s);
