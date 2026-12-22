@@ -49,6 +49,8 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 let FAR = 250;
 const far = (x, y, R) => R.samples.every(q => Math.hypot(q[0] - x, q[1] - y) > (FAR < 250 ? 90 : 120)) && R.sp.every(q => Math.hypot(q[0] - x, (q[1] - y) * 0.8) > FAR);
 const g = (x, y, s, body) => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">${body}</g>`;
+// 지역 표지 묶음: 엔진이 이 상자에 맞춰 누를 곳·잠금 표시를 올려요 (i = 지역 0~3)
+const spot = (i, body) => `<g data-spot="${i}">${body}</g>`;
 const post = (K, x, y, w, h, c) => rc(x, y, w, h, w / 2, K.down(c));
 const win = (K, x, y, w, h, rx = 14) => rc(x, y, w, h, rx, K.down('glass'), 'stroke="#FFFFFF" stroke-width="7"');
 
@@ -90,9 +92,9 @@ function parkMark(K) {
   for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += ln(`M0 ${cy} L${r1(Math.cos(a) * R)} ${r1(cy + Math.sin(a) * R)}`, P.rose[0], 9); }
   ['red', 'yellow', 'blue', 'green', 'violet', 'orange', 'pink', 'aqua'].forEach((c, i) => { const a = (i * 45 - 90) * Math.PI / 180, x = Math.cos(a) * R, y = cy + Math.sin(a) * R; s += rc(x - 22, y - 8, 44, 40, 17, K.down(c)) + rc(x - 13, y, 26, 14, 7, K.down('glass')); });
   s += el(0, cy, 22, 22, K.ball('yellow')) + gloss(-7, cy - 8, 7, 4);
-  s += tree(K, 170, 4, 0.6);
   return s;
 }
+const parkDeco = (K) => tree(K, 170, 4, 0.6); // 관람차 옆 나무: 누를 곳 상자에 넣지 않아요
 
 const sizeOf = (L) => (L ? [1600, 1000] : [1000, 1600]);
 
@@ -122,7 +124,10 @@ function mapKo(L) {
     else if (t < 0.52) s += bush(K, x, y, sc);
     else s += flower(K, x, y, ['#FFAFC0', '#FFDD55', '#FFFFFF', '#FF8A78'][i % 4], 1.15) + flower(K, x + 30, y + 10, ['#FFFFFF', '#FFAFC0'][i % 2], 0.9);
   });
-  [[busStopMark, 1.3], [farmMark, 1.2], [marketMark, 1.15], [parkMark, 1.0]].forEach(([f, k], i) => { s += g(R.sp[i][0], R.sp[i][1], k * (L ? 0.8 : 1), f(K)); });
+  [[busStopMark, 1.3], [farmMark, 1.2], [marketMark, 1.15], [parkMark, 1.0, parkDeco]].forEach(([f, k, deco], i) => {
+    const at = (body) => g(R.sp[i][0], R.sp[i][1], k * (L ? 0.8 : 1), body);
+    s += spot(i, at(f(K))) + (deco ? at(deco(K)) : '');
+  });
   return K.svg(s, L ? VBL : VB, 'art map map-ko' + (L ? ' map-land' : ''));
 }
 
@@ -182,7 +187,7 @@ function mapEn(L) {
   for (let i = 0; i < 12; i++) { const x = rnd() * W, y = L ? 100 + rnd() * 700 : 150 + rnd() * 1300; if (far(x, y, R)) s += fish(r1(x), r1(y), r1(0.8 + rnd() * 0.5), ['#FFE48A', '#FFC0D0', '#FFFFFF'][i % 3], 0.9); }
   for (let i = 0; i < 20; i++) { const x = rnd() * W, y = (L ? 60 : 100) + rnd() * (L ? 800 : 1300), q = 6 + rnd() * 10; if (far(x, y, R)) s += bubble(K, r1(x), r1(y), r1(q)); }
   s += road(R.d, { w: L ? 62 : 70, edge: '#FFFFFF', body: '#FFE3AE', dash: '#F9A54E' });
-  [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += g(R.sp[i][0], R.sp[i][1], L ? 0.95 : 1.15, f(K)); });
+  [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], L ? 0.95 : 1.15, f(K))); });
   return K.svg(s, L ? VBL : VB, 'art map map-en' + (L ? ' map-land' : ''));
 }
 
@@ -228,7 +233,7 @@ function mapNum(L) {
   s += L ? planet(K, 70, 330, 46, 'aqua') + planet(K, 1530, 520, 34, 'orange', 'cream', -20) + planet(K, 800, 940, 26, 'rose')
     : planet(K, 90, 560, 46, 'aqua') + planet(K, 890, 1150, 38, 'orange', 'cream', -20) + planet(K, 880, 1500, 28, 'rose');
   s += road(R.d, { w: L ? 56 : 64, edge: '#FFFFFF', body: '#C7B6F8', dash: '#FFDD55', dashArr: '1 30' });
-  [[rocketMark, 1.1], [moonTownMark, 1.3], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += g(R.sp[i][0], R.sp[i][1], k * (L ? 0.78 : 1), f(K)); });
+  [[rocketMark, 1.1], [moonTownMark, 1.3], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], k * (L ? 0.78 : 1), f(K))); });
   return K.svg(s, L ? VBL : VB, 'art map map-num' + (L ? ' map-land' : ''));
 }
 

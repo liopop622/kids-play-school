@@ -9,6 +9,14 @@ import { scene, worldMap, host } from '../artlib.js';
 import { world as getWorld, lines, regionLevels } from '../content.js';
 import { regionOpen } from '../progress.js';
 
+// 잠긴 표지는 SVG 필터로 회색·살짝 흐리게 (Safari 는 SVG 요소에 CSS filter 함수를 적용하지 않아요)
+let lockSeq = 0;
+function lockFilter(svg) {
+  const id = 'wmap-lock-' + ++lockSeq;
+  svg.insertAdjacentHTML('beforeend', `<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".95"/><feFuncG type="linear" slope=".95"/><feFuncB type="linear" slope=".95"/></feComponentTransfer><feGaussianBlur stdDeviation="2"/></filter></defs>`);
+  return `url(#${id})`;
+}
+
 export default {
   id: 'map',
   async mount(view, p, nav) {
@@ -53,18 +61,62 @@ export default {
       wrap.append(fit);
       fit.append(h('div', { class: 'wmap-bg', html: pm.svg }));
       const cur = info.find((x) => x.open && !x.done) || [...info].reverse().find((x) => x.open) || info[0];
-      info.forEach((x, k) => {
-        const sp = pm.spots[Math.min(k, pm.spots.length - 1)];
-        const hit = h('div', { class: 'spot-hit pop' + (x === cur ? ' current' : ''), style: { animationDelay: k * 80 + 'ms' } },
-          x.open ? null : h('div', { class: 'spot-fog' }));
-        tap(hit, 'region:' + x.r.id, () => go(x, hit), { label: x.r.name });
+      const svg = fit.querySelector('svg');
+      let lock = null;
+      const spots = info.map((x, k) => {
+        // 그림에 data-spot 이 있으면 그 지역의 표지, 없으면 발치 점 위의 기본 크기
+        const mark = fit.querySelector(`[data-spot="${x.i}"]`);
+        const sp = pm.spots[Math.min(mark ? x.i : k, pm.spots.length - 1)];
+        const hit = h('div', { class: 'spot-hit pop' + (x === cur ? ' current' : ''), style: { animationDelay: k * 80 + 'ms' } });
+        tap(hit, 'region:' + x.r.id, () => go(x, mark || hit), { label: x.r.name });
         const foot = h('div', { class: 'spot-foot' }, starsChip(x));
         fit.append(h('div', { class: 'spot' + (x.open ? '' : ' locked'), style: { left: sp.x + '%', top: sp.y + '%' } }, hit, foot));
-        if (x === cur) {
-          const side = sp.x > 55 ? 'l' : 'r';
-          fit.append(h('div', { class: 'map-host bob ' + side, style: { left: sp.x + '%', top: sp.y + '%' }, html: host(w.id, 'happy') }));
+        if (mark && !x.open) {
+          mark.classList.add('map-locked');
+          mark.setAttribute('filter', lock ||= lockFilter(svg));
         }
+        let buddy = null;
+        if (x === cur) {
+          buddy = h('div', { class: 'map-host bob', html: host(w.id, 'happy') });
+          fit.append(buddy);
+        }
+        return { x, sp, mark, hit, foot, buddy };
       });
+      // 누를 곳·자물쇠·주인공을 표지의 화면 상자에 맞춰요 (크기가 바뀔 때마다)
+      const MIN = 96, PAD = 8;
+      const place = () => {
+        const W = fit.clientWidth, H = fit.clientHeight, fr = fit.getBoundingClientRect();
+        if (!W || !fr.width) return;
+        const z = W / fr.width; // 화면 전환 애니메이션의 확대·이동은 빼고 재요
+        const boxes = spots.map(({ sp, mark }) => {
+          const px = (sp.x / 100) * W, py = (sp.y / 100) * H;
+          const r = mark?.getBoundingClientRect();
+          let l = px - MIN / 2, t = py - 116, rw = MIN, rh = MIN;
+          if (r?.width) {
+            rw = Math.max(MIN, r.width * z + PAD * 2); rh = Math.max(MIN, r.height * z + PAD * 2);
+            l = (r.left + r.width / 2 - fr.left) * z - rw / 2; t = (r.top + r.height / 2 - fr.top) * z - rh / 2;
+          }
+          const L = Math.max(0, l), T = Math.max(0, t);
+          return { px, py, l: L, t: T, r: Math.min(W, l + rw), b: Math.min(H, t + rh) };
+        });
+        // 이웃 누를 곳이 겹치면(나타날 때 살짝 커지는 만큼의 틈 포함) 덜 겹친 방향에서 반씩 물러나요
+        const GAP = 10;
+        boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+          const ox = Math.min(a.r, b.r) - Math.max(a.l, b.l) + GAP, oy = Math.min(a.b, b.b) - Math.max(a.t, b.t) + GAP;
+          if (ox <= 0 || oy <= 0) return;
+          if (oy <= ox) { const [u, d] = a.t < b.t ? [a, b] : [b, a]; u.b -= oy / 2; d.t += oy / 2; }
+          else { const [u, d] = a.l < b.l ? [a, b] : [b, a]; u.r -= ox / 2; d.l += ox / 2; }
+        }));
+        spots.forEach(({ sp, hit, foot, buddy }, k) => {
+          const q = boxes[k];
+          Object.assign(hit.style, { left: (q.l - q.px).toFixed(1) + 'px', top: (q.t - q.py).toFixed(1) + 'px', width: (q.r - q.l).toFixed(1) + 'px', height: (q.b - q.t).toFixed(1) + 'px' });
+          foot.style.left = ((q.l + q.r) / 2 - q.px).toFixed(1) + 'px';
+          if (buddy) {
+            const bw = buddy.offsetWidth || 72, bx = sp.x > 55 ? q.l - bw + 20 : q.r - 20;
+            Object.assign(buddy.style, { left: Math.min(W - bw, Math.max(0, bx)).toFixed(1) + 'px', top: (q.py - bw + 12).toFixed(1) + 'px' });
+          }
+        });
+      };
       view.classList.add('has-wmap');
       view.append(title, wrap);
       const resize = () => {
@@ -72,6 +124,7 @@ export default {
         if (!W || !H) return;
         const fw = Math.min(W, H * pm.aspect), fh = fw / pm.aspect;
         fit.style.width = fw.toFixed(1) + 'px'; fit.style.height = fh.toFixed(1) + 'px';
+        place();
       };
       const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
       ro?.observe(wrap);

@@ -143,7 +143,14 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 }
 @supports (container-type: size) { .stage { --u: max(64px, min(30cqh, 36cqw)); } }
 .stage.enter { animation: enter .45s ease-out; }
-.stage-bg { position: absolute; inset: 0; }
+/* 배경은 한 단계 뒤로: 채도를 낮추고 살짝 밝게 + 옅은 흰 안개. 따로 합성 레이어라 장면당 한 번만 그려요.
+   (HTML 요소의 CSS filter — Safari 는 SVG 안 <g> 에는 적용하지 않아요) */
+.stage-bg { position: absolute; inset: 0; filter: saturate(.62) brightness(1.03); transform: translateZ(0); }
+.stage-bg::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.16); pointer-events: none; }
+.level-art .level-bg { filter: saturate(.62) brightness(1.03); }
+/* 누를 수 있는 것·주인공은 흰 스티커 테두리: 세 방향 drop-shadow(블러 0)라 가벼워요. 발밑 그림자는 그림 안에 있어요. */
+:root { --sticker: drop-shadow(0 -2.4px 0 #fff) drop-shadow(2.1px 1.2px 0 #fff) drop-shadow(-2.1px 1.2px 0 #fff); }
+.prop .inner, .prop .cover, .count-item .inner, .stage-host > svg, .fly-pic > svg, .level-pic { filter: var(--sticker); }
 .props { position: absolute; inset: 0; }
 .prop { position: absolute; height: max(48px, calc(var(--s, 1) * var(--u))); aspect-ratio: 1; transform: translate(-50%, -50%); }
 /* ground: 그림의 발(viewBox y 176/200 = 88%)이 배경 바닥선에 닿게 */
@@ -169,7 +176,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .props.fx-launch .prop .inner { transform: translateY(calc(var(--fx, 0) * -12%)); }
 .props.fx-grow .prop .inner { transform: scale(calc(1 + var(--fx, 0) * .25)); }
 .props.fx-splash .prop .inner { transform: rotate(calc(var(--fx, 0) * 8deg)); }
-.props.fx-fill .prop .inner { filter: drop-shadow(0 0 calc(var(--fx, 0) * 14px) rgba(255,201,60,.95)) brightness(calc(1 + var(--fx, 0) * .15)); }
+.props.fx-fill .prop .inner { filter: var(--sticker) drop-shadow(0 0 calc(var(--fx, 0) * 14px) rgba(255,201,60,.95)) brightness(calc(1 + var(--fx, 0) * .15)); }
 /* 정답 연출 fx (한 소품에) */
 .prop.fx-go .peek { transform: translateX(120vw); transition: transform 1.25s cubic-bezier(.55,0,.85,.35); }
 .prop.fx-launch .peek { transform: translateY(-150vh); transition: transform 1.3s cubic-bezier(.6,0,.9,.3); }
@@ -178,7 +185,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   .prop.fx-launch .peek { transform: translateY(-130cqh); }
 }
 .prop.fx-grow .peek { transform: scale(1.35); }
-.prop.fx-fill .inner { filter: drop-shadow(0 0 16px rgba(255,201,60,1)) brightness(1.18); animation: glow 1s ease-in-out 2; }
+.prop.fx-fill .inner { filter: var(--sticker) drop-shadow(0 0 16px rgba(255,201,60,1)) brightness(1.18); animation: glow 1s ease-in-out 2; }
 .prop.fx-splash .peek { transform: translateY(-6%); }
 .stage-host {
   position: absolute; left: 2%; top: 2%; width: max(72px, min(20cqw, 24cqh, 140px)); aspect-ratio: 1; z-index: 3; cursor: pointer;
@@ -192,7 +199,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .count-item { position: relative; flex: none; width: var(--cs, 72px); height: var(--cs, 72px); cursor: pointer; pointer-events: auto; }
 .count-item.pop { animation-fill-mode: backwards; } /* 끝난 뒤 transform 이 남아 쌓임 맥락이 되면 번호표가 옆 물건 뒤로 숨어요 */
 .count-item .inner { position: relative; z-index: 1; width: 100%; height: 100%; transition: transform .3s, filter .3s; }
-.count-item.counted .inner { transform: translateY(-6%); filter: drop-shadow(0 0 8px rgba(255,201,60,.95)); }
+.count-item.counted .inner { transform: translateY(-6%); filter: drop-shadow(0 -2.4px 0 var(--gold)) drop-shadow(2.1px 1.2px 0 var(--gold)) drop-shadow(-2.1px 1.2px 0 var(--gold)); }
 /* 숫자 배지: 항상 맨 앞(다른 물건·그림에 가려지지 않게), 자기 상자 안 아래쪽 */
 .count-item .badge { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 0; z-index: 6; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 3px 0 rgba(43,36,64,.15); animation: pop .35s cubic-bezier(.3,1.5,.5,1) both; }
 .count-rows.done .badge { animation: none; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility 0s .2s; visibility: hidden; }
@@ -301,16 +308,19 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .wmap-fit { position: relative; flex: none; }
 .wmap-bg { position: absolute; inset: 0; border-radius: 24px; overflow: hidden; }
 .spot { position: absolute; width: 0; height: 0; }
-/* 누를 곳: 표지(발치 점 위쪽)를 덮는 둥근 영역. 그림은 비치게 투명, 지금 갈 곳은 금빛 고리가 깜박여요 */
-.spot-hit { position: absolute; left: -48px; top: -116px; width: 96px; height: 96px; border-radius: 50%; cursor: pointer; box-shadow: 0 0 0 4px rgba(255,255,255,.75); }
-.spot-hit.current { box-shadow: 0 0 0 5px var(--gold), 0 0 18px 6px rgba(255,201,60,.7); animation: glow 1.4s ease-in-out infinite; }
-.spot-fog { position: absolute; inset: -4px; border-radius: 50%; background: radial-gradient(circle, rgba(236,232,224,.78), rgba(200,194,184,.7)); backdrop-filter: grayscale(1); -webkit-backdrop-filter: grayscale(1); pointer-events: none; }
+/* 누를 곳: 표지 그림 상자에 엔진이 크기·위치를 맞춰요. 그림은 비치게 투명, 지금 갈 곳은 금빛 고리가 깜박여요 */
+.spot-hit { position: absolute; left: -48px; top: -116px; width: 96px; height: 96px; box-sizing: border-box; border-radius: 32%; cursor: pointer; box-shadow: 0 0 0 4px rgba(255,255,255,.75); }
+.spot-hit.current { box-shadow: 0 0 0 5px var(--gold), 0 0 18px 6px rgba(255,201,60,.7); animation: spot-glow 1.4s ease-in-out infinite; }
+/* 누를 곳 크기는 그대로 두고 빛만 깜박여요 (커지면 이웃 누를 곳과 겹쳐요) */
+@keyframes spot-glow { 50% { box-shadow: 0 0 0 9px var(--gold), 0 0 28px 12px rgba(255,201,60,.75); } }
+/* 잠긴 곳: 표지 그림 자체가 회색(SVG 필터는 map.js) + 옅게 */
+.spot.locked .spot-hit { box-shadow: none; }
+.wmap-bg .map-locked { opacity: .75; }
 .spot-foot { position: absolute; left: 0; top: 4px; transform: translateX(-50%); z-index: 2; pointer-events: none; }
 .spot-foot .region-stars { margin: 0; padding: 2px 8px; font-size: 16px; white-space: nowrap; }
 .spot-foot .lock { width: 40px; height: 40px; margin: 0; filter: drop-shadow(0 2px 0 rgba(255,255,255,.8)); }
-.spot.locked .spot-hit { box-shadow: 0 0 0 4px rgba(255,255,255,.4); }
-.map-host { position: absolute; width: 72px; height: 72px; z-index: 3; pointer-events: none; margin-top: -64px; }
-.map-host.r { margin-left: 52px; } .map-host.l { margin-left: -124px; }
+.map-host { position: absolute; width: 72px; height: 72px; z-index: 3; pointer-events: none; }
+@media (orientation: landscape) and (max-height: 500px) { .map-host { width: 52px; height: 52px; } } /* 작은 가로 화면: 옆 자물쇠를 안 가리게 */
 
 /* ---- 판 완료 (T-028: 가로에서도 버튼이 화면 안) ---- */
 .done-win { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -346,10 +356,5 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .rider::after { content: ""; position: absolute; left: 12%; top: 8%; width: 40%; height: 22%; border-radius: 50%; background: #fff; opacity: .22; }
 /* 날아간 정답 카드: 틀은 그대로 두고 부드럽게 사라져 다른 카드가 밀리지 않아요 */
 .choice.taken { opacity: 0; transform: scale(.85); transition: opacity .35s, transform .35s; pointer-events: none; }
-/* 잠긴 지역: 큰 구슬 대신 흐림 + 작은 자물쇠 배지 */
-.spot-fog { background: rgba(236,232,224,.18) !important; backdrop-filter: grayscale(.9) blur(1.5px) brightness(.92) !important; -webkit-backdrop-filter: grayscale(.9) blur(1.5px) brightness(.92) !important; }
+/* 잠긴 지역: 작은 자물쇠 배지 */
 .spot-foot .lock { width: 30px; height: 30px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 2px 0 rgba(43,36,64,.18); filter: none; }
-
-/* T-047: 잠긴 지역은 큰 반투명 구슬 없이 흐림 + 작은 자물쇠만 */
-.spot.locked .spot-hit { box-shadow: none; }
-.spot.locked .spot-fog { inset: 8px; border-radius: 50%; background: transparent !important; backdrop-filter: grayscale(.9) blur(2px) !important; -webkit-backdrop-filter: grayscale(.9) blur(2px) !important; }
