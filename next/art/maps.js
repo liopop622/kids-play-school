@@ -8,7 +8,7 @@
 import { kit3, P, el, rc, pa, ln, gloss, shadow, turn } from './kit3.js';
 import { grad, cloud, sun, tree, pine, bush, flower, house, fence, star5, planet, earth, coral, brain, kelp, fish, bubble, palm, dome, rock } from './scenes3.js';
 
-const VB = '0 0 1000 1600', VBL = '0 0 1600 1000';
+const VB = '0 0 1000 1600';
 const r1 = v => Math.round(v * 10) / 10;
 const SPOTS = {
   ko: [{ x: 0.34, y: 0.85 }, { x: 0.68, y: 0.635 }, { x: 0.32, y: 0.43 }, { x: 0.66, y: 0.215 }],
@@ -17,17 +17,20 @@ const SPOTS = {
 };
 // 가로판(land, viewBox 0 0 1600 1000): 왼쪽→오른쪽 지그재그. 표지가 위로 솟으니 점 y는 .41~.73 (가로로 넓은 화면에서 위아래가 잘려도 표지가 남도록 아래 여백 .27 확보, M1 R3).
 const SPOTS_L = {
-  ko: [{ x: 0.13, y: 0.73 }, { x: 0.37, y: 0.53 }, { x: 0.62, y: 0.73 }, { x: 0.87, y: 0.53 }],
-  en: [{ x: 0.13, y: 0.41 }, { x: 0.37, y: 0.67 }, { x: 0.62, y: 0.41 }, { x: 0.87, y: 0.67 }],
-  num: [{ x: 0.13, y: 0.73 }, { x: 0.37, y: 0.53 }, { x: 0.62, y: 0.73 }, { x: 0.87, y: 0.53 }],
+  ko: [{ x: 0.125, y: 0.74 }, { x: 0.375, y: 0.54 }, { x: 0.625, y: 0.74 }, { x: 0.875, y: 0.56 }],
+  en: [{ x: 0.125, y: 0.46 }, { x: 0.375, y: 0.72 }, { x: 0.625, y: 0.46 }, { x: 0.875, y: 0.72 }],
+  num: [{ x: 0.125, y: 0.75 }, { x: 0.375, y: 0.55 }, { x: 0.625, y: 0.75 }, { x: 0.875, y: 0.55 }],
 };
 const isLand = (o) => o === 'land' || o === 'landscape';
+// 가로 지도의 폭: 폰 가로처럼 아주 넓은 화면(비율 1.9 이상)은 2100 으로 그려 지역 4곳이 가운데에 몰리지 않게 (spots 는 비율이라 그대로)
+const isWide = () => typeof innerWidth === 'number' && innerWidth / innerHeight >= 1.9;
+const landW = () => (isWide() ? 2100 : 1600);
 export function mapSpots(worldId, orient) { const S = isLand(orient) ? SPOTS_L : SPOTS; return S[worldId] ? S[worldId].map(p => ({ ...p })) : null; }
 
 // ---------- 길: 지역 사이를 굽이쳐 잇는 부드러운 곡선 (Catmull-Rom → 베지어) ----------
 function route(worldId, L) {
-  const sp = (L ? SPOTS_L : SPOTS)[worldId].map(p => L ? [p.x * 1600, p.y * 1000] : [p.x * 1000, p.y * 1600]);
-  const pts = L ? [[-80, sp[0][1] + 40], ...sp, [1680, sp[3][1] - 20]] : [[sp[0][0] + (worldId === 'en' ? 60 : -60), 1700], ...sp];
+  const sp = (L ? SPOTS_L : SPOTS)[worldId].map(p => L ? [p.x * landW(), p.y * 1000] : [p.x * 1000, p.y * 1600]);
+  const pts = L ? [[-80, sp[0][1] + 40], ...sp, [landW() + 80, sp[3][1] - 20]] : [[sp[0][0] + (worldId === 'en' ? 60 : -60), 1700], ...sp];
   let d = `M${pts[0].map(r1).join(' ')}`; const samples = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
@@ -109,7 +112,7 @@ function parkMark(K) {
 }
 const parkDeco = (K) => tree(K, 170, 4, 0.6); // 관람차 옆 나무: 누를 곳 상자에 넣지 않아요
 
-const sizeOf = (L) => (L ? [1600, 1000] : [1000, 1600]);
+const sizeOf = (L) => (L ? [landW(), 1000] : [1000, 1600]);
 
 // ---------- 화면 끝까지 (viewBox 밖): 가로 폭의 150%, 세로 높이의 100% 까지 ----------
 const bleedBox = (W, H) => ({ x0: -1.5 * W, x1: 2.5 * W, y0: -H, y1: 2 * H });
@@ -139,10 +142,10 @@ function ridge(B, W, yL, yR, inner, up, bottom, step) {
   return d + ` L${B.x1} ${bottom} L${B.x0} ${bottom} Z`;
 }
 // 지도 SVG: viewBox 밖 그림이 보이게 (엔진은 화면 쪽에서 잘라요)
-const mapSvg = (K, s, L, id) => K.svg(s, L ? VBL : VB, `art map map-${id}` + (L ? ' map-land' : '')).replace('<svg ', '<svg overflow="visible" data-bleed="true" ');
+const mapSvg = (K, s, L, id) => K.svg(s, L ? `0 0 ${landW()} 1000` : VB, `art map map-${id}` + (L ? ' map-land' : '')).replace('<svg ', '<svg overflow="visible" data-bleed="true" ');
 
 function mapKo(L) {
-  const K = kit3(L ? 'mapkol' : 'mapko'); const R = route('ko', L); seed = 11; FAR = L ? 200 : 250;
+  const K = kit3(L ? 'mapkol' : 'mapko'); const R = route('ko', L); seed = 11; FAR = L ? 240 : 250;
   const [W, H] = sizeOf(L), top = L ? 250 : 180;
   const B = bleedBox(W, H);
   let s = wide(B, B.y0, H, K.linU('sky', [[0, '#9ED8FF'], [(top - 60) / H, '#CDEBFF'], [(top + 20) / H, '#F6FCFF']], 0, H));
@@ -156,7 +159,7 @@ function mapKo(L) {
   s += pa(ridge(B, W, top + 20, top, `L0 ${top + 20} C${W * 0.2} ${top - 30} ${W * 0.4} ${top + 30} ${W * 0.55} ${top + 10} C${W * 0.7} ${top - 20} ${W * 0.85} ${top + 20} ${W} ${top}`, 34, B.y1, 520), K.linU('grass', [[0, '#D0F4A8'], [0.4, '#B0E886'], [1, '#8FD968']], top - 20, H));
   s += scatter(W, H, { seed: 9, step: 420, p: 0.8, top: top + 130, inTop: top + 60 }, o => el(o.x, o.y, 140 + o.k * 140, 24 + o.t * 16, o.t < 0.5 ? '#D9F8B4' : '#8FD968', 'opacity=".35"'));
   for (let i = 0; i < 16; i++) s += el(rnd() * W, (L ? 380 : 300) + rnd() * (H - (L ? 400 : 330)), 140 + rnd() * 140, 24 + rnd() * 16, i % 2 ? '#D9F8B4' : '#8FD968', 'opacity=".35"');
-  const pond = L ? [1330, 440] : [130, 1180];
+  const pond = L ? [W - 330, 880] : [130, 1180];
   s += el(pond[0], pond[1], 126, 46, '#FFF0C4') + el(pond[0], pond[1] - 4, 110, 36, grad(K, 'pond', '#9BEAE6', '#4FBCEC')) + gloss(pond[0] - 55, pond[1] - 16, 24, 7, -10) + el(pond[0] + 40, pond[1] + 6, 22, 8, P.green[1]);
   s += road(R.d, { w: L ? 64 : 74, edge: '#FFFFFF', body: '#FFE3AE', dash: '#FFFFFF' });
   const items = [];
@@ -181,7 +184,7 @@ function mapKo(L) {
     return o.t < 0.24 ? tr(o.x, o.y, sc * 0.95) : o.t < 0.34 ? pn(o.x, o.y, sc * 0.85) : o.t < 0.52 ? bs(o.x, o.y, sc) : fl[Math.floor(o.k * 4)](o.x, o.y, 1);
   });
   [[busStopMark, 1.3], [farmMark, 1.2], [marketMark, 1.15], [parkMark, 1.0, parkDeco]].forEach(([f, k, deco], i) => {
-    const at = (body) => g(R.sp[i][0], R.sp[i][1], k * (L ? 0.8 : 1), body);
+    const at = (body) => g(R.sp[i][0], R.sp[i][1], L ? [1.2, 1.2, 1.3, 1.22][i] : k, body);
     s += spot(i, at(f(K))) + (deco ? at(deco(K)) : '');
   });
   return mapSvg(K, s, L, 'ko');
@@ -234,7 +237,7 @@ function deepMark(K) {
   return s;
 }
 function mapEn(L) {
-  const K = kit3(L ? 'mapenl' : 'mapen'); const R = route('en', L); seed = 23; FAR = L ? 200 : 250;
+  const K = kit3(L ? 'mapenl' : 'mapen'); const R = route('en', L); seed = 23; FAR = L ? 240 : 250;
   const [W, H] = sizeOf(L);
   const B = bleedBox(W, H);
   let s = wide(B, B.y0, B.y1, K.linU('sea', [[0, '#5FB8EE'], [0.35, '#66CFEA'], [0.7, '#7FE0E0'], [1, '#C4F6EE']], 0, H));
@@ -256,7 +259,7 @@ function mapEn(L) {
   const isle = [() => sandIsle(K, 120) + palm(K, -30, -4, 0.55), () => sandIsle(K, 110) + coral(K, -40, -4, 0.8, 'pink') + coral(K, 40, 0, 0.65, 'orange') + brain(K, 0, -8, 26, 'yellow'),
     () => sandIsle(K, 100) + rock(K, -10, 0, 0.6) + palm(K, 50, -2, 0.42, true)].map((f, i) => K.sym('isle' + i, f));
   s += scatter(W, H, { seed: 57, step: 620, p: 0.6, top: B.y0 + 300, road: R.tail }, o => (o.x > -160 && o.x < W + 160 && o.y < H + 120) ? '' : isle[Math.floor(o.t * 3)](o.x, o.y, 0.7 + o.k * 0.45));
-  [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], L ? 0.95 : 1.15, f(K))); });
+  [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], L ? 1.08 : 1.15, f(K))); });
   return mapSvg(K, s, L, 'en');
 }
 
@@ -292,7 +295,7 @@ function ringMark(K) {
   return planetoid(K, 134) + planet(K, 0, -168, 94, 'rose', 'yellow', -16) + el(100, -272, 17, 17, K.ball('aqua')) + el(-126, -96, 13, 13, K.ball('yellow')) + gloss(94, -278, 5, 3);
 }
 function mapNum(L) {
-  const K = kit3(L ? 'mapnuml' : 'mapnum'); const R = route('num', L); seed = 37; FAR = L ? 200 : 250;
+  const K = kit3(L ? 'mapnuml' : 'mapnum'); const R = route('num', L); seed = 37; FAR = L ? 240 : 250;
   const [W, H] = sizeOf(L);
   const B = bleedBox(W, H);
   let s = wide(B, B.y0, B.y1, K.linU('sky', [[0, '#5258C4'], [0.5, '#7B70DE'], [1, '#B9A0F2']], 0, H));
@@ -303,7 +306,7 @@ function mapNum(L) {
   });
   const tw = K.rad('tw', [[0, '#FFFFFF', 1], [0.4, '#FFFFFF', 0.7], [1, '#FFFFFF', 0]]);
   for (let i = 0; i < (L ? 130 : 120); i++) { const x = rnd() * W, y = rnd() * H, q = 4 + rnd() * 8; if (!far(x, y, R) && rnd() < 0.5) continue; s += el(r1(x), r1(y), r1(q), r1(q), tw); }
-  s += L ? planet(K, 70, 330, 46, 'aqua') + planet(K, 1530, 520, 34, 'orange', 'cream', -20) + planet(K, 800, 940, 26, 'rose')
+  s += L ? planet(K, 70, 330, 46, 'aqua') + planet(K, W - 70, 520, 34, 'orange', 'cream', -20) + planet(K, W / 2, 940, 26, 'rose')
     : planet(K, 90, 560, 46, 'aqua') + planet(K, 890, 1150, 38, 'orange', 'cream', -20) + planet(K, 880, 1500, 28, 'rose');
   // 밖의 반짝이·행성
   const tk = K.sym('tw', () => el(0, 0, 8, 8, tw));
@@ -314,7 +317,7 @@ function mapNum(L) {
   // 밖의 작은 별·소행성
   const ast = [() => planetoid(K, 90) + dome(K, -16, -4, 36, 'white', 'blue'), () => planetoid(K, 80) + star5(K, 0, -46, 26), () => planetoid(K, 70) + star5(K, -18, -30, 14, 'orange') + star5(K, 24, -44, 11, 'aqua')].map((f, i) => K.sym('ast' + i, f));
   s += scatter(W, H, { seed: 97, step: 640, p: 0.55, top: B.y0 + 300, road: R.tail }, o => (o.x > -130 && o.x < W + 130 && o.y < H + 100) ? '' : ast[Math.floor(o.t * 3)](o.x, o.y, 0.7 + o.k * 0.5));
-  [[rocketMark, 1.1], [moonTownMark, 1.3], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], k * (L ? 0.78 : 1), f(K))); });
+  [[rocketMark, 1.1], [moonTownMark, 1.3], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], L ? 1.15 : k, f(K))); });
   return mapSvg(K, s, L, 'num');
 }
 
@@ -324,7 +327,7 @@ const cache = new Map();
 export function worldMap(worldId, orient) {
   const f = MAPS[worldId];
   if (!f) return null;
-  const L = isLand(orient), k = worldId + (L ? ':land' : '');
+  const L = isLand(orient), k = worldId + (L ? ':land' + landW() : '');
   if (!cache.has(k)) cache.set(k, f(L));
   return cache.get(k);
 }

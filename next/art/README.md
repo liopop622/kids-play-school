@@ -116,3 +116,7 @@ busWindows('bus-full')   // [{x,y,w,h}, ...] 0~1, pic 그림 상자(정사각) �
 ## M2 라운드 5 (화면 전체)
 - `worldMap` 은 전과 같이 SVG 문자열(viewBox·spots 그대로). 루트에 `overflow="visible" data-bleed="true"`: 그림이 viewBox 밖 가로 ±150%, 세로 ±100% 까지 이어져요. 담는 칸에서 `overflow: hidden`·`border-radius` 를 풀고 화면에서 자르면 끝까지 차요.
 - 확인: `production/art/maps-bleed.html?w=ko&o=land`(&box=1 → viewBox 테두리), `production/art/bg-edges.html`(배경 아래 바닥색).
+
+## M2 라운드 6
+- 새 id: pic `key`(`pics9.js`), 배경 `island-open`(island 와 배치 같음, 상자만 열림, 바닥선 0.86).
+- 가로 지도는 화면 비율 1.9 이상이면 viewBox 2100×1000 (`mapSpots` 비율은 같음).
