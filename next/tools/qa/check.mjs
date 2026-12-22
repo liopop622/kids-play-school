@@ -12,6 +12,16 @@ import device from './check-device.mjs';
 import home from './check-home.mjs';
 
 const only = process.argv.slice(2);
+// --part 1/3: 무대 배치 검사를 나눠 돌려요(1..n 을 다 돌리면 전체와 같아요)
+let part = null;
+const pi = only.indexOf('--part');
+if (pi >= 0) {
+  part = String(only[pi + 1]).split('/').map(Number);
+  if (part.length !== 2 || !(part[0] >= 1 && part[0] <= part[1]) || only.join() !== only.filter((a, i) => a === 'stage' || i === pi || i === pi + 1).join() || !only.includes('stage')) {
+    console.error('사용법: check.mjs stage --part 1/3'); process.exit(2);
+  }
+  only.splice(pi, 2);
+}
 const CHECKS = [['data', data], ['art', art], ['voice', voice], ['play', play], ['stage', stage], ['device', device], ['home', home]];
 
 const t0 = Date.now();
@@ -24,7 +34,7 @@ try {
   for (const [key, fn] of CHECKS) {
     if (only.length && !only.includes(key)) continue;
     try {
-      const r = await fn({ browser, url: server.url, sink });
+      const r = await fn({ browser, url: server.url, sink, part });
       reports.push(...(Array.isArray(r) ? r : [r]));
     } catch (e) {
       const r = new Report(key); r.fail('검사 자체가 멈췄어요: ' + (e.stack || e.message).split('\n').slice(0, 3).join(' | ')); reports.push(r);

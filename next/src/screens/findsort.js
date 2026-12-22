@@ -555,7 +555,9 @@ export async function sortType(env, sc) {
     const portrait = H > W;
     const u = Math.max(64, Math.min(H * 0.3, W * 0.36));
     // 주인공 크기와 자리: 세로는 통 아래 땅, 가로는 통 왼쪽
-    const hs = hostEl.hidden ? 0 : Math.max(72, u * (portrait ? 0.7 : 0.65));
+    // 큰 가로 화면은 구석 주인공도 크게(1.6배)
+    const big = !portrait && innerWidth >= 701 && innerHeight >= 701;
+    const hs = hostEl.hidden ? 0 : Math.max(72, u * (portrait ? 0.7 : 0.65) * (big ? 1.6 : 1));
     const hostTop = H - hs - 6, hostRight = hs ? W * 0.015 + hs : 0;
     if (hs) Object.assign(hostEl.style, { width: hs + 'px', left: W * 0.015 + 'px', top: hostTop + 'px' });
     const bottomLimit = portrait && hs ? hostTop - 2 : H - 4; // 통 그림 아래끝이 넘지 않는 선

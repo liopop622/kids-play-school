@@ -75,3 +75,7 @@
 - `scene().ready`: 이 장면의 무대(배경·소품·자리)가 다 그려진 뒤 true. 봇은 장면이 바뀔 때 `index` 만 보지 말고 `ready` 도 기다려요(`Bot.ready(i)`). `scene().bg`·`decorOff`도 있어요.
 - `stage()`: 소품마다 `vis`(눈에 보이는 자리)·`shift`(엔진이 옮긴 x px), `badges`(세기 번호표와 맨 앞 여부), `bg`·`decorOff`.
 - `speechMs(from?, dedupe?)`: 말한 대사 전체가 실제로 걸릴 시간(녹음 길이). 봇 `explore` 경로가 판 길이 추정에 써요. `decorOffSupported()`.
+
+## 누를 곳 자리 (M2-R6)
+- '다음'·말하기 버튼은 모든 장면에서 화면 아래 가운데(폰 가로만 오른쪽 칸 가운데). 땅에 서지 않는 소품이 버튼에 걸리면 엔진이 위로 올려요. 소품의 `y`는 화면 아래 가운데를 비워 두는 편이 좋아요.
+- 무대 배치 검사는 `node next/tools/qa/check.mjs stage --part 1/3`(2/3, 3/3)으로 나눠 돌릴 수 있어요. 다 합치면 `stage` 와 같아요.

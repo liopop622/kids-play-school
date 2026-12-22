@@ -68,9 +68,10 @@ function judgeLayout(dev, vp, st, sc, rep) {
   const frac = S.h / vp.height;
   if (portrait && (frac < 0.58 || frac > 0.68)) rep.fail(`${at} 무대 높이가 화면의 ${(frac * 100).toFixed(0)}% (세로 기준 58~68%)`);
   if (S.y + S.h > vp.height + 1 || S.x < -1 || S.x + S.w > vp.width + 1) rep.fail(`${at} 무대가 화면 밖으로 잘려요 (${S.x},${S.y} ${S.w}x${S.h})`);
-  // 큰 가로 화면의 이야기·고르기·말하기는 40% (play.js sizeUnits)
-  const big = !portrait && vp.width >= 701 && vp.height >= 701 && S.w > S.h && !['count', 'find', 'sort'].includes(sc.type);
-  const u = Math.max(64, Math.min(S.h * (big ? 0.4 : 0.3), S.w * 0.36));
+  // 큰 가로 화면은 크게 (play.js sizeUnits)
+  const big = !portrait && vp.width >= 701 && vp.height >= 701;
+  const f = !big ? 0.3 : sc.type === 'pick' ? 0.44 : sc.type === 'count' && sc.choices?.length ? 0.38 : ['count', 'find', 'sort'].includes(sc.type) ? 0.3 : 0.4;
+  const u = Math.max(64, Math.min(S.h * f, S.w * 0.36));
   for (const p of st.props) {
     const s = (sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1;
     const want = Math.max(48, s * u);
@@ -94,8 +95,43 @@ function judgeLayout(dev, vp, st, sc, rep) {
   return { u: Math.round(u) };
 }
 
-export default async function run({ browser, url, sink }) {
-  const rep = new Report('무대 배치');
+// '다음'·말하기 버튼: 늘 같은 자리(화면 가로 가운데 ±5%, 아래 30% 안. 폰 가로는 오른쪽 칸), 소품·주인공과 안 겹침
+async function goButton(page, vp, seen) {
+  await page.waitForFunction(() => document.querySelector('.next-btn, .say-tap'), null, { timeout: 15000 });
+  await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 2000, polling: 50 }).catch(() => {});
+  const q = await page.evaluate(() => {
+    const e = document.querySelector('.next-btn, .say-tap'), st = window.__QA.stage();
+    if (!e || !st) return null;
+    // 누르는 동안의 흔들림·커짐을 빼고 자리(layout)를 재요
+    const r = e.getBoundingClientRect();
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: e.offsetWidth, h: e.offsetHeight,
+      things: st.props.map((p) => [`소품 '${p.k}'`, p.body]).concat(st.host ? [['구석 안내 캐릭터', st.host]] : []) };
+  });
+  if (!q) return ['버튼을 읽는 사이 화면이 넘어갔어요'];
+  const out = [];
+  const phoneLand = vp.width > vp.height && vp.height <= 500;
+  if (phoneLand) {
+    if (q.cx < vp.width * 0.7) out.push(`버튼 가운데 x=${Math.round(q.cx)} (폰 가로는 오른쪽 칸)`);
+  } else {
+    if (Math.abs(q.cx - vp.width / 2) > vp.width * 0.05) out.push(`버튼이 가로 가운데가 아니에요 (x=${Math.round(q.cx)}, 화면 가운데 ${vp.width / 2})`);
+    if (q.cy < vp.height * 0.7) out.push(`버튼이 아래 30% 밖이에요 (y=${Math.round(q.cy)} / ${vp.height})`);
+  }
+  seen.at ||= [q.cx, q.cy];
+  if (Math.hypot(q.cx - seen.at[0], q.cy - seen.at[1]) > 4) out.push(`버튼 자리가 장면마다 달라요 (${Math.round(q.cx)},${Math.round(q.cy)} ↔ ${seen.at.map(Math.round).join(',')})`);
+  // 둥근 버튼: 상자 안쪽 6px 을 겹침으로 봐요
+  const b = { l: q.cx - q.w / 2 + 6, r: q.cx + q.w / 2 - 6, t: q.cy - q.h / 2 + 6, b: q.cy + q.h / 2 - 6 };
+  for (const [name, o] of q.things) {
+    const ix = Math.min(b.r, o.x + o.w) - Math.max(b.l, o.x), iy = Math.min(b.b, o.y + o.h) - Math.max(b.t, o.y);
+    if (ix > 4 && iy > 4) out.push(`${name} 이 버튼과 겹쳐요 (${Math.round(ix)}x${Math.round(iy)}px)`);
+  }
+  return out;
+}
+
+// part = [i, n]: 무거운 묶음(기기·검사 단위)을 n 개로 나눠 i 번째만. 1..n 을 다 돌리면 전체와 같아요.
+export default async function run({ browser, url, sink, part }) {
+  let unit = 0;
+  const mine = () => !part || unit++ % part[1] === part[0] - 1;
+  const rep = new Report(part ? `무대 배치 (${part[0]}/${part[1]})` : '무대 배치');
   const { data, ctx: c0 } = await collect(browser, url, { sink });
   await c0.close();
   if (data.source !== 'content') { rep.fail('next/content 가 없어 무대 배치를 볼 수 없어요'); return rep; }
@@ -108,7 +144,7 @@ export default async function run({ browser, url, sink }) {
   // 기기 4가지 × 듣고 고르기 장면
   if (!pick) rep.warn('듣고 고르기 장면이 없어 보기 칸 배치를 못 봤어요');
   const sizes = [];
-  for (const [dev, vp] of Object.entries(DEV)) {
+  for (const [dev, vp] of mine() ? Object.entries(DEV) : []) {
     const target = pick || ground;
     if (!target) break;
     const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
@@ -133,7 +169,7 @@ export default async function run({ browser, url, sink }) {
   // 세기(T-021): 5개 이하는 한 줄, 타일 없이 바닥 위 / 1단계 개수 고르기는 점 묶음 카드
   const countTap = firstWith(data, (s) => s.type === 'count' && s.n <= 5);
   const countDots = firstWith(data, (s, lv) => s.type === 'count' && Array.isArray(s.choices) && (lv.tags?.stage || 1) === 1 && s.dots !== false);
-  for (const c of [countTap, countDots].filter(Boolean)) {
+  for (const c of mine() ? [countTap, countDots].filter(Boolean) : []) {
     const { ctx, page } = await newApp(browser, url, { sink });
     try {
       await enter(page, c.id, c.i, ['ask']);
@@ -160,7 +196,7 @@ export default async function run({ browser, url, sink }) {
     } catch (e) { rep.fail(`${c.id} 세기 확인 중 멈춤: ${e.message.split('\n')[0]}`); }
     await ctx.close();
   }
-  if (countTap) rep.info('세기 물건: 타일 없이 바닥선 위, 빈 구간에 한 줄(좁으면 두 줄)');
+  if (countTap && !part) rep.info('세기 물건: 타일 없이 바닥선 위, 빈 구간에 한 줄(좁으면 두 줄)');
 
   // T-024 세기 물건 ↔ 소품·주인공 겹침: 세기 장면 전부, 아이폰 세로·가로 (세기 물건이 다른 그림 위에 놓이면 "몇 개"를 헷갈려요)
   {
@@ -176,7 +212,7 @@ export default async function run({ browser, url, sink }) {
       await ctx.close();
       if (!decorOk && counts.length) rep.warn('art 에 세기용 배경 끄기(scene(bgId,{decor:false}) 또는 sceneDecor(bgId,false))가 없어요 — 세기 장면 하늘의 별·구름이 셀 물건과 헷갈릴 수 있어요 (아트에게)');
     }
-    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', DEV['아이패드 세로']], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]]) {
+    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', DEV['아이패드 세로']], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]].filter(mine)) {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
       let bad = 0;
       try {
@@ -242,6 +278,7 @@ export default async function run({ browser, url, sink }) {
   // R7(Q2): 버스에 탄 친구는 네모 바탕·자르기 없이, 버스 그림과 같은 부모 안에서 그림보다 뒤 층
   {
     const c = firstWith(data, (s, lv) => lv.id === 'ko-1-1' && s.type === 'story' && lv.scenes.indexOf(s) >= 3) || { id: 'ko-1-1', i: 3 };
+    if (mine()) {
     const { ctx, page } = await newApp(browser, url, { sink });
     try {
       await enter(page, c.id, c.i, ['next', 'ask', 'tapsay', 'listen', 'praise', 'narrate']);
@@ -256,12 +293,13 @@ export default async function run({ browser, url, sink }) {
       else rep.info(`버스에 탄 친구 ${r.length}명: 바탕 없음, 버스 그림 뒤 층 (${c.id} 장면${c.i + 1})`);
     } catch (e) { rep.fail('버스 탄 친구 확인 중 멈춤: ' + e.message.split('\n')[0]); }
     await ctx.close();
+    }
   }
 
   // T-038 다 센 뒤 숫자 배지가 공중에 남지 않음: 세기 장면 하나를 풀고 연출이 끝난 뒤 보이는 배지 0
   {
     const c = firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices) && s.dots === false) || firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices));
-    if (c) {
+    if (c && mine()) {
       const { ctx, page } = await newApp(browser, url, { sink });
       try {
         await enter(page, c.id, c.i, ['ask']);
@@ -286,9 +324,10 @@ export default async function run({ browser, url, sink }) {
     const scenes = [];
     for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (data.levels[id]?.scenes || []).forEach((sc, i) => scenes.push({ id, i, sc }));
     let shifted = 0;
-    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', { width: 1024, height: 1366 }], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]].map(async ([dev, vp]) => {
+    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', { width: 1024, height: 1366 }], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]].filter(mine).map(async ([dev, vp]) => {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
       let bad = 0;
+      const seen = {};
       try {
         await page.evaluate(() => window.__QA.fakeMic('denied')); // 말하기 장면이 저절로 끝나 화면이 넘어가지 않게(누르기 방식)
         await page.click('[data-tap=start]');
@@ -313,18 +352,21 @@ export default async function run({ browser, url, sink }) {
             if (cut.length) { rep.fail(`${at}: 소품 '${p.k}' 이 무대 밖으로 잘려요 (${cut.join(', ')}) — 자동 보정으로도 안 들어와요 (무대 폭 ${S.w}px 보다 크거나 y 가 가장자리)`); bad++; }
             if (p.shift) shifted++;
           }
+          if (!['find', 'sort', 'count', 'pick'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
         }
       } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
+      if (!bad && seen.at) rep.info(`다음·말하기 버튼 늘 (${seen.at.map(Math.round).join(',')}), 소품과 겹침 0 (${dev})`);
       if (!bad) rep.info(`배경이 화면 전체, 띠와 겹침 0, 소품이 무대 밖으로 잘리는 곳 0 (${dev}, 장면 ${scenes.length}곳)`);
     }));
-    rep.info(`엔진이 x 를 무대 안으로 자동 보정한 소품 ${shifted}개 (5기기 합)`);
+    if (!part) rep.info(`엔진이 x 를 무대 안으로 자동 보정한 소품 ${shifted}개 (5기기 합)`);
   }
 
   // T-033 빠른 연타(0.15초 간격)도 눌린 만큼 모두 세고, 번호를 차례로 부르고, 번호표가 맨 앞에 보임
   {
     const c = firstWith(data, (s) => s.type === 'count' && !s.choices && s.n >= 3);
-    if (!c) rep.warn('눌러서 세는 장면(n≥3)이 없어 빠른 연타 검사를 못 했어요');
+    if (!mine()) { /* 다른 몫 */ }
+    else if (!c) rep.warn('눌러서 세는 장면(n≥3)이 없어 빠른 연타 검사를 못 했어요');
     else {
       const { ctx, page } = await newApp(browser, url, { sink, query: { fast: '1' } });
       const at = `${c.id} 장면${c.i + 1}(세기 ${c.sc.n}개)`;
@@ -360,7 +402,7 @@ export default async function run({ browser, url, sink }) {
   }
 
   // T-027 주인공이 무대에 있으면(소품 host, 탈것 안 bus-full, 장면 hostHidden) 구석 안내 캐릭터는 숨김 — 해당 장면 전부(아이폰 세로)
-  {
+  if (mine()) {
     const HOST_ABOARD = ['bus-full'];
     const scenes = [];
     for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) {
@@ -390,7 +432,7 @@ export default async function run({ browser, url, sink }) {
     const list = [];
     for (const w of d.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (d.levels[id]?.scenes || []).forEach((sc, i) => { if (sc.type === 'find' || sc.type === 'sort') list.push({ id, i, sc }); });
     if (!list.length) { rep.info(`[${set}] 찾기·분류 장면이 아직 없어요`); continue; }
-    await Promise.all(Object.entries(DEV).map(async ([dev, vp]) => {
+    await Promise.all(Object.entries(DEV).filter(mine).map(async ([dev, vp]) => {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink, query });
       let bad = 0;
       try {
@@ -516,7 +558,7 @@ export default async function run({ browser, url, sink }) {
     for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (data.levels[id]?.scenes || []).forEach((sc, i) => {
       if (sc.type === 'sort' || (sc.type === 'say' && (typeof sc.onCorrect?.to === 'number' || (sc.onCorrect?.fx || sc.fx) === 'splash'))) list.push({ id, i, sc });
     });
-    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND]].map(async ([dev, vp]) => {
+    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND]].filter(mine).map(async ([dev, vp]) => {
       // fast 2: 정답 연출 뒤 다음 장면으로 넘어가기 전에 잴 틈(약 0.7초)
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink, query: { fast: '2' } });
       let bad = 0;
@@ -578,7 +620,7 @@ export default async function run({ browser, url, sink }) {
   }
 
   // 주인공 소품 ↔ 구석 안내 캐릭터, 캐릭터 누르면 다시 듣기
-  {
+  if (mine()) {
     const { ctx, page } = await newApp(browser, url, { sink });
     try {
       if (hostProp) {
@@ -606,7 +648,7 @@ export default async function run({ browser, url, sink }) {
   }
 
   // 글꼴
-  {
+  if (mine()) {
     const { ctx, page } = await newApp(browser, url, { sink });
     const f = await page.evaluate(async () => {
       await document.fonts.load('20px Jua', '가나다'); await document.fonts.load('20px "Baloo 2"', 'Abc');
@@ -620,7 +662,7 @@ export default async function run({ browser, url, sink }) {
   }
 
   // 나레이션 중 소품 누르기: 나레이션이 끊기지 않고, 소품 말은 뒤에 (실제 소리 길이로 재요: skipaudio 끔)
-  if (story) {
+  if (story && mine()) {
     const { ctx, page } = await newApp(browser, url, { sink, query: { fast: '1' } });
     try {
       await page.evaluate(() => window.__QA.fakeSpeech(1500)); // 문장마다 1.5초 말하는 중
