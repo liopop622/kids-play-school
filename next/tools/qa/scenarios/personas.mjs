@@ -392,16 +392,16 @@ async function parent(browser, url, dev) {
     r.notes.push(`이름 저장: ${JSON.stringify(nm)}`);
     if (nm !== '서아') r.fails.push('이름이 저장되지 않았어요');
     // 소리 설정·모두 열기
-    for (const k of ['bgm', 'sfx', 'mic', 'unlockAll']) {
+    for (const k of ['mic', 'unlockAll']) {
       const b = (await page.evaluate(() => window.__QA.state().settings)) || {};
       await ptap('set:' + k); await sleep(80);
       const a = await page.evaluate(() => window.__QA.state().settings);
-      const def = { bgm: true, sfx: true, mic: true, unlockAll: false };
+      const def = { mic: true, unlockAll: false };
       const was = k in b ? b[k] : def[k];
       if (a[k] === was) r.fails.push(`'${k}' 토글이 바뀌지 않았어요`);
     }
-    // 되돌리기 (bgm/sfx/mic 다시 켜기)
-    for (const k of ['bgm', 'sfx', 'mic']) await ptap('set:' + k);
+    // 되돌리기 (mic 다시 켜기). 소리 크기 막대는 check-play 의 부모 화면 검사가 봐요
+    await ptap('set:mic');
     const s2 = await page.evaluate(() => window.__QA.state().settings);
     r.notes.push(`설정 토글 저장: ${JSON.stringify(s2)}`);
     // 기록 보기

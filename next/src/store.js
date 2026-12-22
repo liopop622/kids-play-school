@@ -4,8 +4,9 @@ const PREFIX = 'kps1.';
 export const KEYS = ['name', 'stars.total', 'stars.today', 'lastPlayed', 'progress', 'resume', 'stickers', 'log', 'settings'];
 
 export const DEFAULT_SETTINGS = {
-  bgm: true,        // 배경음악
-  sfx: true,        // 효과음
+  volVoice: 100,    // 목소리 크기 0~100
+  volBgm: 50,       // 배경음악 크기 0~100 (0 = 끔)
+  volSfx: 80,       // 효과음 크기 0~100 (0 = 끔)
   mic: true,        // 말하기 문제 (끄면 누르기로 대신)
   unlockAll: false, // 모두 열기
   timeLimit: 0,     // 하루 이용 시간(분), 0 = 끔 (결정 7: 기본 꺼짐, 켜면 15분)
@@ -123,7 +124,13 @@ export function logEvent(kind, data = {}) {
 }
 
 // ---- 설정 ----
-export function settings() { return { ...DEFAULT_SETTINGS, ...(read('settings', null) || {}) }; }
+export function settings() {
+  const { bgm, sfx, ...s } = read('settings', null) || {};
+  // 예전 켜짐/꺼짐 설정: 꺼 두었던 소리는 크기 0 으로 이어받아요
+  if (bgm === false) s.volBgm ??= 0;
+  if (sfx === false) s.volSfx ??= 0;
+  return { ...DEFAULT_SETTINGS, ...s };
+}
 export function patchSettings(patch) {
   const s = { ...settings(), ...patch };
   write('settings', s);

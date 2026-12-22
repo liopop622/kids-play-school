@@ -99,6 +99,22 @@ async function parentGate(browser, url, sink, rules, viewport = IPHONE) {
     await bot.waitScreen('parent');
     await bot.tap('set:unlockAll'); await sleep(100);
     if (!(await page.evaluate(() => window.__QA.state().settings?.unlockAll))) errs.push('모두 열기를 눌렀는데 설정에 저장되지 않았어요');
+    // 소리 크기 막대 3개: 화면 안에 있고, 옮기면 저장되고, 실제 소리 세기가 바뀌고, 0 이면 완전히 꺼져요
+    for (const [key, gain] of [['volVoice', 'voice'], ['volBgm', 'bgm'], ['volSfx', 'sfx']]) {
+      const el = page.locator(`[data-vol="${key}"]`);
+      await el.scrollIntoViewIfNeeded();
+      const box = await el.boundingBox();
+      if (!box || box.width < 80 || box.height < 44) { errs.push(`소리 크기 막대 ${key} 가 없거나 작아요 ${JSON.stringify(box)}`); continue; }
+      const seen = [];
+      for (const at of [0, 0.5, 1]) {
+        await page.mouse.click(box.x + 1 + (box.width - 2) * at, box.y + box.height / 2);
+        await sleep(350);
+        seen.push(await page.evaluate(async ([k, g]) => ({ set: window.__QA.state().settings?.[k], gain: (await import('./src/audio.js')).levels()?.[g] }), [key, gain]));
+      }
+      const [lo, mid, hi] = seen;
+      if (lo.set !== 0 || hi.set !== 100 || !(mid.set > 30 && mid.set < 70)) errs.push(`${key} 막대를 옮겼는데 저장값이 달라요 ${JSON.stringify(seen)}`);
+      if (!(lo.gain < 0.01 && mid.gain > lo.gain && hi.gain > mid.gain)) errs.push(`${key} 막대를 옮겼는데 소리 세기가 안 바뀌어요 ${JSON.stringify(seen)}`);
+    }
     await bot.tap('set:reset'); await sleep(50);
     if (!(await page.evaluate(() => window.__QA.state().settings?.unlockAll))) errs.push('기록 지우기를 한 번만 눌렀는데 지워졌어요 (확인 한 번 더 필요)');
     await bot.tap('set:reset'); await sleep(50);
