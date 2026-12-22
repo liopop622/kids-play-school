@@ -37,6 +37,30 @@ async function enter(page, level, scene, phases) {
   await sleep(120);
 }
 
+// 페이지 안에서: 배경 그림(모자란 아래는 바닥색)이 화면을 다 덮는지, 누를 것·소품이 띠의 칩과 겹치지 않는지
+export function fullScreen() {
+  const out = [], vw = innerWidth, vh = innerHeight;
+  const R = (e) => e.getBoundingClientRect();
+  const bg = document.querySelector('.stage-bg'), pics = [...document.querySelectorAll('.stage-bg .bg-pic')];
+  if (!bg || !pics.length) return ['화면 전체 배경이 없어요'];
+  const b = R(bg), p = R(pics[pics.length - 1]), floor = bg.querySelector('.bg-floor');
+  const f = floor && !floor.hidden ? R(floor) : null;
+  if (b.left > 0.5 || b.top > 0.5 || b.right < vw - 0.5 || b.bottom < vh - 0.5) out.push(`배경 층이 화면보다 작아요 (${Math.round(b.left)},${Math.round(b.top)} ~ ${Math.round(b.right)},${Math.round(b.bottom)})`);
+  if (p.left > 0.5 || p.right < vw - 0.5 || p.top > 0.5) out.push(`배경 그림이 왼쪽·오른쪽·위를 다 덮지 않아요 (${Math.round(p.left)},${Math.round(p.top)} ~ ${Math.round(p.right)})`);
+  if (p.bottom < vh - 0.5 && !(f && f.top <= p.bottom + 0.5 && f.bottom >= vh - 0.5)) out.push(`배경 아래가 ${Math.round(vh - p.bottom)}px 비어요`);
+  const st = document.querySelector('.stage');
+  if (st) { const cs = getComputedStyle(st); if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.boxShadow !== 'none' || parseFloat(cs.borderRadius) > 0) out.push('무대에 액자(바탕색·테두리·둥근 모서리)가 있어요'); }
+  const chips = [...document.querySelectorAll('.bar .btn, .bar .stat, .bar .dots')].filter((e) => !e.closest('[hidden]') && R(e).width);
+  const things = [...document.querySelectorAll('.choice, .next-btn, .say-tap, .sort-item:not(.placed), .sort-bin, .count-item')].map((e) => [e.dataset.tap || e.className.split(' ')[0], R(e)]);
+  const q = window.__QA.stage();
+  for (const x of q?.props || []) things.push([`소품 '${x.k}'`, { left: x.vis.x, top: x.vis.y, right: x.vis.x + x.vis.w, bottom: x.vis.y + x.vis.h }]);
+  for (const [name, a] of things) for (const c of chips) {
+    const r = R(c);
+    if (Math.min(a.right, r.right) - Math.max(a.left, r.left) > 6 && Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top) > 6) { out.push(`${name} 이 위쪽 띠(${c.className.split(' ').pop()})와 겹쳐요`); break; }
+  }
+  return out;
+}
+
 function judgeLayout(dev, vp, st, sc, rep) {
   const at = `[${dev}]`;
   const portrait = vp.height > vp.width;
@@ -258,7 +282,7 @@ export default async function run({ browser, url, sink }) {
     const scenes = [];
     for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (data.levels[id]?.scenes || []).forEach((sc, i) => scenes.push({ id, i, sc }));
     let shifted = 0;
-    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', { width: 1024, height: 1366 }]].map(async ([dev, vp]) => {
+    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', { width: 1024, height: 1366 }], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]].map(async ([dev, vp]) => {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
       let bad = 0;
       try {
@@ -272,6 +296,9 @@ export default async function run({ browser, url, sink }) {
           const st = await page.evaluate(() => window.__QA.stage());
           if (!st) { rep.fail(`${at}: 무대를 읽는 사이 화면이 넘어갔어요`); bad++; continue; }
           const S = st.stage;
+          // 배경이 화면 네 귀퉁이·가장자리까지, 소품은 위쪽 띠·보기 카드와 안 겹침
+          await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 2000, polling: 50 }).catch(() => {});
+          for (const m of await page.evaluate(fullScreen)) { rep.fail(`${at}: ${m}`); bad++; }
           for (const p of st.props) {
             const v = p.vis;
             const cut = [];
@@ -285,9 +312,9 @@ export default async function run({ browser, url, sink }) {
         }
       } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
-      if (!bad) rep.info(`소품이 무대 밖으로 잘리는 곳 0 (${dev}, 장면 ${scenes.length}곳)`);
+      if (!bad) rep.info(`배경이 화면 전체, 띠와 겹침 0, 소품이 무대 밖으로 잘리는 곳 0 (${dev}, 장면 ${scenes.length}곳)`);
     }));
-    rep.info(`엔진이 x 를 무대 안으로 자동 보정한 소품 ${shifted}개 (3기기 합)`);
+    rep.info(`엔진이 x 를 무대 안으로 자동 보정한 소품 ${shifted}개 (5기기 합)`);
   }
 
   // T-033 빠른 연타(0.15초 간격)도 눌린 만큼 모두 세고, 번호를 차례로 부르고, 번호표가 맨 앞에 보임

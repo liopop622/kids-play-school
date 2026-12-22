@@ -3,6 +3,7 @@
 // 아이가 스크롤을 못 하므로 누를 곳이 화면 밖이거나 문서가 스크롤되면 실패예요(부모 화면도 같은 기준).
 import { Report, newApp, measureRules, judgeRules, IPHONE, IPHONE_LAND, sleep } from './lib.mjs';
 import { collect } from './collect.mjs';
+import { fullScreen } from './check-stage.mjs';
 
 export const DEVICES = {
   '아이폰 세로': IPHONE, '아이폰 가로': IPHONE_LAND,
@@ -64,6 +65,7 @@ export default async function run({ browser, url, sink }) {
           return { bad, scroll, who, vw, vh, taps: window.__QA.targets().length };
         });
         checked++;
+        if (id === 'play' || id === 'complete') for (const msg of await page.evaluate(fullScreen)) rep.fail(`[${dev}] ${name}: ${msg}`);
         // 시작·홈은 한 장면이라 누를 곳 크기·개수·겹침도 기기마다 재요
         if (id === 'start' || id === 'home') {
           if (name === '홈(이어하기)' && !(await page.evaluate(() => window.__QA.targets().some((t) => t.id === 'resume')))) rep.fail(`[${dev}] ${name}: 이어하기 말풍선이 없어요`);

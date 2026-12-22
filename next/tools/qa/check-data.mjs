@@ -132,10 +132,11 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
             else ks.set(ek, e);
           }
         }
+        if (oc.bg != null && !isStr(oc.bg)) rep.fail(`${a} onCorrect.bg: 배경 id(글자)`);
         if (s.type === 'story') rep.warn(`${a} onCorrect: 이야기 장면엔 정답이 없어 쓰이지 않아요`);
         if (oc.anim != null && !SHOW.has(oc.anim)) rep.fail(`${a} onCorrect.anim '${oc.anim}' (허용: ${[...SHOW].join('·')})`);
         if (oc.fx != null && !FX.has(oc.fx)) rep.fail(`${a} onCorrect.fx '${oc.fx}' (허용: ${[...FX].join('·')})`);
-        if (oc.anim == null && oc.fx == null && oc.say == null && oc.enter == null) rep.warn(`${a} onCorrect: anim·fx·say·enter 가 다 없어요`);
+        if (oc.anim == null && oc.fx == null && oc.say == null && oc.enter == null && oc.bg == null) rep.warn(`${a} onCorrect: anim·fx·say·enter·bg 가 다 없어요`);
         // to 가 숫자면 도착 x%: target(또는 연출 대상 소품)이 거기까지 달려가 서요
         if (typeof oc.to === 'number') {
           if (!(oc.to >= 0 && oc.to <= 100)) rep.fail(`${a} onCorrect.to: 도착 x 는 0~100`);
@@ -255,6 +256,10 @@ export default async function run({ browser, url, sink }) {
   for (const [id, lv] of Object.entries(data.levels)) {
     if (typeof lv?.cover !== 'string' || lv.cover === 'host') continue;
     if (!(await page.evaluate((c) => window.__QA.art('pic', c), lv.cover))) rep.fail(` 판 ${id}: cover '${lv.cover}' 그림이 next/art 에 없어요`);
+  }
+  for (const [id, lv] of Object.entries(data.levels)) for (const s of lv?.scenes || []) {
+    const bg = s.onCorrect?.bg;
+    if (typeof bg === 'string' && !(await page.evaluate((c) => window.__QA.art('scene', c), bg))) rep.fail(` 판 ${id}: onCorrect.bg '${bg}' 배경이 next/art 에 없어요`);
   }
   await ctx.close();
   if (data.source !== 'content') {
