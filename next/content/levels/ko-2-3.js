@@ -16,9 +16,9 @@ export default {
       bg: 'farm',
       props: [
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'chick', x: 46, y: 84, s: 0.6, ground: true, tap: { say: ['삐약! 언니 오빠가 안 보여요.', '삐약삐약! 무서워요.', '브~, 병아리! 내 이름이에요.'], anim: 'shake' } },
-        { pic: 'duck', x: 68, y: 84, s: 0.7, ground: true, tap: { say: ['꽥꽥! 아까 저쪽에서 봤어.', '꽥꽥! 노란 친구들이 뛰어갔어.', '꽥꽥! 울지 마, 아가야.'], anim: 'jump' } },
-        { pic: 'hen', x: 76, y: 62, s: 0.9, tap: { say: ['꼬꼬! 우리 아가들 어디 있니?', '꼬꼬댁! 엄마가 찾고 있어.', '꼬꼬! 삐약 소리가 들리니?'], anim: 'bounce' } },
+        { pic: 'chick', x: 42, y: 84, s: 0.55, ground: true, tap: { say: ['삐약! 언니 오빠가 안 보여요.', '삐약삐약! 무서워요.', '브~, 병아리! 내 이름이에요.'], anim: 'shake' } },
+        { pic: 'duck', x: 60, y: 84, s: 0.6, ground: true, tap: { say: ['꽥꽥! 아까 저쪽에서 봤어.', '꽥꽥! 노란 친구들이 뛰어갔어.', '꽥꽥! 울지 마, 아가야.'], anim: 'jump' } },
+        { pic: 'hen', x: 84, y: 84, s: 0.95, ground: true, tap: { say: ['꼬꼬! 우리 아가들 어디 있니?', '꼬꼬댁! 엄마가 찾고 있어.', '꼬꼬! 삐약 소리가 들리니?'], anim: 'bounce' } },
       ],
       say: '삐약삐약! 아기 병아리가 혼자 울어요. 엄마 닭이 아기들을 찾아요.',
       type: 'story',

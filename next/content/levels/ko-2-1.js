@@ -100,7 +100,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '우와! 목소리가 정말 커요!',
-      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'cloud' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
+      onCorrect: { target: 'sky', swap: { k: 'sky', pic: 'sun' }, say: '비가 그치고 해님이 나왔어요!', also: [{ k: 'dog', anim: 'jump' }, { k: 'cat', anim: 'jump' }] },
     },
   ],
 };

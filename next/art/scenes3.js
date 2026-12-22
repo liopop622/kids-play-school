@@ -133,9 +133,10 @@ export const dome = (K, x, y, q, c, door = 'yellow') => shadow(K, x + q * 0.08, 
 const rays = (K, list) => list.map(([x, o]) => pa(`M${x} 0 L${x + 120} 0 L${x + 450} 1000 L${x + 230} 1000 Z`, K.lin('ray' + x, [[0, '#FFFFFF', o], [1, '#FFFFFF', 0]]))).join('');
 
 // ---------------- 낮 공통 ----------------
-function daySky(K, decor) {
+// sunOn=false: 이야기에서 해가 따로 나오는 배경(해가 둘이 되지 않게)
+function daySky(K, decor, sunOn = true) {
   let s = sky(K, [[0, '#9ED8FF'], [0.45, '#CDEBFF'], [0.68, '#F6FCFF']]);
-  if (decor) s += sun(K, 300, 170) + cloud(640, 150, 1.05) + cloud(1220, 115, 0.85) + cloud(1480, 270, 0.6) + cloud(100, 340, 0.55);
+  if (decor) s += (sunOn ? sun(K, 300, 170) : '') + cloud(640, 150, 1.05) + cloud(1220, 115, 0.85) + cloud(1480, 270, 0.6) + cloud(100, 340, 0.55);
   return s;
 }
 const farHills = K =>
@@ -172,7 +173,7 @@ const DRAW = {
   },
 
   beach(K, D) {
-    let s = daySky(K, D);
+    let s = daySky(K, D, false);
     s += full(K, 'M1220 552 C1260 500 1350 494 1420 552 Z', 'isl', '#D9F6E0', '#BDEBCB') + full(K, 'M180 552 C220 520 290 518 340 552 Z', 'isl2', '#D9F6E0', '#BDEBCB');
     // 바다
     s += rc(0, 548, 1600, 260, 0, K.lin('sea', [[0, '#9BEAE6'], [0.4, '#6FD8E4'], [1, '#4FBCEC']])) + rc(0, 546, 1600, 8, 4, '#FFFFFF', 'opacity=".7"');
@@ -281,7 +282,7 @@ const DRAW = {
   },
 
   farm(K, D) {
-    let s = daySky(K, D) + farHills(K);
+    let s = daySky(K, D, false) + farHills(K);
     s += full(K, 'M0 700 C300 660 700 650 1000 668 C1300 688 1500 668 1600 680 L1600 800 L0 800 Z', 'field', '#FFEA9A', '#F4D46C');
     for (let i = 0; i < 8; i++) s += ln(`M${i * 220 + 20} 698 Q${i * 220 + 70} 724 ${i * 220 + 130} 750`, '#EDC456', 10, 'opacity=".55"');
     // 풍차
