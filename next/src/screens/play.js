@@ -210,6 +210,8 @@ export default {
       const want = groundWanted(st.sc, W, H);
       if (want != null && want * 100 < pct - 0.5) pct = want * 100;
       stage.style.setProperty('--ground', pct.toFixed(2) + '%');
+      // 바닥선을 올린 장면은 땅에 안 붙인 소품의 y 도 같은 비율로 올려요(작가의 y 는 바닥선 84% 기준). 안 그러면 차에 탄 친구가 차 밑으로 떨어져요.
+      stage.style.setProperty('--ky', goScene(st.sc) && wide() ? Math.min(1, pct / 84).toFixed(4) : '1');
       live.ground = { pct: +pct.toFixed(2), units: gy };
       placeBg();
       st.relayout?.();
@@ -1194,7 +1196,7 @@ export default {
       const el = h('div', {
         class: 'prop' + (pr.ground ? ' ground' : '') + (isHost ? ' is-host' : '') + (pr.hideBehind ? ' hid' : ''),
         'data-k': k, 'data-pic': pr.pic, 'data-cover': pr.hideBehind || null,
-        style: { left: pr.x + '%', top: pr.ground ? null : pr.y + '%', '--s': s,
+        style: { left: pr.x + '%', top: pr.ground ? null : `calc(${pr.y}% * var(--ky, 1))`, '--s': s,
           '--peek-y': Number(pr.peek) > 0 ? -Math.min(0.4, Number(pr.peek)) * 100 + '%' : null, // 숨은 소품이 가림 그림 위로 보이는 비율
           '--cover-s': Number(pr.coverS) > 0 ? Math.min(2, Number(pr.coverS)) : null }, // 가림 그림만 키움
       }, h('div', { class: 'peek' }, inner));
