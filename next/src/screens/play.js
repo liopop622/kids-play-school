@@ -161,7 +161,7 @@ export default {
     }
     // many: 분류는 같은 친구가 둘이면 둘 다 보여요
     function seat(map, busId, rid, many) {
-      if (!rid || !hasWindows(busId)) return;
+      if (!rid || !hasWindows(busId) || !isFriend(rid)) return;
       const list = (map[busKey(busId)] ||= []);
       if ((many || !list.includes(rid)) && list.length < riderSlots(busId).length) list.push(rid);
     }
@@ -201,6 +201,7 @@ export default {
     function layout() {
       const W = stage.clientWidth, H = stage.clientHeight;
       if (!W || !H || !st.sc) return;
+      sizeUnits(W, H);
       const gy = groundOf(st.sc.bg);
       const k = Math.max(W / 1600, H / 1000);
       const off = (1000 * k - H) / 2;
@@ -209,11 +210,41 @@ export default {
       const want = groundWanted(st.sc, W, H);
       if (want != null && want * 100 < pct - 0.5) pct = want * 100;
       stage.style.setProperty('--ground', pct.toFixed(2) + '%');
+      // 바닥선을 올린 장면은 땅에 안 붙인 소품의 y 도 같은 비율로 올려요(작가의 y 는 바닥선 84% 기준). 안 그러면 차에 탄 친구가 차 밑으로 떨어져요.
+      stage.style.setProperty('--ky', goScene(st.sc) && wide() ? Math.min(1, pct / 84).toFixed(4) : '1');
       live.ground = { pct: +pct.toFixed(2), units: gy };
       placeBg();
       st.relayout?.();
       clampProps();
       layoutCount();
+    }
+    // 소품 단위(--u)와 구석 주인공 크기(--hw)는 px 로 넣어요. 큰 화면에서 flex 로 늘린 무대는 cqh 가 0 이 되어 최소값으로 떨어졌어요(W1).
+    // 큰 가로 화면은 캐릭터를 크게: 이야기·말하기 40%, 보기 카드가 있는 고르기 44%·세기 38%(그 무대는 카드 위까지라 낮아요).
+    const wide = () => innerWidth > innerHeight && innerWidth >= 701 && innerHeight > 500;
+    // '다음'·말하기 버튼이 나오는 장면(무대를 아래까지 쓰고 버튼은 화면 아래 가운데, style.css .over-tray)
+    const goScene = (sc) => !['find', 'sort', 'count', 'pick'].includes(sc.type);
+    function sizeUnits(W, H) {
+      const big = wide() && (goScene(st.sc) || innerHeight >= 701);
+      let f = 0.3;
+      if (big) {
+        if (goScene(st.sc)) f = 0.4;
+        else if (st.sc.type === 'pick') f = 0.44;
+        else if (st.sc.type === 'count' && st.sc.choices?.length) f = 0.38;
+      }
+      const u = Math.max(64, Math.min(H * f, W * 0.36));
+      stage.style.setProperty('--u', u.toFixed(1) + 'px');
+      stage.style.setProperty('--hw', Math.max(72, Math.min(W * 0.2, H * (big ? 0.3 : 0.24), big ? 260 : 180)).toFixed(1) + 'px');
+    }
+    // 화면 아래 가운데에 고정한 버튼이 차지하는 자리(화면 px). 폰 가로(버튼이 오른쪽 칸)에서는 null.
+    function goZone() {
+      if (!goScene(st.sc) || getComputedStyle(tray).position !== 'fixed') return null;
+      const r = tray.getBoundingClientRect();
+      const large = innerWidth >= 700 && innerHeight >= 700;
+      const say = st.sc.type === 'say';
+      const size = say ? (large ? 160 : 120) : large ? 140 : 104;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      // 말하기는 왼쪽에 진행 동그라미가 붙어요
+      return { l: cx - size / 2 - (say ? 112 : 6), r: cx + size / 2 + 6, t: cy - size / 2 - 6 };
     }
     // 배경: 화면 폭을 덮고, 그림의 바닥선이 무대 바닥선과 같은 화면 높이에 오게. 위가 모자라면 키우고, 아래가 모자라면 바닥색.
     function placeBg() {
@@ -252,6 +283,10 @@ export default {
       if (sc.type === 'find' && H > W && (waterOf(sc.bg)?.[1] ?? 0) >= 900 && (sc.props || []).some(inWater)) return null;
       if (sc.type === 'find') return W > H ? 0.64 : 0.58; // 세로는 빈 하늘이 절반을 넘지 않게
       if (sc.type === 'sort') return W > H ? 0.64 : 0.62;
+      // 큰 가로 화면의 이야기·말하기: 발이 버튼 위에 오게 바닥선을 화면 높이의 73.5% 에
+      if (goScene(sc) && wide()) return (innerHeight * 0.735 - stage.getBoundingClientRect().top) / H;
+      // 큰 화면의 고르기: 캐릭터를 키워도 발밑의 가림 그림이 무대 아래로 잘리지 않게
+      if (sc.type === 'pick' && wide() && innerHeight >= 701) return 0.82;
       if (sc.type === 'count' && (sc.n | 0) >= 6 && W > H && H < 600) return (H - 84) / H; // 두 줄(64px)이 모두 땅 위
       return null;
     }
@@ -280,6 +315,7 @@ export default {
       const pad = Math.max(2, W * 0.01);
       const els = [...propsEl.querySelectorAll('.prop')];
       for (const el of els) { el.style.removeProperty('margin-left'); el.style.removeProperty('margin-top'); delete el.dataset.shift; }
+      const zone = goZone();
       for (const el of els) {
         if (/\b(gone|landing|fx-\w+)\b/.test(el.className)) continue;
         const b = visRect(el, w.id);
@@ -294,6 +330,10 @@ export default {
         if (under > 0.5 && !el.matches('.ground,.find-spot')) el.style.marginTop = (-under).toFixed(1) + 'px';
         const over = (sr.top - b.y) / f + 2; // 위쪽 띠 밑으로 올라가면 내려요
         if (over > 0.5 && !el.matches('.ground,.find-spot')) el.style.marginTop = over.toFixed(1) + 'px';
+        // 아래 가운데 버튼과 겹치는 (땅에 서지 않는) 소품은 버튼 위로 올려요
+        if (zone && !el.matches('.ground,.find-spot') && b.x + dx < zone.r && b.x + b.w + dx > zone.l && b.y + b.h > zone.t) {
+          el.style.marginTop = ((parseFloat(el.style.marginTop) || 0) - (b.y + b.h - zone.t) / f).toFixed(1) + 'px';
+        }
         if (Math.abs(dx) > 0.5) { el.style.marginLeft = dx.toFixed(1) + 'px'; el.dataset.shift = String(Math.round(dx)); }
       }
     }
@@ -1156,7 +1196,7 @@ export default {
       const el = h('div', {
         class: 'prop' + (pr.ground ? ' ground' : '') + (isHost ? ' is-host' : '') + (pr.hideBehind ? ' hid' : ''),
         'data-k': k, 'data-pic': pr.pic, 'data-cover': pr.hideBehind || null,
-        style: { left: pr.x + '%', top: pr.ground ? null : pr.y + '%', '--s': s,
+        style: { left: pr.x + '%', top: pr.ground ? null : `calc(${pr.y}% * var(--ky, 1))`, '--s': s,
           '--peek-y': Number(pr.peek) > 0 ? -Math.min(0.4, Number(pr.peek)) * 100 + '%' : null, // 숨은 소품이 가림 그림 위로 보이는 비율
           '--cover-s': Number(pr.coverS) > 0 ? Math.min(2, Number(pr.coverS)) : null }, // 가림 그림만 키움
       }, h('div', { class: 'peek' }, inner));
@@ -1227,6 +1267,8 @@ export default {
       stage.parentElement.classList.toggle('no-tray', sc.type === 'find' || sc.type === 'sort');
       // 가로 화면에서 보기 칸이 비는 유형은 무대를 넓게
       stage.parentElement.classList.toggle('no-tray-l', sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length));
+      // 이야기·말하기: '다음'·말하기 버튼은 늘 화면 아래 가운데(폰 가로만 오른쪽 칸). style.css .over-tray
+      stage.parentElement.classList.toggle('over-tray', goScene(sc));
       hostEl.style.left = hostEl.style.top = hostEl.style.width = '';
       propsEl.innerHTML = '';
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));

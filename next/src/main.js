@@ -64,6 +64,7 @@ async function boot() {
   view = document.getElementById('view');
   const root = document.getElementById('app');
   ui.mountFrame(root);
+  ui.secondFingerTaps();
   if (params.get('fast')) setScale(Number(params.get('fast')) || 1);
   if (params.get('skipaudio')) audio.setSkip(true);
   if (params.get('mic')) mic.setFake(params.get('mic'));

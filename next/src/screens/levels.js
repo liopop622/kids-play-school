@@ -45,7 +45,8 @@ export default {
     if (!w || !rr) return nav.go('home');
     if (w.lang === 'en') view.classList.add('lang-en');
     const r = rr.region;
-    frame({ home: 'tap', onHome: () => nav.go('home') });
+    // 판 고르기의 집 버튼은 한 단계 위(지도)로. 지도의 집 버튼이 홈으로 가요.
+    frame({ home: 'tap', onHome: () => nav.go('map', { world: w.id }) });
     const bgPic = h('div', { class: 'lv-pic-bg' });
     const floor = h('div', { class: 'lv-floor' });
     const bg = h('div', { class: 'lv-scene', 'aria-hidden': 'true' }, bgPic, floor);

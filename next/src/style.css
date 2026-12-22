@@ -191,7 +191,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .prop.fx-splash .peek { transform: translateY(-6%); }
 .host-art { position: relative; width: 100%; height: 100%; }
 .stage-host {
-  position: absolute; left: 2%; top: 2%; width: max(72px, min(20cqw, 24cqh, 180px)); aspect-ratio: 1; z-index: 3; cursor: pointer;
+  position: absolute; left: 2%; top: 2%; width: var(--hw, max(72px, min(20cqw, 24cqh, 180px))); aspect-ratio: 1; z-index: 3; cursor: pointer;
 }
 .stage-over { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .stage-over > * { pointer-events: auto; }
@@ -287,6 +287,25 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   .level-art { height: clamp(220px, calc(100dvh - 420px), 340px); }
   .level-band { flex-direction: column; justify-content: center; text-align: center; }
   .level-card .card-title { flex: none; font-size: 26px; }
+}
+
+/* ---- '다음'·말하기 버튼: 늘 같은 자리. 화면 아래 가운데(버튼 가운데가 바닥에서 --go-y), 폰 가로만 오른쪽 칸 가운데 ---- */
+.play-wrap.over-tray { --go-y: 88px; --go-half: 60px; }
+.play-wrap.over-tray .say-steps { position: absolute; justify-content: center; }
+@media (min-width: 700px) and (min-height: 700px) { .play-wrap.over-tray { --go-y: 96px; --go-half: 80px; } }
+@media (orientation: portrait), (min-height: 501px) {
+  .play-wrap.over-tray .tray { position: fixed; left: 0; right: 0; width: auto; max-width: none; height: 160px; min-height: 0; padding: 0; z-index: 6; flex-direction: row;
+    bottom: calc(var(--go-y) + var(--sab) - 80px); pointer-events: none; }
+  .play-wrap.over-tray .tray > * { pointer-events: auto; }
+  .play-wrap.over-tray .say-steps { right: calc(50% + var(--go-half) + 12px); }
+}
+@media (orientation: landscape) and (min-height: 501px) {
+  .play-wrap.over-tray { flex-direction: column; }
+  .play-wrap.over-tray .stage { flex: 1; height: auto; min-height: 0; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .play-wrap.over-tray .tray { position: relative; }
+  .play-wrap.over-tray .say-steps { bottom: calc(50% + 68px); left: 0; right: 0; }
 }
 
 /* ---- 애니메이션 ---- */
@@ -601,3 +620,6 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 .sort-bin.glow .inner { filter: var(--sticker) drop-shadow(0 0 16px var(--gold)) drop-shadow(0 0 8px var(--gold)); animation: glow 1s ease-in-out infinite; }
 /* 움직임 줄이기: 반짝임은 깜박이지 않고 금빛 테두리로만 남겨요 */
 @media (prefers-reduced-motion: reduce) { .prop.glow .peek, .sort-bin.glow .inner { animation: none !important; } }
+/* 앞줄의 가림은 비킬 때 아래로 내리지 않아요(화면 밖으로 잘림, W10) */
+.prop.find-spot.front.popped .cover { transform: translate(40%, 0) scale(calc(.68 * var(--cover-s, 1))); }
+.prop.find-spot.front.popped.cover-left .cover { transform: translate(-40%, 0) scale(calc(.68 * var(--cover-s, 1))); }

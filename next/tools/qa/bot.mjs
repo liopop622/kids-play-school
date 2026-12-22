@@ -72,6 +72,7 @@ export class Bot {
       if (await this.q(() => window.__QA.targets().some((t) => t.id === 'map'))) { await this.tap('map'); await this.waitScreen('map'); s = 'map'; }
       else { await this.tap('home'); await this.waitScreen('home'); s = 'home'; }
     }
+    if (s === 'levels') { await this.tap('home'); await this.waitScreen('map'); s = 'map'; } // 판 고르기의 집 = 지도
     if (s === 'map' && (await this.q(() => document.querySelector('[data-tap^="region:"]')?.dataset.tap)) && !(await this.q((r) => !!document.querySelector(`[data-tap="region:${r}"]`), region))) {
       await this.tap('home'); await this.waitScreen('home'); s = 'home';
     }
@@ -143,7 +144,10 @@ export class Bot {
     if (oc.anim === 'board' && s.to !== String(oc.to ?? oc.target)) prob.push(`board 목표 ${s.to} (적힌 값 ${oc.to ?? oc.target})`);
     if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);
     if ((oc.anim === 'pop' || oc.anim === 'jump') && typeof oc.to === 'string' && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
-    if (oc.fx && s.fx !== oc.fx) prob.push(`fx ${s.fx} (적힌 값 ${oc.fx})`);
+    // to: 숫자 + fx:'go' 는 "그 자리까지 달려가 서기"라서 화면 밖으로 떠나는 go 는 하지 않아요
+    const drives = typeof oc.to === 'number' && oc.fx === 'go';
+    if (drives && !s.drive) prob.push(`to ${oc.to} 로 달려간 소품이 없어요`);
+    if (oc.fx && !drives && s.fx !== oc.fx) prob.push(`fx ${s.fx} (적힌 값 ${oc.fx})`);
     for (const x of Array.isArray(oc.also) ? oc.also : []) { // also: 다른 소품도 움직여야 해요
       const got = (s.also || []).find((y) => y.k === String(x.k));
       if (!got) prob.push(`also '${x.k}' 이 움직이지 않았어요`);
@@ -151,7 +155,7 @@ export class Bot {
       else if (x.to != null && got.to !== String(x.to)) prob.push(`also '${x.k}' 가 ${got.to} 로 갔어요 (적힌 값 ${x.to})`);
       if (x.anim === 'ride' && !(done.rode || []).includes(String(x.k))) prob.push(`also '${x.k}' 가 ${x.to} 에 타지 않았어요(ride)`);
     }
-    if (oc.fx && !s.fxTarget) prob.push('fx 를 받을 소품이 없었어요');
+    if (oc.fx && !drives && !s.fxTarget) prob.push('fx 를 받을 소품이 없었어요');
     if (prob.length) throw new BotError(`${at} 정답 연출이 판 데이터와 달라요: ${prob.join(' / ')}`);
   }
 

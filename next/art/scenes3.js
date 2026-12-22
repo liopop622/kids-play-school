@@ -18,7 +18,7 @@ Object.assign(P, {
 
 export const GROUND3 = {
   'town-road': 0.86, beach: 0.85, 'beach-wide': 0.78, 'under-sea': 0.86, 'launch-pad': 0.84, space: 0.86,
-  farm: 0.86, 'farm-rain': 0.86, 'farm-cloudy': 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
+  farm: 0.86, 'farm-rain': 0.86, 'farm-cloudy': 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'island-open': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
 };
 
 const r = v => Math.round(v * 10) / 10;
@@ -151,6 +151,30 @@ const PINK = '#FFAFC0', WHITE = '#FFFFFF', SUNNY = '#FFDD55';
 const shade = (K, tag, o) => rc(0, 0, 1600, 1000, 0, K.lin(tag, [[0, '#5E6A9E', o], [0.88, '#5E6A9E', o], [1, '#5E6A9E', 0]]), 'data-shade="1"');
 
 // ================= 장면 =================
+// 열린 보물 상자 (island 의 닫힌 상자와 같은 자리·폭, 바닥 y 672): 뒤로 젖힌 뚜껑, 빛, 넘치는 별·동전
+function openChest(K) {
+  const coin = (x, y, q) => el(x, y + 4, q, q * 0.82, P.yellow[2]) + el(x, y, q, q * 0.82, K.ball('yellow')) + el(x - q * 0.34, y - q * 0.3, q * 0.26, q * 0.16, '#FFFFFF', 'opacity=".85"');
+  let s = el(800, 560, 250, 180, K.rad('goldglow', [[0.15, '#FFF3B0', 1], [0.6, '#FFF3B0', 0.6], [1, '#FFF3B0', 0]]));
+  [[-52, 17], [-26, 20], [0, 22], [26, 20], [52, 17]].forEach(([a, w]) => { s += pa(`M800 580 L${800 + a * 4.6 - w} ${424 + Math.abs(a)} L${800 + a * 4.6 + w} ${424 + Math.abs(a)} Z`, '#FFF3B0', 'opacity=".55"'); });
+  // 뚜껑 (뒤로 젖혀 안쪽이 보임)
+  s += pa('M700 592 L686 510 C686 452 914 452 914 510 L900 592 Z', K.ball('brown'));
+  s += pa('M716 588 L706 516 C710 480 890 480 894 516 L884 588 Z', P.brown[2]);
+  s += rc(728, 470, 24, 122, 11, K.down('yellow'), turn(-3, 740, 540)) + rc(848, 470, 24, 122, 11, K.down('yellow'), turn(3, 860, 540));
+  // 넘치는 보물
+  s += el(800, 590, 100, 34, K.down('yellow'));
+  [[722, 586, 19], [752, 570, 21], [848, 568, 21], [880, 586, 19], [784, 562, 20], [820, 558, 20]].forEach(a => { s += coin(...a); });
+  s += star5(K, 800, 530, 40) + star5(K, 744, 548, 24, 'orange') + star5(K, 858, 542, 26);
+  [[780, 590, 18], [830, 588, 18]].forEach(a => { s += coin(...a); });
+  // 몸통
+  s += rc(696, 596, 208, 76, 24, K.down('brown'));
+  s += rc(694, 590, 212, 22, 11, K.down('yellow')) + rc(726, 596, 24, 76, 11, K.down('yellow')) + rc(850, 596, 24, 76, 11, K.down('yellow'));
+  s += rc(774, 592, 52, 46, 17, K.ball('yellow')) + el(800, 608, 8, 8, P.brown[2]) + rc(796, 610, 8, 17, 4, P.brown[2]);
+  // 흘러내린 동전·별, 반짝임
+  s += coin(668, 668, 17) + coin(700, 678, 16) + coin(924, 670, 17) + star5(K, 640, 656, 20) + star5(K, 954, 650, 22, 'orange');
+  [[648, 500, 17], [960, 522, 14], [716, 440, 11], [900, 432, 13]].forEach(([x, y, q]) => { s += pa(`M${x} ${y - q} Q${x} ${y} ${x + q} ${y} Q${x} ${y} ${x} ${y + q} Q${x} ${y} ${x - q} ${y} Q${x} ${y} ${x} ${y - q}Z`, '#FFFFFF'); });
+  return s;
+}
+
 const DRAW = {
   'town-road'(K, D) {
     let s = daySky(K, D) + farHills(K);
@@ -372,7 +396,7 @@ const DRAW = {
       return t;
     };
     s += stall(130, 'blue', ['yellow', 'green']) + stall(650, 'red', ['red', 'orange', 'yellow']) + stall(1170, 'green', ['pink', 'violet']);
-    const crate = (x, c) => shadow(K, x + 62, 966, 86, 10) + [0, 1, 2, 3].map(i => el(x + 19 + i * 29, 898, 18, 17, K.ball(c)) + el(x + 13 + i * 29, 892, 5, 3, '#FFFFFF', 'opacity=".8"')).join('') + rc(x, 904, 124, 62, 20, K.down('brown')) + rc(x + 14, 928, 96, 9, 4, '#FFFFFF', 'opacity=".3"');
+    const crate = (x, c) => shadow(K, x + 62, 932, 86, 10) + [0, 1, 2, 3].map(i => el(x + 19 + i * 29, 864, 18, 17, K.ball(c)) + el(x + 13 + i * 29, 858, 5, 3, '#FFFFFF', 'opacity=".8"')).join('') + rc(x, 870, 124, 62, 20, K.down('brown')) + rc(x + 14, 894, 96, 9, 4, '#FFFFFF', 'opacity=".3"');
     s += crate(80, 'red') + crate(1400, 'orange');
     return s;
   },
@@ -420,8 +444,10 @@ const DRAW = {
     return s;
   },
 
-  island(K, D) {
-    let s = daySky(K, D);
+  'island-open'(K, D) { return DRAW.island(K, D, true); },
+
+  island(K, D, open) {
+    let s = daySky(K, D, false);
     s += rc(0, 548, 1600, 452, 0, K.lin('sea', [[0, '#9BEAE6'], [0.4, '#6FD8E4'], [1, '#4FBCEC']])) + rc(0, 546, 1600, 8, 4, '#FFFFFF', 'opacity=".7"');
     s += full(K, 'M180 552 C220 516 310 514 360 552 Z', 'isl', '#D9F6E0', '#BDEBCB') + full(K, 'M1280 552 C1330 508 1430 508 1480 552 Z', 'isl2', '#D9F6E0', '#BDEBCB');
     [[120, 640], [420, 600], [1050, 596], [1380, 650]].forEach(([x, y]) => s += ln(`M${x} ${y} q28 -14 56 0 t56 0`, '#FFFFFF', 8, 'opacity=".75"'));
@@ -433,11 +459,14 @@ const DRAW = {
     s += bush(K, 448, 712, 0.6) + bush(K, 1206, 722, 0.6);
     // 보물 상자
     s += shadow(K, 800, 674, 150, 18);
-    s += rc(696, 576, 208, 96, 28, K.down('brown')) + pa('M696 596 C696 500 904 500 904 596 Q904 604 892 604 L708 604 Q696 604 696 596Z', K.ball('brown'));
-    s += rc(694, 588, 212, 22, 11, K.down('yellow')) + rc(726, 524, 24, 148, 11, K.down('yellow')) + rc(850, 524, 24, 148, 11, K.down('yellow'));
-    s += rc(774, 586, 52, 50, 17, K.ball('yellow')) + el(800, 604, 8, 8, P.brown[2]) + rc(796, 606, 8, 18, 4, P.brown[2]) + gloss(772, 540, 20, 9);
+    if (open) s += openChest(K);
+    else {
+      s += rc(696, 576, 208, 96, 28, K.down('brown')) + pa('M696 596 C696 500 904 500 904 596 Q904 604 892 604 L708 604 Q696 604 696 596Z', K.ball('brown'));
+      s += rc(694, 588, 212, 22, 11, K.down('yellow')) + rc(726, 524, 24, 148, 11, K.down('yellow')) + rc(850, 524, 24, 148, 11, K.down('yellow'));
+      s += rc(774, 586, 52, 50, 17, K.ball('yellow')) + el(800, 604, 8, 8, P.brown[2]) + rc(796, 606, 8, 18, 4, P.brown[2]) + gloss(772, 540, 20, 9);
+    }
     s += rock(K, 70, 1012, 1.2) + rock(K, 1550, 1012, 1.1);
-    s += el(320, 950, 26, 18, K.ball('pink')) + gloss(310, 942, 9, 4) + el(1300, 958, 24, 17, K.ball('cream')) + gloss(1290, 950, 8, 4) + bush(K, 180, 1010, 0.8) + bush(K, 1420, 1016, 0.8);
+    s += el(320, 905, 26, 18, K.ball('pink')) + gloss(310, 897, 9, 4) + el(1300, 912, 24, 17, K.ball('cream')) + gloss(1290, 904, 8, 4) + bush(K, 180, 1010, 0.8) + bush(K, 1420, 1016, 0.8);
     return s;
   },
 
@@ -483,7 +512,7 @@ const DRAW = {
     s += shadow(K, 770, 768, 150, 16) + cry(766, 768, 184, 'aqua') + cry(846, 772, 132, 'violet') + cry(694, 774, 112, 'rose');
     s += bush(K, 130, 800, 0.7, 'mint') + bush(K, 1500, 800, 0.8, 'mint') + rock(K, 320, 800, 0.4, 'lilac') + rock(K, 1280, 796, 0.45, 'lilac');
     const sflower = (x, y, k, c) => G(x, y, k, rc(-4, -62, 8, 64, 4, K.down('green')) + el(-14, -24, 16, 8, K.ball('green'), turn(-30, -14, -24)) + glow(0, -74, 46) + star5(K, 0, -72, 24, c));
-    if (D) [[120, 850, 1, 'yellow'], [260, 886, 0.8, 'pink'], [430, 840, 0.7, 'aqua'], [1180, 846, 0.7, 'yellow'], [1330, 884, 0.9, 'pink'], [1480, 852, 1, 'aqua'], [200, 990, 1.3, 'yellow'], [1420, 996, 1.3, 'yellow']].forEach(a => s += sflower(...a));
+    if (D) [[120, 850, 1, 'yellow'], [260, 886, 0.8, 'pink'], [430, 840, 0.7, 'aqua'], [1180, 846, 0.7, 'yellow'], [1330, 884, 0.9, 'pink'], [1480, 852, 1, 'aqua'], [200, 946, 1.2, 'yellow'], [1420, 950, 1.2, 'yellow']].forEach(a => s += sflower(...a));
     else s += bush(K, 40, 1020, 1.3, 'mint') + bush(K, 1565, 1020, 1.2, 'mint');
     return s;
   },

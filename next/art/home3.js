@@ -38,19 +38,32 @@ const moonLand = (K, y) =>
   full(K, `M0 ${y} C180 ${y - 70} 380 ${y - 60} 520 ${y - 20} C700 ${y - 80} 880 ${y - 50} 1000 ${y - 30} L1000 600 L0 600Z`, 'moon', '#E9E2FF', '#B7A4F2') +
   [[140, y + 50, 46], [820, y + 30, 36], [640, y + 130, 54]].map(([x, yy, w]) => crater(x, yy, w, 'violet')).join('');
 
+// 가로 화면에서만 보이는 / 숨기는 묶음 (세로 화면의 그림은 그대로)
+const ORIENT = '<style>.hm-wide{display:none}@media (orientation:landscape){.hm-wide{display:inline}.hm-tall{display:none}}</style>';
+const onlyWide = (s) => `<g class="hm-wide">${s}</g>`;
+const onlyTall = (s) => `<g class="hm-tall">${s}</g>`;
+// 마을·바다·우주가 같이 쓰는 낮 하늘 (가장자리 색이 같아야 세로 띠가 안 생겨요)
+const daySkyHome = (K) => sky(K, [[0, '#9ED8FF'], [0.6, '#E4F6FF']], 1000, 600);
+// 가로 하늘: 낮 하늘 위에 옆으로 번지는 저녁·밤. 바다 오른쪽 끝(x≈710)과 우주 왼쪽 끝(x≈290)은 같은 옅은 보라
+const across = (K, tag, c, stops) => rc(0, 0, 1000, 600, 0, K.lin(tag, stops.map(([x, o]) => [x / 1000, c, o]), 1, 0));
+const duskSky = (K) => daySkyHome(K) + across(K, 'dusk', '#8E7BE6', [[0, 0.42], [290, 0.42], [540, 0.8], [1000, 0.92]]) + across(K, 'night', '#4A3FA8', [[0, 0], [340, 0], [720, 0.75], [1000, 0.95]]) +
+  rc(0, 250, 1000, 350, 0, K.lin('glowlow', [[0, '#E0CCFA', 0], [0.65, '#E0CCFA', 0.5], [1, '#E0CCFA', 0.65]]));
+
 const PARTS = {
   // ---- 홈 세 장소의 땅 ----
   'land-ko'(K) {
-    return stretch(K, sky(K, [[0, '#9ED8FF'], [0.6, '#E4F6FF']], 1000, 600) + hills(K, 340, 430) + road(530));
+    return stretch(K, ORIENT + daySkyHome(K) + onlyWide(cloud(440, 150, 0.55) + cloud(600, 60, 0.4)) + hills(K, 340, 430) + road(530));
   },
   'land-en'(K) { // 세로 화면: 모래밭 가장자리 → 바다
     return stretch(K, rc(0, 0, 1000, 600, 0, '#86D45F') + full(K, `${wave(62, 30, 40)} L1200 600 L-200 600Z`, 'sand', '#FFF0C4', '#FFE3AE') + seaBody(K, 120));
   },
-  'land-en-wide'(K) { // 가로 화면: 하늘 + 수평선 + 바다
-    return stretch(K, sky(K, [[0, '#9ED8FF'], [0.6, '#E4F6FF']], 1000, 600) + seaBody(K, 330));
+  'land-en-wide'(K) { // 가로 화면: 하늘 + 수평선 + 바다 (하늘은 마을과 같은 색)
+    return stretch(K, daySkyHome(K) + across(K, 'eve', '#8E7BE6', [[0, 0], [430, 0], [710, 0.42], [1000, 0.5]]) + cloud(540, 190, 0.42) + cloud(390, 90, 0.34) + seaBody(K, 330));
   },
-  'land-num'(K) {
-    return stretch(K, sky(K, [[0, '#3E358F'], [0.55, '#6A55C4'], [1, '#A58DF0']], 1000, 600) + stars() + moonLand(K, 500));
+  'land-num'(K) { // 세로: 맨 위라 밤하늘 그대로. 가로: 바다 옆이라 낮 → 밤으로 이어지는 하늘
+    const night = sky(K, [[0, '#3E358F'], [0.55, '#6A55C4'], [1, '#A58DF0']], 1000, 600) + stars();
+    const dusk = duskSky(K) + [[520, 70, 4], [590, 180, 3], [640, 50, 5], [700, 250, 3], [760, 110, 4], [560, 300, 3], [820, 200, 5], [900, 80, 4]].map(([x, y, q]) => dot(x, y, q)).join('');
+    return stretch(K, ORIENT + onlyTall(night) + onlyWide(dusk) + moonLand(K, 500));
   },
   // ---- 홈 세 장소의 물건 (주인공 자리 = 가운데 아래) ----
   'obj-ko'(K) {
