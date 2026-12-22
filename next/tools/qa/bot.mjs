@@ -122,7 +122,7 @@ export class Bot {
 
   // 정답 연출 확인: 문제 장면마다 'show' 기록이 있어야 하고, onCorrect 를 적었으면 그대로 해야 해요.
   async checkShow(i, sc, t0) {
-    if (!['pick', 'count', 'say'].includes(sc.type)) return;
+    if (!['pick', 'count', 'say', 'find', 'sort'].includes(sc.type)) return;
     const shows = await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'show' && e.scene === i), { i, t0 });
     const at = `${this.label}: 장면${i + 1}(${sc.type})`;
     if (!shows.length) throw new BotError(`${at} 정답 뒤 장면 연출(show)이 없었어요`);
@@ -157,6 +157,78 @@ export class Bot {
       const p = st?.props.find((x) => x.k === k);
       if (!p) throw new BotError(`${this.label}: 장면${i + 1} 숨은 소품 '${k}' 이 무대에 없어요`);
       if (!p.hid || !p.cover) throw new BotError(`${this.label}: 장면${i + 1} '${k}' 이 가림 그림 뒤에 숨어 있지 않아요 (hid=${p.hid}, cover=${p.cover})`);
+    }
+  }
+
+  // 무대 안에서 아무 누를 곳도 없는 한 점(찾기의 '빈 곳')
+  async tapEmpty() {
+    const pt = await this.q(() => {
+      const r = document.querySelector('.stage').getBoundingClientRect();
+      for (let fy = 0.3; fy < 0.95; fy += 0.07) for (let fx = 0.05; fx < 0.96; fx += 0.09) {
+        const x = r.left + r.width * fx, y = r.top + r.height * fy, el = document.elementFromPoint(x, y);
+        if (el?.closest('.stage') && !el.closest('[data-tap]')) return { x, y };
+      }
+      return null;
+    });
+    if (!pt) throw new BotError(`${this.label}: 무대에 빈 곳이 없어요`);
+    await this.page.mouse.click(pt.x, pt.y);
+  }
+  async waitWrong(idx, k) {
+    await this.waitFor(`장면${idx + 1} 오답 ${k}번 반응`, (k) => { const s = window.__QA.scene(); return s.wrong === k && s.phase === 'ask'; }, k);
+  }
+  async glowing(ids) { return this.q((ids) => window.__QA.targets().some((t) => ids.includes(t.id) && t.glow), ids); }
+
+  async find(i, sc, t0) {
+    if (this.path === 'idle') { await this.idleGiveUp(i, t0); return; }
+    const targets = sc.targets.map((k) => 'find:' + k);
+    if (this.path === 'wrong') {
+      const other = (sc.props || []).map((p) => String(p.k || p.pic)).find((k) => !sc.targets.includes(k) && k !== 'host');
+      await this.tapEmpty(); await this.waitWrong(i, 1);
+      if (other) await this.tap('prop:' + other); else await this.tapEmpty();
+      await this.waitWrong(i, 2);
+      if (!(await this.glowing(targets))) throw new BotError(`${this.label}: 장면${i + 1} 2번 틀렸는데 남은 것이 반짝이지 않아요`);
+    }
+    for (let k = 0; k < targets.length; k++) {
+      await this.tap(targets[k]);
+      await this.waitFor(`장면${i + 1} ${k + 1}개 찾음`, ({ k, i }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || s.index !== i || s.found >= k + 1; }, { k, i });
+    }
+  }
+
+  // 끌어 놓기: 실제 마우스 누르고 옮기고 놓기
+  async drag(from, to) {
+    const get = async (id) => {
+      const t = await this.q((id) => window.__QA.targets().find((x) => x.id === id && !x.off), id);
+      if (!t) throw new BotError(`${this.label}: 끌기 대상 '${id}' 가 없어요`);
+      return t;
+    };
+    await this.page.waitForTimeout(120); // 물건이 나타나는 움직임
+    const a = await get(from), b = await get(to);
+    await this.page.mouse.move(a.cx, a.cy); await this.page.mouse.down();
+    await this.page.mouse.move(b.cx, b.cy, { steps: 5 }); await this.page.mouse.up();
+  }
+  async sort(i, sc, t0) {
+    if (this.path === 'idle') { await this.idleGiveUp(i, t0); return; }
+    const need = sc.items.map((it, j) => ({ ...it, j })).filter((it) => it.to != null);
+    const placedIs = (n) => this.waitFor(`장면${i + 1} ${n}개 넣음`, ({ n, i }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || s.index !== i || s.placed >= n; }, { n, i });
+    if (this.path === 'wrong') {
+      const bad = sc.items.findIndex((it) => it.to == null);
+      for (let k = 1; k <= 2; k++) {
+        if (bad >= 0) await this.tap('item:' + bad);
+        else if (sc.bins.length > 1) { await this.tap('item:' + need[0].j); await this.tap('bin:' + sc.bins.find((b) => b.k !== need[0].to).k); }
+        else return this.sortRight(need, placedIs); // 틀릴 방법이 없는 장면
+        await this.waitWrong(i, k);
+      }
+      if (!(await this.glowing(sc.bins.map((b) => 'bin:' + b.k)))) throw new BotError(`${this.label}: 장면${i + 1} 2번 틀렸는데 맞는 통이 반짝이지 않아요`);
+    }
+    await this.sortRight(need, placedIs);
+  }
+  // 첫 물건은 누르고 누르기, 나머지는 끌어 놓기(두 방법 다 확인)
+  async sortRight(need, placedIs) {
+    for (let k = 0; k < need.length; k++) {
+      const it = need[k];
+      if (k === 0) { await this.tap('item:' + it.j); await this.tap('bin:' + it.to); }
+      else await this.drag('item:' + it.j, 'bin:' + it.to);
+      await placedIs(k + 1);
     }
   }
 
@@ -201,6 +273,13 @@ export class Bot {
         if (this.path !== 'idle') await this.checkHidden(i, sc); // 가만히 있는 길은 3번 뒤 주인공이 보여 주기까지 빨라서(0.02배) 숨은 소품 검사는 1·2번 길에서만
         const wrong = sc.choices.filter((c) => c !== sc.answer).map((c) => 'choice:' + c);
         await this.choose(i, 'choice:' + sc.answer, wrong, t0);
+        if (this.path === 'idle') gaveScenes++; else starsExpected++;
+        chooseScenes++;
+      } else if (type === 'find' || type === 'sort') {
+        await this.phase(i, ['ask']);
+        await this.checkRules(` 장면${i + 1}`);
+        if (type === 'find' && this.path !== 'idle') await this.checkHidden(i, sc);
+        await this[type](i, sc, t0);
         if (this.path === 'idle') gaveScenes++; else starsExpected++;
         chooseScenes++;
       } else if (type === 'count' && Array.isArray(sc.choices) && sc.choices.length) {

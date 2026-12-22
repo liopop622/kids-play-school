@@ -527,3 +527,24 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 @keyframes floaty { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.04); } }
 @keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(26px); } }
 @media (prefers-reduced-motion: reduce) { .st-move, .zone-move, .level-pic, .level-bg, .bubble-float, .start-hop, .st-cloud, .start-btn::after { animation: none !important; } }
+
+/* ---- 찾기 · 분류 ---- */
+/* 흔들림: translate 만 써서 자리 잡는 transform 과 섞이지 않게 */
+.a-nudge { animation: nudge .5s; }
+@keyframes nudge { 0%,100% { translate: 0 0; } 20% { translate: -10px 0; } 40% { translate: 10px 0; } 60% { translate: -6px 0; } 80% { translate: 6px 0; } }
+.prop.found .inner { filter: drop-shadow(0 -2.4px 0 var(--gold)) drop-shadow(2.1px 1.2px 0 var(--gold)) drop-shadow(-2.1px 1.2px 0 var(--gold)); }
+.prop.glow .inner, .prop.glow .cover { filter: var(--sticker) drop-shadow(0 0 14px var(--gold)) drop-shadow(0 0 6px var(--gold)); }
+.prop.glow .peek { animation: glow 1s ease-in-out infinite; }
+.sort-layer { position: absolute; inset: 0; pointer-events: none; }
+.sort-shelf { position: absolute; height: 14px; border-radius: 8px; background: #C98F5A; border: 2px solid #fff; box-shadow: 0 5px 0 rgba(43,36,64,.14); pointer-events: none; }
+.sort-bin, .sort-item { position: absolute; cursor: pointer; pointer-events: auto; }
+.sort-bin .inner, .sort-item .inner { width: 100%; height: 100%; filter: var(--sticker); }
+.sort-item { z-index: 2; touch-action: none; transition: translate .4s cubic-bezier(.3,1.2,.5,1), scale .4s, opacity .2s; }
+.sort-item .inner { pointer-events: none; transition: transform .2s; }
+.sort-item.sel .inner { transform: translateY(-12%) scale(1.08); filter: drop-shadow(0 -3px 0 var(--gold)) drop-shadow(2.6px 1.5px 0 var(--gold)) drop-shadow(-2.6px 1.5px 0 var(--gold)); }
+.sort-item.dragging { z-index: 4; scale: 1.1; transition: none; }
+.sort-item.placed { z-index: 3; scale: .45; }
+.sort-item.placed.in { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.sort-bin.glow .inner { filter: var(--sticker) drop-shadow(0 0 16px var(--gold)) drop-shadow(0 0 8px var(--gold)); animation: glow 1s ease-in-out infinite; }
+/* 움직임 줄이기: 반짝임은 깜박이지 않고 금빛 테두리로만 남겨요 */
+@media (prefers-reduced-motion: reduce) { .prop.glow .peek, .sort-bin.glow .inner { animation: none !important; } }

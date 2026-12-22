@@ -1,5 +1,5 @@
 // 이야기 플레이: 장면 6개, 위쪽 진행 점, 다시 듣기, 집 버튼은 길게 눌러야 나감.
-// 문제 유형: story · pick · say · count (spell·sort·find 는 M2)
+// 문제 유형: story · pick · say · count · find · sort(뒤 둘은 findsort.js). spell 은 아직 없어요.
 // 공통 반응: 정답 = 칭찬 + 장면 움직임(onCorrect) + 별 1개 / 오답 = 흔들림 + "다시 해 볼까?"(감점 없음)
 //           2번 틀리면 정답 반짝 / 8초 무반응이면 문제 다시 말하기(최대 3번)
 // 무대: 세로는 화면 높이 약 62%, 보기 칸은 남은 공간 가운데. 소품 크기는 무대에 비례(style.css --u).
@@ -15,6 +15,7 @@ import { T, wait, guard, Aborted } from '../timing.js';
 import { live } from '../live.js';
 import { ev } from '../qalog.js';
 import { bodyOf, bodyRect, visRect } from '../bbox.js';
+import { findType, sortType } from './findsort.js';
 
 export const IDLE_MS = 8000;
 export const MAX_REPROMPT = 3;
@@ -37,7 +38,9 @@ export function levelTexts(lv, L) {
   const t = [lv.title, lv.intro, lv.outro, L.retry, L.sayCue, L.sayAgain, L.tapCue, L.together, L.nextCue, L.tapMore, ...L.numbers];
   for (const s of lv.scenes) {
     t.push(s.say, s.ask, s.hint, s.praise, s.word, s.onCorrect?.say);
-    for (const p of s.props || []) if (p.tap) t.push(...[].concat(p.tap.say), p.tap.more);
+    for (const x of s.items || []) t.push(x.say);
+    for (const x of s.bins || []) t.push(x.label);
+    for (const p of s.props || []) { t.push(p.found); if (p.tap) t.push(...[].concat(p.tap.say), p.tap.more); }
   }
   return t.filter(Boolean);
 }
@@ -168,6 +171,7 @@ export default {
       live.ground = { pct: +pct.toFixed(2), units: gy };
       clampProps();
       layoutCount();
+      st.relayout?.();
     }
     // 소품이 무대 밖으로 잘리지 않게: 눈에 보이는 몸통이 무대 안(양옆 1%)에 들어오도록 x 를 자동으로 보정해요(margin-left).
     // 아이폰 세로처럼 좁은 무대에서 가장자리 소품(종려나무·강아지·로켓)이 잘리는 걸 막아요. 작가 데이터는 그대로.
@@ -419,7 +423,7 @@ export default {
         if (a === 'pop' || a === 'jump') { const t = findK(oc.to); dest = t && t !== actor ? t : null; }
       } else if (answerProp) { a = answerProp.classList.contains('hid') ? 'pop' : 'jump'; actor = answerProp; }
       else if (ctx.kind === 'pick') a = 'land';
-      else if (ctx.kind === 'count') a = 'cheer';
+      else if (ctx.kind !== 'say') a = 'cheer';
       if (a === 'board' && !dest) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       if ((a === 'pop' || a === 'jump') && !actor) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       let fxTarget = null;
@@ -545,7 +549,7 @@ export default {
       if (ctx.kind === 'count') overlay.querySelector('.count-rows')?.classList.add('done');
       const showing = show(sc, ctx);
       showing.catch(() => {});
-      await say(praise);
+      if (praise) await say(praise);
       if (sc.onCorrect?.say) { mood('talk'); await say(sc.onCorrect.say); mood('happy'); }
       await guard(showing, signal);
       mood('idle');
@@ -656,7 +660,11 @@ export default {
     }
 
     // ---- 유형 ----
+    // find·sort 에 넘기는 판 상태
+    const env = () => ({ stage, propsEl, overlay, hostEl, signal, st, w, L, say, mood, setLive, setReplay, idler, correct, fitHits, sparkle });
     const TYPES = {
+      find: (sc) => findType(env(), sc),
+      sort: (sc) => sortType(env(), sc),
       async story(sc) {
         setLive({ phase: 'narrate' });
         setReplay(() => say(sc.say));
@@ -912,15 +920,26 @@ export default {
     }
 
     // 누르는 자리를 그림이 실제로 그려진 곳(SVG getBBox)에 맞춰요. 최소 64px.
+    // 숨은 소품은 가림 그림과 그 위로 살짝 보이는 부분을 합친 자리가 누르는 곳이에요.
     function fitHits() {
       for (const el of propsEl.querySelectorAll('.prop')) {
         const hit = el.querySelector(':scope > .hit');
         const svg = el.querySelector('.inner > svg');
         if (!hit || !svg) continue;
-        const b = bodyOf(svg, el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : ''));
+        let b = bodyOf(svg, el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : ''));
         if (!b) continue;
         const flip = el.querySelector('.inner.flip');
-        Object.assign(hit.style, { left: (flip ? 100 - b.cx : b.cx) + '%', top: b.cy + '%', width: `max(64px, ${Math.min(100, b.w * 0.92).toFixed(1)}%)`, height: `max(64px, ${Math.min(100, b.h * 0.92).toFixed(1)}%)` });
+        if (flip) b = { ...b, cx: 100 - b.cx };
+        const cover = el.classList.contains('hid') && el.querySelector(':scope > .cover > svg');
+        const c = cover && bodyOf(cover, 'cover:' + el.dataset.cover);
+        if (c) {
+          const peek = -(parseFloat(el.style.getPropertyValue('--peek-y')) || -20);
+          const l = Math.min(b.cx - b.w / 2, c.cx - c.w / 2), r = Math.max(b.cx + b.w / 2, c.cx + c.w / 2);
+          const t = Math.min(b.cy - b.h / 2 - peek, c.cy - c.h / 2), bt = c.cy + c.h / 2;
+          b = { cx: (l + r) / 2, cy: (t + bt) / 2, w: r - l, h: bt - t };
+        }
+        const max = c ? 130 : 100;
+        Object.assign(hit.style, { left: b.cx + '%', top: b.cy + '%', width: `max(64px, ${Math.min(max, b.w * 0.92).toFixed(1)}%)`, height: `max(64px, ${Math.min(max, b.h * 0.92).toFixed(1)}%)` });
       }
     }
 
@@ -930,7 +949,7 @@ export default {
       tray.innerHTML = '';
       overlay.innerHTML = '';
       overlay.style.removeProperty('--cs');
-      countCfg = null; live.count = null;
+      countCfg = null; live.count = null; live.sort = null; st.relayout = null;
       propsEl.className = 'props';
       propsEl.style.removeProperty('--fx');
       st.sc = sc; st.index = i; st.queued = null; st.tapped = new Set();

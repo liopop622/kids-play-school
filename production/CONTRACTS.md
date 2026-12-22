@@ -19,7 +19,10 @@
   - `type: 'pick'` 듣고 고르기: `ask, answer, choices: [pic×3], hint, praise`
   - `type: 'say'` 따라 말하기: `word, times, fx, praise`
   - `type: 'count'` 세기: `pic, n, ask, praise, hint?` (+ `choices: [숫자×3]` 있으면 개수 고르기)
-  - `type: 'spell' | 'sort' | 'find'` 는 M2에서 정해요
+  - `type: 'find'` 찾기(M2 R1): `{ bg, props, say, targets: [k…(1~3)], praise?, hint, onCorrect }`. targets 는 props 의 `k`(숨은 소품 `hideBehind` 가능). 찾을 소품은 `found`(글자, 그 월드 언어)가 필요해요. 가림 그림·살짝 보이는 부분을 누르면 튀어나와 found 를 말하고, 다 찾으면 정답(별 1개). 다른 소품·빈 곳은 흔들림(감점 없음), 2번 틀리면 남은 하나가 반짝. 질문은 `say`(다시 듣기·8초 반복도 say).
+  - `type: 'sort'` 비교·분류(M2 R1): `{ bg, props, say, items: [{ pic, s?, to?, say? } 2~4], bins: [{ k, pic, label? } 1~2], praise?, hint, onCorrect }`. 끌어 놓기 또는 물건 누르고 통 누르기. 통이 1개면 `to` 없는 물건은 넣으면 안 되는 것(누르거나 넣으면 흔들리고 제자리), 통이 2개면 모든 물건에 `to`. `s`(0.6~1.6)로 크고 작음. `label`은 물건을 고르지 않고 통을 눌렀을 때 말해요. 물건·통은 엔진이 놓아요(통은 바닥선, 물건은 그 위 선반). 소품(props)은 장식이니 가운데를 비워 두면 좋아요.
+  - `type: 'spell'` 은 아직 없어요
+  - 누를 곳 4개 규칙: find 의 누를 곳(찾을 것+다른 소품)과 sort 의 items 는 각각 한 묶음, 통은 하나씩.
 - 소품 `tap`: `{ say, anim, more? }` — (M1 R1 추가) `say`는 글자 **또는 글자 배열**(누를 때마다 차례로 돌아가며 말함). `more`(선택)는 이 소품을 아직 안 눌렀을 때 다음 버튼 앞에서 한 번 권하는 문장(예 `'달님도 눌러 볼까?'`), 없으면 엔진 공통 대사 `tapMore`. 안 누른 소품이 여럿이면 앞 소품 하나만 권해요. 모두 그 월드 언어로, 녹음 대상이에요.
 - 소품 선택 필드: `peek`(0.15~0.4, 숨은 소품이 가림 그림 위로 보이는 비율, 기본 0.2), `coverS`(가림 그림만 키움, 기본 1).
 - 장면 선택 필드: `hostHidden: true` — 주인공이 무대에 없어도(탈것 안 등) 구석 안내 캐릭터를 숨김. 엔진은 `pic:'host'`·`bus-full`이 있는 장면도 자동으로 숨겨요(목록은 `play.js HOST_ABOARD`). 로켓에 탄 우주 장면(num-1-1 장면6, num-1-3 장면4 등)에는 작가가 `hostHidden: true`를 적어요.

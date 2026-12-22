@@ -28,9 +28,9 @@ if (exists('content/lines.js')) {
 }
 
 // 장면·판 안에서 소리로 읽는 필드 / 읽지 않는 필드 (모르는 글자 필드는 --check 에서 잡음)
-const SPOKEN = new Set(['title', 'intro', 'outro', 'say', 'ask', 'hint', 'praise', 'word', 'more']);
+const SPOKEN = new Set(['title', 'intro', 'outro', 'say', 'ask', 'hint', 'praise', 'word', 'more', 'found', 'label']);
 const SILENT = new Set(['id', 'world', 'region', 'bg', 'pic', 'type', 'anim', 'fx', 'answer', 'subject', 'flip',
-  'sticker', 'hideBehind', 'target', 'to', 'k', 'items', 'choices', 'cover']); // 그림·소품 id (schema.md)
+  'sticker', 'hideBehind', 'target', 'to', 'k', 'items', 'choices', 'cover', 'targets']); // 그림·소품 id (schema.md)
 
 const out = new Map();
 const unknown = [];

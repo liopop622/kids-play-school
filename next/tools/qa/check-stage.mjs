@@ -354,6 +354,47 @@ export default async function run({ browser, url, sink }) {
     if (!bad) rep.info(`주인공이 무대에 있는 장면 ${scenes.length}곳 모두 구석 캐릭터 숨김`);
   }
 
+  // 찾기·분류: 누를 곳 64px 이상 · 가려지지 않음 · 무대 안 · 분류의 물건·통끼리 겹침 0 (4기기, 콘텐츠 + 견본)
+  for (const [set, d, query] of [['content', data, {}], ['sample', (await (async () => { const s = await collect(browser, url, { sample: true, sink }); await s.ctx.close(); return s.data; })()), { sample: '1' }]]) {
+    const list = [];
+    for (const w of d.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (d.levels[id]?.scenes || []).forEach((sc, i) => { if (sc.type === 'find' || sc.type === 'sort') list.push({ id, i, sc }); });
+    if (!list.length) { rep.info(`[${set}] 찾기·분류 장면이 아직 없어요`); continue; }
+    await Promise.all(Object.entries(DEV).map(async ([dev, vp]) => {
+      const { ctx, page } = await newApp(browser, url, { viewport: vp, sink, query });
+      let bad = 0;
+      try {
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        for (const c of list) {
+          const at = `[${dev}] ${c.id} 장면${c.i + 1}(${c.sc.type})`;
+          try {
+            await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+            await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.ready && s.phase === 'ask'; }, c.i, { timeout: 15000 });
+            await sleep(700); // 나타나는 움직임이 끝난 뒤
+            const r = await page.evaluate(() => {
+              const S = document.querySelector('.stage').getBoundingClientRect();
+              return { S: { x: S.left, y: S.top, w: S.width, h: S.height }, t: window.__QA.targets().filter((t) => /^(find|item|bin):/.test(t.id)).map((t) => ({ ...t, hit: document.elementFromPoint(t.cx, t.cy)?.closest('[data-tap]')?.dataset.tap || null })) };
+            });
+            const want = c.sc.type === 'find' ? c.sc.targets.length : c.sc.items.length + c.sc.bins.length;
+            if (r.t.length !== want) { rep.fail(`${at}: 누를 곳이 ${r.t.length}개 (기대 ${want})`); bad++; }
+            for (const t of r.t) {
+              if (t.w < 63.5 || t.h < 63.5) { rep.fail(`${at}: '${t.id}' 가 ${t.w}x${t.h}px (최소 64)`); bad++; }
+              if (t.hit !== t.id) { rep.fail(`${at}: '${t.id}' 한가운데를 '${t.hit}' 가 덮고 있어요`); bad++; }
+              if (t.x < r.S.x - 2 || t.y < r.S.y - 2 || t.x + t.w > r.S.x + r.S.w + 2 || t.y + t.h > r.S.y + r.S.h + 2) { rep.fail(`${at}: '${t.id}' 가 무대 밖으로 나가요 (${t.x},${t.y} ${t.w}x${t.h})`); bad++; }
+            }
+            if (c.sc.type === 'sort') for (let a = 0; a < r.t.length; a++) for (let b = a + 1; b < r.t.length; b++) {
+              const A = r.t[a], B = r.t[b];
+              const ix = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x), iy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+              if (ix > 1 && iy > 1) { rep.fail(`${at}: '${A.id}' 와 '${B.id}' 가 겹쳐요 (${Math.round(ix)}x${Math.round(iy)}px)`); bad++; }
+            }
+          } catch (e) { rep.fail(`${at}: 확인 중 멈춤 ${e.message.split('\n')[0]}`); bad++; }
+        }
+      } catch (e) { rep.fail(`[${dev}] 찾기·분류 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
+      if (!bad) rep.info(`[${set}] 찾기·분류 ${list.length}곳: 64px 이상·가려짐 0·무대 안·겹침 0 (${dev})`);
+    }));
+  }
+
   // 주인공 소품 ↔ 구석 안내 캐릭터, 캐릭터 누르면 다시 듣기
   {
     const { ctx, page } = await newApp(browser, url, { sink });
