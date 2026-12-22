@@ -10,7 +10,7 @@ export default {
   outro: '강아지, 고양이, 곰. 모두 집에 쏙!',
   sticker: 'dog',
   cover: 'dog',
-  tags: { subject: 'ko', stage: 2, items: ['dog', 'cat', 'bear'] },
+  tags: { subject: 'ko', stage: 2, items: ['dog', 'cat', 'bear', 'ball', 'train', 'turtle'] },
   scenes: [
     {
       bg: 'farm',
@@ -40,18 +40,21 @@ export default {
     },
     {
       bg: 'farm',
-      props: [
-        { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'ball', x: 66, y: 84, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.15, coverS: 1.15 },
+      props: [],
+      say: '그~ 장난감도 상자에 담아 가요!',
+      type: 'sort',
+      items: [
+        { pic: 'ball', to: 'toys', say: '그~, 공! 데굴데굴.' },
+        { pic: 'banana', say: '브~, 바나나는 간식이에요.' },
+        { pic: 'train', to: 'toys', say: '그~, 기차! 칙칙폭폭.' },
+        { pic: 'turtle', to: 'toys', say: '그~, 거북! 느릿느릿.' },
       ],
-      say: '그~, 그~ 소리가 또 있어요. 장난감도 가져가요!',
-      type: 'pick',
-      ask: '그~, 그~! 그~ 소리 나는 건 뭘까?',
-      answer: 'ball',
-      choices: ['ball', 'box', 'basket'],
-      hint: '그~, 그~, 공! 천천히 들어 봐요.',
-      praise: '딩동댕! 그~, 공이에요!',
-      onCorrect: { anim: 'pop', target: 'ball', say: '데굴데굴! 공도 같이 가요.' },
+      bins: [
+        { k: 'toys', pic: 'box', label: '그~' },
+      ],
+      hint: '그~, 그~ 소리 나는 걸 담아요.',
+      praise: '딩동댕! 잘 담았어요!',
+      onCorrect: { say: '공, 기차, 거북. 모두 그~ 소리예요!' },
     },
     {
       bg: 'farm',
@@ -74,9 +77,9 @@ export default {
     {
       bg: 'farm',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'rabbit', x: 44, y: 84, s: 0.7, ground: true, tap: { say: ['깡충! 나는 빵빵 버스에 탈래요.', '깡충깡충! 버스 안은 뽀송해요.', '토~, 토끼! 내 이름이에요.'], anim: 'jump' } },
-        { pic: 'house', x: 66, y: 84, s: 1.0, ground: true, tap: { say: ['집 안에서 멍멍! 야옹!', '곰이 창문으로 손을 흔들어요.', '모두 방긋 웃어요.'], anim: 'bounce' } },
+        { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
+        { pic: 'rabbit', x: 42, y: 84, s: 0.6, ground: true, tap: { say: ['깡충! 나는 빵빵 버스에 탈래요.', '깡충깡충! 버스 안은 뽀송해요.', '토~, 토끼! 내 이름이에요.'], anim: 'jump' } },
+        { pic: 'house', x: 78, y: 84, s: 0.9, ground: true, tap: { say: ['집 안에서 멍멍! 야옹!', '곰이 창문으로 손을 흔들어요.', '모두 방긋 웃어요.'], anim: 'bounce' } },
         { pic: 'cloud', x: 80, y: 18, s: 0.9, tap: { say: ['후드득 후드득! 비가 내려요.', '톡톡! 지붕에 빗소리가 나요.', '구름아, 조금만 내려 줘.'], anim: 'shake' } },
       ],
       say: '후드득! 비가 와요. 그래도 괜찮아요. 모두 따뜻해요!',

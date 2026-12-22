@@ -25,22 +25,18 @@ export default {
     },
     {
       bg: 'moon-town',
-      props: [
-        { pic: 'box', x: 82, y: 30, s: 0.8 },
-      ],
+      props: [],
       say: '별 선물을 상자에 담아요. 여섯 개예요!',
       type: 'count',
       pic: 'star',
       n: 6,
       ask: '별을 하나씩 눌러 세어 볼까?',
       praise: '삐삐! 별 여섯 개, 다 모았어요!',
-      onCorrect: { anim: 'board', to: 'box', say: '하나부터 여섯까지! 상자가 꽉 찼어요.' },
+      onCorrect: { enter: { pic: 'box', k: 'box', x: 50, y: 84, s: 1.0, ground: true }, anim: 'board', to: 'box', say: '하나부터 여섯까지! 상자가 꽉 찼어요.' },
     },
     {
       bg: 'star-field',
-      props: [
-        { pic: 'house', x: 82, y: 30, s: 0.9 },
-      ],
+      props: [],
       say: '달 토끼들이 마중 나왔어요. 몇 마리일까요?',
       type: 'count',
       pic: 'rabbit',
@@ -72,16 +68,14 @@ export default {
     },
     {
       bg: 'moon-town',
-      props: [
-        { pic: 'rocket', x: 82, y: 30, s: 0.95 },
-      ],
+      props: [],
       say: '이제 집에 갈 시간이에요. 별을 열 개 모아요!',
       type: 'count',
       pic: 'star',
       n: 10,
       ask: '별을 하나씩 눌러 열까지 세어 볼까?',
       praise: '와아! 열까지 다 셌어요!',
-      onCorrect: { anim: 'board', to: 'rocket', say: '열 개! 로켓이 반짝반짝해요.' },
+      onCorrect: { enter: { pic: 'rocket', k: 'rocket', x: 50, y: 84, s: 1.1, ground: true }, anim: 'board', to: 'rocket', say: '열 개! 로켓이 반짝반짝해요.' },
     },
     {
       bg: 'moon-town',

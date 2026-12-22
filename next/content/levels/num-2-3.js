@@ -50,10 +50,8 @@ export default {
       type: 'story',
     },
     {
-      bg: 'launch-pad',
-      props: [
-        { pic: 'cake', x: 88, y: 16, s: 0.6 },
-      ],
+      bg: 'star-field',
+      props: [],
       say: '딸기를 많이 많이 따 왔어요!',
       type: 'count',
       pic: 'strawberry',
@@ -65,17 +63,15 @@ export default {
       onCorrect: { say: '구는 동그란 머리에 긴 다리예요.' },
     },
     {
-      bg: 'launch-pad',
-      props: [
-        { pic: 'cake', x: 88, y: 16, s: 0.6 },
-      ],
+      bg: 'star-field',
+      props: [],
       say: '하나 더! 딸기 열 개를 케이크에 올려요.',
       type: 'count',
       pic: 'strawberry',
       n: 10,
       ask: '딸기를 하나씩 눌러 열까지 올려 볼까?',
       praise: '삐삐! 열 개 다 올렸어요!',
-      onCorrect: { anim: 'board', to: 'cake', swap: { k: 'cake', pic: 'cake-full' }, say: '딸기 케이크가 완성됐어요!' },
+      onCorrect: { enter: { pic: 'cake', k: 'cake', x: 50, y: 84, s: 1.2, ground: true }, anim: 'board', to: 'cake', swap: { k: 'cake', pic: 'cake-full' }, say: '딸기 케이크가 완성됐어요!' },
     },
     {
       bg: 'moon-town',

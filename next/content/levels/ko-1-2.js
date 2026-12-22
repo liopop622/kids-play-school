@@ -55,19 +55,21 @@ export default {
     },
     {
       bg: 'bus-stop',
-      props: [
-        { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'box', k: 'box', x: 50, y: 86, s: 0.7, ground: true },
-        { pic: 'box', k: 'box2', x: 74, y: 86, s: 0.6, ground: true },
+      props: [],
+      say: '상자가 너무 많아요. 영차! 트럭에 실어요.',
+      type: 'sort',
+      items: [
+        { pic: 'box', to: 'truck', say: '영차! 상자 하나.' },
+        { pic: 'ball', to: 'truck', say: '통통! 공도 실어요.' },
+        { pic: 'bird', say: '짹짹! 나는 짐이 아니에요.' },
+        { pic: 'box', to: 'truck', say: '상자 하나 더!' },
       ],
-      say: '상자가 너무 많아요. 영차영차, 무거워요! 부릉부릉 소리가 나요.',
-      type: 'pick',
-      ask: '짐을 싣게 트럭을 불러 줄까?',
-      answer: 'truck',
-      choices: ['truck', 'train', 'airplane'],
-      hint: '부릉부릉 소리가 나요. 짐칸이 커다란 차예요.',
-      praise: '영차! 트럭이 왔어요!',
-      onCorrect: { enter: { pic: 'truck', k: 'truck', x: 80, y: 86, s: 1.0, ground: true }, say: '상자가 트럭으로 폴짝! 고마워, 트럭!', also: [{ k: 'box', anim: 'jump', to: 'truck' }, { k: 'box2', anim: 'jump', to: 'truck' }] },
+      bins: [
+        { k: 'truck', pic: 'truck', label: '트럭' },
+      ],
+      hint: '상자와 공을 트럭에 실어요.',
+      praise: '영차! 트럭에 다 실었어요!',
+      onCorrect: { say: '부릉부릉! 고마워, 트럭!' },
     },
     {
       bg: 'beach',

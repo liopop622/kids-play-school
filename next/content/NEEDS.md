@@ -1,5 +1,18 @@
 # 그림 요청 (작가 → 아트)
 
+## M2 라운드 1 이야기 수정: 색 다른 모양 6개 (num-2-2)
+
+색만 보고 맞추지 않게 같은 모양을 색을 바꿔 써요. 지금 shape-circle(빨강)·shape-triangle(노랑)·shape-square(파랑)와 **모양·크기·질감은 똑같이, 색만** 바꿔 주세요.
+
+| id | 그림 | 쓰는 곳 |
+|---|---|---|
+| shape-triangle-red | 빨간 세모 | num-2-2 찾기·분류 |
+| shape-triangle-blue | 파란 세모 | num-2-2 찾기·분류 |
+| shape-square-red | 빨간 네모 | num-2-2 분류 |
+| shape-square-yellow | 노란 네모 | num-2-2 찾기·분류 |
+| shape-circle-blue | 파란 동그라미 | 예비(지금 데이터에선 안 씀) |
+| shape-circle-yellow | 노란 동그라미 | 예비(지금 데이터에선 안 씀) |
+
 ## M2 라운드 1 새 요청: 지역 2의 9판 (19개)
 
 | id | 그림 | 쓰는 판 |

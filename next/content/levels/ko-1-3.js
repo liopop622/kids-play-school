@@ -95,7 +95,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '와! 냠냠 소리가 맛있어요!',
-      onCorrect: { anim: 'jump', target: 'bear', say: '곰이 사과를 아삭! 다 같이 배불러요.' },
+      onCorrect: { anim: 'jump', target: 'bear', say: '곰이 사과를 아삭! 코끼리도 냠냠! 다 같이 배불러요.' },
     },
   ],
 };

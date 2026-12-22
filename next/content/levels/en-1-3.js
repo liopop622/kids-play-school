@@ -12,7 +12,7 @@ export default {
   outro: 'Car, plane, bus. All friends came to the party! Hooray!',
   sticker: 'airplane',
   cover: 'airplane',
-  tags: { subject: 'en', stage: 1, items: ['car', 'airplane', 'bus-blue'] },
+  tags: { subject: 'en', stage: 1, items: ['car', 'airplane', 'bus-blue', 'dog', 'cat', 'duck', 'bear'] },
   scenes: [
     {
       bg: 'beach',
@@ -28,17 +28,17 @@ export default {
     {
       bg: 'beach',
       props: [
-        { pic: 'host', x: 16, y: 64, s: 1.0 },
-        { pic: 'car', x: 66, y: 90, s: 0.9, ground: true, hideBehind: 'rock', peek: 0.25, coverS: 1.4 },
+        { pic: 'host', x: 12, y: 64, s: 0.9 },
+        { pic: 'ball', x: 34, y: 87, s: 0.5, ground: true, hideBehind: 'bush', peek: 0.15, coverS: 1.2, found: 'A ball! Bounce, bounce!' },
+        { pic: 'crab', x: 60, y: 87, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, found: 'Snip! A party crab!' },
+        { pic: 'car', x: 86, y: 87, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.25, coverS: 1.4, found: 'Beep, beep! A red car!' },
       ],
-      say: 'Beep, beep! I hear a sound on the sand. I see a red roof behind the rock.',
-      type: 'pick',
-      ask: 'Where is the car?',
-      answer: 'car',
-      choices: ['car', 'bus-blue', 'train'],
-      hint: 'Beep, beep! A little red car.',
+      say: 'Beep, beep! Who is on the sand? Find them!',
+      type: 'find',
+      targets: ['ball', 'crab', 'car'],
+      hint: 'Look by the bush and the rocks.',
       praise: 'Yes! The car is here!',
-      onCorrect: { anim: 'pop', target: 'car', say: 'Vroom! Hello, car! Thank you for coming. Welcome to the party!', also: [{ k: 'host', anim: 'jump' }] },
+      onCorrect: { say: 'Hello, car! Welcome to the party!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'beach',
@@ -68,18 +68,21 @@ export default {
     },
     {
       bg: 'beach',
-      props: [
-        { pic: 'host', x: 16, y: 64, s: 1.0 },
-        { pic: 'bus-blue', x: 68, y: 86, s: 1.0, ground: true, hideBehind: 'rock', peek: 0.3, coverS: 1.5 },
+      props: [],
+      say: 'Honk, honk! The bus is here. Who rides the bus?',
+      type: 'sort',
+      items: [
+        { pic: 'dog', to: 'bus', say: 'A dog on the bus!' },
+        { pic: 'cat', to: 'bus', say: 'A cat on the bus!' },
+        { pic: 'duck', to: 'bus', say: 'A duck on the bus!' },
+        { pic: 'bear', to: 'bus', say: 'A bear on the bus!' },
       ],
-      say: 'Honk, honk! Something big is coming. I see a big blue roof!',
-      type: 'pick',
-      ask: 'Where is the bus?',
-      answer: 'bus-blue',
-      choices: ['bus-blue', 'car', 'boat'],
-      hint: 'The bus is big and long. Honk, honk!',
-      praise: 'You found the bus!',
-      onCorrect: { anim: 'pop', target: 'bus-blue', say: 'Honk! Hello, bus! Many friends are here. Come and play!', also: [{ k: 'host', anim: 'jump' }] },
+      bins: [
+        { k: 'bus', pic: 'bus-blue', label: 'bus' },
+      ],
+      hint: 'Put your friends on the blue bus.',
+      praise: 'All on the bus!',
+      onCorrect: { say: 'Honk! Go, bus, go! To the party! Here we come!' },
     },
     {
       bg: 'beach',

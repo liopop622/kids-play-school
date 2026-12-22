@@ -38,9 +38,9 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
-        { pic: 'shape-triangle', x: 38, y: 84, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.15, k: 't1', found: '세모! 뾰족한 곳이 셋이에요.' },
-        { pic: 'shape-square', x: 62, y: 84, s: 0.6, ground: true, hideBehind: 'box', peek: 0.2, coverS: 1.15, k: 'sq', found: '네모! 뾰족한 곳이 넷이에요.' },
-        { pic: 'shape-triangle', x: 86, y: 84, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.15, k: 't2', found: '세모가 하나 더 있었어요!' },
+        { pic: 'shape-triangle-red', x: 38, y: 84, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.15, k: 't1', found: '세모! 뾰족한 곳이 셋이에요.' },
+        { pic: 'shape-square-yellow', x: 62, y: 84, s: 0.6, ground: true, hideBehind: 'box', peek: 0.2, coverS: 1.15, k: 'sq', found: '네모! 뾰족한 곳이 넷이에요.' },
+        { pic: 'shape-triangle-blue', x: 86, y: 84, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.15, k: 't2', found: '세모가 하나 더 있었어요!' },
       ],
       say: '조각 셋이 숨었어요. 뾰족한 끝을 찾아요!',
       type: 'find',
@@ -55,10 +55,10 @@ export default {
       say: '날개는 세모, 문은 네모예요. 맞춰 넣어요!',
       type: 'sort',
       items: [
-        { pic: 'shape-triangle', to: 'wing', say: '세모!' },
-        { pic: 'shape-square', to: 'door', say: '네모!' },
-        { pic: 'shape-square', to: 'door', say: '네모가 하나 더!' },
-        { pic: 'shape-triangle', to: 'wing', say: '세모 하나 더!' },
+        { pic: 'shape-triangle-red', to: 'wing', say: '세모!' },
+        { pic: 'shape-square-red', to: 'door', say: '네모!' },
+        { pic: 'shape-square-yellow', to: 'door', say: '네모가 하나 더!' },
+        { pic: 'shape-triangle-blue', to: 'wing', say: '세모 하나 더!' },
       ],
       bins: [
         { k: 'wing', pic: 'shape-triangle', label: '세모' },
@@ -69,17 +69,15 @@ export default {
       onCorrect: { say: '날개도 문도 딱 맞아요!' },
     },
     {
-      bg: 'launch-pad',
-      props: [
-        { pic: 'rocket', x: 88, y: 16, s: 0.6 },
-      ],
+      bg: 'star-field',
+      props: [],
       say: '이제 동그란 단추를 붙여요. 반짝 단추가 많아요.',
       type: 'count',
       pic: 'shape-circle',
       n: 8,
       ask: '동그란 단추를 하나씩 눌러 세어 볼까?',
       praise: '삐삐! 여덟 개 다 붙였어요!',
-      onCorrect: { anim: 'board', to: 'rocket', say: '하나부터 여덟까지! 로켓이 튼튼해요.' },
+      onCorrect: { enter: { pic: 'rocket', k: 'rocket', x: 50, y: 84, s: 1.1, ground: true }, anim: 'board', to: 'rocket', say: '하나부터 여덟까지! 로켓이 튼튼해요.' },
     },
     {
       bg: 'moon-town',
