@@ -71,9 +71,9 @@ export default {
       bg: 'under-sea',
       props: [
         { pic: 'host', x: 20, y: 50, s: 1.0 },
-        { pic: 'crab', x: 66, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
+        { pic: 'crab', x: 66, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.1, coverS: 1.15 },
       ],
-      say: 'Snip, snip! I see a red claw. Someone is behind the rock.',
+      say: 'Snip, snip! I see something red. Who is behind the rock?',
       type: 'pick',
       ask: 'Where is the crab?',
       answer: 'crab',

@@ -20,7 +20,7 @@ export default {
         { pic: 'fish-red', x: 62, y: 54, s: 0.6, tap: { say: ['Where is my red home?', 'I am red.', 'Help me, please!'], anim: 'shake' } },
         { pic: 'fish-blue', x: 84, y: 36, s: 0.6, tap: { say: ['Where is my blue home?', 'I am blue.', 'I want to go home.'], anim: 'wiggle' } },
       ],
-      say: 'Whoosh! The wave is gone. But the color fish are all mixed up.',
+      say: 'Whoosh! Bye, big wave. Oh no, the fish are lost!',
       type: 'story',
     },
     {
@@ -54,7 +54,7 @@ export default {
         { k: 'blue', pic: 'bus-blue' },
       ],
       hint: 'Look at the color. Red to red. Blue to blue.',
-      praise: 'Great sorting! Well done!',
+      praise: 'Great job! Red and blue!',
       onCorrect: { say: 'Beep, beep! The buses take them home.' },
     },
     {
@@ -69,7 +69,7 @@ export default {
       type: 'find',
       targets: ['y1', 'y2', 'crab'],
       hint: 'Look for tails and claws.',
-      praise: 'Wow! Sharp eyes!',
+      praise: 'Wow! You see so well!',
       onCorrect: { say: 'Two yellow fish and one red crab!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {

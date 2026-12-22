@@ -30,7 +30,7 @@ export default {
       props: [
         { pic: 'host', x: 14, y: 64, s: 1.0 },
         { pic: 'turtle', x: 40, y: 86, s: 0.7, ground: true },
-        { pic: 'whale', x: 76, y: 62, s: 1.1, hideBehind: 'wave', peek: 0.3, coverS: 1.25 },
+        { pic: 'whale', x: 76, y: 62, s: 1.1, hideBehind: 'wave', peek: 0.1, coverS: 1.25 },
       ],
       say: 'Whoosh! Something big is in the water. It is very, very big!',
       type: 'pick',
@@ -70,9 +70,9 @@ export default {
       bg: 'under-sea',
       props: [
         { pic: 'host', x: 18, y: 50, s: 1.0 },
-        { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.2 },
+        { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.07, coverS: 1.15 },
       ],
-      say: 'I see pink legs. Wiggle, wiggle! Someone is behind the rock.',
+      say: 'I see something pink. Wiggle, wiggle! Who is behind the rock?',
       type: 'pick',
       ask: 'Where is the octopus?',
       answer: 'octopus',

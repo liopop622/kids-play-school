@@ -18,9 +18,9 @@ export default {
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
         { pic: 'rabbit', x: 42, y: 84, s: 0.8, ground: true, tap: { say: ['힝, 내 케이크에 딸기가 없어요.', '친구들도 아직 안 왔어요.', '깡충, 도와줄래요?'], anim: 'shake' } },
         { pic: 'cake', x: 66, y: 84, s: 1.0, ground: true, tap: { say: ['하얀 케이크예요.', '딸기를 올려 주세요.', '촛불이 반짝!'], anim: 'bounce' } },
-        { pic: 'balloon', x: 86, y: 28, s: 0.8, tap: { say: ['둥실둥실 생일 풍선!', '펑은 안 돼요, 살살!', '빨간 풍선이에요.'], anim: 'spin' } },
+        { pic: 'balloon', x: 86, y: 28, s: 0.8, tap: { say: ['둥실둥실 생일 풍선!', '살살! 펑 터지면 안 돼요.', '빨간 풍선이에요.'], anim: 'spin' } },
       ],
-      say: '삐삐! 케이크에 딸기가 하나도 없어요. 토끼가 시무룩해요.',
+      say: '삐삐! 케이크에 딸기가 하나도 없어요. 토끼가 속상해요.',
       type: 'story',
     },
     {
@@ -35,7 +35,7 @@ export default {
       type: 'find',
       targets: ['r1', 'r2', 'r3'],
       hint: '길쭉한 귀가 쫑긋 보여요.',
-      praise: '삐삐! 토끼 탐정이네요!',
+      praise: '삐삐! 토끼를 정말 잘 찾아요!',
       onCorrect: { say: '하나, 둘, 셋. 친구가 다 왔어요!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
@@ -43,19 +43,18 @@ export default {
       props: [
         { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
         { pic: 'house', x: 56, y: 84, s: 1.1, ground: true, tap: { say: ['똑똑! 잔치하러 왔어요.', '문이 활짝 열렸어요!', '맛있는 냄새가 나요.'], anim: 'shake' } },
-        { pic: 'num-7', x: 56, y: 28, s: 0.8, tap: { say: ['이건 숫자 칠이에요.', '칠! 위가 평평해요.', '일곱! 칠 번 집이에요.'], anim: 'spin' } },
+        { pic: 'num-7', x: 56, y: 28, s: 0.8, tap: { say: ['이건 숫자 칠이에요.', '칠! 지팡이처럼 생겼어요.', '일곱! 칠 번 집이에요.'], anim: 'spin' } },
         { pic: 'rabbit', x: 84, y: 84, s: 0.7, ground: true, tap: { say: ['깡충! 어서 들어와요.', '선물은 여기에 놓아요.', '딸기가 필요해요!'], anim: 'jump' } },
       ],
       say: '잔치 집은 칠 번 집이에요. 문을 두드려요!',
       type: 'story',
     },
     {
-      bg: 'moon-town',
+      bg: 'launch-pad',
       props: [
-        { pic: 'host', x: 8, y: 84, s: 0.8, ground: true },
-        { pic: 'cake', x: 93, y: 84, s: 0.9, ground: true },
+        { pic: 'cake', x: 88, y: 16, s: 0.6 },
       ],
-      say: '딸기를 따 왔어요. 몇 개인지 골라요.',
+      say: '딸기를 많이 많이 따 왔어요!',
       type: 'count',
       pic: 'strawberry',
       n: 9,
@@ -66,10 +65,9 @@ export default {
       onCorrect: { say: '구는 동그란 머리에 긴 다리예요.' },
     },
     {
-      bg: 'moon-town',
+      bg: 'launch-pad',
       props: [
-        { pic: 'host', x: 8, y: 84, s: 0.8, ground: true },
-        { pic: 'cake', x: 93, y: 84, s: 0.9, ground: true },
+        { pic: 'cake', x: 88, y: 16, s: 0.6 },
       ],
       say: '하나 더! 딸기 열 개를 케이크에 올려요.',
       type: 'count',

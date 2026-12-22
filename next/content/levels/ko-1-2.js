@@ -67,7 +67,7 @@ export default {
       choices: ['truck', 'train', 'airplane'],
       hint: '부릉부릉 소리가 나요. 짐칸이 커다란 차예요.',
       praise: '영차! 트럭이 왔어요!',
-      onCorrect: { say: '트럭이 상자를 영차영차 실어요. 고마워, 트럭! 이제 길이 시원해요.' },
+      onCorrect: { enter: { pic: 'truck', k: 'truck', x: 80, y: 86, s: 1.0, ground: true }, say: '상자가 트럭으로 폴짝! 고마워, 트럭!', also: [{ k: 'box', anim: 'jump', to: 'truck' }, { k: 'box2', anim: 'jump', to: 'truck' }] },
     },
     {
       bg: 'beach',
@@ -82,7 +82,7 @@ export default {
       choices: ['boat', 'train', 'truck'],
       hint: '뿌우~ 소리가 나요. 물 위에 둥둥 떠요.',
       praise: '뿌우! 배가 왔어요. 최고예요!',
-      onCorrect: { say: '배가 둥실 왔어요. 빵빵이가 올라탔어요. 출발 준비!' },
+      onCorrect: { enter: { pic: 'boat', k: 'boat', x: 66, y: 66, s: 1.1 }, say: '배가 둥실둥실 왔어요. 이제 바다를 건너요!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'beach',
@@ -96,7 +96,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '빵빵! 인사 소리가 바다까지 들려요!',
-      onCorrect: { fx: 'go', target: 'boat', say: '둥실둥실, 바다를 건너가요. 빵빵!' },
+      onCorrect: { fx: 'go', target: 'boat', say: '배가 둥실둥실 떠나요. 친구들아, 기다려!' },
     },
   ],
 };
