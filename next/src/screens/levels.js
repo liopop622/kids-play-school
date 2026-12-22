@@ -1,6 +1,7 @@
 // 판 고르기: 지역 안 판(최대 3개), 판마다 별 0~3. 아직 없는 판은 보이지 않아요.
 import { h, tap, frame } from '../ui.js';
 import { ICON } from '../icons.js';
+import { fitViewBox } from '../bbox.js';
 import * as store from '../store.js';
 import { scene, levelArt } from '../artlib.js';
 import { world as getWorld, region as getRegion, regionLevels } from '../content.js';
@@ -32,6 +33,7 @@ export default {
       );
       tap(card, 'level:' + id, () => nav.go('play', { level: id }), { label: data.title });
       list.append(card);
+      fitViewBox(card.querySelector('.level-pic'));
     });
   },
 };

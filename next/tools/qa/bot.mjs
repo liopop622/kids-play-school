@@ -128,11 +128,17 @@ export class Bot {
     if (!shows.length) throw new BotError(`${at} 정답 뒤 장면 연출(show)이 없었어요`);
     const s = shows[shows.length - 1];
     const oc = sc.onCorrect;
-    if (!oc) {
-      if (sc.type === 'pick' && !s.anim) throw new BotError(`${at} onCorrect 가 없으면 엔진 기본 연출(jump/pop/land)이 있어야 하는데 없어요`);
-      return;
-    }
+    // say 만 적혀 있어도 무언가는 움직여야 해요
+    if (!s.anim && !s.fx && !s.enter && !s.swap && !(s.also || []).length) throw new BotError(`${at} 정답 뒤 아무 연출도 없었어요 (대사만 나옴)`);
+    if (sc.type === 'pick' && !s.anim) throw new BotError(`${at} 고른 것이 움직이는 연출(anim)이 없었어요`);
+    // 연출이 끝난 화면: 나온 친구는 가림에 20% 넘게 덮이지 않고, 들어온 그림은 무대 안에 80% 이상 보여야 해요
+    const done = (await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'after-show' && e.scene === i), { i, t0 })).pop();
+    if (!done) throw new BotError(`${at} 정답 연출이 끝나지 않고 장면이 넘어갔어요`);
+    for (const p of done.popped) if (p.covered > 0.2) throw new BotError(`${at} 나온 '${p.k}' 가 가림 그림에 ${Math.round(p.covered * 100)}% 덮였어요 (20% 까지)`);
+    if (done.enter && done.enter.shown < 0.8) throw new BotError(`${at} 들어온 '${done.enter.k}' 가 무대에 ${Math.round(done.enter.shown * 100)}% 만 보여요`);
+    if (!oc) return;
     const prob = [];
+    if (oc.enter && s.enter !== String(oc.enter.k || oc.enter.pic)) prob.push(`enter ${s.enter} (적힌 값 ${oc.enter.k || oc.enter.pic})`);
     if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && sc.type === 'say')) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
     if (oc.anim === 'board' && s.to !== String(oc.to ?? oc.target)) prob.push(`board 목표 ${s.to} (적힌 값 ${oc.to ?? oc.target})`);
     if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);

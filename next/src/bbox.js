@@ -38,3 +38,46 @@ export function visRect(el, worldId) {
   }
   return bodyRect(el, worldId);
 }
+
+const area = (r) => Math.max(0, r.w) * Math.max(0, r.h);
+const inter = (a, b) => ({ x: Math.max(a.x, b.x), y: Math.max(a.y, b.y), w: Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h: Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) });
+const coverRect = (cover, id) => {
+  const r = cover.getBoundingClientRect();
+  const b = bodyOf(cover.querySelector('svg'), 'cover:' + (id || ''));
+  if (!b) return { x: r.left, y: r.top, w: r.width, h: r.height };
+  const bw = (Math.min(100, b.w) / 100) * r.width, bh = (Math.min(100, b.h) / 100) * r.height;
+  return { x: r.left + (b.cx / 100) * r.width - bw / 2, y: r.top + (b.cy / 100) * r.height - bh / 2, w: bw, h: bh };
+};
+// 소품 몸통이 "자기보다 앞에 그려진" 가림 그림에 덮인 비율(0~1, 가장 큰 것). 자기 가림은 층(z-index), 남의 가림은 무대 순서·층으로 앞뒤를 봐요.
+export function coveredRatio(el, worldId) {
+  const me = bodyRect(el, worldId);
+  if (!area(me)) return 0;
+  const z = (x) => Number(getComputedStyle(x).zIndex) || 0;
+  let worst = 0;
+  for (const other of el.parentElement.querySelectorAll('.prop')) {
+    const cover = other.querySelector(':scope > .cover');
+    if (!cover || other.classList.contains('gone')) continue;
+    const above = other === el ? z(cover) >= z(el.querySelector(':scope > .peek'))
+      : z(other) > z(el) || (z(other) === z(el) && !!(el.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (above) worst = Math.max(worst, area(inter(me, coverRect(cover, other.dataset.cover))) / area(me));
+  }
+  return worst;
+}
+// 소품 몸통이 box(무대) 안에 들어온 비율
+export function shownRatio(el, box, worldId) {
+  const me = bodyRect(el, worldId), r = box.getBoundingClientRect();
+  return area(me) ? area(inter(me, { x: r.left, y: r.top, w: r.width, h: r.height })) / area(me) : 0;
+}
+// 그림이 viewBox 밖(머리 위 친구 등)으로 나가면 viewBox 를 넓혀 통째로 상자 안에 들어오게. 판 카드·스티커·말풍선이 써요.
+export function fitViewBox(box, pad = 8) {
+  const svg = box?.querySelector('svg');
+  if (!svg?.getBBox) return;
+  const vb = svg.viewBox?.baseVal;
+  const W = vb?.width || 200, H = vb?.height || 200;
+  let b; try { b = svg.getBBox(); } catch { return; }
+  if (!b.width || (b.x >= pad && b.y >= pad && b.x + b.width <= W - pad && b.y + b.height <= H - pad)) return;
+  const l = Math.min(0, b.x - pad), t = Math.min(0, b.y - pad), r = Math.max(W, b.x + b.width + pad), btm = Math.max(H, b.y + b.height + pad);
+  const side = Math.max(r - l, btm - t);
+  svg.setAttribute('viewBox', [(l + r - side) / 2, btm - side, side, side].map((n) => +n.toFixed(1)).join(' '));
+  svg.style.overflow = 'visible';
+}

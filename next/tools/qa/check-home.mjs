@@ -92,6 +92,37 @@ export default async function run({ browser, url, sink }) {
     await ctx.close();
   }
 
+  // 2-2) 판 고르기 대표 그림: 그림이 그려진 곳 전체가 카드 그림 칸 안 4px 이상(세로·가로, 움직임의 가장 높은 순간 포함)
+  for (const vp of [{ width: 390, height: 664 }, { width: 820, height: 1106 }, { width: 750, height: 342 }]) {
+    const { ctx, page } = await newApp(browser, url, { sink, viewport: vp });
+    try {
+      await click(page, 'start'); await waitScreen(page, 'home');
+      let n = 0;
+      for (const wd of data.worlds) for (const r of wd.regions || []) {
+        if (!(r.levels || []).some((id) => data.levels[id])) continue;
+        await page.evaluate(({ world, region }) => window.__QA.go('levels', { world, region }), { world: wd.id, region: r.id });
+        await page.waitForFunction(() => document.querySelector('.level-pic svg'), null, { timeout: 8000 });
+        await sleep(600);
+        const cut = await page.evaluate(() => [...document.querySelectorAll('.level-card')].map((card) => {
+          const pic = card.querySelector('.level-pic'), svg = pic.querySelector('svg'), art = card.querySelector('.level-art');
+          const gap = [];
+          for (const t of [0, 0.6, 0.72, 0.86]) { // 뛰기(72%)·흔들기·뜨기의 순간을 멈춰 놓고 재요
+            for (const a of pic.getAnimations()) { a.pause(); a.currentTime = t * Number(a.effect.getTiming().duration); a.effect.updateTiming({ delay: 0 }); }
+            const b = svg.getBBox(), m = svg.getScreenCTM(), R = art.getBoundingClientRect(), C = card.getBoundingClientRect();
+            const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+            const k = C.width / card.offsetWidth || 1; // 카드 등장(pop) 크기
+            gap.push(Math.min(...pts.map((p) => Math.min(p.x - R.left, R.right - p.x, p.y - R.top))) / k);
+          }
+          return { id: card.querySelector('[data-tap]')?.dataset.tap || card.dataset.tap, gap: Math.round(Math.min(...gap)) };
+        }));
+        n += cut.length;
+        for (const c of cut) if (c.gap < 4) rep.fail(`판 고르기(${vp.width}x${vp.height}) ${c.id}: 대표 그림 둘레 여백 ${c.gap}px (4px 이상)`);
+      }
+      rep.info(`판 고르기 카드 그림 ${n}장 잘림 확인 (${vp.width}x${vp.height})`);
+    } catch (e) { rep.fail('판 고르기 그림 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
+
   // 3) 판 길이 늘리기(T-017 엔진): tap.say 배열은 누를 때마다 돌아가며, 안 누른 소품이 있으면 다음 버튼 전에 한 번 권함
   {
     const story = (() => {

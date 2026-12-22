@@ -120,7 +120,7 @@ export default async function run({ browser, url, sink }) {
       if (c.sc.n <= 5 && rows === 1 && Math.max(...ys) - Math.min(...ys) > 2) rep.fail(`${at}: 한 줄이라면서 높이가 달라요`);
       const line = st.stage.y + (st.stage.h * (st.ground?.pct || 84)) / 100;
       const feet = st.count.map((r) => r.y + r.h * 0.88);
-      const front = !FLOATING.test(c.sc.pic) && rows > 1; // 땅 두 줄은 앞줄이 바닥선 아래까지
+      const front = !FLOATING.test(c.sc.pic) && (rows > 1 || !!st.countLayout?.front); // 땅 두 줄·앞줄 한 줄은 바닥선 아래(무대 안)까지
       if (Math.max(...feet) < line - 4 || (!front && Math.max(...feet) > line + 4)) rep.fail(`${at}: 세기 물건이 바닥선 위에 서 있지 않아요 (발 ${feet.map(Math.round).join('/')} vs 바닥 ${Math.round(line)})`);
       if (rows > 1 && c.sc.n <= 5) rep.info(`${at}: 빈 바닥이 좁아 ${rows}줄·${st.countLayout.cs}px 로 놓음`);
       const tile = await page.evaluate(() => [...document.querySelectorAll('.count-item')].some((e) => { const cs = getComputedStyle(e); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.boxShadow !== 'none'; }));
@@ -183,7 +183,7 @@ export default async function run({ browser, url, sink }) {
             // T-038 세기 물건은 배경 건물·돔 위가 아니라 바닥선 위 빈 모래에만
             if (st.countLayout?.bgOver) { rep.fail(`${at}: 세기 물건이 배경의 서 있는 모양(건물·돔 등) 위에 얹혀요 (바닥선 ${st.countLayout.floorPx}px, 배경 모양 ${st.countLayout.bgShapes}개) - 아트가 건물을 낮추거나 바닥선을 내려야 해요`); bad++; }
             { const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, feet = st.count.map((r) => r.y + r.h * 0.88);
-              const front = !FLOATING.test(c.sc.pic || '') && (st.countLayout?.rows || 1) > 1;
+              const front = !FLOATING.test(c.sc.pic || '') && ((st.countLayout?.rows || 1) > 1 || !!st.countLayout?.front);
               if (Math.max(...feet) < line - 4 || (!front && Math.max(...feet) > line + 4) || st.count.some((r) => r.y + r.h > S.y + S.h + 1)) { rep.fail(`${at}: 세기 물건 발이 바닥선에 있지 않아요 (발 ${Math.round(Math.max(...feet))} vs 바닥 ${Math.round(line)})`); bad++; } }
             { // 세기 물건이 바닥선 위 (하늘에 뜸 금지): 최대 두 줄, 뒷줄 발도 바닥선에서 물건 한 칸 반 안
               const line = S.y + (S.h * (st.ground?.pct || 84)) / 100, cs0 = st.countLayout?.cs || 64, feet = st.count.map((r) => r.y + r.h * 0.88);

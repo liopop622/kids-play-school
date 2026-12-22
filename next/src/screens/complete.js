@@ -5,6 +5,7 @@ import { h, btn, frame, anim, refreshStars } from '../ui.js';
 import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
 import { host, pic } from '../artlib.js';
+import { fitViewBox } from '../bbox.js';
 import { level as loadLevel, world as getWorld, region as getRegion, lines } from '../content.js';
 import { regionOpen } from '../progress.js';
 import { T, wait, guard } from '../timing.js';
@@ -66,6 +67,7 @@ export default {
       const sparks = [0, 1, 2, 3, 4, 5].map((k) => h('i', { class: 'spark', html: ICON.star, style: {
         '--dx': Math.round(Math.cos(k * Math.PI / 3) * 70) + 'px', '--dy': Math.round(Math.sin(k * Math.PI / 3) * 70) + 'px' } }));
       hero.append(h('div', { class: 'done-sticker' }, h('div', { class: 'sticker', html: pic(p.sticker) }), sparks));
+      fitViewBox(hero.querySelector('.sticker'));
       audio.sfx('star');
     }
     await guard(nav.say(lv.world, lv.outro), nav.signal);

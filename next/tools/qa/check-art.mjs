@@ -22,6 +22,7 @@ export function artNeeds(data) {
       if (s.type === 'count') add(pics, s.pic, at);
       if (s.type === 'sort') [...(s.items || []), ...(s.bins || [])].forEach((x) => add(pics, x.pic, at));
       if (s.onCorrect && s.onCorrect.swap) add(pics, s.onCorrect.swap.pic, at + ' onCorrect.swap');
+      if (s.onCorrect && s.onCorrect.enter) add(pics, s.onCorrect.enter.pic, at + ' onCorrect.enter');
     });
   }
   for (const [id, lv] of Object.entries(data.levels)) if (lv && typeof lv.sticker === 'string') add(pics, lv.sticker, `${id} 스티커`);

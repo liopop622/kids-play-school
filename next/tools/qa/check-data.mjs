@@ -114,10 +114,26 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
     if (oc != null) {
       if (typeof oc !== 'object' || Array.isArray(oc)) rep.fail(`${a} onCorrect: { anim?, to?, fx?, target?, say?, swap? } 모양이어야 해요`);
       else {
+        // enter: 밖에서 들어와 남는 그림. 이 k 는 to·target·swap·also 에서도 쓸 수 있어요.
+        if (oc.enter != null) {
+          const e = oc.enter;
+          if (!e || typeof e !== 'object' || Array.isArray(e) || !isStr(e.pic)) rep.fail(`${a} onCorrect.enter: { pic, x, y, s, ground?, k? } 모양이어야 해요`);
+          else {
+            const bad = (n) => typeof e[n] !== 'number' || !(e[n] >= 0 && e[n] <= 100);
+            if (bad('x')) rep.fail(`${a} onCorrect.enter.x: 0~100 숫자 필요`);
+            if (e.ground !== true && bad('y')) rep.fail(`${a} onCorrect.enter.y: 0~100 숫자 필요 (ground:true 면 생략 가능)`);
+            if (e.s != null && !(typeof e.s === 'number' && e.s > 0 && e.s <= 3)) rep.fail(`${a} onCorrect.enter.s: 0~3 크기 배율`);
+            if (e.ground != null && typeof e.ground !== 'boolean') rep.fail(`${a} onCorrect.enter.ground: true/false`);
+            if (e.k != null && !isStr(e.k)) rep.fail(`${a} onCorrect.enter.k: 이름(글자)`);
+            const ek = String(e.k || e.pic);
+            if (ks.has(ek)) rep.fail(`${a} onCorrect.enter: 이름 '${ek}' 이 장면 소품과 겹쳐요 (k 를 따로 적어 주세요)`);
+            else ks.set(ek, e);
+          }
+        }
         if (s.type === 'story') rep.warn(`${a} onCorrect: 이야기 장면엔 정답이 없어 쓰이지 않아요`);
         if (oc.anim != null && !SHOW.has(oc.anim)) rep.fail(`${a} onCorrect.anim '${oc.anim}' (허용: ${[...SHOW].join('·')})`);
         if (oc.fx != null && !FX.has(oc.fx)) rep.fail(`${a} onCorrect.fx '${oc.fx}' (허용: ${[...FX].join('·')})`);
-        if (oc.anim == null && oc.fx == null && oc.say == null) rep.warn(`${a} onCorrect: anim·fx·say 가 다 없어요`);
+        if (oc.anim == null && oc.fx == null && oc.say == null && oc.enter == null) rep.warn(`${a} onCorrect: anim·fx·say·enter 가 다 없어요`);
         for (const key of ['to', 'target']) if (oc[key] != null && !ks.has(String(oc[key]))) rep.fail(`${a} onCorrect.${key} '${oc[key]}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
         if (oc.anim === 'board' && oc.to == null && oc.target == null) rep.fail(`${a} onCorrect.anim 'board': 날아가 들어갈 소품 to 가 필요해요`);
         if (oc.anim === 'board' && s.type === 'say') rep.warn(`${a} onCorrect.anim 'board': 따라 말하기엔 날아갈 카드가 없어요(무시됨)`);
