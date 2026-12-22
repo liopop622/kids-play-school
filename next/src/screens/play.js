@@ -1,5 +1,5 @@
 // 이야기 플레이: 장면 6개, 위쪽 진행 점, 다시 듣기, 집 버튼은 길게 눌러야 나감.
-// 문제 유형: story · pick · say · count · find · sort(뒤 둘은 findsort.js). spell 은 아직 없어요.
+// 문제 유형: story · pick · say · count · find · sort(findsort.js) · spell(spell.js).
 // 공통 반응: 정답 = 칭찬 + 장면 움직임(onCorrect) + 별 1개 / 오답 = 흔들림 + "다시 해 볼까?"(감점 없음)
 //           2번 틀리면 정답 반짝 / 8초 무반응이면 문제 다시 말하기(최대 3번)
 // 무대: 세로는 화면 높이 약 62%, 보기 칸은 남은 공간 가운데. 소품 크기는 무대에 비례(style.css --u).
@@ -16,6 +16,7 @@ import { live } from '../live.js';
 import { ev } from '../qalog.js';
 import { bodyOf, bodyRect, visRect, coveredRatio, shownRatio } from '../bbox.js';
 import { findType, sortType } from './findsort.js';
+import { spellType } from './spell.js';
 
 export const IDLE_MS = 8000;
 export const MAX_REPROMPT = 3;
@@ -59,7 +60,7 @@ function shuffle(a) {
 export function levelTexts(lv, L) {
   const t = [lv.title, lv.intro, lv.outro, L.retry, L.sayCue, L.sayAgain, L.tapCue, L.together, L.nextCue, L.tapMore, ...L.numbers];
   for (const s of lv.scenes) {
-    t.push(s.say, s.ask, s.hint, s.praise, s.word, s.onCorrect?.say);
+    t.push(s.say, s.ask, s.hint, s.praise, s.word, s.onCorrect?.say, ...(s.tiles || []));
     for (const x of s.items || []) t.push(x.say);
     for (const x of s.bins || []) t.push(x.label);
     for (const p of s.props || []) { t.push(p.found); if (p.tap) t.push(...[].concat(p.tap.say), p.tap.more); }
@@ -216,20 +217,21 @@ export default {
       placeBg();
       st.relayout?.();
       clampProps();
+      st.spellStage?.layout(); // 글자판은 소품 자리가 정해진 뒤에
       layoutCount();
     }
     // 소품 단위(--u)와 구석 주인공 크기(--hw)는 px 로 넣어요. 큰 화면에서 flex 로 늘린 무대는 cqh 가 0 이 되어 최소값으로 떨어졌어요(W1).
     // 큰 가로 화면은 캐릭터를 크게: 이야기·말하기 40%, 보기 카드가 있는 고르기 44%·세기 38%(그 무대는 카드 위까지라 낮아요).
     const wide = () => innerWidth > innerHeight && innerWidth >= 701 && innerHeight > 500;
     // '다음'·말하기 버튼이 나오는 장면(무대를 아래까지 쓰고 버튼은 화면 아래 가운데, style.css .over-tray)
-    const goScene = (sc) => !['find', 'sort', 'count', 'pick'].includes(sc.type);
+    const goScene = (sc) => !['find', 'sort', 'count', 'pick', 'spell'].includes(sc.type);
     function sizeUnits(W, H) {
       const big = wide() && (goScene(st.sc) || innerHeight >= 701);
       let f = 0.3;
       if (big) {
         if (goScene(st.sc)) f = 0.4;
         else if (st.sc.type === 'pick') f = 0.44;
-        else if (st.sc.type === 'count' && st.sc.choices?.length) f = 0.38;
+        else if (st.sc.type === 'spell' || (st.sc.type === 'count' && st.sc.choices?.length)) f = 0.38;
       }
       const u = Math.max(64, Math.min(H * f, W * 0.36));
       stage.style.setProperty('--u', u.toFixed(1) + 'px');
@@ -286,7 +288,7 @@ export default {
       // 큰 가로 화면의 이야기·말하기: 발이 버튼 위에 오게 바닥선을 화면 높이의 73.5% 에
       if (goScene(sc) && wide()) return (innerHeight * 0.735 - stage.getBoundingClientRect().top) / H;
       // 큰 화면의 고르기: 캐릭터를 키워도 발밑의 가림 그림이 무대 아래로 잘리지 않게
-      if (sc.type === 'pick' && wide() && innerHeight >= 701) return 0.82;
+      if ((sc.type === 'pick' || sc.type === 'spell') && wide() && innerHeight >= 701) return 0.82;
       if (sc.type === 'count' && (sc.n | 0) >= 6 && W > H && H < 600) return (H - 84) / H; // 두 줄(64px)이 모두 땅 위
       return null;
     }
@@ -638,6 +640,8 @@ export default {
       const repair = ctx.kind === 'sort' && !!en && String(oc.swap?.k) === enterK;
       // 분류: 마지막 물건이 들어간 뒤 빈 선반을 지우고 통을 키워요(들어오는 것이 있으면 통은 그대로, 고치기면 통은 사라짐)
       if (ctx.kind === 'sort') await st.sortStage?.clear({ repair, enter: !!en });
+      // 글자 맞추기: 남은 조각을 치워요(글자판은 장면 끝까지)
+      st.spellStage?.clear();
       const entering = en ? enterProp(en, repair) : null;
       entering?.catch(() => {});
       let a = oc && SHOW_ANIMS.includes(oc.anim) ? oc.anim : null;
@@ -656,7 +660,7 @@ export default {
         else if (ctx.kind === 'pick') a = 'land';
         else a = 'cheer';
       }
-      if (a === 'board' && !dest) a = ctx.kind === 'pick' ? 'land' : 'cheer';
+      if (a === 'board' && (!dest || ctx.kind === 'spell')) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       if ((a === 'pop' || a === 'jump') && !actor) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       let fxTarget = null;
       if (fx) fxTarget = dest || findK(oc?.target) || findK(oc?.to) || actor || (enterK && findK(enterK)) || propsEl.querySelector('.prop.is-host') || biggest();
@@ -960,6 +964,7 @@ export default {
     const TYPES = {
       find: (sc) => findType(env(), sc),
       sort: (sc) => sortType(env(), sc),
+      spell: (sc) => spellType({ ...env(), tray, fitHits, clampProps }, sc),
       async story(sc) {
         setLive({ phase: 'narrate' });
         setReplay(() => say(sc.say));
@@ -1257,7 +1262,7 @@ export default {
       tray.innerHTML = '';
       overlay.innerHTML = '';
       overlay.style.removeProperty('--cs');
-      countCfg = null; live.count = null; live.sort = null; live.water = null; st.relayout = null; st.sortStage = null; st.drove = null; st.onTapped = null;
+      countCfg = null; live.count = null; live.sort = null; live.water = null; st.relayout = null; st.sortStage = null; st.spellStage = null; st.drove = null; st.onTapped = null;
       propsEl.className = 'props';
       propsEl.style.removeProperty('--fx');
       st.sc = sc; st.index = i; st.queued = null; st.tapped = new Set();
@@ -1265,6 +1270,7 @@ export default {
       const noDecor = sc.type === 'count';
       // 보기 칸이 없는 유형은 세로에서 무대를 크게(style.css .no-tray)
       stage.parentElement.classList.toggle('no-tray', sc.type === 'find' || sc.type === 'sort');
+      stage.parentElement.classList.toggle('spell', sc.type === 'spell'); // 조각 자리(style.css .play-wrap.spell)
       // 가로 화면에서 보기 칸이 비는 유형은 무대를 넓게
       stage.parentElement.classList.toggle('no-tray-l', sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length));
       // 이야기·말하기: '다음'·말하기 버튼은 늘 화면 아래 가운데(폰 가로만 오른쪽 칸). style.css .over-tray

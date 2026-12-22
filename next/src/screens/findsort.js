@@ -17,7 +17,8 @@ const DRAG_PX = 10;       // 이보다 많이 움직이면 누르기가 아니�
 const MIN_SIZE = 64;
 
 // 두 유형이 같이 쓰는 것: 말 줄 세우기, 오답 반응, 8초 다시 말하기 → 대신 보여 주기
-function common(env, { sc, glowFor, showAnswer, item }) {
+// again: 다시 듣기·첫 질문, idleLine: 8초 조용할 때 (글자 맞추기는 ask·hint, 찾기·분류는 둘 다 say)
+export function common(env, { sc, glowFor, showAnswer, item, again = sc.say, idleLine = again }) {
   const { say, mood, setLive, st, L, idler, signal, setReplay } = env;
   let chain = Promise.resolve();
   let wrong = 0, wrongBusy = false, helped = false, over = false, idle = null;
@@ -82,19 +83,58 @@ function common(env, { sc, glowFor, showAnswer, item }) {
       } catch (e) { settle.reject(e); }
     },
     async start() {
-      idle = idler(() => speak(sc.say, 'talk'), async () => {
+      idle = idler(() => speak(idleLine, 'talk'), async () => {
         help();
         setLive({ phase: 'show' });
         await speak(L.together, 'talk');
         await showAnswer();
       });
-      setReplay(() => speak(sc.say, 'talk'));
+      setReplay(() => speak(again, 'talk'));
       setLive({ phase: 'asking', wrong: 0, reprompts: 0 });
       await speak(sc.say, 'talk');
+      if (again !== sc.say && !over) await speak(again, 'talk');
       if (!over) { setLive({ phase: 'ask' }); idle.arm(); }
       return done;
     },
   };
+}
+
+// 끌기(분류의 물건, 글자 맞추기의 조각): 손가락을 따라오다가 놓으면 onDrop(e, 취소됨).
+// DRAG_PX 안에서 떼면 끌기가 아니라 누르기(tap 이 받아요). justDragged(): 끌기 직후의 click 은 무시.
+export function draggable(env, el, { id, can, onStart, onDrop }) {
+  let start = null, dragging = false, draggedAt = -1e9;
+  el.addEventListener('pointerdown', (e) => {
+    if (!can() || start || e.button > 0) return;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    dragging = false;
+    try { el.setPointerCapture(e.pointerId); } catch { /* */ }
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!start || e.pointerId !== start.id || !can()) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!dragging) {
+      if (Math.hypot(dx, dy) <= DRAG_PX) return;
+      dragging = true;
+      el.classList.add('dragging');
+      onStart();
+    }
+    el.style.translate = `${dx}px ${dy}px`;
+  });
+  const end = (e, cancel) => {
+    if (!start || e.pointerId !== start.id) return;
+    start = null;
+    if (!dragging) return;
+    dragging = false;
+    draggedAt = performance.now();
+    env.st.dragAt = draggedAt;
+    if (!can()) return;
+    el.classList.remove('dragging');
+    ev('tap', { id, drag: true });
+    onDrop(e, cancel);
+  };
+  el.addEventListener('pointerup', (e) => end(e, false));
+  el.addEventListener('pointercancel', (e) => end(e, true));
+  return { justDragged: () => performance.now() - draggedAt < 400 };
 }
 
 export async function findType(env, sc) {
@@ -486,44 +526,18 @@ export async function sortType(env, sc) {
     return null;
   }
   itemEls.forEach((el, i) => {
-    let start = null, dragging = false, draggedAt = 0;
-    el.addEventListener('pointerdown', (e) => {
-      if (ui.over || placed.has(i) || start || e.button > 0) return;
-      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
-      dragging = false;
-      try { el.setPointerCapture(e.pointerId); } catch { /* */ }
+    const drag = draggable(env, el, {
+      id: 'item:' + i,
+      can: () => !ui.over && !placed.has(i),
+      onStart: () => { ui.pause(); select(null); nameOf(i); },
+      onDrop: (e, cancel) => {
+        const bin = cancel ? null : binAt(el, e.clientX, e.clientY);
+        if (bin) drop(i, bin, true);
+        else { el.style.translate = ''; ui.arm(); }
+      },
     });
-    el.addEventListener('pointermove', (e) => {
-      if (!start || e.pointerId !== start.id || placed.has(i)) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!dragging) {
-        if (Math.hypot(dx, dy) <= DRAG_PX) return;
-        dragging = true;
-        ui.pause();
-        select(null);
-        el.classList.add('dragging');
-        nameOf(i);
-      }
-      el.style.translate = `${dx}px ${dy}px`;
-    });
-    const end = (e, cancel) => {
-      if (!start || e.pointerId !== start.id) return;
-      start = null;
-      if (!dragging) return;
-      dragging = false;
-      draggedAt = performance.now();
-      env.st.dragAt = draggedAt;
-      if (placed.has(i) || ui.over) return;
-      el.classList.remove('dragging');
-      const bin = cancel ? null : binAt(el, e.clientX, e.clientY);
-      ev('tap', { id: 'item:' + i, drag: true });
-      if (bin) drop(i, bin, true);
-      else { el.style.translate = ''; ui.arm(); }
-    };
-    el.addEventListener('pointerup', (e) => end(e, false));
-    el.addEventListener('pointercancel', (e) => end(e, true));
     tap(el, 'item:' + i, () => {
-      if (ui.over || placed.has(i) || performance.now() - draggedAt < 400) return;
+      if (ui.over || placed.has(i) || drag.justDragged()) return;
       audio.sfx('tap');
       if (bins.length === 1 && items[i].to == null) { reject(i, false); return; } // 넣으면 안 되는 것
       select(selected === i ? null : i);

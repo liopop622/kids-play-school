@@ -75,7 +75,7 @@ export function installQA({ go, screenId }) {
           const bins = [...st.querySelectorAll('.sort-bin')];
           return bins.length ? { bins: bins.map(box), items: [...st.querySelectorAll('.sort-item')].map(box) } : null;
         })(),
-        bg: live.scene?.bg || null, decorOff: !!live.scene?.decorOff,
+        bg: live.scene?.bg || null, decorOff: !!live.scene?.decorOff, u: live.scene?.spell?.u ?? null,
         choices: [...document.querySelectorAll('.choice')].map(R),
       };
     },

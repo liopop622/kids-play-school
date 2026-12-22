@@ -71,7 +71,8 @@ function judgeLayout(dev, vp, st, sc, rep) {
   // 큰 가로 화면은 크게 (play.js sizeUnits)
   const big = !portrait && vp.width >= 701 && vp.height >= 701;
   const f = !big ? 0.3 : sc.type === 'pick' ? 0.44 : sc.type === 'count' && sc.choices?.length ? 0.38 : ['count', 'find', 'sort'].includes(sc.type) ? 0.3 : 0.4;
-  const u = Math.max(64, Math.min(S.h * f, S.w * 0.36));
+  // 글자 맞추기는 글자판 자리를 내려고 엔진이 소품을 줄일 수 있어요(st.u)
+  const u = sc.type === 'spell' && st.u ? st.u : Math.max(64, Math.min(S.h * f, S.w * 0.36));
   for (const p of st.props) {
     const s = (sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1;
     const want = Math.max(48, s * u);
@@ -352,7 +353,7 @@ export default async function run({ browser, url, sink, part }) {
             if (cut.length) { rep.fail(`${at}: 소품 '${p.k}' 이 무대 밖으로 잘려요 (${cut.join(', ')}) — 자동 보정으로도 안 들어와요 (무대 폭 ${S.w}px 보다 크거나 y 가 가장자리)`); bad++; }
             if (p.shift) shifted++;
           }
-          if (!['find', 'sort', 'count', 'pick'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
+          if (!['find', 'sort', 'count', 'pick', 'spell'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
         }
       } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
