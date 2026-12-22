@@ -29,6 +29,7 @@ export default {
       say: '풍선이 다섯 개였어요. 하나가 휙 날아갔어요. 몇 개 남았을까요?',
       type: 'count',
       pic: 'balloon',
+      from: 5,
       n: 4,
       ask: '다섯에서 하나 빼면? 숫자를 골라요.',
       choices: [4, 5, 3],
@@ -39,9 +40,10 @@ export default {
     {
       bg: 'ring-planet',
       props: [],
-      say: '친구가 넷 있었어요. 곰이 먼저 집에 갔어요. 몇이 남았을까요?',
+      say: '병아리가 넷 있었어요. 하나가 먼저 집에 갔어요. 몇이 남았을까요?',
       type: 'count',
       pic: 'chick',
+      from: 4,
       n: 3,
       ask: '넷에서 하나 빼면? 숫자를 골라요.',
       choices: [3, 4, 2],
@@ -85,7 +87,8 @@ export default {
       props: [
         { pic: 'host', x: 10, y: 84, s: 0.8, ground: true },
         { pic: 'chick', k: 'c1', x: 32, y: 84, s: 0.55, ground: true },
-        { pic: 'chick', k: 'c2', x: 46, y: 84, s: 0.55, ground: true },
+        { pic: 'chick', k: 'c2', x: 45, y: 84, s: 0.55, ground: true },
+        { pic: 'chick', k: 'c3', x: 58, y: 84, s: 0.55, ground: true },
         { pic: 'rocket', x: 76, y: 68, s: 1.3 },
       ],
       say: '마지막 로켓이에요. 크게 인사해요!',
@@ -94,7 +97,7 @@ export default {
       times: 2,
       fx: 'launch',
       praise: '삐삐! 다정한 인사예요!',
-      onCorrect: { target: 'rocket', say: '슝! 병아리들이 집으로 날아가요. 안녕, 또 만나!', also: [{ k: 'c1', anim: 'ride', to: 'rocket' }, { k: 'c2', anim: 'ride', to: 'rocket' }, { k: 'host', anim: 'jump' }] },
+      onCorrect: { target: 'rocket', say: '슝! 병아리들이 집으로 날아가요. 안녕, 또 만나!', also: [{ k: 'c1', anim: 'ride', to: 'rocket' }, { k: 'c2', anim: 'ride', to: 'rocket' }, { k: 'c3', anim: 'ride', to: 'rocket' }, { k: 'host', anim: 'jump' }] },
     },
   ],
 };

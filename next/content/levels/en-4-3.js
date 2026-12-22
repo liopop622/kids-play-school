@@ -8,7 +8,7 @@ export default {
   title: 'Friends Go Home',
   intro: "Splash! One more trip. Let's bring the box home!",
   outro: 'We are all home. The cat is happy. You did it!',
-  sticker: 'turtle',
+  sticker: 'cat',
   cover: 'box',
   tags: { subject: 'en', stage: 3, items: ['cat', 'box', 'crab', 'turtle'] },
   scenes: [
@@ -63,14 +63,13 @@ export default {
       type: 'sort',
       items: [
         { pic: 'ball', to: 'box', say: 'The ball goes in.' },
-        { pic: 'airplane', to: 'box', say: 'The plane goes in.' },
         { pic: 'fish', say: 'The fish swims. Bye bye, box!' },
         { pic: 'car', to: 'box', say: 'The car goes in.' },
       ],
       bins: [
         { k: 'box', pic: 'box', label: 'Toy box' },
       ],
-      hint: 'Ball, plane, and car go in.',
+      hint: 'The ball and the car go in.',
       praise: 'Good job! All packed!',
       onCorrect: { say: 'The box is full. It is very heavy now. Time to go up!' },
     },
@@ -79,7 +78,7 @@ export default {
       props: [
         { pic: 'host', x: 16, y: 64, s: 0.9 },
         { pic: 'cat', x: 44, y: 86, s: 0.8, ground: true, tap: { say: ['Meow! My box!', 'The cat jumps.', 'Thank you, friends!'], anim: 'jump' } },
-        { pic: 'box', x: 66, y: 86, s: 0.8, ground: true, tap: { say: ['We are all here.', 'The box says cat.', 'Peek inside!'], anim: 'bounce' } },
+        { pic: 'box-toys', x: 66, y: 86, s: 0.8, ground: true, tap: { say: ['We are all here.', 'The box says cat.', 'Peek inside!'], anim: 'bounce' } },
         { pic: 'turtle', x: 88, y: 86, s: 0.7, ground: true, tap: { say: ['I carried it up.', 'It was heavy.', 'I am proud.'], anim: 'wiggle' } },
       ],
       say: 'Up at last! The cat sees her box. The sun is warm and bright. She jumps and jumps. She wants to say thank you. Thank you, turtle and crab. What a happy cat!',
@@ -90,8 +89,8 @@ export default {
       props: [
         { pic: 'host', x: 14, y: 64, s: 0.9 },
         { pic: 'boat', x: 46, y: 64, s: 1.2 },
-        { pic: 'cat', x: 46, y: 50, s: 0.55 },
-        { pic: 'box', x: 72, y: 86, s: 0.7, ground: true },
+        { pic: 'cat', on: 'boat', x: 40, y: 50, s: 0.55 },
+        { pic: 'box-toys', k: 'box', on: 'boat', x: 56, y: 50, s: 0.6 },
       ],
       say: 'The cat is on her boat. The box goes too. It is time to go home. Wave and say it!',
       type: 'say',
@@ -99,7 +98,7 @@ export default {
       times: 1,
       fx: 'go',
       praise: 'So sweet! What a kind goodbye!',
-      onCorrect: { target: 'boat', say: 'The cat waves. The boat sails home. All the friends are safe. Come and play again soon. Bye bye, little cat!', also: [{ k: 'cat', to: 'boat' }, { k: 'box', to: 'boat' }, { k: 'host', anim: 'jump' }] },
+      onCorrect: { target: 'boat', say: 'The cat waves. The boat sails home. All the friends are safe. Come and play again soon. Bye bye, little cat!', also: [{ k: 'host', anim: 'jump' }] },
     },
   ],
 };

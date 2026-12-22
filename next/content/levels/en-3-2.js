@@ -8,7 +8,7 @@ export default {
   title: 'Island Picnic',
   intro: 'Splash! Pink Pig is hungry. Let us have a picnic!',
   outro: 'Yummy picnic! Pink Pig and Blue Bird are happy!',
-  sticker: 'airplane',
+  sticker: 'pig',
   cover: 'airplane',
   tags: { subject: 'en', stage: 2, items: ['pig', 'bird', 'airplane', 'banana', 'apple', 'strawberry'] },
   scenes: [
@@ -35,7 +35,7 @@ export default {
       choices: ['airplane', 'boat', 'car'],
       hint: 'It has wings. It goes zoom!',
       praise: 'Yes! An airplane! Great!',
-      onCorrect: { enter: { pic: 'airplane', k: 'plane', x: 60, y: 10, s: 1.2 }, say: 'Zoom! A blue airplane comes to help. It brings a surprise. Fruit is coming down!' },
+      onCorrect: { enter: { pic: 'airplane', k: 'plane', x: 70, y: 10, s: 1.2 }, say: 'Zoom! A blue airplane comes to help. It brings a surprise. Fruit is coming down!' },
     },
     {
       bg: 'island',

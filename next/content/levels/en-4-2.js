@@ -57,7 +57,7 @@ export default {
       props: [
         { pic: 'host', x: 12, y: 50, s: 0.8 },
         { pic: 'octopus', x: 36, y: 86, s: 0.65, ground: true, hideBehind: 'seaweed', peek: 0.14, coverS: 1.3, found: 'The octopus hides. Hello!' },
-        { pic: 'dog', x: 62, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.14, coverS: 1.25, found: 'The dog sleeps! We found him.' },
+        { pic: 'dog-sleep', k: 'dog', x: 62, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.14, coverS: 1.25, found: 'The dog sleeps! We found him.' },
         { pic: 'shell', x: 86, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.2, found: 'A pink shell. The shell shines.' },
       ],
       say: 'Shh. Someone is sleeping. I see a little brown tail. Look and find! Look by the rocks.',
@@ -71,7 +71,7 @@ export default {
       bg: 'deep-sea',
       props: [
         { pic: 'host', x: 12, y: 50, s: 0.8 },
-        { pic: 'dog', k: 'dog', x: 54, y: 86, s: 1.0, ground: true },
+        { pic: 'dog-sleep', k: 'dog', x: 54, y: 86, s: 1.0, ground: true },
       ],
       say: 'This is a dog. He needs a name tag. Listen. Dog. Make the word.',
       type: 'spell',
@@ -83,14 +83,14 @@ export default {
       ask: 'Can you find the same letters?',
       hint: 'Dog starts with d. Then o.',
       praise: 'Wow! You made dog!',
-      onCorrect: { target: 'dog', say: 'The dog wakes up. Woof, woof! The dog jumps. He is happy to see us.', also: [{ k: 'dog', anim: 'jump' }] },
+      onCorrect: { target: 'dog', swap: { k: 'dog', pic: 'dog' }, say: 'The dog wakes up. Woof, woof! The dog jumps. He is happy to see us.', also: [{ k: 'dog', anim: 'jump' }] },
     },
     {
       bg: 'beach',
       props: [
         { pic: 'host', x: 14, y: 64, s: 0.9 },
         { pic: 'cat', x: 34, y: 86, s: 0.7, ground: true, tap: { say: ['Meow! My dog!', 'The cat jumps.', 'Thank you, friends!'], anim: 'jump' } },
-        { pic: 'dog', x: 64, y: 86, s: 0.7, ground: true, tap: { say: ['I love the cat.', 'Woof! I was asleep.'], anim: 'bounce' } },
+        { pic: 'dog', on: 'whale', x: 50, y: 30, s: 0.7, tap: { say: ['I love the cat.', 'Woof! I was asleep.'], anim: 'bounce' } },
         { pic: 'whale', x: 50, y: 42, s: 1.0, tap: { say: ['The whale smiles.', 'Bye bye, little dog!', 'Come again soon.'], anim: 'wiggle' } },
       ],
       say: 'The whale swims up. The dog rides on top. Splash! The cat hugs her dog. What a good day! The cat claps her paws!',

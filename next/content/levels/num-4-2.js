@@ -26,10 +26,10 @@ export default {
     {
       bg: 'ring-planet',
       props: [
-        { pic: 'turtle', x: 16, y: 84, s: 0.65, ground: true },
-        { pic: 'duck', x: 38, y: 84, s: 0.65, ground: true },
-        { pic: 'rabbit', x: 60, y: 84, s: 0.65, ground: true },
-        { pic: 'rocket', x: 86, y: 74, s: 1.1 },
+        { pic: 'rocket', x: 14, y: 74, s: 1.1 },
+        { pic: 'rabbit', x: 40, y: 84, s: 0.65, ground: true },
+        { pic: 'duck', x: 62, y: 84, s: 0.65, ground: true },
+        { pic: 'turtle', x: 84, y: 84, s: 0.65, ground: true },
       ],
       say: '로켓에 가장 가까운 친구가 첫째예요. 누가 제일 앞에 있는지 봐요.',
       type: 'pick',
@@ -43,10 +43,10 @@ export default {
     {
       bg: 'ring-planet',
       props: [
-        { pic: 'turtle', x: 16, y: 84, s: 0.65, ground: true },
-        { pic: 'duck', x: 38, y: 84, s: 0.65, ground: true },
-        { pic: 'rabbit', x: 60, y: 84, s: 0.65, ground: true },
-        { pic: 'rocket', x: 86, y: 74, s: 1.1 },
+        { pic: 'rocket', x: 14, y: 74, s: 1.1 },
+        { pic: 'rabbit', x: 40, y: 84, s: 0.65, ground: true },
+        { pic: 'duck', x: 62, y: 84, s: 0.65, ground: true },
+        { pic: 'turtle', x: 84, y: 84, s: 0.65, ground: true },
       ],
       say: '첫째 토끼 다음은 둘째예요. 토끼 바로 뒤를 살펴봐요.',
       type: 'pick',
@@ -65,8 +65,6 @@ export default {
       items: [
         { pic: 'rabbit', to: 'r', say: '토끼는 토끼끼리!' },
         { pic: 'duck', to: 'd', say: '오리는 오리끼리!' },
-        { pic: 'rabbit', to: 'r', say: '깡충! 내 짝은 어디 있지?' },
-        { pic: 'duck', to: 'd', say: '꽥! 내 짝은 어디 있지?' },
       ],
       bins: [
         { k: 'r', pic: 'rabbit', label: '토끼' },
@@ -90,11 +88,11 @@ export default {
     {
       bg: 'ring-planet',
       props: [
-        { pic: 'host', x: 8, y: 84, s: 0.7, ground: true },
-        { pic: 'turtle', x: 24, y: 84, s: 0.55, ground: true },
-        { pic: 'duck', x: 40, y: 84, s: 0.55, ground: true },
-        { pic: 'rabbit', x: 56, y: 84, s: 0.55, ground: true },
-        { pic: 'rocket', x: 80, y: 68, s: 1.3 },
+        { pic: 'rocket', x: 18, y: 68, s: 1.3 },
+        { pic: 'rabbit', x: 44, y: 84, s: 0.55, ground: true },
+        { pic: 'duck', x: 60, y: 84, s: 0.55, ground: true },
+        { pic: 'turtle', x: 76, y: 84, s: 0.55, ground: true },
+        { pic: 'host', x: 92, y: 84, s: 0.7, ground: true },
       ],
       say: '모두 탈 준비가 됐어요. 같이 세어요!',
       type: 'say',

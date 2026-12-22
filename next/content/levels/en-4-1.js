@@ -86,7 +86,7 @@ export default {
       props: [
         { pic: 'host', x: 14, y: 54, s: 0.9 },
         { pic: 'turtle', x: 40, y: 66, s: 1.0 },
-        { pic: 'bus-red', x: 40, y: 52, s: 0.6 },
+        { pic: 'bus-red', on: 'turtle', x: 40, y: 52, s: 0.6 },
         { pic: 'fish', x: 80, y: 36, s: 0.7 },
       ],
       say: 'Turtle has the bus. We are almost there. Cheer for Turtle! Say it with me.',
@@ -95,7 +95,7 @@ export default {
       times: 3,
       fx: 'launch',
       praise: 'Super! What a strong voice!',
-      onCorrect: { target: 'turtle', say: 'Up goes the turtle. Up goes the bus. The cat hugs the bus! Thank you, big turtle!', also: [{ k: 'bus-red', anim: 'spin' }, { k: 'host', anim: 'jump' }, { k: 'fish', anim: 'jump' }] },
+      onCorrect: { target: 'turtle', say: 'Up goes the turtle. Up goes the bus. The cat hugs the bus! Thank you, big turtle!', also: [{ k: 'host', anim: 'jump' }, { k: 'fish', anim: 'jump' }] },
     },
   ],
 };

@@ -18,7 +18,7 @@ export default {
         { pic: 'host', x: 12, y: 84, s: 0.9, ground: true },
         { pic: 'rabbit', x: 40, y: 84, s: 0.75, ground: true, tap: { say: ['오리랑 관람차를 타기로 했어.', '오리가 어디 갔을까?', '빵빵아, 같이 찾아 줘.'], anim: 'shake' } },
         { pic: 'butterfly', x: 36, y: 36, s: 0.7, tap: { say: ['팔랑팔랑! 나는 나비야.', '오리를 본 것 같아.', '나를 따라와!'], anim: 'wiggle' } },
-        { pic: 'ferris-wheel', x: 82, y: 42, s: 1.1, tap: { say: ['관람차가 천천히 돌아요.', '오리 자리가 비어 있어요.', '친구를 기다리고 있어요.'], anim: 'wiggle' } },
+        { pic: 'ferris-wheel', x: 82, y: 82, s: 1.9, ground: true, tap: { say: ['관람차가 천천히 돌아요.', '오리 자리가 비어 있어요.', '친구를 기다리고 있어요.'], anim: 'wiggle' } },
       ],
       say: '관람차 앞에 왔어요. 그런데 오리가 안 보여요. 토끼가 걱정해요. 누가 길을 알까요?',
       type: 'story',
@@ -44,7 +44,8 @@ export default {
     {
       bg: 'park-pond',
       props: [
-        { pic: 'boat', x: 34, y: 80, s: 1.1 },
+        { pic: 'boat', x: 24, y: 82, s: 1.1 },
+        { pic: 'host', on: 'boat', x: 24, y: 70, s: 0.6 },
         { pic: 'butterfly', x: 74, y: 36, s: 0.6 },
       ],
       say: '나비가 연못 쪽으로 가요. 오리는 물 건너에 있대요. 배를 타고 따라가요!',
@@ -53,7 +54,7 @@ export default {
       times: 2,
       fx: 'go',
       praise: '빵빵! 힘센 목소리예요!',
-      onCorrect: { target: 'boat', to: 70, say: '배가 연못을 건너왔어요. 오리를 찾아 볼까요?', also: [{ k: 'butterfly', anim: 'spin' }] },
+      onCorrect: { target: 'boat', to: 56, say: '배가 연못을 건너왔어요. 오리를 찾아 볼까요?', also: [{ k: 'butterfly', anim: 'spin' }] },
     },
     {
       bg: 'park',
@@ -89,11 +90,13 @@ export default {
       onCorrect: { target: 'duck', say: '오리가 이름표를 달았어요. 토끼에게 돌아가요!', also: [{ k: 'duck', anim: 'jump' }] },
     },
     {
-      bg: 'park',
+      bg: 'park-pond',
       props: [
-        { pic: 'host', x: 10, y: 84, s: 0.7, ground: true },
-        { pic: 'rabbit', x: 40, y: 84, s: 0.75, ground: true, tap: { say: ['두근두근 가슴이 뛰어요.'], anim: 'jump' } },
-        { pic: 'duck', x: 64, y: 84, s: 0.7, ground: true, tap: { say: ['꽥! 높이 올라가고 싶어.'], anim: 'bounce' } },
+        { pic: 'ferris-wheel', x: 86, y: 74, s: 1.8, ground: true },
+        { pic: 'boat', x: 20, y: 84, s: 1.0 },
+        { pic: 'host', on: 'boat', x: 20, y: 70, s: 0.6 },
+        { pic: 'rabbit', x: 46, y: 76, s: 0.75, ground: true, tap: { say: ['두근두근 가슴이 뛰어요.'], anim: 'jump' } },
+        { pic: 'duck', x: 64, y: 76, s: 0.7, ground: true, tap: { say: ['꽥! 높이 올라가고 싶어.'], anim: 'bounce' } },
         { pic: 'butterfly', x: 62, y: 30, s: 0.7, tap: { say: ['팔랑팔랑! 나는 나비야.'], anim: 'wiggle' } },
       ],
       say: '배가 토끼에게 도착했어요. 토끼와 오리가 꼭 안아요.',

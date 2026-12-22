@@ -81,8 +81,8 @@ export default {
       bg: 'star-field',
       props: [
         { pic: 'car', x: 28, y: 84, s: 1.1, ground: true },
-        { pic: 'duck', x: 22, y: 68, s: 0.4, k: 'd1' },
-        { pic: 'duck', x: 34, y: 68, s: 0.4, k: 'd2' },
+        { pic: 'duck', on: 'car', x: 22, y: 68, s: 0.4, k: 'd1' },
+        { pic: 'duck', on: 'car', x: 34, y: 68, s: 0.4, k: 'd2' },
         { pic: 'duck', x: 88, y: 84, s: 0.9, ground: true, k: 'mom' },
       ],
       say: '저기 엄마 오리가 있어요. 같이 불러요!',

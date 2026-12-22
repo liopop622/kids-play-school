@@ -17,7 +17,7 @@ export default {
       props: [
         { pic: 'host', x: 12, y: 84, s: 0.9, ground: true },
         { pic: 'train', x: 46, y: 84, s: 1.1, ground: true, tap: { say: ['칙… 칙… 나는 못 가요.', '내 이름표 글자가 떨어졌어요.', '글자를 붙이면 갈 수 있어요.'], anim: 'shake' } },
-        { pic: 'ferris-wheel', x: 82, y: 40, s: 1.1, tap: { say: ['빙글빙글 큰 관람차예요.', '저 위에서는 다 보여요.', '기차를 타고 가 볼까요?'], anim: 'wiggle' } },
+        { pic: 'ferris-wheel', x: 82, y: 82, s: 1.9, ground: true, tap: { say: ['빙글빙글 큰 관람차예요.', '저 위에서는 다 보여요.', '기차를 타고 가 볼까요?'], anim: 'wiggle' } },
         { pic: 'balloon', x: 24, y: 30, s: 0.7, tap: { say: ['둥실둥실 풍선이에요.', '놀이 공원은 참 신나요.', '바람에 살랑살랑 흔들려요.'], anim: 'spin' } },
       ],
       say: '어머나! 놀이 기차의 이름표가 떨어졌어요. 이름표가 없으면 못 간대요. 우리가 도와줘요!',
@@ -80,7 +80,7 @@ export default {
         { pic: 'host', x: 10, y: 84, s: 0.8, ground: true },
         { pic: 'rabbit', x: 36, y: 84, s: 0.7, ground: true, tap: { say: ['깡충! 나는 첫 손님이에요.', '기차를 처음 타 봐요.', '두근두근 가슴이 뛰어요.'], anim: 'jump' } },
         { pic: 'train', x: 62, y: 84, s: 1.0, ground: true, tap: { say: ['칙칙! 이제 힘이 나요.', '어서 타요, 손님!', '관람차까지 달려갈 거예요.'], anim: 'bounce' } },
-        { pic: 'ferris-wheel', x: 86, y: 50, s: 1.0, tap: { say: ['관람차가 기다려요.', '빙글빙글 손을 흔들어요.', '저기까지 가 봐요.'], anim: 'wiggle' } },
+        { pic: 'ferris-wheel', x: 86, y: 82, s: 1.8, ground: true, tap: { say: ['관람차가 기다려요.', '빙글빙글 손을 흔들어요.', '저기까지 가 봐요.'], anim: 'wiggle' } },
       ],
       say: '토끼가 기차에 탈 준비를 해요. 이제 출발만 남았어요.',
       type: 'story',
@@ -88,10 +88,10 @@ export default {
     {
       bg: 'park',
       props: [
-        { pic: 'host', x: 8, y: 84, s: 0.6, ground: true },
+        { pic: 'host', x: 9, y: 96, s: 0.65, ground: true },
         { pic: 'train', x: 28, y: 84, s: 1.1, ground: true },
-        { pic: 'rabbit', x: 28, y: 72, s: 0.4 },
-        { pic: 'ferris-wheel', x: 86, y: 52, s: 1.1 },
+        { pic: 'rabbit', x: 60, y: 84, s: 0.6, ground: true },
+        { pic: 'ferris-wheel', x: 86, y: 82, s: 1.9, ground: true },
       ],
       say: '기차를 보내 줘요. 같이 크게 말해요!',
       type: 'say',
@@ -99,7 +99,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '우와! 정말 씩씩하게 말했어요!',
-      onCorrect: { target: 'train', to: 60, say: '칙칙폭폭! 기차가 관람차 앞에 왔어요. 토끼가 손을 흔들어요.', also: [{ k: 'rabbit', to: 'train' }, { k: 'host', anim: 'jump' }] },
+      onCorrect: { target: 'train', to: 60, say: '칙칙폭폭! 기차가 관람차 앞에 왔어요. 토끼가 손을 흔들어요.', also: [{ k: 'rabbit', anim: 'ride', to: 'train' }, { k: 'host', anim: 'jump' }] },
     },
   ],
 };
