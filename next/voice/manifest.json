@@ -1484,6 +1484,18 @@
 "text": "Oh no! I am alone. Where are my friends? Maybe they play peekaboo. Come with me!",
 "world": "en"
 },
+"en_c019766b": {
+"active": 0.84,
+"asr": "Let's go the next story.",
+"cer": 0.1,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.1,
+"seed_try": 6,
+"sha1": "0c7252dc6d08",
+"text": "Let's go to the next story!",
+"world": "en"
+},
 "en_c1244a18": {
 "active": 0.82,
 "asr": "Where's the boat?",
@@ -3218,6 +3230,18 @@
 "seed_try": 0,
 "sha1": "c1eac0b33dc2",
 "text": "곰이 사과를 아삭! 다 같이 배불러요.",
+"world": "ko"
+},
+"ko_8c461732": {
+"active": 0.58,
+"asr": "다음 이야기 가 볼까?",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.13,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "1541b9cbcb44",
+"text": "다음 이야기 가 볼까?",
 "world": "ko"
 },
 "ko_8c9befdd": {
@@ -5102,6 +5126,18 @@
 "seed_try": 5,
 "sha1": "a5a350fc5d1a",
 "text": "맞았어요! 병아리 셋!",
+"world": "num"
+},
+"num_8c461732": {
+"active": 0.78,
+"asr": "다음 이야기 가볼까?",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.27,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "e9b7fb0efbdc",
+"text": "다음 이야기 가 볼까?",
 "world": "num"
 },
 "num_8ed639de": {
