@@ -90,7 +90,7 @@ export default {
       props: [
         { pic: 'host', x: 9, y: 96, s: 0.65, ground: true },
         { pic: 'train', x: 28, y: 84, s: 1.1, ground: true },
-        { pic: 'rabbit', x: 60, y: 84, s: 0.6, ground: true },
+        { pic: 'rabbit', x: 70, y: 96, s: 0.6, ground: true },
         { pic: 'ferris-wheel', x: 86, y: 82, s: 1.9, ground: true },
       ],
       say: '기차를 보내 줘요. 같이 크게 말해요!',
