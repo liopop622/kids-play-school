@@ -22,6 +22,7 @@ worldMap('ko')       // 월드 지도, viewBox 0 0 1000 1600 (ko|en|num). 없는
 mapSpots('ko')       // [{x,y} ×4] 0~1 비율, 지역 1~4의 표지 발치. 엔진이 자물쇠·별·현재 주인공을 이 점에 올림
 hero()               // 시작 화면 큰 일러스트, viewBox 0 0 1000 700 (글자 없음)
 icon('trophy')        // UI 아이콘, viewBox 0 0 100 100. 없는 name → null (엔진 자체 아이콘으로)
+homeArt('land-ko')   // 시작·홈 장면 조각(home3.js): 땅(land-*·st-*)은 늘여 깔고 물건(obj-* 등)은 비율 유지. 없는 part → null
 sceneGround('beach')  // 0.85 — 바닥선 높이 (배경 viewBox 높이 비율). 없는 id → 0.85
 sceneGroundAt('beach', w, h) // 무대 칸 w×h(px)에 xMidYMid slice로 깔았을 때 칸 위에서의 비율 (0~1)
 ```

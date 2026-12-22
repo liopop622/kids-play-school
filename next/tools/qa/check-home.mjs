@@ -56,6 +56,18 @@ export default async function run({ browser, url, sink }) {
     await ctx.close();
   }
 
+  // 1-2) 시작 화면은 어디를 눌러도 시작
+  {
+    const { ctx, page } = await newApp(browser, url, { sink });
+    try {
+      await page.evaluate(() => window.__QA.fakeMic('voice'));
+      await page.mouse.click(60, 420);
+      await waitScreen(page, 'home');
+      rep.info('시작 화면 빈 곳을 눌러도 시작');
+    } catch (e) { rep.fail('시작 화면의 빈 곳을 눌렀는데 시작하지 않아요: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
+
   // 2) 모두 열기: 판이 없는 지역은 지도에서 숨김
   {
     const { ctx, page } = await newApp(browser, url, { sink });

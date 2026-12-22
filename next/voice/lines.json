@@ -1091,6 +1091,15 @@
   ]
  },
  {
+  "key": "en_c019766b",
+  "world": "en",
+  "lang": "en",
+  "text": "Let's go to the next story!",
+  "from": [
+   "lines.en.doneCue"
+  ]
+ },
+ {
   "key": "en_c1244a18",
   "world": "en",
   "lang": "en",
@@ -2384,6 +2393,15 @@
   "text": "곰이 사과를 아삭! 다 같이 배불러요.",
   "from": [
    "ko-1-3.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_8c461732",
+  "world": "ko",
+  "lang": "ko",
+  "text": "다음 이야기 가 볼까?",
+  "from": [
+   "lines.ko.doneCue"
   ]
  },
  {
@@ -3797,6 +3815,15 @@
   "text": "맞았어요! 병아리 셋!",
   "from": [
    "num-1-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "num_8c461732",
+  "world": "num",
+  "lang": "ko",
+  "text": "다음 이야기 가 볼까?",
+  "from": [
+   "lines.ko.doneCue"
   ]
  },
  {

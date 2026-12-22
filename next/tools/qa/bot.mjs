@@ -67,7 +67,11 @@ export class Bot {
   // 홈/지도/완료 어디서든 판까지 UI 로 들어가기
   async enterLevel(world, region, level) {
     let s = await this.screen();
-    if (s === 'complete') { await this.tap('map'); await this.waitScreen('map'); s = 'map'; }
+    if (s === 'complete') { // 완료 화면: 지도 버튼이 있으면 지도로, 다음 판 버튼이면 집으로
+      await this.page.waitForTimeout(100); // 버튼은 잠깐 뒤부터 눌려요
+      if (await this.q(() => window.__QA.targets().some((t) => t.id === 'map'))) { await this.tap('map'); await this.waitScreen('map'); s = 'map'; }
+      else { await this.tap('home'); await this.waitScreen('home'); s = 'home'; }
+    }
     if (s === 'map' && (await this.q(() => document.querySelector('[data-tap^="region:"]')?.dataset.tap)) && !(await this.q((r) => !!document.querySelector(`[data-tap="region:${r}"]`), region))) {
       await this.tap('home'); await this.waitScreen('home'); s = 'home';
     }
