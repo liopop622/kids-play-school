@@ -320,7 +320,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .done-card .slots { display: flex; align-items: flex-start; justify-content: center; gap: 2cqw; padding-top: 6cqh; }
 .done-card .slot { width: min(24cqw, 24cqh); aspect-ratio: 1; margin-top: min(4cqw, 4cqh); }
 .done-card .slot:nth-child(2) { width: min(29cqw, 29cqh); margin-top: 0; }
-.done-hero { position: relative; flex: none; margin: auto 0; width: min(62cqw, 58cqh); height: min(62cqw, 58cqh); }
+.done-hero { position: relative; flex: none; margin: auto 0; width: min(58cqw, 54cqh); height: min(58cqw, 54cqh); }
 .done-host { width: 100%; height: 100%; animation: bob 2.4s ease-in-out infinite; }
 .done-host.a-jump { animation: jump .6s; }
 .done-sticker { position: absolute; right: -20%; bottom: -2%; width: 46%; height: 46%; }

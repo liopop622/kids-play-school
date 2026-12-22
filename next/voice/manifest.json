@@ -243,18 +243,6 @@
 "text": "Blub, blub! Hello!",
 "world": "en"
 },
-"en_271f2b4c": {
-"active": 0.85,
-"asr": "I see Shell in the seaweed. Is it mommy? Let's look.",
-"cer": 0.095,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.72,
-"score": 0.115,
-"seed_try": 3,
-"sha1": "1c081ebe6379",
-"text": "I see a big shell in the seaweed. Is it Mommy? Let's look!",
-"world": "en"
-},
 "en_296ceff8": {
 "active": 0.95,
 "asr": "Wow, a new place is open.",
@@ -696,6 +684,19 @@
 "text": "The sea is fun!",
 "world": "en"
 },
+"en_631f2db5": {
+"active": 0.93,
+"asr": "Beep, beep. I hear a sound on the sand. I see a red roof behind the rock.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.62,
+"score": 0.0,
+"seed_try": 1,
+"sha1": "7da7e693b7ec",
+"spoken": "Beep, beep, I hear a sound on the sand. I see a red roof behind the rock.",
+"text": "Beep, beep! I hear a sound on the sand. I see a red roof behind the rock.",
+"world": "en"
+},
 "en_664143b6": {
 "active": 0.75,
 "asr": "We. Look at me.",
@@ -880,18 +881,6 @@
 "text": "I can swim! Look!",
 "world": "en"
 },
-"en_83d57469": {
-"active": 0.88,
-"asr": "Who hides seaweed?",
-"cer": 0.25,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.77,
-"score": 0.32,
-"seed_try": 3,
-"sha1": "30b44cf25956",
-"text": "Who hides in the seaweed?",
-"world": "en"
-},
 "en_85722cd7": {
 "active": 0.71,
 "asr": "Snip. Snip. It is a party.",
@@ -916,18 +905,6 @@
 "sha1": "1cf540d98a64",
 "spoken": "My friends are all here, Fish, crab, and boat. Say hello to my friends!",
 "text": "My friends are all here! Fish, crab, and boat. Say hello to my friends!",
-"world": "en"
-},
-"en_881fb202": {
-"active": 0.8,
-"asr": "Look at the seaweed. A big shell.",
-"cer": 0.0,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.84,
-"score": 0.14,
-"seed_try": 3,
-"sha1": "07ee6a5954de",
-"text": "Look at the seaweed. A big shell!",
 "world": "en"
 },
 "en_888603c3": {
@@ -1276,6 +1253,18 @@
 "text": "Hooray! So much fun!",
 "world": "en"
 },
+"en_ae84e602": {
+"active": 0.88,
+"asr": "I see a big shell behind the rock. Is it mommy? Let's look.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.65,
+"score": 0.0,
+"seed_try": 4,
+"sha1": "0ccebee37086",
+"text": "I see a big shell behind the rock. Is it Mommy? Let's look!",
+"world": "en"
+},
 "en_aeb44395": {
 "active": 0.54,
 "asr": "Five.",
@@ -1349,6 +1338,18 @@
 "text": "turtle",
 "world": "en"
 },
+"en_b62f19dc": {
+"active": 0.9,
+"asr": "Who is hiding? Let's look.",
+"cer": 0.0,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.8,
+"score": 0.1,
+"seed_try": 4,
+"sha1": "6ca3455ee8aa",
+"text": "Who is hiding? Let's look!",
+"world": "en"
+},
 "en_b7ee3327": {
 "active": 0.81,
 "asr": "Everyone is here, playing buns. Let's shout hooray.",
@@ -1408,6 +1409,18 @@
 "seed_try": 0,
 "sha1": "d7a830e95c19",
 "text": "duck",
+"world": "en"
+},
+"en_bc2e796d": {
+"active": 0.56,
+"asr": "that the rock. A big shell.",
+"cer": 0.182,
+"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.5,
+"score": 0.182,
+"seed_try": 0,
+"sha1": "51221211f248",
+"text": "Look at the rock. A big shell!",
 "world": "en"
 },
 "en_bd01f454": {
@@ -1834,19 +1847,6 @@
 "sha1": "9901c4d1dc5b",
 "spoken": "Toot, toot, I hear a sound. I see a little flag on the water.",
 "text": "Toot, toot! I hear a sound. I see a little flag on the water.",
-"world": "en"
-},
-"en_e77687d9": {
-"active": 0.91,
-"asr": "Beep, beep, I hear a sound on the sand. I see a wheel behind the rock.",
-"cer": 0.0,
-"cfg": "3|F4|0.85|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.6,
-"score": 0.0,
-"seed_try": 1,
-"sha1": "2b7d29017401",
-"spoken": "Beep, beep, I hear a sound on the sand. I see a wheel behind the rock.",
-"text": "Beep, beep! I hear a sound on the sand. I see a wheel behind the rock.",
 "world": "en"
 },
 "en_eba2b720": {
@@ -2548,18 +2548,6 @@
 "text": "야옹! 나무가 너무 높아요.",
 "world": "ko"
 },
-"ko_3a61ff1e": {
-"active": 0.76,
-"asr": "코가 길쭉한 친구가 코끼리예요.",
-"cer": 0.0,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.1,
-"score": 0.0,
-"seed_try": 0,
-"sha1": "1eee6cca36d3",
-"text": "코가 길쭉한 친구가 코끼리예요.",
-"world": "ko"
-},
 "ko_3c64ef3a": {
 "active": 0.67,
 "asr": "자동차",
@@ -2738,6 +2726,18 @@
 "seed_try": 4,
 "sha1": "2c27e141647d",
 "text": "나뭇잎이 살랑살랑 춤춰요.",
+"world": "ko"
+},
+"ko_4b031b1a": {
+"active": 0.74,
+"asr": "귀가 커다란 친구가 코끼리예요.",
+"cer": 0.0,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.29,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "01437088f218",
+"text": "귀가 커다란 친구가 코끼리예요.",
 "world": "ko"
 },
 "ko_4e116b39": {
@@ -3110,18 +3110,6 @@
 "seed_try": 4,
 "sha1": "2e528b2b623c",
 "text": "안녕!",
-"world": "ko"
-},
-"ko_7e8d5739": {
-"active": 0.94,
-"asr": "나무 뒤에서 긴 코가 쑤욱뿌우 누가 도시락 냄새를 맡았나봐요 어떤 친구일까요?",
-"cer": 0.065,
-"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.64,
-"score": 0.065,
-"seed_try": 0,
-"sha1": "59dc010c84cb",
-"text": "나무 뒤에서 긴 코가 쑥! 뿌우~ 누가 도시락 냄새를 맡았나 봐요. 어떤 친구일까요?",
 "world": "ko"
 },
 "ko_8000de88": {
@@ -3940,6 +3928,18 @@
 "text": "셋",
 "world": "ko"
 },
+"ko_de561b65": {
+"active": 0.94,
+"asr": "나무 뒤에서 커다란 귀가 펄럭. 뿌우우우 누가 도시락 냄새를 맡았나봐요. 어떤 친구일까요?",
+"cer": 0.059,
+"cfg": "3|F2|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.99,
+"score": 0.349,
+"seed_try": 4,
+"sha1": "9569e18ebcc2",
+"text": "나무 뒤에서 커다란 귀가 펄럭! 뿌우~ 누가 도시락 냄새를 맡았나 봐요. 어떤 친구일까요?",
+"world": "ko"
+},
 "ko_dfc4914c": {
 "active": 0.57,
 "asr": "버스 종류장",
@@ -4262,6 +4262,18 @@
 "seed_try": 1,
 "sha1": "6f379566ec11",
 "text": "삐삐! 오늘은 곰돌이 생일이에요. 우주로 소풍 가요!",
+"world": "num"
+},
+"num_1532c13b": {
+"active": 0.91,
+"asr": "토끼들이 별을 받았어요 달 마을이 반짝하려고 해요 같이 외쳐요",
+"cer": 0.0,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.64,
+"score": 0.0,
+"seed_try": 0,
+"sha1": "e5b315541fec",
+"text": "토끼들이 별을 받았어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!",
 "world": "num"
 },
 "num_184a7a7e": {
@@ -5020,18 +5032,6 @@
 "text": "하나",
 "world": "num"
 },
-"num_801c8c1b": {
-"active": 0.92,
-"asr": "토끼들이 별을 들었어요 달 마을이 반짝하려고 해요 같이 외쳐요!",
-"cer": 0.0,
-"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.76,
-"score": 0.06,
-"seed_try": 4,
-"sha1": "41edcda52601",
-"text": "토끼들이 별을 들었어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!",
-"world": "num"
-},
 "num_82b09d92": {
 "active": 0.91,
 "asr": "삐빗, 곰돌이 생일인데 손님이 없어요. 쓸쓸해요. 우주 소풍에 강아지 친구들을 불러요.",
@@ -5102,18 +5102,6 @@
 "seed_try": 1,
 "sha1": "b851a37b2316",
 "text": "달님, 우리가 왔어요!",
-"world": "num"
-},
-"num_89838b81": {
-"active": 0.93,
-"asr": "별을 다 주었어요 달 마을까지 풍선 타고 둥실둥실 가요 풍선이 알록달록 해요",
-"cer": 0.032,
-"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
-"gap": 0.71,
-"score": 0.042,
-"seed_try": 0,
-"sha1": "072019e0b499",
-"text": "별을 다 주웠어요. 달 마을까지 풍선 타고 둥실둥실 가요. 풍선이 알록달록해요!",
 "world": "num"
 },
 "num_8c08e2dd": {
@@ -5486,6 +5474,18 @@
 "seed_try": 1,
 "sha1": "5c29d1f345c0",
 "text": "별 셋, 토끼 셋. 딱 맞아요!",
+"world": "num"
+},
+"num_c5d2a800": {
+"active": 0.94,
+"asr": "별을 다 주었어요. 달 마을까지 풍선 타고 둥실둥실 가요. 빨간 풍선이 둥실둥실해요.",
+"cer": 0.03,
+"cfg": "3|M1|0.9|16|-16.0|-2.0|40|120|24000|48",
+"gap": 0.89,
+"score": 0.22,
+"seed_try": 0,
+"sha1": "540b83ea7fff",
+"text": "별을 다 주웠어요. 달 마을까지 풍선 타고 둥실둥실 가요. 빨간 풍선이 둥실둥실해요!",
 "world": "num"
 },
 "num_cc840ee6": {
