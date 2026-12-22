@@ -9,15 +9,16 @@ export default {
   intro: '삐삐! 떨어진 별을 달 마을에 배달해요.',
   outro: '별 셋, 토끼 셋. 달 마을이 반짝반짝!',
   sticker: 'star',
+  cover: 'star',
   tags: { subject: 'num', stage: 1, items: [3, 4] },
   scenes: [
     {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 20, y: 84, s: 1.0, ground: true },
-        { pic: 'basket', x: 46, y: 87, s: 0.6, ground: true, tap: { say: ['빈 바구니예요. 별을 담을까요?', '삐삐! 바구니가 텅 비었어요.', '삐삐! 별을 가득 담고 싶어요.'], anim: 'bounce' } },
+        { pic: 'basket-empty', x: 46, y: 87, s: 0.6, ground: true, tap: { say: ['빈 바구니예요. 별을 담을까요?', '삐삐! 바구니가 텅 비었어요.', '삐삐! 별을 가득 담고 싶어요.'], anim: 'bounce' } },
         { pic: 'star', x: 66, y: 30, s: 0.5, tap: { say: ['어? 별이 떨어져요. 휘익!', '반짝! 별이 데구르르 굴러요.', '반짝! 나를 주워 줘요.'], anim: 'spin' } },
-        { pic: 'moon', x: 88, y: 14, s: 0.7, tap: { say: ['달 마을 별이 없어졌대요.', '달님이 별을 기다려요.', '달님이 슬퍼서 훌쩍해요.'], anim: 'shake' } },
+        { pic: 'moon-sad', x: 46, y: 14, s: 0.8, tap: { say: ['달 마을 별이 없어졌대요.', '달님이 별을 기다려요.', '달님이 슬퍼서 훌쩍해요.'], anim: 'shake' } },
       ],
       say: '어머나! 발사대 앞에 달 마을 별이 떨어졌어요. 달님이 울고 있어요. 별을 주워 돌려줘요!',
       type: 'story',
@@ -26,7 +27,7 @@ export default {
       bg: 'launch-pad',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'basket', k: 'basket', x: 86, y: 87, s: 0.7, ground: true },
+        { pic: 'basket-empty', k: 'basket', x: 86, y: 87, s: 0.7, ground: true },
       ],
       say: '여기 별이 떨어져 있어요. 바구니를 들고 주우러 가요!',
       type: 'count',
@@ -41,7 +42,7 @@ export default {
       props: [
         { pic: 'host', k: 'host', x: 16, y: 84, s: 1.0, ground: true },
       ],
-      say: '별을 다 주웠어요. 달 마을까지 풍선 타고 둥실둥실 가요. 풍선이 알록달록해요!',
+      say: '별을 다 주웠어요. 달 마을까지 풍선 타고 둥실둥실 가요. 빨간 풍선이 둥실둥실해요!',
       type: 'count',
       pic: 'balloon',
       n: 4,
@@ -57,7 +58,7 @@ export default {
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
         { pic: 'rabbit', x: 50, y: 84, s: 0.7, ground: true, tap: { say: ['깡충! 달 마을에 온 걸 환영해요.', '깡충깡충! 별이 없어서 깜깜해요.', '깡충! 별을 기다렸어요.'], anim: 'jump' } },
         { pic: 'balloon', x: 32, y: 30, s: 0.6, tap: { say: ['풍선이 둥실둥실 날아가요.', '둥실둥실! 풍선이 신나요.', '풍선이 하늘로 날아가요. 안녕!'], anim: 'bounce' } },
-        { pic: 'moon', x: 84, y: 18, s: 0.7, tap: { say: ['쉿, 달님이 졸려요. 쿨쿨.', '쿨쿨… 별이 없어서 졸려요.', '쿨쿨… 별이 오면 깰게요.'], anim: 'wiggle' } },
+        { pic: 'moon-sleep', x: 84, y: 18, s: 0.7, tap: { say: ['쉿, 달님이 졸려요. 쿨쿨.', '쿨쿨… 별이 없어서 졸려요.', '쿨쿨… 별이 오면 깰게요.'], anim: 'wiggle' } },
       ],
       say: '달 마을에 내렸어요. 깜깜해서 아무것도 안 보여요. 토끼들이 기다려요.',
       type: 'story',
@@ -66,7 +67,7 @@ export default {
       bg: 'moon-town',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
-        { pic: 'moon', k: 'moon', x: 84, y: 18, s: 0.7 },
+        { pic: 'moon-sleep', k: 'moon', x: 84, y: 18, s: 0.7 },
       ],
       say: '달 토끼들이 별을 기다려요. 별이 모두 바구니에 있어요.',
       type: 'count',
@@ -74,7 +75,7 @@ export default {
       n: 3,
       ask: '토끼를 하나씩 눌러 별을 줄까?',
       praise: '하나, 둘, 셋! 모두 별을 받았어요!',
-      onCorrect: { fx: 'fill', target: 'moon', say: '별 셋, 토끼 셋. 딱 맞아요!' },
+      onCorrect: { fx: 'fill', target: 'moon', swap: { k: 'moon', pic: 'moon' }, say: '별 셋, 토끼 셋. 딱 맞아요!' },
     },
     {
       bg: 'moon-town',
@@ -85,7 +86,7 @@ export default {
         { pic: 'rabbit', k: 'r2', x: 58, y: 84, s: 0.5, ground: true },
         { pic: 'rabbit', k: 'r3', x: 80, y: 84, s: 0.5, ground: true },
       ],
-      say: '토끼들이 별을 들었어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!',
+      say: '토끼들이 별을 받았어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!',
       type: 'say',
       word: '반짝!',
       times: 3,

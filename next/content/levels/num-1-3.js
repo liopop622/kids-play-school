@@ -9,6 +9,7 @@ export default {
   intro: '삐삐! 오늘은 곰돌이 생일이에요. 우주로 소풍 가요!',
   outro: '강아지 둘, 쿠키 다섯, 딸기 넷. 곰돌이 생일 축하해요!',
   sticker: 'cookie',
+  cover: 'cake-full',
   tags: { subject: 'num', stage: 1, items: [2, 5, 4] },
   scenes: [
     {
@@ -37,13 +38,12 @@ export default {
       choices: [1, 2, 3],
       hint: '강아지를 하나씩 짚어 봐요.',
       praise: '삐삐! 강아지 둘, 정답이에요!',
-      onCorrect: { anim: 'board', to: 'rocket', say: '멍멍! 손님 강아지 둘이 로켓에 탔어요. 곰돌이도 쿵쿵 따라 탔어요!' },
+      onCorrect: { anim: 'board', to: 'rocket', say: '멍멍! 손님 강아지 둘이 로켓에 탔어요. 곰돌이도 쿵쿵 따라 탔어요!', also: [{ k: 'bear', anim: 'jump', to: 'rocket' }] },
     },
     {
       bg: 'park',
       props: [
         { pic: 'rocket', k: 'rocket', x: 62, y: 80, s: 1.1, ground: true },
-        { pic: 'bear', x: 38, y: 84, s: 0.8, ground: true },
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
       ],
       say: '곰돌이도 탔어요. 이제 외롭지 않아요. 우주로 출발 준비, 같이 외쳐요!',
@@ -81,10 +81,10 @@ export default {
     },
     {
       bg: 'moon-town',
+      hostHidden: true, // 곰과 케이크가 양끝에 떨어져 서야 곰 얼굴이 안 가려요
       props: [
-        { pic: 'host', k: 'host', x: 7, y: 84, s: 0.8, ground: true },
-        { pic: 'bear', k: 'bear', x: 81, y: 84, s: 0.6, ground: true },
-        { pic: 'cake', k: 'cake', x: 94, y: 84, s: 0.7, ground: true },
+        { pic: 'bear', k: 'bear', x: 8, y: 84, s: 0.8, ground: true },
+        { pic: 'cake', k: 'cake', x: 92, y: 84, s: 0.7, ground: true },
       ],
       say: '어? 달에 딸기가 열렸어요. 생일 케이크에 올리면 딱이에요!',
       type: 'count',
@@ -94,7 +94,7 @@ export default {
       choices: [3, 4, 5],
       hint: '손가락으로 하나씩 같이 세어 봐요.',
       praise: '딩동! 딸기 넷, 맞았어요!',
-      onCorrect: { anim: 'board', to: 'cake', swap: { k: 'cake', pic: 'cake-full' }, say: '딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요!', also: [{ k: 'bear', anim: 'bounce' }, { k: 'host', anim: 'jump' }] },
+      onCorrect: { anim: 'board', to: 'cake', swap: { k: 'cake', pic: 'cake-full' }, say: '딸기 넷, 케이크 위에 쏙. 곰돌이 생일 축하해요!', also: [{ k: 'bear', anim: 'bounce' }] },
     },
   ],
 };

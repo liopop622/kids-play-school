@@ -10,6 +10,7 @@ export default {
   intro: '삐삐! 친구들과 로켓 타고 달에 가요.',
   outro: '오리 둘, 병아리 셋, 별 다섯. 달에 왔어요!',
   sticker: 'rocket',
+  cover: 'rocket',
   tags: { subject: 'num', stage: 1, items: [2, 3, 5] },
   scenes: [
     {
@@ -17,7 +18,7 @@ export default {
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
         { pic: 'rocket', x: 52, y: 82, s: 1.1, ground: true, tap: { say: ['삐삐! 내 로켓이에요. 멋지죠?', '삐삐! 로켓이 아직 졸려요.', '삐삐! 곧 불이 반짝 켜져요.'], anim: 'shake' } },
-        { pic: 'moon', x: 84, y: 16, s: 0.7, tap: { say: ['저기 달님이 있어요. 안녕!', '달님, 우리가 갈게요!', '달님이 우리를 기다려요.'], anim: 'spin' } },
+        { pic: 'moon', x: 46, y: 14, s: 0.8, tap: { say: ['저기 달님이 있어요. 안녕!', '달님, 우리가 갈게요!', '달님이 우리를 기다려요.'], anim: 'spin' } },
         { pic: 'duck', x: 84, y: 86, s: 0.6, ground: true, tap: { say: ['꽥꽥! 나도 달에 갈래요.', '꽥꽥! 로켓 타고 싶어요.', '꽥꽥! 친구들이랑 갈래요.'], anim: 'jump' } },
       ],
       say: '삐삐! 오늘은 로켓 타고 달에 가요. 친구들도 같이 가요! 몇 명이나 탈까요?',
@@ -86,7 +87,7 @@ export default {
       hostHidden: true,
       props: [
         { pic: 'rocket', x: 36, y: 56, s: 1.1, tap: { say: ['슝슝! 우주를 날아요.', '휘익! 별이 스쳐 가요.', '슝! 오리도 병아리도 신나요.'], anim: 'go' } },
-        { pic: 'moon', x: 68, y: 24, s: 0.8, tap: { say: ['달님, 우리가 왔어요!', '달님이 활짝 웃어요.', '달님, 같이 놀아요!'], anim: 'spin' } },
+        { pic: 'moon', x: 84, y: 52, s: 0.8, tap: { say: ['달님, 우리가 왔어요!', '달님이 활짝 웃어요.', '달님, 같이 놀아요!'], anim: 'spin' } },
         { pic: 'star', x: 14, y: 18, s: 0.5, tap: { say: ['반짝! 별이 인사해요.', '반짝반짝! 안녕, 삐삐!', '반짝! 별이 길을 알려 줘요.'], anim: 'bounce' } },
       ],
       say: '삐삐! 별 사이로 휘익, 달에 도착! 오리, 병아리, 별도 모두 같이 왔어요.',

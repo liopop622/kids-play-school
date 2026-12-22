@@ -11,6 +11,7 @@ export default {
   intro: '빵빵! 친구들이 생일 파티에 가요. 같이 도와줄까요?',
   outro: '모두 태웠어요! 파티에 도착! 생일 축하해요! 빵빵!',
   sticker: 'bus-full',
+  cover: 'bus-full',
   tags: { subject: 'ko', stage: 1, items: ['dog', 'rabbit', 'cat'] },
   scenes: [
     {
@@ -28,7 +29,7 @@ export default {
       bg: 'bus-stop',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'dog', x: 62, y: 84, s: 0.7, ground: true, hideBehind: 'bush', peek: 0.2 },
+        { pic: 'dog', x: 62, y: 84, s: 0.7, ground: true, hideBehind: 'bush', peek: 0.07, coverS: 1.12 },
       ],
       say: '덤불이 바스락바스락해요. 누가 걱정하며 울어요. 멍멍! 누가 있을까요? 같이 찾아봐요.',
       type: 'pick',
@@ -43,7 +44,7 @@ export default {
       bg: 'bus-stop',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'rabbit', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'tree', peek: 0.2 },
+        { pic: 'rabbit', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'tree', peek: 0.1, coverS: 1.25 },
       ],
       say: '출발 준비! 어? 나무 뒤에 길쭉한 귀가 쫑긋! 토끼도 파티에 가고 싶대요. 누구일까요?',
       type: 'pick',
@@ -69,7 +70,7 @@ export default {
       bg: 'town-road',
       props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'cat', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'box', peek: 0.2 },
+        { pic: 'cat', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'box', peek: 0.06, coverS: 1.15 },
       ],
       say: '길가에 상자가 있어요. 상자 위로 뾰족한 귀가 쫑긋해요. 야옹! 누구일까요?',
       type: 'pick',

@@ -11,6 +11,7 @@ export default {
   intro: 'Splash! A party! But my friends are far away. Who can bring them?',
   outro: 'Car, plane, bus. All friends came to the party! Hooray!',
   sticker: 'airplane',
+  cover: 'airplane',
   tags: { subject: 'en', stage: 1, items: ['car', 'airplane', 'bus-blue'] },
   scenes: [
     {
@@ -30,7 +31,7 @@ export default {
         { pic: 'host', x: 16, y: 64, s: 1.0 },
         { pic: 'car', x: 66, y: 90, s: 0.9, ground: true, hideBehind: 'rock', peek: 0.25, coverS: 1.4 },
       ],
-      say: 'Beep, beep! I hear a sound on the sand. I see a wheel behind the rock.',
+      say: 'Beep, beep! I hear a sound on the sand. I see a red roof behind the rock.',
       type: 'pick',
       ask: 'Where is the car?',
       answer: 'car',
