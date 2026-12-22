@@ -195,7 +195,7 @@ function banana() {
 }
 
 // 딸기 (원점 = 몸 가운데, 반지름 약 56). strawberry와 cake-full이 같은 것을 씀
-function berry(K) {
+export function berry(K) {
   let s = pa('M0 -40 C38 -46 60 -26 56 2 C52 32 24 58 0 58 C-24 58 -52 32 -56 2 C-60 -26 -38 -46 0 -40 Z', K.ball('red'));
   [[-32, -12], [-10, -6], [14, -8], [36, -14], [-40, 10], [-20, 16], [4, 14], [28, 12], [-24, 34], [0, 36], [22, 32], [2, 50]].forEach(([x, y]) => { s += el(x, y, 3, 4.4, P.yellow[0]); });
   s += pa('M0 -46 C10 -54 30 -50 40 -40 C30 -36 22 -36 16 -34 C20 -28 20 -22 18 -18 C10 -22 4 -28 0 -32 C-4 -28 -10 -22 -18 -18 C-20 -22 -20 -28 -16 -34 C-22 -36 -30 -36 -40 -40 C-30 -50 -10 -54 0 -46 Z', K.ball('green'));
@@ -208,14 +208,19 @@ function strawberry() {
   return K.svg(shadow(K, 100, 175, 48) + `<g transform="translate(100 110) scale(1.12)">${berry(K)}</g>`);
 }
 
-function cakeBase(full) {
-  const K = kit3(full ? 'p6cakefull' : 'p6cake');
+// 딸기 없는 케이크 몸 (pics8 cake-ten 도 씀)
+export function cakeBody(K) {
   let s = shadow(K, 100, 175, 94, 10);
   s += el(100, 162, 92, 16, K.down('blue'));
   s += pa('M18 112 L18 148 C18 178 182 178 182 148 L182 112 Z', K.down('cream'));
   s += pa('M18 112 L18 132 C18 144 30 144 33 136 C36 130 46 132 46 142 C48 156 64 156 66 144 C68 136 80 138 82 148 C84 160 100 162 102 148 C104 140 118 140 120 150 C124 162 138 158 138 146 C140 136 154 136 156 144 C160 152 170 148 170 138 C172 130 182 134 182 128 L182 112 Z', K.down('pink'));
   s += el(100, 112, 82, 32, K.ball('cream'));
   s += gloss(36, 106, 13, 4.5, -18, 0.95);
+  return s;
+}
+function cakeBase(full) {
+  const K = kit3(full ? 'p6cakefull' : 'p6cake');
+  let s = cakeBody(K);
   // 딸기 자리 4곳
   const spots = [[43, 110], [80, 124], [120, 124], [157, 110]];
   for (const [x, y] of spots) {
@@ -279,7 +284,7 @@ function basket() {
 }
 
 // 빈 바구니: basket 과 같은 자리·크기. 위가 열려 속이 보임
-function basketEmpty(inside = null, name = 'p6basket0') {
+export function basketEmpty(inside = null, name = 'p6basket0') {
   const K = kit3(name);
   let s = shadow(K, 100, 175, 82);
   s += ln('M40 106 C40 30 160 30 160 106', K.down('brown'), 15) + ln('M46 92 C52 54 78 46 96 45', P.brown[0], 4);

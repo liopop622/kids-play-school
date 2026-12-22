@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>M2-R2 그림</title>
+<style>body{margin:0;padding:16px;background:#FFF8EC;font:12px system-ui;color:#6B5A45}
+.g{display:grid;grid-template-columns:repeat(6,200px);gap:8px}.c{background:#fff;border-radius:16px;text-align:center}
+.c svg{width:200px;height:200px;display:block}.s{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;width:1240px;padding:8px}
+.s div{width:64px;height:64px}.s svg{width:64px;height:64px;display:block}
+.w{display:flex;gap:8px;margin-top:10px}.w svg{width:612px;height:382px;display:block;border-radius:16px}</style></head><body>
+<div class="g" id="g"></div>
+<div class="s" id="a" style="background:#fff"></div>
+<div class="s" id="b" style="background:#6FD0E6"></div>
+<div class="w" id="w"></div>
+<script type="module">
+import { pic, scene } from '../../next/art/index.js';
+const ids = ['cloud','cloud-rain','chick','hen','bush','bush-sea','rocket','rocket-broken','basket-empty','basket-apple','cake-full','cake-ten','house','house-3','house-5','gift-3','gift-5','gift-3-b','gift-5-b'];
+for (const id of ids) {
+  g.insertAdjacentHTML('beforeend', `<div class="c">${pic(id) || '없음'}${id}</div>`);
+  for (const e of [a, b]) e.insertAdjacentHTML('beforeend', `<div>${pic(id) || ''}</div>`);
+}
+w.innerHTML = scene('farm') + scene('farm-rain');
+const only = new URLSearchParams(location.search).get('scene');
+if (only) { document.body.innerHTML = scene(only).replace('<svg ', '<svg style="display:block;width:100%" '); document.body.style.padding = 0; }
+document.body.dataset.ready = '1';
+</script></body></html>

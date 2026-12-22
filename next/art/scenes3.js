@@ -18,7 +18,7 @@ Object.assign(P, {
 
 export const GROUND3 = {
   'town-road': 0.86, beach: 0.85, 'under-sea': 0.86, 'launch-pad': 0.84, space: 0.86,
-  farm: 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
+  farm: 0.86, 'farm-rain': 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
 };
 
 const r = v => Math.round(v * 10) / 10;
@@ -301,6 +301,26 @@ const DRAW = {
     const hay = (x, y, k) => G(x, y, k, shadow(K, 0, 2, 84, 11) + rc(-64, -74, 128, 76, 34, K.down('yellow')) + [-30, 0, 30].map(a => rc(a - 3, -66, 6, 62, 3, P.yellow[2], 'opacity=".45"')).join('') + gloss(-34, -56, 16, 8));
     s += hay(360, 866, 0.9) + hay(1300, 876, 1);
     s += flowers(K, [[220, PINK], [480, WHITE], [1120, WHITE], [1440, PINK]]) + corners(K);
+    return s;
+  },
+
+  // 비 오는 농장: farm 과 같은 배치·바닥선. 흐린 하늘(해 없음) + 회색 구름 + 옅은 빗줄기
+  'farm-rain'(K, D) {
+    // 하늘 그라데이션 'sky' 를 흐린 색으로 먼저 정의해 두면 farm 의 하늘이 이 색을 씀 (K.lin 은 첫 정의 우선)
+    sky(K, [[0, '#8E9CC4'], [0.45, '#B4C0DC'], [0.68, '#DCE3F0']]);
+    let s = DRAW.farm(K, false);
+    const grey = (x, y, k) => G(x, y, k, pa('M-130 40 C-168 40 -176 -14 -130 -22 C-134 -68 -70 -88 -42 -56 C-24 -112 74 -108 84 -46 C130 -62 170 -16 140 16 C160 30 140 40 118 40 Z', K.lin('gc', [[0, '#E6E9F6'], [0.6, '#C2C7E0'], [1, '#A3A9CC']])) + gloss(-40, -62, 24, 9, -22, 0.6));
+    const sk = D ? grey(230, 150, 1.25) + grey(640, 110, 1.05) + grey(1060, 180, 1.15) + grey(1440, 120, 1.2) + grey(860, 300, 0.6) + grey(90, 320, 0.7) : '';
+    // 구름은 하늘 바로 뒤에 (언덕보다 뒤)
+    const skyRect = sky(K, [[0, '#8E9CC4'], [1, '#DCE3F0']]);
+    s = s.replace(skyRect, skyRect + sk);
+    // 전체에 옅은 흐린 빛 + 빗줄기 (시드 고정)
+    s += rc(0, 0, 1600, 1000, 0, '#5E6A9E', 'opacity=".12"');
+    let drops = '';
+    seed = 11; for (let i = 0; i < 130; i++) { const x = rnd() * 1660, y = rnd() * 950, l = 26 + rnd() * 26; drops += `M${r(x)} ${r(y)}l${r(-l * 0.22)} ${r(l)}`; }
+    s += ln(drops, '#FFFFFF', 4.5, 'opacity=".55"');
+    // 물웅덩이
+    s += [[640, 950, 92], [960, 935, 76], [800, 988, 60]].map(([x, y, w]) => el(x, y, w, w * 0.16, '#CFE4FA', 'opacity=".85"') + el(x, y, w * 0.45, w * 0.07, 'none', 'stroke="#FFFFFF" stroke-width="3" opacity=".8"')).join('');
     return s;
   },
 
