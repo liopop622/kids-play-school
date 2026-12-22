@@ -19,9 +19,9 @@ export default {
       bg: 'beach',
       props: [
         { pic: 'host', x: 22, y: 64, s: 1.0 },
-        { pic: 'ball', x: 56, y: 87, s: 0.5, ground: true, tap: { say: ['A ball! Bounce, bounce!', 'Hop, hop, ball!', 'I want to play with friends.'], anim: 'jump' } },
-        { pic: 'shell', x: 80, y: 88, s: 0.5, ground: true, tap: { say: ['A pretty shell!', 'Shh. I hear the sea.', 'Shell, shell, hello!'], anim: 'spin' } },
-        { pic: 'sun', x: 84, y: 16, s: 0.7, tap: { say: ['Hello, sun! It is warm.', 'Shine, sun, shine!', 'Sun sees my friends!'], anim: 'spin' } },
+        { pic: 'ball', x: 40, y: 87, s: 0.5, ground: true, tap: { say: ['A ball! Bounce, bounce!', 'Hop, hop, ball!', 'I want to play with friends.'], anim: 'jump' } },
+        { pic: 'shell', x: 62, y: 88, s: 0.5, ground: true, tap: { say: ['A pretty shell!', 'Shh. I hear the sea.', 'Shell, shell, hello!'], anim: 'spin' } },
+        { pic: 'sun', x: 46, y: 16, s: 0.7, tap: { say: ['Hello, sun! It is warm.', 'Shine, sun, shine!', 'Sun sees my friends!'], anim: 'spin' } },
       ],
       say: 'Oh no! I am alone. Where are my friends? Maybe they play peekaboo. Come with me! We can find them together.',
       type: 'story',

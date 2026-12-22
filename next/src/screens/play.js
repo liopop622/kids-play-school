@@ -74,21 +74,8 @@ export function levelTexts(lv, L) {
   return t.filter(Boolean);
 }
 
-// 점 묶음 카드(1단계 개수 고르기): 주사위처럼 놓은 점 n개. viewBox 0 0 100 100.
-const DOTS = {
-  1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[26, 26], [50, 50], [74, 74]],
-  4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[27, 27], [73, 27], [50, 50], [27, 73], [73, 73]],
-};
-export function dotsSVG(n, color = '#FF7A3D') {
-  let pts = DOTS[n];
-  if (!pts) { // 6~10: 위 5개 + 아래 나머지
-    pts = [];
-    for (let k = 0; k < n; k++) { const row = k < 5 ? 0 : 1, m = row ? n - 5 : Math.min(5, n), j = row ? k - 5 : k; pts.push([50 + (j - (m - 1) / 2) * 18, row ? 66 : 34]); }
-  }
-  const r = n > 5 ? 7.5 : n > 3 ? 10 : 12;
-  const id = 'dg' + n;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".95"/></radialGradient></defs>${pts.map(([x, y]) => `<ellipse cx="${x}" cy="${y + r * 0.55}" rx="${r}" ry="${r * 0.35}" fill="#2B2440" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`).join('')}</svg>`;
-}
+// 5 이하 개수 고르기 숫자 카드의 색(숫자마다 조금씩 달라요). 6 이상 카드는 글자색 그대로.
+const NUM_COLORS = ['#D9560F', '#1C7F5A', '#1F6FC0', '#7A4FD0', '#C2417A'];
 
 export default {
   id: 'play',
@@ -107,7 +94,6 @@ export default {
     signal.addEventListener('abort', clearTemp, { once: true });
 
     frame({ home: 'hold', onHome: () => { store.setResume(lv.id, live.scene?.index || 0); nav.go('home'); }, dots: { n: lv.scenes.length, i: 0 } });
-    audio.music(w.bgm || w.id);
 
     // ---- 화면 ----
     // 배경은 무대 밖, 화면 전체(style.css .stage-bg: fixed). 무대는 소품을 놓는 투명한 상자예요.
@@ -671,8 +657,11 @@ export default {
       const W = tray.clientWidth, H = tray.clientHeight;
       if (!W || !H) return;
       const col = getComputedStyle(tray).flexDirection === 'column';
-      const cw = col ? Math.min(W * 0.86, (H - 24) / 3.15, 150) : Math.min(W * 0.29, H * 0.86, Math.max(260, Math.min(innerWidth, innerHeight) * 0.28));
-      tray.style.setProperty('--cw', Math.max(64, cw).toFixed(1) + 'px');
+      const big = Math.max(260, Math.min(innerWidth, innerHeight) * 0.28);
+      let cw = col ? Math.min(W * 0.86, (H - 24) / 3.15, 150) : Math.min(W * 0.29, H * 0.86, big);
+      // 숫자 다섯 장: 세로는 한 줄, 폰 가로의 오른쪽 칸은 3+2 두 줄(사이 6px, style.css .choices.five)
+      if (tray.querySelector('.choices.five')) cw = col ? Math.min((W - 12) / 3, (H - 8) / 2, 110) : Math.min((W - 24) / 5, H * 0.86, big);
+      tray.style.setProperty('--cw', Math.floor(Math.max(64, cw)) + 'px');
     }
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { layout(); layoutTray(); }) : null;
     ro?.observe(stage); ro?.observe(tray); ro?.observe(bgEl);
@@ -696,7 +685,9 @@ export default {
     signal.addEventListener('abort', () => ro?.disconnect(), { once: true });
 
     // ---- 미리 불러오기 (최대 1.5초) ----
-    await guard(audio.preload(w.id, levelTexts(lv, L), 1500), signal);
+    const voices = audio.preload(w.id, levelTexts(lv, L), 1500);
+    audio.music(w.bgm || w.id); // 음성 preload 가 끝난 뒤(최대 4초)에 받아요
+    await guard(voices, signal);
 
     // ---- 정답 연출 (onCorrect) ----
     const findK = (k) => (k == null ? null : [...propsEl.querySelectorAll('.prop')].find((x) => x.dataset.k === String(k)) || null);
@@ -1075,7 +1066,7 @@ export default {
     }
 
     // 보기 카드들 중 정답을 고를 때까지. cards: [{ el, id }]
-    // start()는 질문을 다 읽은 뒤 불러요(그때부터 8초를 셈). voice(c): 누르면 먼저 말해 줄 낱말(점 카드의 숫자).
+    // start()는 질문을 다 읽은 뒤 불러요(그때부터 8초를 셈). voice(c): 누르면 먼저 말해 줄 낱말(1단계 숫자 카드의 수).
     function chooseLoop({ cards, answer, ask, hint, praise, item, kind, items, voice }) {
       let startFn;
       const done = new Promise((resolve, reject) => {
@@ -1119,7 +1110,7 @@ export default {
             setLive({ wrong, phase: 'feedback' });
             ev('wrong', { id: c.id });
             store.logEvent('wrong', { item });
-            anim(c.el, 'shake', 600);
+            anim(c.el, 'a-no', 900);
             audio.sfx('wrong');
             mood('think');
             propsEl.querySelectorAll('.prop.hid .cover').forEach((x) => anim(x, 'a-wiggle', 600)); // 숨은 친구 단서
@@ -1137,7 +1128,7 @@ export default {
             mood('idle');
             setLive({ phase: 'ask' });
             idle.arm();
-          }, { label: String(c.id) });
+          }, { label: String(c.id), group: c.group });
         }
         startFn = () => { setLive({ phase: 'ask' }); idle.arm(); };
       });
@@ -1256,6 +1247,7 @@ export default {
           return { el, id, tapId: 'choice:' + id };
         });
         tray.append(h('div', { class: 'choices' }, cards.map((c) => c.el)));
+        layoutTray();
         const loop = chooseLoop({ cards, answer: sc.answer, ask: sc.ask, hint: sc.hint, praise: sc.praise, item: sc.answer, kind: 'pick' });
         setLive({ phase: 'asking' });
         mood('talk'); await say(sc.ask); mood('idle');
@@ -1266,9 +1258,9 @@ export default {
       async count(sc) {
         const n = Math.max(1, Math.min(10, sc.n | 0));
         const hasChoices = Array.isArray(sc.choices) && sc.choices.length;
-        // 1단계 개수 고르기는 숫자 글자 대신 점 묶음 카드 (dots:false 로 끌 수 있음)
-        const dots = hasChoices && (sc.dots === true || (sc.dots !== false && (lv.tags?.stage || 1) === 1));
-        setLive({ phase: 'narrate', answer: n, mode: hasChoices ? 'choose' : 'tap', counted: 0, dots: !!dots });
+        // n 이 5 이하인 개수 고르기는 숫자 카드 1~5 를 차례대로(섞지 않음), 6 이상은 데이터의 3장을 섞어서
+        const five = hasChoices && n <= 5;
+        setLive({ phase: 'narrate', answer: n, mode: hasChoices ? 'choose' : 'tap', counted: 0 });
         setReplay(() => say(sc.ask));
         // from(M2 R8): 처음에 from 개가 놓여 있다가 say 뒤에 들어오거나(n > from) 떠나서(n < from) n 개가 돼요
         const from = hasChoices && Number.isInteger(sc.from) && sc.from >= 1 && sc.from <= 10 && sc.from !== n ? sc.from : n;
@@ -1343,18 +1335,16 @@ export default {
           await correct(last, sc.praise, { kind: 'count', el: last, id: sc.pic, items }, { stars: !gave });
           return;
         }
-        const nums = shuffle(sc.choices.slice(0, 3));
-        const color = (w.colors && w.colors[1]) || '#FF7A3D';
+        const nums = five ? [1, 2, 3, 4, 5] : shuffle(sc.choices.slice(0, 3));
         const cards = nums.map((v, i) => ({
-          el: dots
-            ? h('div', { class: 'choice dots pop', style: { animationDelay: i * 90 + 'ms' }, html: dotsSVG(Number(v), color) })
-            : h('div', { class: 'choice num pop', style: { animationDelay: i * 90 + 'ms' } }, h('span', {}, String(v))),
-          id: Number(v), tapId: 'num:' + v,
+          el: h('div', { class: 'choice num pop', style: { animationDelay: i * 90 + 'ms', color: five ? NUM_COLORS[i] : null } }, h('span', {}, String(v))),
+          id: Number(v), tapId: 'num:' + v, group: five ? 'num' : null, // 다섯 장은 누를 곳 4개 계산에서 한 묶음
         }));
-        tray.append(h('div', { class: 'choices' }, cards.map((c) => c.el)));
+        tray.append(h('div', { class: 'choices' + (five ? ' five' : '') }, cards.map((c) => c.el)));
+        layoutTray();
         setLive({ choices: nums });
         const loop = chooseLoop({ cards, answer: n, ask: sc.ask, hint: sc.hint, praise: sc.praise, item: n, kind: 'count', items: () => items,
-          voice: dots ? (c) => L.numbers[c.id - 1] || String(c.id) : null });
+          voice: (lv.tags?.stage || 1) === 1 ? (c) => L.numbers[c.id - 1] || String(c.id) : null });
         setLive({ phase: 'asking' });
         mood('talk'); await say(sc.ask); mood('idle');
         loop.start();

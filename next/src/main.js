@@ -33,6 +33,7 @@ export function go(id, p = {}) {
   if (!S) throw new Error('없는 화면: ' + id);
   if (cur.ctl) cur.ctl.abort();
   audio.stop();
+  audio.cancelPendingMusic();
   live.scene = null;
   const ctl = new AbortController();
   cur = { id, ctl, params: p };

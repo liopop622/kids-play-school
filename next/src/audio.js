@@ -30,6 +30,10 @@ let skip = false;
 let current = null;    // { stop(), resolve }
 let bgm = { key: null, src: null };
 const buffers = new Map(); // url → Promise<AudioBuffer|null>
+let voiceLoading = null; // 진행 중인 음성 preload (배경음악은 이게 끝난 뒤에 받아요)
+export const BGM_WAIT_MS = 4000;
+// 말하는 중 표시(style.css body.speaking): 소리를 꺼도 "지금 말하는 중"이 보이게
+const speaking = (on) => document.body.classList.toggle('speaking', on);
 
 async function fetchJSON(rel) {
   try {
@@ -99,7 +103,10 @@ export function voiceURL(world, text) {
 export async function preload(world, texts, waitMs = 1500) {
   const urls = [...new Set(texts.filter(Boolean).map((t) => voiceURL(world, t)).filter(Boolean))];
   if (!urls.length || !ctx) return;
-  await Promise.race([Promise.all(urls.map(loadBuffer)), new Promise((r) => setTimeout(r, waitMs))]);
+  const all = Promise.all(urls.map(loadBuffer));
+  voiceLoading = all;
+  all.then(() => { if (voiceLoading === all) voiceLoading = null; });
+  await Promise.race([all, new Promise((r) => setTimeout(r, waitMs))]);
 }
 
 // QA: 이 문장을 실제로 말하면 몇 ms 걸리는지(녹음 길이, 없으면 글자 수 추정). 봇이 판의 실제 길이를 재는 데 써요. 소리는 내지 않아요.
@@ -146,10 +153,11 @@ export function say(world, text, lang) {
   return new Promise((resolve) => {
     let done = false;
     const me = {
-      resolve: (v) => { if (done) return; done = true; duck(false); resolve(v); },
+      resolve: (v) => { if (done) return; done = true; duck(false); speaking(false); resolve(v); },
       stop: () => {},
     };
     current = me;
+    speaking(true);
     const finish = () => { if (current === me) current = null; me.resolve('done'); };
     duck(true);
     if (fakeMs) {
@@ -217,13 +225,20 @@ export function music(key) {
   const f = audioIndex.bgm[key];
   if (!f) { qalog.missingSfx.add('bgm:' + key); return; }
   if (!ctx || skip) return;
-  const mine = key;
-  loadBuffer(new URL('audio/' + f, ROOT).href).then((buf) => {
-    if (!buf || bgm.key !== mine || bgm.src) return;
-    const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(bgmGain); s.start(0);
-    bgm.src = s;
+  const mine = bgm; // 다른 곡·멈춤이면 bgm 이 새 객체가 돼요
+  // 첫 음성이 먼저: 음성 preload 가 진행 중이면 끝날 때까지(최대 4초) 기다렸다 받아요
+  const wait = voiceLoading ? Promise.race([voiceLoading, new Promise((r) => setTimeout(r, BGM_WAIT_MS))]) : Promise.resolve();
+  wait.then(() => {
+    if (bgm !== mine || mine.canceled) return null;
+    return loadBuffer(new URL('audio/' + f, ROOT).href).then((buf) => {
+      if (!buf || bgm !== mine || mine.canceled || mine.src) return;
+      const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(bgmGain); s.start(0);
+      mine.src = s;
+    });
   });
 }
+// 화면을 바꿀 때: 아직 시작하지 않은 배경음악 예약은 취소해요(같은 곡을 다시 부르면 새로 예약)
+export function cancelPendingMusic() { if (!bgm.src) bgm.canceled = true; }
 export function stopMusic() {
   if (bgm.src) { try { bgm.src.stop(); } catch { /* */ } }
   bgm = { key: null, src: null };

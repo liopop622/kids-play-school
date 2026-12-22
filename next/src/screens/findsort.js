@@ -197,8 +197,8 @@ export async function findType(env, sc) {
     el.append(hit);
     if (isTarget) tap(hit, 'find:' + k, () => pressTarget(k), { group: 'find', label: k });
     else tap(hit, 'prop:' + k, () => {
-      anim(el.querySelector('.inner'), 'a-nudge', 500);
-      propsEl.querySelectorAll('.prop.hid .cover').forEach((x) => anim(x, 'a-nudge', 500));
+      el.querySelectorAll(':scope > .peek > .inner, :scope > .cover').forEach((x) => anim(x, 'a-no', 900)); // 틀린 친구·빈 수풀은 도리도리
+      propsEl.querySelectorAll('.prop.hid .cover').forEach((x) => { if (!el.contains(x)) anim(x, 'a-nudge', 500); }); // 숨은 친구 단서
       ui.miss('prop:' + k, k);
     }, { group: 'find', label: k });
   }
@@ -502,7 +502,7 @@ export async function sortType(env, sc) {
     const el = itemEls[i];
     el.style.translate = '';
     el.classList.remove('dragging');
-    anim(el.querySelector('.inner'), 'a-nudge', 500);
+    anim(el.querySelector('.inner'), 'a-no', 900);
     if (selected === i) select(null);
     // 넣으면 안 되는 것은 자기 말("나는 ~야")과 함께 제자리로(아직 말하는 중이면 겹쳐 말하지 않음)
     let line = L.retry;

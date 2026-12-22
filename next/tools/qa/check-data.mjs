@@ -185,7 +185,6 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         }
       }
     }
-    if (s.dots != null && typeof s.dots !== 'boolean') rep.fail(`${a} dots: true/false`);
     if (s.type === 'story' && taps > 3) rep.fail(`${a}: 누를 수 있는 그림 ${taps}개 + 다음 버튼 = ${taps + 1}개 (화면당 최대 4개 → 누르는 그림은 3개까지)`);
     if (!TYPES_NOW.has(s.type)) { rep.fail(`${a}: 모르는 유형 '${s.type}'`); return; }
     if (s.type === 'spell') {

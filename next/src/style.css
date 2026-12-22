@@ -214,7 +214,11 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* --cw: 엔진이 보기 칸 크기로 계산(play.js layoutTray): 가로 29%, 세로 86%, 최대 260px, 최소 64px */
 .tray[style*="--cw"] .choice { width: var(--cw); }
 .choice.num { display: grid; place-items: center; font-size: 64px; color: var(--ink); }
-.choice.dots { padding: 6px; }
+/* 숫자 1~5 다섯 장: 세로는 한 줄, 폰 가로의 오른쪽 칸은 3+2 (play.js layoutTray) */
+.choices.five { gap: 6px; }
+.choices.five .choice { border-radius: 20px; padding: 0; }
+.tray .choices.five .choice.num { font-size: calc(var(--cw, 70px) * .76); line-height: 1; }
+.choices.five .choice.num > span { text-shadow: 0 3px 0 rgba(43,36,64,.12); }
 .choice.glow { animation: glow 1s ease-in-out infinite; box-shadow: 0 0 0 6px var(--gold), 0 0 24px 8px rgba(255,201,60,.8); }
 .next-btn { width: 104px; height: 104px; border-radius: 50%; background: transparent; box-shadow: none; padding: 0; }
 .say-steps { display: flex; gap: 10px; }
@@ -270,6 +274,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   .tray { flex: none; width: 28%; max-width: 260px; min-height: 0; flex-direction: column; }
   .choices { flex-direction: column; height: 100%; gap: 3%; }
   .choice { width: 110px; }
+  .choices.five { flex-direction: row; flex-wrap: wrap; align-content: center; }
   .gate { flex-direction: row; justify-content: center; gap: 28px; }
   .pad { grid-template-columns: repeat(3, 68px); gap: 8px; }
   .pad-btn { width: 68px; height: 68px; }
@@ -456,7 +461,7 @@ body[data-screen="start"], body[data-screen="home"] { overflow: hidden; }
 .start-btn::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 6px solid var(--gold); animation: beckon 1.4s ease-out infinite; pointer-events: none; }
 .start-hop { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 164px; height: 164px; border-radius: 50%; font-size: 34px; color: #fff; background: linear-gradient(135deg, #FFC23C, #FF7A3D); animation: hop 1.4s ease-in-out infinite; }
 .start-hop svg { width: 80px; height: 80px; }
-.start-parent { position: absolute; z-index: 5; right: calc(16px + var(--sar)); bottom: calc(16px + var(--sab)); width: var(--tap); height: var(--tap); background: rgba(255,255,255,.75); }
+.start-parent { position: absolute; z-index: 5; left: calc(12px + var(--sal)); top: calc(8px + var(--sat)); width: var(--tap); height: var(--tap); padding: 8px; background: rgba(255,255,255,.92); }
 
 /* 세로: 위 우주(로봇) · 가운데 마을 길(버스) · 아래 바다(돌고래) */
 .st-night { left: 0; right: 0; top: 0; height: 58%; }
@@ -495,14 +500,13 @@ body[data-screen="start"], body[data-screen="home"] { overflow: hidden; }
   .st-ko { left: 1%; top: auto; bottom: 6%; width: min(31vw, 62vh); }
   .st-en { right: auto; left: calc(50% - min(14vw, 24vh)); top: 20%; width: min(28vw, 48vh); }
   .start-btn { bottom: calc(12px + var(--sab)); }
-  .start-wrap .title { left: 12px; right: auto; margin: 0; }
   .st-sun { top: 16%; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .start-btn { width: 148px; height: 148px; margin-left: -74px; }
   .start-hop { width: 130px; height: 130px; font-size: 28px; }
   .start-hop svg { width: 60px; height: 60px; }
-  .st-en { top: 11%; }
+  .st-en { top: 18%; width: min(28vw, 40vh); }
 }
 @media (min-width: 700px) and (min-height: 700px) {
   .start-btn { width: 220px; height: 220px; margin-left: -110px; }
@@ -596,6 +600,25 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 /* 흔들림: translate 만 써서 자리 잡는 transform 과 섞이지 않게 */
 .a-nudge { animation: nudge .5s; }
 @keyframes nudge { 0%,100% { translate: 0 0; } 20% { translate: -10px 0; } 40% { translate: 10px 0; } 60% { translate: -6px 0; } 80% { translate: 6px 0; } }
+/* 오답: 소리 없이도 보이게 부드럽게 도리도리 + 잠깐 흐려졌다 돌아와요(빨간색·X 는 쓰지 않아요) */
+.a-no, .prop.hid .cover.a-no { animation: no .9s ease-in-out; }
+@keyframes no { 0%,100% { translate: 0 0; rotate: 0deg; opacity: 1; } 15% { translate: -9% 0; rotate: -9deg; } 35% { translate: 9% 0; rotate: 9deg; opacity: .45; }
+  55% { translate: -6% 0; rotate: -6deg; opacity: .45; } 75% { translate: 4% 0; rotate: 4deg; } }
+/* 말하는 중(body.speaking, audio.js): 다시 듣기 버튼에서 소리 물결이 퍼지고 주인공이 살짝 통통. 듣는 중(귀)과는 다른 모양·자리 */
+.bar .bar-replay { position: relative; }
+body.speaking .bar-replay::before, body.speaking .bar-replay::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 4px solid var(--hot); pointer-events: none; animation: wave 1.2s ease-out infinite; }
+body.speaking .bar-replay::after { animation-delay: .6s; }
+@keyframes wave { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+body.speaking :is(.stage-host > .host-art, .prop.is-host .inner, .passenger[data-host] > .ride-art, .done-host):not([class*="a-"]) { animation: talk-bob .5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes talk-bob { 0%,100% { translate: 0 0; scale: 1 1; } 50% { translate: 0 -4%; scale: 1.02 1.03; } }
+/* 집 버튼을 짧게 눌렀을 때(어른용): 말풍선 + 고리가 한 번 도는 예시 */
+.hold-tip { position: absolute; left: 12px; top: calc(100% - 2px); z-index: 20; pointer-events: none; white-space: nowrap; font: 20px "Jua", "Apple SD Gothic Neo", sans-serif; color: var(--ink);
+  background: #fff; padding: 8px 14px; border-radius: 18px; box-shadow: 0 0 0 3px var(--hot), 0 8px 16px rgba(43,36,64,.2); animation: pop .3s both; }
+.hold-tip::before { content: ''; position: absolute; left: 24px; top: -10px; border: 8px solid transparent; border-top: 0; border-bottom-color: var(--hot); }
+.bar-home.hold.demo .hold-ring { opacity: 1; background: conic-gradient(var(--hot) var(--p, 0%), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  animation: hold 1.2s linear forwards; }
 .prop.found .inner { filter: drop-shadow(0 -2.4px 0 var(--gold)) drop-shadow(2.1px 1.2px 0 var(--gold)) drop-shadow(-2.1px 1.2px 0 var(--gold)); }
 .prop.glow .inner, .prop.glow .cover { filter: var(--sticker) drop-shadow(0 0 14px var(--gold)) drop-shadow(0 0 6px var(--gold)); }
 .prop.glow .peek { animation: glow 1s ease-in-out infinite; }
