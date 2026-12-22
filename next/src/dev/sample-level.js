@@ -1,7 +1,7 @@
 // 엔진 개발·검사용 견본 판. 계약(production/CONTRACTS.md) 모양 그대로예요.
 // 실제 콘텐츠(next/content/)가 있으면 그쪽을 쓰고, 이 견본은 ?sample=1 이거나 콘텐츠가 없을 때만 써요.
 // 모든 문제 유형(story·pick·say·count, count+choices)을 한 번씩 거치게 짰어요.
-// 라운드 2: pic:'host', hideBehind, ground, onCorrect(pop+to·board·fx), 점 카드(dots)도 한 번씩 거쳐요.
+// 라운드 2: pic:'host', hideBehind, ground, onCorrect(pop+to·board·fx), 숫자 1~5 카드도 한 번씩 거쳐요.
 export const WORLDS = [
   { id: 'ko', name: '빵빵 마을', host: '빵빵이', lang: 'ko', colors: ['#FFC23C', '#FF7A3D'], bgm: 'ko',
     regions: [
@@ -30,7 +30,7 @@ const koScenes = [
   { bg: 'town-road', type: 'count', say: '사과가 있어요.', props: [],
     pic: 'apple', n: 3, ask: '사과를 하나씩 눌러 세어 볼까?', praise: '사과 셋!' },
   { bg: 'town-road', type: 'count', say: '오리가 놀러 왔어요.', props: [{ pic: 'host', x: 15, y: 84, s: 1, ground: true }],
-    pic: 'duck', n: 2, ask: '오리가 몇 마리일까?', choices: [1, 2, 3], dots: true, hint: '하나씩 세어 봐요.', praise: '오리 둘, 맞았어요!',
+    pic: 'duck', n: 2, ask: '오리가 몇 마리일까?', choices: [1, 2, 3], hint: '하나씩 세어 봐요.', praise: '오리 둘, 맞았어요!',
     onCorrect: { anim: 'board', to: 'host' } },
   { bg: 'town-road', type: 'story', say: '모두 신나게 출발해요!',
     props: [{ pic: 'bus', x: 50, y: 62, s: 1.5, tap: { say: '빵빵, 출발!', anim: 'go' } }] },

@@ -3,6 +3,7 @@
 import * as audio from './audio.js';
 import { T } from './timing.js';
 import { ev } from './qalog.js';
+import { createDetector } from './mic-detect.js';
 
 let fake = null;     // null | 'voice' | 'silence' | 'denied'
 let denied = false;
@@ -67,18 +68,14 @@ export async function listen({ ms = 5000, signal } = {}) {
     try {
       return await new Promise((resolve) => {
         const t0 = performance.now();
-        let floor = 0.01, frames = 0, loud = 0;
+        const detect = createDetector();
         const tick = setInterval(() => {
           if (signal?.aborted) { clearInterval(tick); return resolve('silence'); }
           an.getFloatTimeDomainData(buf);
           let sum = 0;
           for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
-          const rms = Math.sqrt(sum / buf.length);
           const el = performance.now() - t0;
-          frames++;
-          if (el < 300) { floor = Math.max(floor, rms); return; } // 처음 0.3초로 주변 소리 크기 재기
-          if (rms > Math.max(0.02, floor * 2.5)) loud++; else loud = Math.max(0, loud - 1);
-          if (loud >= 3) { clearInterval(tick); setTimeout(() => resolve('voice'), 400); return; }
+          if (detect(Math.sqrt(sum / buf.length), el)) { clearInterval(tick); setTimeout(() => resolve('voice'), 400); return; }
           if (el > ms) { clearInterval(tick); resolve('silence'); }
         }, 50);
       });

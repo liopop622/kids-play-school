@@ -98,11 +98,12 @@ function setupHome(b) {
   b.addEventListener('pointerdown', (e) => {
     if (homeMode !== 'hold') return;
     e.preventDefault();
+    hideHoldTip();
     b.classList.add('holding');
     timer = setTimeout(() => { cancel(); ev('home-hold'); homeFn && homeFn(); }, HOLD_MS);
   });
   for (const t of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(t, () => {
-    if (homeMode === 'hold' && timer) { cancel(); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); ev('home-short'); }
+    if (homeMode === 'hold' && timer) { cancel(); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); ev('home-short'); showHoldTip(); }
   });
   b.addEventListener('contextmenu', (e) => e.preventDefault());
   b.addEventListener('click', (e) => {
@@ -111,9 +112,26 @@ function setupHome(b) {
   });
 }
 
+// 짧게 눌렀을 때: "꾹 눌러요" 말풍선과 고리 예시를 1.8초 (어른용 안내라 영어 월드도 한국어)
+export const TIP_MS = 1800;
+let tipT = null;
+function hideHoldTip() {
+  clearTimeout(tipT);
+  bar.querySelector('.hold-tip')?.remove();
+  barHome.classList.remove('demo');
+}
+function showHoldTip() {
+  hideHoldTip();
+  bar.append(h('div', { class: 'hold-tip', 'data-qa': 'hold-tip', lang: 'ko' }, '꾹 눌러요'));
+  void barHome.offsetWidth;
+  barHome.classList.add('demo');
+  tipT = setTimeout(hideHoldTip, TIP_MS);
+}
+
 // opts: { show, home: 'tap'|'hold'|'none', onHome, dots: {n, i}, replay: fn|null, onTrophy: fn|null }
 export function frame(opts = {}) {
   bar.hidden = opts.show === false;
+  hideHoldTip();
   homeMode = opts.home || 'tap';
   homeFn = opts.onHome || null;
   barHome.hidden = homeMode === 'none';

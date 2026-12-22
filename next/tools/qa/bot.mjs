@@ -340,7 +340,7 @@ export class Bot {
           if (got.all !== Math.max(sc.n, sc.from) || got.shown !== sc.n || got.left !== Math.max(0, sc.from - sc.n)) throw new BotError(`${this.label}: 장면${i + 1} from ${sc.from} → n ${sc.n}: 남은 그림 ${got.shown}개, 떠난 자리 ${got.left}개`);
         }
         if (this.happy) for (let k = 0; k < sc.n; k++) { await this.tap('count:' + k); }
-        const wrong = sc.choices.filter((c) => c !== sc.n).map((c) => 'num:' + c);
+        const wrong = (sc.n <= 5 ? [1, 2, 3, 4, 5] : sc.choices).filter((c) => c !== sc.n).map((c) => 'num:' + c); // n 5 이하는 숫자 카드 1~5
         await this.choose(i, 'num:' + sc.n, wrong, t0);
         if (this.path === 'idle') gaveScenes++; else starsExpected++;
         chooseScenes++;

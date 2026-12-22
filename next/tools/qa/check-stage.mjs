@@ -167,10 +167,11 @@ export default async function run({ browser, url, sink, part }) {
   const u = sizes.map((x) => Number(/단위 (\d+)px/.exec(x)?.[1] || 0));
   if (u.length === 4 && !(u[2] > u[0] && u[3] > u[1])) rep.fail(`아이패드 소품이 아이폰보다 크지 않아요 (단위 ${u.join('/')}px) — 큰 화면에선 비례해 커져야 해요`);
 
-  // 세기(T-021): 5개 이하는 한 줄, 타일 없이 바닥 위 / 1단계 개수 고르기는 점 묶음 카드
+  // 세기(T-021): 5개 이하는 한 줄, 타일 없이 바닥 위 / 개수 고르기 카드: n 5 이하는 숫자 1~5 차례대로, 6 이상은 3장
   const countTap = firstWith(data, (s) => s.type === 'count' && s.n <= 5);
-  const countDots = firstWith(data, (s, lv) => s.type === 'count' && Array.isArray(s.choices) && (lv.tags?.stage || 1) === 1 && s.dots !== false);
-  for (const c of mine() ? [countTap, countDots].filter(Boolean) : []) {
+  const five = (s) => s.type === 'count' && Array.isArray(s.choices) && s.n <= 5;
+  const numScenes = [firstWith(data, five), firstWith(data, (s) => five(s) && s.from != null), firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices) && s.n > 5)].filter(Boolean);
+  for (const c of mine() ? [countTap].filter(Boolean) : []) {
     const { ctx, page } = await newApp(browser, url, { sink });
     try {
       await enter(page, c.id, c.i, ['ask']);
@@ -188,13 +189,34 @@ export default async function run({ browser, url, sink, part }) {
       if (rows > 1 && c.sc.n <= 5) rep.info(`${at}: 빈 바닥이 좁아 ${rows}줄·${st.countLayout.cs}px 로 놓음`);
       const tile = await page.evaluate(() => [...document.querySelectorAll('.count-item')].some((e) => { const cs = getComputedStyle(e); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.boxShadow !== 'none'; }));
       if (tile) rep.fail(`${at}: 세기 물건에 타일(배경·그림자 칸)이 있어요`);
-      if (c === countDots) {
-        const d = await page.evaluate(() => [...document.querySelectorAll('.choice')].map((e) => ({ dots: e.classList.contains('dots'), n: e.querySelectorAll('svg circle').length, id: e.dataset.tap })));
-        const bad = d.filter((x) => !x.dots || `num:${x.n}` !== x.id);
-        if (bad.length) rep.fail(`${at}: 1단계 개수 고르기 카드가 점 묶음이 아니에요 (${bad.map((x) => x.id + '=' + (x.dots ? x.n + '점' : '글자')).join(', ')})`);
-        else rep.info(`1단계 개수 고르기 = 점 묶음 카드 (${c.id} 장면${c.i + 1})`);
-      }
     } catch (e) { rep.fail(`${c.id} 세기 확인 중 멈춤: ${e.message.split('\n')[0]}`); }
+    await ctx.close();
+  }
+  // 숫자 카드: 화면 4크기에서 순서·장수·64px·겹침·화면 안, 누를 곳은 한 묶음
+  for (const [dev, vp] of mine() ? [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]] : []) {
+    const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
+    try {
+      for (const [k, c] of numScenes.entries()) {
+        const at = `[${dev}] ${c.id} 장면${c.i + 1}(개수 고르기 ${c.sc.n})`;
+        if (k === 0) await enter(page, c.id, c.i, ['ask']);
+        else {
+          await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+          await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.phase === 'ask'; }, c.i, { timeout: 15000 });
+        }
+        await sleep(700);
+        const d = await page.evaluate(() => [...document.querySelectorAll('.choice')].map((e) => { const r = e.getBoundingClientRect(); return { id: e.dataset.tap, text: e.textContent, group: e.dataset.group || null, x: r.x, y: r.y, w: e.offsetWidth, h: e.offsetHeight, out: r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 }; }));
+        const want = c.sc.n <= 5 ? '1,2,3,4,5' : c.sc.choices.slice().sort((a, b) => a - b).join();
+        const got = d.map((x) => x.text);
+        if ((c.sc.n <= 5 ? got.join() : got.map(Number).sort((a, b) => a - b).join()) !== want) rep.fail(`${at}: 숫자 카드가 ${got.join()} (기대 ${want}${c.sc.n <= 5 ? ' 차례대로' : ''})`);
+        if (d.some((x) => x.id !== 'num:' + x.text)) rep.fail(`${at}: 카드 글자와 누를 곳 id 가 달라요`);
+        if (c.sc.n <= 5 && d.some((x) => x.group !== 'num')) rep.fail(`${at}: 다섯 장이 한 묶음(group)이 아니에요`);
+        if (d.some((x) => x.w < 64 || x.h < 64)) rep.fail(`${at}: 숫자 카드가 ${Math.min(...d.map((x) => x.w))}px (최소 64)`);
+        if (d.some((x) => x.out)) rep.fail(`${at}: 숫자 카드가 화면 밖으로 잘려요`);
+        if (d.some((A, i) => d.some((B, j) => j > i && Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x) > 1 && Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y) > 1))) rep.fail(`${at}: 숫자 카드끼리 겹쳐요`);
+        if (vp === IPHONE && new Set(d.map((x) => Math.round(x.y / 10))).size > 1) rep.fail(`${at}: 아이폰 세로에서 숫자 카드가 한 줄이 아니에요`);
+        if (k === 0) rep.info(`숫자 카드 ${dev}: ${d.length}장 ${d[0].w}px`);
+      }
+    } catch (e) { rep.fail(`[${dev}] 숫자 카드 확인 중 멈춤: ${e.message.split('\n')[0]}`); }
     await ctx.close();
   }
   if (countTap && !part) rep.info('세기 물건: 타일 없이 바닥선 위, 빈 구간에 한 줄(좁으면 두 줄)');
@@ -299,7 +321,7 @@ export default async function run({ browser, url, sink, part }) {
 
   // T-038 다 센 뒤 숫자 배지가 공중에 남지 않음: 세기 장면 하나를 풀고 연출이 끝난 뒤 보이는 배지 0
   {
-    const c = firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices) && s.dots === false) || firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices));
+    const c = firstWith(data, (s) => s.type === 'count' && Array.isArray(s.choices));
     if (c && mine()) {
       const { ctx, page } = await newApp(browser, url, { sink });
       try {

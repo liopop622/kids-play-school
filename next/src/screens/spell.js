@@ -110,7 +110,7 @@ export async function spellType(env, sc) {
     const b = goal(i, at);
     if (b == null) {
       el.style.translate = '';
-      anim(el, 'shake', 600);
+      anim(el, 'a-no', 900);
       nameOf(i);
       ui.miss('tile:' + i, i);
       return;

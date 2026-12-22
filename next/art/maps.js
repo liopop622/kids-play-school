@@ -255,10 +255,7 @@ function mapEn(L) {
   const bb = K.sym('bubble', () => bubble(K, 0, 0, 10));
   s += scatter(W, H, { seed: 41, step: 240, p: 0.75, top: B.y0, road: R.tail }, o => o.t < 0.6 ? wv(o.x, o.y, 0.8 + o.k * 0.5) : o.t < 0.76 ? fs[Math.floor(o.k * 3)](o.x, o.y, 0.8 + o.k * 0.5) : bb(o.x, o.y, 0.7 + o.k));
   s += road(R.d, { w: L ? 62 : 70, edge: '#FFFFFF', body: '#FFE3AE', dash: '#F9A54E' });
-  // 밖의 작은 섬 (야자수 · 산호 · 바위)
-  const isle = [() => sandIsle(K, 120) + palm(K, -30, -4, 0.55), () => sandIsle(K, 110) + coral(K, -40, -4, 0.8, 'pink') + coral(K, 40, 0, 0.65, 'orange') + brain(K, 0, -8, 26, 'yellow'),
-    () => sandIsle(K, 100) + rock(K, -10, 0, 0.6) + palm(K, 50, -2, 0.42, true)].map((f, i) => K.sym('isle' + i, f));
-  s += scatter(W, H, { seed: 57, step: 620, p: 0.6, top: B.y0 + 300, road: R.tail }, o => (o.x > -160 && o.x < W + 160 && o.y < H + 120) ? '' : isle[Math.floor(o.t * 3)](o.x, o.y, 0.7 + o.k * 0.45));
+  // 화면 밖에는 작은 섬을 두지 않아요: 화면 가장자리에서 반쯤 잘려 보여요
   [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], L ? 1.08 : 1.15, f(K))); });
   return mapSvg(K, s, L, 'en');
 }

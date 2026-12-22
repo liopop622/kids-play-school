@@ -4,6 +4,7 @@
 import { startServer } from './server.mjs';
 import { playwright, MS, Report } from './lib.mjs';
 import data from './check-data.mjs';
+import mic from './check-mic.mjs';
 import art from './check-art.mjs';
 import voice from './check-voice.mjs';
 import play from './check-play.mjs';
@@ -22,7 +23,7 @@ if (pi >= 0) {
   }
   only.splice(pi, 2);
 }
-const CHECKS = [['data', data], ['art', art], ['voice', voice], ['play', play], ['stage', stage], ['device', device], ['home', home]];
+const CHECKS = [['data', data], ['mic', mic], ['art', art], ['voice', voice], ['play', play], ['stage', stage], ['device', device], ['home', home]];
 
 const t0 = Date.now();
 const server = await startServer();
