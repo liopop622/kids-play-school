@@ -93,19 +93,6 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   box-shadow: 0 6px 0 rgba(43,36,64,.14), 0 10px 24px rgba(43,36,64,.12);
 }
 .card-title { font-size: 26px; text-shadow: 0 2px 0 rgba(0,0,0,.15); position: relative; z-index: 1; }
-.chip { width: 88px; height: 88px; flex: none; border-radius: 26px; background: rgba(255,255,255,.35); padding: 6px; }
-.world-card { min-height: 120px; }
-
-/* 시작 */
-.start-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding-top: calc(24px + var(--sat)); }
-.start-hosts { display: flex; gap: 8px; }
-.start-host { width: 96px; height: 96px; animation: bob 2.4s ease-in-out infinite; }
-.start-host:nth-child(2) { animation-delay: .3s; } .start-host:nth-child(3) { animation-delay: .6s; }
-.start-hero { flex: none; width: min(100%, 600px, calc((100dvh - 430px) * 1.43)); min-width: 260px; aspect-ratio: 1000 / 700; border-radius: 28px; overflow: hidden; box-shadow: 0 6px 0 rgba(43,36,64,.12), 0 14px 30px rgba(43,36,64,.14); }
-.start-hero svg { display: block; width: 100%; height: 100%; }
-.start-btn { width: 220px; height: 220px; border-radius: 50%; font-size: 36px; flex-direction: column; background: linear-gradient(135deg, #FFC23C, #FF7A3D); color: #fff; }
-.start-btn svg { width: 96px; height: 96px; }
-.start-parent { position: fixed; right: calc(16px + var(--sar)); bottom: calc(16px + var(--sab)); width: var(--tap); height: var(--tap); background: rgba(255,255,255,.7); }
 
 /* 지도·판 고르기 */
 .map-path { display: flex; flex-direction: column; gap: 18px; position: relative; }
@@ -254,11 +241,6 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   .view-levels .col { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .level-art { height: 110px; }
   .view:not(.view-play):not(.view-levels) .col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .start-wrap { flex-direction: row; flex-wrap: wrap; padding-top: 8px; }
-  .start-btn { width: 160px; height: 160px; }
-  .start-wrap.has-hero { flex-wrap: nowrap; gap: 16px; padding: 4px 8px 0; }
-  .start-wrap.has-hero .start-hero { width: min(58%, calc((100dvh - 80px) * 1.43)); min-width: 0; }
-  .start-wrap.has-hero .start-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 }
 
 /* ---- 애니메이션 ---- */
@@ -286,13 +268,6 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 @keyframes enter { from { opacity: .3; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 .fly-star { position: fixed; width: 48px; height: 48px; z-index: 50; pointer-events: none; transition: transform .7s cubic-bezier(.5,-.3,.6,1), opacity .7s; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition-duration: .01s !important; } }
-
-/* ---- 홈 이어하기 카드 ---- */
-.resume-card { min-height: 120px; }
-.resume-bg { position: absolute; inset: 0; opacity: .45; }
-.resume-card .chip, .resume-card .card-title { position: relative; z-index: 1; }
-.resume-card .card-title { flex: 1; min-width: 0; line-height: 1.15; word-break: keep-all; }
-.resume-play { position: relative; z-index: 1; width: 56px; height: 56px; flex: none; }
 
 /* ---- 그림 지도 ---- */
 .view.has-wmap { padding-bottom: calc(8px + var(--sab)); }
@@ -380,3 +355,157 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .choice.taken { opacity: 0; transform: scale(.85); transition: opacity .35s, transform .35s; pointer-events: none; }
 /* 잠긴 지역: 작은 자물쇠 배지 */
 .spot-foot .lock { width: 30px; height: 30px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 2px 0 rgba(43,36,64,.18); filter: none; }
+
+/* ================= 시작·홈: 살아 있는 한 장면 (art/home3.js) ================= */
+body[data-screen="start"] #app, body[data-screen="home"] #app { max-width: none; }
+body[data-screen="start"], body[data-screen="home"] { overflow: hidden; }
+/* 배경은 한 단계 뒤로(채도↓), 주인공은 흰 스티커 테두리로 또렷하게 */
+.bg-soft { position: absolute; inset: 0; filter: saturate(.72) brightness(1.03); transform: translateZ(0); pointer-events: none; }
+.bg-soft > div, .st-scene > div, .zone-art > div { position: absolute; pointer-events: none; }
+.zone-move svg, .st-move svg { filter: var(--sticker); }
+
+/* ---- 시작 ---- */
+.start-wrap { position: fixed; inset: 0; overflow: hidden; cursor: pointer; }
+.st-scene { position: absolute; inset: 0; background: linear-gradient(180deg, #9ED8FF, #E4F6FF 60%); }
+.start-wrap .title { position: absolute; left: 0; right: 0; top: calc(10px + var(--sat)); margin: 0 auto; width: max-content; max-width: 90%; z-index: 3;
+  font-size: 24px; background: rgba(255,255,255,.88); border-radius: 999px; padding: 6px 18px; box-shadow: 0 3px 0 rgba(43,36,64,.1); }
+.start-btn { position: absolute; left: 50%; bottom: calc(24px + var(--sab)); margin-left: -92px; width: 184px; height: 184px; border-radius: 50%; z-index: 4; padding: 0;
+  background: rgba(255,255,255,.95); box-shadow: 0 8px 0 rgba(43,36,64,.18), 0 14px 30px rgba(43,36,64,.2); }
+.start-btn::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 6px solid var(--gold); animation: beckon 1.4s ease-out infinite; pointer-events: none; }
+.start-hop { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 164px; height: 164px; border-radius: 50%; font-size: 34px; color: #fff; background: linear-gradient(135deg, #FFC23C, #FF7A3D); animation: hop 1.4s ease-in-out infinite; }
+.start-hop svg { width: 80px; height: 80px; }
+.start-parent { position: absolute; z-index: 5; right: calc(16px + var(--sar)); bottom: calc(16px + var(--sab)); width: var(--tap); height: var(--tap); background: rgba(255,255,255,.75); }
+
+/* 세로: 위 우주(로봇) · 가운데 마을 길(버스) · 아래 바다(돌고래) */
+.st-night { left: 0; right: 0; top: 0; height: 58%; }
+.st-sun { left: 2%; top: 8%; width: min(24vw, 150px); aspect-ratio: 1; }
+.st-cloud { width: min(34vw, 240px); aspect-ratio: 300 / 140; animation: drift 9s ease-in-out infinite alternate; }
+.st-cloud.c1 { left: 20%; top: 12%; } .st-cloud.c2 { left: 2%; top: 26%; width: min(24vw, 170px); animation-delay: -4s; }
+.st-planet { right: 34%; top: 9%; width: min(22vw, 170px); aspect-ratio: 240 / 160; }
+.st-moon { right: -4%; top: 14%; width: min(56vw, 34vh); aspect-ratio: 400 / 320; }
+.st-hills { left: 0; right: 0; top: 34%; bottom: 0; }
+.st-town { right: 0; top: 32%; width: min(58vw, 30vh); aspect-ratio: 520 / 320; }
+.st-sea { left: 0; right: 0; top: 60%; bottom: 0; }
+.st-lake { display: none; }
+.st-flowers { left: -2%; bottom: 0; width: min(30vw, 220px); aspect-ratio: 220 / 130; }
+.st-actor { aspect-ratio: 1; z-index: 2; }
+.st-move { width: 100%; height: 100%; }
+.st-num { right: 3%; top: 10%; width: min(46vw, 27vh); }
+.st-ko { left: 1%; top: 34%; width: min(54vw, 30vh); }
+.st-en { right: 3%; top: 53%; width: min(50vw, 27vh); }
+.st-ko .st-move { transform-origin: 50% 88%; animation: drive 2.8s ease-in-out infinite; }
+.st-en .st-move { animation: leap 2.6s cubic-bezier(.4,0,.5,1) infinite; }
+.st-num .st-move { transform-origin: 50% 88%; animation: hello 2.2s ease-in-out infinite; }
+
+/* 가로: 왼쪽 마을 길(버스) · 가운데 바다(돌고래) · 오른쪽 우주(로봇) */
+@media (orientation: landscape) {
+  .st-night { height: 100%; }
+  .st-sun { left: 2%; top: 4%; width: min(20vh, 150px); }
+  .st-cloud { width: min(30vh, 240px); }
+  .st-cloud.c1 { left: 16%; top: 8%; } .st-cloud.c2 { left: 54%; top: 6%; width: min(22vh, 170px); }
+  .st-planet { right: 26%; top: 8%; width: min(24vh, 200px); }
+  .st-moon { right: -2%; top: auto; bottom: 2%; width: min(32vw, 62vh); }
+  .st-hills { top: 36%; }
+  .st-town { right: auto; left: 8%; top: auto; bottom: 46%; width: min(30vw, 46vh); }
+  .st-sea { display: none; }
+  .st-lake { display: block; left: 22%; right: 22%; top: 42%; bottom: -14%; }
+  .st-num { right: 3%; top: auto; bottom: 14%; width: min(27vw, 56vh); }
+  .st-ko { left: 1%; top: auto; bottom: 6%; width: min(31vw, 62vh); }
+  .st-en { right: auto; left: calc(50% - min(14vw, 24vh)); top: 20%; width: min(28vw, 48vh); }
+  .start-btn { bottom: calc(12px + var(--sab)); }
+  .start-wrap .title { left: 12px; right: auto; margin: 0; }
+  .st-sun { top: 16%; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .start-btn { width: 148px; height: 148px; margin-left: -74px; }
+  .start-hop { width: 130px; height: 130px; font-size: 28px; }
+  .start-hop svg { width: 60px; height: 60px; }
+  .st-en { top: 11%; }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .start-btn { width: 220px; height: 220px; margin-left: -110px; }
+  .start-hop { width: 198px; height: 198px; font-size: 40px; }
+  .start-hop svg { width: 100px; height: 100px; }
+  .start-wrap .title { font-size: 32px; }
+}
+
+/* ---- 홈: 세 장소 ---- */
+.view-home { padding: 0; gap: 0; }
+.view-home .world-map { flex: 1; display: flex; flex-direction: column; min-height: 0; --blend: 44px; }
+body[data-screen="home"] #app { height: 100vh; height: 100dvh; min-height: 0; }
+body[data-screen="home"] .bar { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+body[data-screen="home"] .bar .btn { pointer-events: auto; }
+.view-home { --top: calc(72px + var(--sat)); min-height: 0; }
+.zone { flex: 1 1 0; position: relative; min-height: 0; min-width: 0; container-type: size; }
+.zone:first-child { flex-grow: 1; flex-basis: var(--top); }
+.zone > .bg-soft { top: calc(-1 * var(--blend)); }
+.zone:first-child > .bg-soft { top: 0; }
+.zone:not(:first-child) > .bg-soft { -webkit-mask-image: linear-gradient(180deg, transparent, #000 var(--blend)); mask-image: linear-gradient(180deg, transparent, #000 var(--blend)); }
+/* 바다는 모래 가장자리 물결이 경계라 흐리게 섞지 않아요 */
+.zone-en:not(:first-child) > .bg-soft { -webkit-mask-image: linear-gradient(180deg, transparent, #000 24px); mask-image: linear-gradient(180deg, transparent, #000 24px); top: -24px; }
+.zone-land { inset: 0; }
+.zone-land.wide { display: none; }
+.zone-art { position: absolute; inset: 0; pointer-events: none; transition: transform .12s; z-index: 1; }
+.zone:first-child > .zone-art { top: var(--top); }
+.zone:has(.place:active) > .zone-art { transform: scale(.96); }
+.zone-obj { left: 0; right: 0; bottom: 0; height: min(100%, 70cqw); }
+.zone-host { left: 50%; bottom: 2%; width: min(58cqw, 80cqh, 360px); aspect-ratio: 1; transform: translateX(-50%); }
+.zone:first-child .zone-host { width: min(58cqw, calc((100cqh - var(--top)) * .9), 360px); }
+.has-resume .zone-host { width: min(56cqw, 68cqh, 340px); left: 43%; }
+.has-resume:first-child .zone-host { width: min(56cqw, calc((100cqh - var(--top)) * .72), 340px); }
+.zone-move { width: 100%; height: 100%; transform-origin: 50% 88%; }
+.zone-ko .zone-move { animation: drive 2.8s ease-in-out infinite; }
+.zone-en .zone-move { animation: swim 2.4s ease-in-out infinite; }
+.zone-num .zone-move { animation: hello 2.2s ease-in-out infinite; }
+.place { position: absolute; inset: 0; z-index: 2; cursor: pointer; outline-offset: -6px; }
+.zone:first-child > .place { top: var(--top); }
+.place-stars { position: absolute; left: calc(10px + var(--sal)); bottom: 10px; pointer-events: none; font-size: 20px; }
+.zone:last-child .place-stars { bottom: calc(10px + var(--sab)); }
+/* 말풍선이 있는 장소: 누를 곳은 말풍선 아래부터 (겹치지 않게) */
+.zone.has-resume > .place { top: 108px; }
+.zone.has-resume:first-child > .place { top: calc(var(--top) + 100px); }
+.resume-bubble { position: absolute; z-index: 3; top: 8px; left: calc(50% + 14px); width: 132px; height: 96px; cursor: pointer; }
+.zone:first-child > .resume-bubble { top: var(--top); }
+.bubble-float { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; background: #fff; border-radius: 34px;
+  box-shadow: 0 0 0 5px var(--gold), 0 8px 18px rgba(43,36,64,.3); animation: floaty 1.3s ease-in-out infinite; }
+.bubble-float::after { content: ''; position: absolute; left: 14px; bottom: -16px; border: 10px solid transparent; border-top: 16px solid var(--gold); border-right: 16px solid var(--gold); }
+.bubble-pic { width: 66px; height: 66px; }
+.bubble-play { width: 52px; height: 52px; }
+
+@media (orientation: landscape) {
+  .view-home .world-map { flex-direction: row; }
+  .zone:first-child { flex-basis: 0; }
+  .world-map > .zone > .bg-soft { top: 0; -webkit-mask-image: none; mask-image: none; }
+  .world-map > .zone.zone-en > .bg-soft, .world-map > .zone.zone-num > .bg-soft { left: calc(-1 * var(--blend)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--blend)); mask-image: linear-gradient(90deg, transparent, #000 var(--blend)); }
+  .zone-land.tall { display: none; }
+  .zone-land.wide { display: block; }
+  /* 세로 순서(우주·마을·바다)를 왼→오른 마을·바다·우주로 */
+  .zone-ko { order: 1; } .zone-en { order: 2; } .zone-num { order: 3; }
+  .zone:first-child > .zone-art, .zone > .zone-art { top: var(--top); }
+  .zone > .place, .zone:first-child > .place { top: var(--top); }
+  .zone-obj { height: min(100%, 100cqw); bottom: 8%; }
+  .zone-host, .zone:first-child .zone-host { width: min(78cqw, calc((100cqh - var(--top)) * .74), 420px); bottom: 7%; }
+  .has-resume .zone-host, .has-resume:first-child .zone-host { width: min(76cqw, calc((100cqh - var(--top) - 104px) * .9), 400px); left: 50%; }
+  .zone.has-resume > .place, .zone.has-resume:first-child > .place { top: calc(var(--top) + 106px); }
+  .resume-bubble, .zone:first-child > .resume-bubble { top: var(--top); left: calc(50% - 56px); }
+}
+@media (orientation: landscape) and (min-height: 700px) {
+  .resume-bubble, .zone:first-child > .resume-bubble { top: calc(var(--top) + max(0px, (100cqh - var(--top)) * .9 - min(76cqw, 400px) - 110px)); }
+  .zone.has-resume > .place, .zone.has-resume:first-child > .place { top: calc(var(--top) + max(0px, (100cqh - var(--top)) * .9 - min(76cqw, 400px) - 110px) + 108px); }
+}
+
+@media (min-width: 700px) and (min-height: 900px) and (orientation: portrait) {
+  .resume-bubble { width: 176px; height: 112px; }
+  .bubble-pic { width: 88px; height: 88px; } .bubble-play { width: 68px; height: 68px; }
+  .zone.has-resume > .place { top: 126px; }
+  .zone.has-resume:first-child > .place { top: calc(var(--top) + 118px); }
+  .place-stars { font-size: 26px; }
+}
+
+@keyframes drive { 0%,100% { transform: translate(-6%, 0) rotate(0); } 12% { transform: translate(-3%, -5%) rotate(-2deg); } 25% { transform: translate(0, 0); } 37% { transform: translate(3%, -5%) rotate(-2deg); } 50% { transform: translate(6%, 0); } 62% { transform: translate(3%, -5%) rotate(2deg); } 75% { transform: translate(0, 0); } 87% { transform: translate(-3%, -5%) rotate(2deg); } }
+@keyframes leap { 0%,100% { transform: translate(0, 12%) rotate(8deg); } 45% { transform: translate(-6%, -20%) rotate(-10deg); } 70% { transform: translate(-3%, -6%) rotate(4deg); } }
+@keyframes swim { 0%,100% { transform: translateY(2%) rotate(3deg); } 50% { transform: translateY(-9%) rotate(-5deg); } }
+@keyframes hello { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-10deg) translateY(-3%); } 30% { transform: rotate(7deg); } 45% { transform: rotate(-10deg) translateY(-3%); } 60%,80% { transform: rotate(0); } 90% { transform: translateY(-7%); } }
+@keyframes floaty { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.04); } }
+@keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(26px); } }
+@media (prefers-reduced-motion: reduce) { .st-move, .zone-move, .bubble-float, .start-hop, .st-cloud, .start-btn::after { animation: none !important; } }

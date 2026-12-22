@@ -15,6 +15,7 @@ import { busStop3 } from './scene-busstop3.js';
 export { icon, iconNames } from './icons.js';
 export { worldMap, mapSpots } from './maps.js';
 export { hero } from './hero.js';
+export { homeArt } from './home3.js';
 
 const HOSTS = ['ko', 'en', 'num'];
 export const MOODS = ['idle', 'talk', 'happy', 'think'];

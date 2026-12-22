@@ -50,8 +50,8 @@ export function scene(bg, opts) {
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8E4DC"/><stop offset="1" stop-color="#CFC8BC"/></linearGradient></defs>
 <rect width="1600" height="1000" fill="url(#g)"/><rect y="720" width="1600" height="280" fill="#BDB6AB"/></svg>`;
 }
-// 시작 화면 큰 일러스트(art 의 hero(), viewBox 자유). 없으면 null → 주인공 3명.
-export function hero() { return call('hero'); }
+// 시작·홈의 한 장면 조각(art 의 homeArt(part)). 없으면 빈 문자열 → 바탕색만.
+export function homeArt(part) { return call('homeArt', part) || ''; }
 // UI 아이콘 (계약: icon(name), viewBox 0 0 100 100). 없으면 null → 엔진 자체 아이콘.
 // 버스 창 칸 [{x,y,w,h}] 0~1 (없으면 [])
 export function busWindows(id) { try { const r = art && typeof art.busWindows === 'function' ? art.busWindows(id) : []; return Array.isArray(r) ? r : []; } catch { return []; } }

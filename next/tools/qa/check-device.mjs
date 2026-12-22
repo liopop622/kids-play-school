@@ -1,7 +1,7 @@
 // (기기) 모든 화면에서 누를 곳·글자 이름표가 화면 안에 있고, 문서가 스크롤되지 않아요.
 // 기기 4가지(아이폰 세로·가로, 아이패드 세로·가로) × 화면(시작·홈·지도·판 고르기·플레이·판 완료·부모 입구·부모 설정) — DEFINITION-OF-1.0 B "기기" 항목.
 // 아이가 스크롤을 못 하므로 누를 곳이 화면 밖이거나 문서가 스크롤되면 실패예요(부모 화면도 같은 기준).
-import { Report, newApp, IPHONE, IPHONE_LAND, sleep } from './lib.mjs';
+import { Report, newApp, measureRules, judgeRules, IPHONE, IPHONE_LAND, sleep } from './lib.mjs';
 import { collect } from './collect.mjs';
 
 export const DEVICES = {
@@ -30,6 +30,7 @@ export default async function run({ browser, url, sink }) {
     ['판 고르기', 'levels', { world: w0.id, region: region.id }],
     ['플레이', 'play', { level: levelId, scene: 1 }],
     ['판 완료', 'complete', { level: levelId, rating: 3, sticker: 'bus-full' }],
+    ['홈(이어하기)', 'home', {}],
     ['부모 입구', 'gate', {}],
     ['부모 설정', 'parent', {}],
   ];
@@ -63,6 +64,11 @@ export default async function run({ browser, url, sink }) {
           return { bad, scroll, who, vw, vh, taps: window.__QA.targets().length };
         });
         checked++;
+        // 시작·홈은 한 장면이라 누를 곳 크기·개수·겹침도 기기마다 재요
+        if (id === 'start' || id === 'home') {
+          if (name === '홈(이어하기)' && !(await page.evaluate(() => window.__QA.targets().some((t) => t.id === 'resume')))) rep.fail(`[${dev}] ${name}: 이어하기 말풍선이 없어요`);
+          for (const v of judgeRules(await measureRules(page), `[${dev}] ${name}`)) rep.fail(v);
+        }
         if (m.bad.length) rep.fail(`[${dev} ${vp.width}x${vp.height}] ${name}: 화면 밖 ${m.bad.slice(0, 4).join(', ')}${m.bad.length > 4 ? ` 외 ${m.bad.length - 4}개` : ''}`);
         if (m.scroll > 1) rep.fail(`[${dev} ${vp.width}x${vp.height}] ${name}: 문서가 ${m.scroll}px 스크롤돼요${m.who ? ` (넘치는 것: ${m.who})` : ''} (한 화면에 다 보여야 해요)`);
       }
