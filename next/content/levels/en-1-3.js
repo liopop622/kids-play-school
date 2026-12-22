@@ -107,7 +107,7 @@ export default {
       say: 'Look, bubbles! The bus sign has a letter.',
       type: 'letter',
       letter: 'b',
-      names: { b: 'B', o: 'O', s: 'S' },
+      names: { b: 'This is B.', o: 'This is O.', s: 'This is S.' },
       tiles: ['b', 'o', 's'],
       word: 'bus',
       pic: 'bus-blue',
