@@ -149,13 +149,13 @@ function visible(el) {
 }
 export function targets() {
   return [...document.querySelectorAll('[data-tap]')].filter(visible).map((el) => {
-    // 크기는 레이아웃 크기(나타날 때 pop 처럼 잠깐 줄어든 transform 은 빼고), 위치는 화면 좌표
+    // 크기는 레이아웃 크기(나타날 때 pop 처럼 잠깐 줄어든 transform 은 빼고), 위치는 화면 좌표(가운데 기준: pop 은 가운데에서 커져요)
     const r = el.getBoundingClientRect();
     const w = el.offsetWidth || r.width, hh = el.offsetHeight || r.height;
     return {
       // frame: 화면 틀(위쪽 띠)과 같은 일을 하는 곳(안내 캐릭터 = 다시 듣기)은 4개 계산에서 빠져요(DECISIONS 지휘자 결정)
       id: el.dataset.tap, group: el.dataset.group || null, frame: !!el.closest('.bar') || el.dataset.frame === '1',
-      x: Math.round(r.left), y: Math.round(r.top), w: Math.round(w), h: Math.round(hh),
+      x: Math.round(r.left + (r.width - w) / 2), y: Math.round(r.top + (r.height - hh) / 2), w: Math.round(w), h: Math.round(hh),
       cx: Math.round(r.left + r.width / 2), cy: Math.round(r.top + r.height / 2),
       off: el.classList.contains('off'), glow: el.classList.contains('glow'),
     };
