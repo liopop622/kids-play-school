@@ -257,24 +257,28 @@ export class Bot {
     const used = new Set();
     const tileFor = (ch) => sc.tiles.findIndex((t, j) => t === ch && !used.has(j));
     if (this.path === 'wrong') {
-      const bad = sc.tiles.findIndex((t) => t !== letters[blanks[0]]);
+      const bad = sc.tiles.findIndex((t) => !blanks.some((b) => letters[b] === t));
       for (let k = 1; k <= 2; k++) { await this.tap('tile:' + bad); await this.waitWrong(i, k); }
       if (!(await this.glowing(['tile:' + tileFor(letters[blanks[0]])]))) throw new BotError(`${this.label}: 장면${i + 1} 2번 틀렸는데 정답 조각이 반짝이지 않아요`);
     }
-    for (let k = 0; k < blanks.length; k++) {
-      const j = tileFor(letters[blanks[k]]);
+    // 첫 조각은 마지막 빈칸 것을 눌러요(왼쪽부터가 아니어도 제 칸으로, 오답 아님). 다음은 다른 칸에 끌어 놓아도 제 칸으로.
+    const order = [...blanks].reverse();
+    for (let k = 0; k < order.length; k++) {
+      const b = order[k];
+      const j = tileFor(letters[b]);
       used.add(j);
       if (k === 0) await this.tap('tile:' + j);
       else {
         await this.page.waitForTimeout(120);
-        const p = await this.q(({ j, b }) => {
+        const p = await this.q(({ j, at }) => {
           const mid = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
-          return { a: mid(document.querySelector(`[data-tap="tile:${j}"]`)), b: mid(document.querySelector(`[data-cell="${b}"]`)) };
-        }, { j, b: blanks[k] });
+          return { a: mid(document.querySelector(`[data-tap="tile:${j}"]`)), b: mid(document.querySelector(`[data-cell="${at}"]`)) };
+        }, { j, at: order[0] });
         await this.page.mouse.move(p.a.x, p.a.y); await this.page.mouse.down();
         await this.page.mouse.move(p.b.x, p.b.y, { steps: 5 }); await this.page.mouse.up();
       }
       await this.waitFor(`장면${i + 1} 빈칸 ${k + 1}개 채움`, ({ k, i }) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || s.index !== i || s.filled >= k + 1; }, { k, i });
+      await this.waitFor(`장면${i + 1} 조각이 ${b}번 칸으로`, ({ b, ch, i }) => { const s = window.__QA.scene(); const el = document.querySelector(`[data-cell="${b}"]`); return window.__QA.screen() !== 'play' || s.index !== i || (el && el.textContent === ch && !el.classList.contains('blank')); }, { b, ch: letters[b], i }, 4000);
     }
   }
 

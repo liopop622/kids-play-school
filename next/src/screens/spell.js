@@ -2,7 +2,9 @@
 //
 // { say, word, pic, tiles:[글자 2~4], blanks:[빈칸 칸 번호 1~2], on?, ask, hint, praise, onCorrect }
 // word 를 한 글자씩 나눈 글자판이 소품 on 위(없으면 무대 가운데 위)에 뜨고, 조각은 아래 보기 칸에 있어요.
-// 조각을 누르면 다음 빈칸으로, 끌면 놓은 빈칸으로. 조각마다 그 글자 소리를 읽어요.
+// 빈칸에는 정답 글자가 흐린 본(점선 칸)으로 보여요: 만 3세는 글자를 못 읽으니 같은 모양 맞추기예요.
+// 조각을 누르거나 글자판에 끌어 놓으면 그 글자가 필요한 빈칸으로 가요(순서는 상관없음). 어느 빈칸에도 없는 글자만 오답.
+// 조각마다 그 글자 소리를 읽어요.
 import { h, tap, anim } from '../ui.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
@@ -24,7 +26,7 @@ export async function spellType(env, sc) {
   // 그 칸에 맞는 안 쓴 조각
   const tileFor = (b) => tiles.findIndex((t, i) => t === letters[b] && !used.has(i));
 
-  const cells = letters.map((ch, i) => h('div', { class: 'spell-cell' + (blanks.includes(i) ? ' blank' : ''), 'data-cell': i }, blanks.includes(i) ? '' : ch));
+  const cells = letters.map((ch, i) => h('div', { class: 'spell-cell' + (blanks.includes(i) ? ' blank' : ''), 'data-cell': i }, blanks.includes(i) ? h('span', { class: 'spell-ghost' }, ch) : ch));
   const board = h('div', { class: 'spell-board pop' }, cells);
   const place = h('div', { class: 'spell-place' }, board);
   overlay.append(place);
@@ -99,10 +101,14 @@ export async function spellType(env, sc) {
     });
   }
 
-  function choose(i, b) {
-    if (ui.over || used.has(i) || b == null) return;
+  // 조각이 갈 빈칸: 놓은 칸(at)의 글자가 맞으면 그 칸, 아니면 그 글자가 필요한 왼쪽 빈칸. 없으면 null
+  const goal = (i, at) => (at != null && !filled.has(at) && letters[at] === tiles[i] ? at : blanks.find((b) => !filled.has(b) && letters[b] === tiles[i]) ?? null);
+
+  function choose(i, at) {
+    if (ui.over || used.has(i)) return;
     const el = tileEls[i];
-    if (tiles[i] !== letters[b]) {
+    const b = goal(i, at);
+    if (b == null) {
       el.style.translate = '';
       anim(el, 'shake', 600);
       nameOf(i);
@@ -117,7 +123,7 @@ export async function spellType(env, sc) {
     else said.then(() => { if (!signal.aborted) ui.arm(); });
   }
 
-  // 놓은 자리: 빈칸 위(넉넉히)면 그 칸, 글자판의 다른 곳이면 다음 빈칸, 밖이면 null
+  // 놓은 자리: 빈칸 위(넉넉히)면 그 칸, 글자판의 다른 곳이면 -1(맞는 칸으로), 밖이면 null
   function cellAt(el, px, py) {
     const r = el.getBoundingClientRect();
     const pts = [[px, py], [r.left + r.width / 2, r.top + r.height / 2]];
@@ -128,7 +134,7 @@ export async function spellType(env, sc) {
         .sort((p, q) => p.d - q.d)[0];
       if (near) return near.b;
     }
-    return pts.some(([x, y]) => inside(board, x, y, 0.15)) ? nextBlank() : null;
+    return pts.some(([x, y]) => inside(board, x, y, 0.15)) ? -1 : null;
   }
 
   tileEls.forEach((el, i) => {
@@ -143,7 +149,7 @@ export async function spellType(env, sc) {
         if (b == null) ui.arm();
       },
     });
-    tap(el, 'tile:' + i, () => { if (!drag.justDragged()) choose(i, nextBlank()); }, { label: tiles[i] });
+    tap(el, 'tile:' + i, () => { if (!drag.justDragged()) choose(i); }, { label: tiles[i] });
   });
 
   // ---- 배치 ----

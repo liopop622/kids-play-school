@@ -6,7 +6,7 @@ import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { scene, worldMap, host } from '../artlib.js';
-import { world as getWorld, lines, regionLevels } from '../content.js';
+import { C, world as getWorld, lines, regionLevels } from '../content.js';
 import { regionOpen } from '../progress.js';
 import { MENU } from './home.js';
 
@@ -32,9 +32,11 @@ export default {
     // 보일 지역: (원래 순서 번호 i 를 잠금 계산에 써요)
     let regs = w.regions.slice(0, 4).map((r, i) => ({ r, i }));
     if (store.settings().unlockAll) {
-      const have = await Promise.all(regs.map(async ({ r }) => (await regionLevels(r)).some((x) => x.data)));
-      if (nav.signal.aborted) return;
-      regs = regs.filter((_, k) => have[k]);
+      // 판 파일을 기다리지 않고 바로 그려요(빈 지도가 잠깐 보이지 않게). 읽어 보고 빈 지역이 있으면 그때 다시 그려요.
+      const empty = ({ r }) => (r.levels || []).every((id) => C.levelCache.has(id) && !C.levelCache.get(id));
+      const unread = regs.filter(({ r }) => (r.levels || []).some((id) => !C.levelCache.has(id)));
+      regs = regs.filter((x) => !empty(x));
+      if (unread.length) Promise.all(unread.map(({ r }) => regionLevels(r))).then(() => { if (!nav.signal.aborted && unread.some(empty)) nav.go('map', p); });
     }
     const info = regs.map(({ r, i }) => {
       const open = regionOpen(w, i);

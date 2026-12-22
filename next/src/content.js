@@ -19,10 +19,6 @@ export async function loadContent({ forceSample = false } = {}) {
     C.source = 'content';
     C.worlds = worlds;
     try { C.bank = (await import('../content/bank.js')).BANK || {}; } catch { C.bank = {}; }
-    try {
-      const L = (await import('../content/lines.js')).LINES;
-      if (L) C.lines = { ko: { ...DEFAULT_LINES.ko, ...(L.ko || {}) }, en: { ...DEFAULT_LINES.en, ...(L.en || {}) } };
-    } catch { /* 엔진 기본 대사 */ }
   } else {
     C.source = 'sample';
     C.worlds = sample.WORLDS;

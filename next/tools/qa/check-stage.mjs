@@ -78,7 +78,7 @@ function judgeLayout(dev, vp, st, sc, rep) {
     const want = Math.max(48, s * u);
     if (Math.abs(p.h - want) > 3) rep.fail(`${at} 소품 '${p.k}' 크기 ${p.h}px (s=${s} → ${want.toFixed(0)}px 이어야 해요)`);
     if (!portrait && p.h < 48) rep.fail(`${at} 가로 화면 소품 '${p.k}' 이 ${p.h}px (최소 48px)`);
-    if (p.ground && st.ground) {
+    if (p.ground && st.ground && !p.water) { // 물에 뜨는 것은 바닥선이 아니라 물 안
       const feet = p.y + p.h * 0.88, line = S.y + (S.h * st.ground.pct) / 100;
       if (Math.abs(feet - line) > 3) rep.fail(`${at} ground 소품 '${p.k}' 발이 바닥선에서 ${Math.round(feet - line)}px 떨어져 있어요`);
     }
@@ -352,6 +352,16 @@ export default async function run({ browser, url, sink, part }) {
             if (v.y + v.h > S.y + S.h + 2) cut.push(`아래 ${v.y + v.h - S.y - S.h}px`);
             if (cut.length) { rep.fail(`${at}: 소품 '${p.k}' 이 무대 밖으로 잘려요 (${cut.join(', ')}) — 자동 보정으로도 안 들어와요 (무대 폭 ${S.w}px 보다 크거나 y 가 가장자리)`); bad++; }
             if (p.shift) shifted++;
+          }
+          // 폰 세로의 이야기·말하기: 탈것이 주인공을 25% 넘게 가리지 않게(소품 순서 = 그리는 순서, host-front 는 주인공이 앞)
+          if (vp.width < 500 && vp.height > vp.width && ['story', 'say', undefined].includes(c.sc.type)) {
+            const i = st.props.findIndex((p) => p.pic === 'host'), me = st.props[i];
+            if (me && !me.front) {
+              const a = me.body;
+              const cover = st.props.slice(i + 1).filter((p) => /^(bus|truck|car|train|firetruck|boat|airplane|rocket|ambulance)(-|$)/.test(p.pic))
+                .reduce((sum, { body: o }) => sum + Math.max(0, Math.min(a.x + a.w, o.x + o.w) - Math.max(a.x, o.x)) * Math.max(0, Math.min(a.y + a.h, o.y + o.h) - Math.max(a.y, o.y)), 0) / (a.w * a.h || 1);
+              if (cover > 0.25) { rep.fail(`${at}: 탈것이 주인공을 ${Math.round(cover * 100)}% 가려요 (25% 이하)`); bad++; }
+            }
           }
           if (!['find', 'sort', 'count', 'pick', 'spell'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
         }

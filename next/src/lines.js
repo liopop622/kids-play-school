@@ -1,5 +1,4 @@
-// 엔진 공통 대사(오답·따라 말하기 신호·숫자 세기 등). next/content/lines.js 가 있으면 그것을 우선해요.
-// 모양: export const LINES = { ko: {...}, en: {...} } — 키는 아래와 같아요.
+// 엔진 공통 대사(오답·따라 말하기 신호·숫자 세기 등). 바꾸려면 여기를 고쳐요(녹음 도구도 여기서 읽어요).
 export const DEFAULT_LINES = {
   ko: {
     retry: '다시 해 볼까?',

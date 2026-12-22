@@ -380,9 +380,13 @@ export async function sortType(env, sc) {
     }
     return null;
   }
+  // 숫자 월드에서는 통 그림을 바꾸지 않아요: 바뀐 그림의 개수(별 셋)가 넣은 수와 달라요. 넣은 것이 그대로 쌓여요.
+  const swapOf = (b) => (env.w.id === 'num' ? null : b.swap);
+  // 버스 지붕의 짐(창에 타는 동물이 아닌 것)은 지붕에 남아요
+  const onRoof = (b, itemPic) => env.willRide(b.pic) && !env.isFriend(itemPic);
   const stays = (i) => {
     const b = binOfItem(items[i]);
-    return !!b && !b.swap && !env.willRide(b.pic) && !slotOf(b.pic, items[i].pic)?.into;
+    return !!b && !swapOf(b) && (!env.willRide(b.pic) || onRoof(b, items[i].pic)) && !slotOf(b.pic, items[i].pic)?.into;
   };
   let spots = []; // 통마다 { x, y, z } (배치 목표값: 움직이는 중에도 같은 자리를 겨눠요)
   let cleared = null; // { repair, enter }
@@ -407,7 +411,7 @@ export async function sortType(env, sc) {
       sparkle(bin, 6);
       // bins[].swap: 처음 담기면 통 그림이 바뀌어요. 버스 통이면 동물 친구가 창에 타요.
       const b = bins[binEls.indexOf(bin)];
-      if (b.swap && bin.dataset.pic !== b.swap) {
+      if (swapOf(b) && bin.dataset.pic !== b.swap) {
         bin.dataset.pic = b.swap;
         const box = bin.querySelector('.inner');
         box.querySelector(':scope > svg')?.remove();
@@ -445,7 +449,7 @@ export async function sortType(env, sc) {
       } else {
         const body = bodyOf(bin.querySelector('.inner > svg'), bin.dataset.pic);
         const head = sp.y + sp.z * (body ? (body.cy - body.h / 2) / 100 : 0.15);
-        ty = Math.max(size * 0.5 + 2, head - size * 0.3);
+        ty = Math.max(size * 0.5 + 2, head - size * (env.willRide(bin.dataset.pic) ? 0.36 : 0.3)); // 버스 지붕에는 발이 닿게
       }
       scale = String(k);
     }

@@ -41,6 +41,11 @@ function riderSlots(id) {
   }
   return w;
 }
+// 탈것: 주인공을 가리면 옮기고(폰 세로), 육지 탈것은 탄 친구를 지붕 뒤에 앉혀요(얼굴을 덮지 않게)
+const VEHICLE = /^(bus|truck|car|train|firetruck|boat|airplane|rocket|ambulance)(-|$)/;
+const LAND = /^(bus|truck|car|train|firetruck|ambulance)(-|$)/;
+// 하늘의 것(땅에 안 붙이고 y 40 이하로 적은 것): 큰 가로 화면에서 지평선 아래로 내려오지 않게
+const SKY = /^(airplane|bird|balloon|sun|cloud|butterfly|kite|moon)(-|$)/;
 export const SHOW_ANIMS = ['board', 'pop', 'jump'];
 export const FX = ['go', 'launch', 'splash', 'grow', 'fill'];
 // 주인공이 이미 타고 있는 그림(동물 탄 버스 등): 이 그림이 무대에 있으면 구석 안내 캐릭터는 숨겨요. 장면에 hostHidden:true 를 적어도 숨겨요.
@@ -316,8 +321,12 @@ export default {
       const f = sr.width / W || 1;
       const pad = Math.max(2, W * 0.01);
       const els = [...propsEl.querySelectorAll('.prop')];
-      for (const el of els) { el.style.removeProperty('margin-left'); el.style.removeProperty('margin-top'); delete el.dataset.shift; }
+      for (const el of els) {
+        el.style.removeProperty('margin-left'); el.style.removeProperty('margin-top'); delete el.dataset.shift;
+        if (el.dataset.shrunk) { el.style.height = el.dataset.shrunk === '-' ? '' : el.dataset.shrunk; delete el.dataset.shrunk; }
+      }
       const zone = goZone();
+      const water = waterBand();
       for (const el of els) {
         if (/\b(gone|landing|fx-\w+)\b/.test(el.className)) continue;
         const b = visRect(el, w.id);
@@ -337,7 +346,85 @@ export default {
           el.style.marginTop = ((parseFloat(el.style.marginTop) || 0) - (b.y + b.h - zone.t) / f).toFixed(1) + 'px';
         }
         if (Math.abs(dx) > 0.5) { el.style.marginLeft = dx.toFixed(1) + 'px'; el.dataset.shift = String(Math.round(dx)); }
+        if (el.classList.contains('find-spot')) continue; // 찾기는 findsort.js 가 물 안에 놓아요
+        if (water && el.dataset.water) floatIn(el, water, sr, f);
+        else if (el.dataset.sky && wide()) keepInSky(el, water, sr, f);
       }
+      seatFriends(sr, f);
+      uncoverHost(sr, f, zone);
+    }
+    // 물 영역(무대 px, {top,bottom}) — 배경에 물가가 있을 때만
+    function waterBand() {
+      const band = waterOf(st.sc?.bg), H = bgPic.clientHeight;
+      if (!band || !H) return null;
+      const y0 = bgPic.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      return { top: y0 + (band[0] * H) / 1000, bottom: y0 + (band[1] * H) / 1000 };
+    }
+    const lift = (el, dy) => { el.style.marginTop = ((parseFloat(el.style.marginTop) || 0) + dy).toFixed(1) + 'px'; };
+    // 물에 뜨는 것: 눈에 보이는 아래끝이 물가선을 넘지 않고, 하늘에 뜨지도 않게
+    function floatIn(el, water, sr, f) {
+      const b = visRect(el, w.id);
+      const bottom = (b.y + b.h - sr.top) / f;
+      const lo = water.top + (water.bottom - water.top) * 0.15, hi = Math.min(water.bottom - 4, stage.clientHeight - 2);
+      if (bottom > hi) lift(el, hi - bottom);
+      else if (bottom < lo) lift(el, lo - bottom);
+    }
+    // 하늘의 것: 아래끝이 지평선(무대 38% 또는 물 위끝) 위로. 위로 올려도 안 되면 밖에서 들어온 그림만 줄여요.
+    function keepInSky(el, water, sr, f) {
+      const H = stage.clientHeight;
+      const limit = Math.min(H * 0.38, water ? water.top : H);
+      let b = bodyRect(el, w.id);
+      if ((b.y + b.h - sr.top) / f <= limit) return;
+      if (el.classList.contains('entered') && b.h / f > limit - 6) {
+        el.dataset.shrunk = el.style.height || '-';
+        el.style.height = (el.offsetHeight * ((limit - 6) / (b.h / f))).toFixed(1) + 'px';
+        b = bodyRect(el, w.id);
+      }
+      const up = Math.min((b.y + b.h - sr.top) / f - limit, (b.y - sr.top) / f - 2);
+      if (up > 0) lift(el, -up);
+    }
+    // 작가가 탈것 위에 얹어 적은 친구(땅에 안 붙인 작은 동물)는 지붕 뒤에 앉혀 머리가 보이게
+    function seatFriends(sr, f) {
+      const cars = [...propsEl.querySelectorAll('.prop:not(.gone)')].filter((el) => LAND.test(el.dataset.pic));
+      if (!cars.length) return;
+      for (const el of [...propsEl.querySelectorAll('.prop:not(.ground):not(.gone):not(.find-spot):not(.is-host)')]) {
+        if (!isFriend(el.dataset.pic)) continue;
+        const a = bodyRect(el, w.id);
+        const car = cars.find((c) => { const d = bodyRect(c, w.id); const x = a.x + a.w / 2, y = a.y + a.h / 2; return x > d.x && x < d.x + d.w && y > d.y && y < d.y + d.h; });
+        if (!car) continue;
+        const d = bodyRect(car, w.id);
+        lift(el, (d.y + d.h * 0.22 - (a.y + a.h)) / f);
+        if (el.compareDocumentPosition(car) & Node.DOCUMENT_POSITION_PRECEDING) propsEl.insertBefore(el, car);
+      }
+    }
+    // 폰 세로의 이야기·말하기: 탈것이 주인공을 20% 넘게 가리면 주인공을 옆으로, 자리가 없으면(또는 정답 연출 중이면) 앞으로
+    function uncoverHost(sr, f, zone) {
+      const el = propsEl.querySelector('.prop.is-host:not(.gone)');
+      if (!el) return;
+      el.classList.remove('host-front');
+      if (!(innerHeight > innerWidth && goScene(st.sc))) return;
+      const all = [...propsEl.querySelectorAll('.prop:not(.gone):not(.landing)')];
+      const above = all.slice(all.indexOf(el) + 1).filter((x) => VEHICLE.test(x.dataset.pic)).map((x) => bodyRect(x, w.id));
+      const h0 = bodyRect(el, w.id);
+      if (!h0.w || !above.length) return;
+      const covered = (dx) => above.reduce((s, o) => s + Math.max(0, Math.min(h0.x + dx + h0.w, o.x + o.w) - Math.max(h0.x + dx, o.x)) * Math.max(0, Math.min(h0.y + h0.h, o.y + o.h) - Math.max(h0.y, o.y)), 0) / (h0.w * h0.h);
+      if (covered(0) <= 0.2) return;
+      if (!st.showing) {
+        const W = stage.clientWidth, step = sr.width * 0.02;
+        const free = (dx) => {
+          const l = (h0.x + dx - sr.left) / f, r = l + h0.w / f;
+          if (l < 2 || r > W - 2 || covered(dx) > 0.2) return false;
+          return !(zone && h0.x + dx < zone.r && h0.x + dx + h0.w > zone.l && h0.y + h0.h > zone.t);
+        };
+        for (let n = 1; n <= 50; n++) for (const dx of [-n * step, n * step]) {
+          if (!free(dx)) continue;
+          const m = (parseFloat(el.style.marginLeft) || 0) + dx / f;
+          el.style.marginLeft = m.toFixed(1) + 'px';
+          el.dataset.shift = String(Math.round(m));
+          return;
+        }
+      }
+      el.classList.add('host-front');
     }
     // 세기 물건: 주인공·다른 소품(그림 몸통)과 겹치지 않는 가장 넓은 빈 바닥 구간에만 놓아요.
     // 물건끼리도 절대 겹치지 않아요(줄 사이·물건 사이 틈). 자리가 모자라면 줄 수를 늘리고 작게(최소 64px).
@@ -637,6 +724,7 @@ export default {
       const enterK = en ? String(en.k || en.pic) : null;
       // 정답 연출이 시작되면 말하기 효과의 기울임은 0도로
       propsEl.classList.remove('fx-splash');
+      st.showing = true; // 연출 중에는 주인공을 옮기지 않고 앞으로만
       const repair = ctx.kind === 'sort' && !!en && String(oc.swap?.k) === enterK;
       // 분류: 마지막 물건이 들어간 뒤 빈 선반을 지우고 통을 키워요(들어오는 것이 있으면 통은 그대로, 고치기면 통은 사라짐)
       if (ctx.kind === 'sort') await st.sortStage?.clear({ repair, enter: !!en });
@@ -751,6 +839,7 @@ export default {
           await wait(450, signal);
         }
       }
+      { const sr = rectOf(stage); uncoverHost(sr, sr.width / (stage.clientWidth || sr.width) || 1, null); } // 달려오거나 들어온 탈것 뒤에 주인공이 숨지 않게
       // 검사용: 연출이 끝난 화면에서 나온 친구가 가림에 덮인 비율, 들어온 그림이 무대 안에 보이는 비율
       const out = [...propsEl.querySelectorAll('.prop.popped:not(.gone)')].map((el) => ({ k: el.dataset.k, covered: +coveredRatio(el, w.id).toFixed(2) }));
       const came = enterK ? findK(enterK) : null;
@@ -769,9 +858,11 @@ export default {
       const win = hasWindows(busIdOf(dest)) && el.dataset.pic !== 'host' && isFriend(el.dataset.pic);
       const R = rectOf(el), A = bodyRect(el, w.id), D = bodyRect(dest, w.id), P = rectOf(dest.querySelector(':scope > .peek'));
       const f = rectOf(stage).width / (stage.clientWidth || 1) || 1;
-      const k = win ? 0.4 : Math.min(1, (D.h * 0.75) / A.h, (D.w * 0.55) / A.w);
+      const roof = !win && LAND.test(busIdOf(dest)); // 육지 탈것: 지붕 뒤로(차 얼굴을 덮지 않게)
+      const seat = [0.36, 0.66, 0.5][dest.querySelectorAll('.passenger.behind').length % 3];
+      const k = win ? 0.4 : roof ? Math.min(1, (D.h * 0.55) / A.h, (D.w * 0.42) / A.w) : Math.min(1, (D.h * 0.75) / A.h, (D.w * 0.55) / A.w);
       const bx = (A.x + A.w / 2 - R.left) / R.width, by = (A.y + A.h - R.top) / R.height; // 몸통 발치(상자 비율)
-      const tx = D.x + D.w * (win ? 0.5 : 0.7), ty = D.y + D.h * (win ? 0.5 : 0.82);
+      const tx = D.x + D.w * (win ? 0.5 : roof ? seat : 0.7), ty = D.y + D.h * (win ? 0.5 : roof ? 0.24 : 0.82);
       const dx = (tx - (A.x + A.w / 2)) / f, dy = (ty - (A.y + A.h)) / f;
       peek.style.transformOrigin = `${bx * 100}% ${by * 100}%`;
       peek.animate([{ translate: '0px 0px', scale: '1' }, { translate: `${(dx / 2).toFixed(1)}px ${(Math.min(0, dy) - (A.h / f) * 0.5).toFixed(1)}px`, scale: String((1 + k) / 2) }, { translate: `${dx.toFixed(1)}px ${dy.toFixed(1)}px`, scale: String(k) }],
@@ -782,9 +873,11 @@ export default {
       else {
         const s = R.width * k, art = inner.cloneNode(true);
         art.className = 'ride-art' + (inner.classList.contains('flip') ? ' flip' : '');
-        dest.querySelector(':scope > .peek').append(h('div', { class: 'passenger', 'data-rode': String(x.k), style: {
+        const seated = h('div', { class: 'passenger' + (roof ? ' behind' : ''), 'data-rode': String(x.k), style: {
           left: ((tx - bx * s - P.left) / P.width) * 100 + '%', top: ((ty - by * s - P.top) / P.height) * 100 + '%',
-          width: (s / P.width) * 100 + '%', height: (s / P.height) * 100 + '%' } }, art));
+          width: (s / P.width) * 100 + '%', height: (s / P.height) * 100 + '%' } }, art);
+        const hull = dest.querySelector(':scope > .peek');
+        if (roof) hull.insertBefore(seated, hull.firstChild); else hull.append(seated);
       }
       anim(dest.querySelector('.inner'), 'a-bounce', 700);
       sparkle(dest, 6);
@@ -954,13 +1047,7 @@ export default {
     const env = () => ({ stage, propsEl, overlay, hostEl, signal, st, w, L, say, mood, setLive, setReplay, idler, correct, fitHits, sparkle, paintRiders,
       rideIn: (bin, rid) => addRider(bin, rid, true), // 버스 통: 동물도 물건도 창 자리에
       willRide: (busPic) => hasWindows(busPic),
-      // 물 영역(무대 px, {top,bottom}) — 배경에 물가가 있을 때만
-      waterBand: () => {
-        const band = waterOf(st.sc?.bg), H = bgPic.clientHeight;
-        if (!band || !H) return null;
-        const y0 = bgPic.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-        return { top: y0 + (band[0] * H) / 1000, bottom: y0 + (band[1] * H) / 1000 };
-      } });
+      waterBand, isFriend });
     const TYPES = {
       find: (sc) => findType(env(), sc),
       sort: (sc) => sortType(env(), sc),
@@ -1201,6 +1288,8 @@ export default {
       const el = h('div', {
         class: 'prop' + (pr.ground ? ' ground' : '') + (isHost ? ' is-host' : '') + (pr.hideBehind ? ' hid' : ''),
         'data-k': k, 'data-pic': pr.pic, 'data-cover': pr.hideBehind || null,
+        'data-water': (pr.zone ? pr.zone === 'water' : pr.pic === 'boat' || pr.pic === 'whale' || pr.hideBehind === 'wave') ? '1' : null,
+        'data-sky': !pr.ground && SKY.test(pr.pic) && Number(pr.y) <= 40 ? '1' : null,
         style: { left: pr.x + '%', top: pr.ground ? null : `calc(${pr.y}% * var(--ky, 1))`, '--s': s,
           '--peek-y': Number(pr.peek) > 0 ? -Math.min(0.4, Number(pr.peek)) * 100 + '%' : null, // 숨은 소품이 가림 그림 위로 보이는 비율
           '--cover-s': Number(pr.coverS) > 0 ? Math.min(2, Number(pr.coverS)) : null }, // 가림 그림만 키움
@@ -1265,7 +1354,7 @@ export default {
       countCfg = null; live.count = null; live.sort = null; live.water = null; st.relayout = null; st.sortStage = null; st.spellStage = null; st.drove = null; st.onTapped = null;
       propsEl.className = 'props';
       propsEl.style.removeProperty('--fx');
-      st.sc = sc; st.index = i; st.queued = null; st.tapped = new Set();
+      st.sc = sc; st.index = i; st.queued = null; st.showing = false; st.tapped = new Set();
       // 세기 장면은 셀 물건과 같아 보이는 큰 장식(별 등)이 없는 배경으로(art scene(bg,{decor:false}))
       const noDecor = sc.type === 'count';
       // 보기 칸이 없는 유형은 세로에서 무대를 크게(style.css .no-tray)
