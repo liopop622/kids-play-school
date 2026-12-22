@@ -381,11 +381,27 @@ export default async function run({ browser, url, sink }) {
               // M2-R1: 숨은 곳 그림은 만 3세가 알아보고 누를 만큼 크게, 화면 위 빈 하늘은 절반 이하
               const min = dev === '아이폰 세로' ? 100 : 90;
               for (const x of r.covers) if (x.w < min) { rep.fail(`${at}: 숨은 곳 '${x.k}' 그림 폭이 ${x.w}px (최소 ${min})`); bad++; }
+              // U5: 세로에서 맨 아래 그림 밑의 빈 바닥은 무대의 35% 이하
+              if (vp.height > vp.width) {
+                const low = await page.evaluate(() => { const s = window.__QA.stage(); return (s.stage.y + s.stage.h - Math.max(...s.props.map((p) => p.vis.y + p.vis.h))) / s.stage.h; });
+                if (low > 0.35) { rep.fail(`${at}: 그림 아래 빈 바닥이 무대의 ${Math.round(low * 100)}% (35% 이하)`); bad++; }
+              }
               const sky = (r.top - r.S.y) / r.S.h;
               if (sky > 0.5) { rep.fail(`${at}: 무대 위쪽 빈 하늘이 ${Math.round(sky * 100)}% (절반 이하여야 해요)`); bad++; }
             } else if (r.host) {
               const u = Math.max(64, Math.min(r.S.h * 0.3, r.S.w * 0.36));
               if (r.host.w < u * 0.6) { rep.fail(`${at}: 주인공이 ${r.host.w}px (다른 장면 ${Math.round(u)}px 의 60% 이상이어야 해요)`); bad++; }
+            }
+            // U2: 주인공은 통·물건과 겹치지 않고, 물건 그림은 가장 큰 통 그림보다 작아요
+            if (c.sc.type === 'sort') {
+              const q = await page.evaluate(() => window.__QA.stage());
+              if (q.host) {
+                const h = { x: q.host.x + q.host.w * 0.08, y: q.host.y + q.host.h * 0.08, w: q.host.w * 0.84, h: q.host.h * 0.84 };
+                const hit = [...q.sort.bins, ...q.sort.items].some((o) => Math.min(h.x + h.w, o.x + o.w) - Math.max(h.x, o.x) > 3 && Math.min(h.y + h.h, o.y + o.h) - Math.max(h.y, o.y) > 3);
+                if (hit) { rep.fail(`${at}: 주인공이 통·물건과 겹쳐요`); bad++; }
+              }
+              const bw = Math.max(...q.sort.bins.map((b) => b.w)), iw = Math.max(...q.sort.items.map((b) => b.w));
+              if (iw >= bw) { rep.fail(`${at}: 물건 그림 폭 ${iw}px 가 가장 큰 통 ${bw}px 보다 작지 않아요`); bad++; }
             }
             // T4·T10: 크기 비율(s)과 물 영역
             {
@@ -460,6 +476,73 @@ export default async function run({ browser, url, sink }) {
       } catch (e) { rep.fail(`[${dev}] 찾기·분류 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();
       if (!bad) rep.info(`[${set}] 찾기·분류 ${list.length}곳: 64px 이상·가려짐 0·무대 안·겹침 0 (${dev})`);
+    }));
+  }
+
+  // M2-R3 정답 연출: 달리기(to: x)는 무대 폭 30% 이상, 말하기 뒤 기울기 0, 분류 뒤 선반 없음·통(고친 것) 30% 이상·버스 친구 4명까지·통 출발
+  {
+    const list = [];
+    for (const w of data.worlds) for (const r of w.regions || []) for (const id of r.levels || []) (data.levels[id]?.scenes || []).forEach((sc, i) => {
+      if (sc.type === 'sort' || (sc.type === 'say' && (typeof sc.onCorrect?.to === 'number' || (sc.onCorrect?.fx || sc.fx) === 'splash'))) list.push({ id, i, sc });
+    });
+    await Promise.all([['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND]].map(async ([dev, vp]) => {
+      // fast 2: 정답 연출 뒤 다음 장면으로 넘어가기 전에 잴 틈(약 0.7초)
+      const { ctx, page } = await newApp(browser, url, { viewport: vp, sink, query: { fast: '2' } });
+      let bad = 0;
+      try {
+        await page.evaluate(() => window.__QA.fakeMic('voice'));
+        await page.click('[data-tap=start]');
+        await page.waitForFunction(() => window.__QA.screen() === 'home');
+        for (const c of list) {
+          const at = `[${dev}] ${c.id} 장면${c.i + 1}(${c.sc.type} 정답)`;
+          const fail = (m) => { rep.fail(`${at}: ${m}`); bad++; };
+          try {
+            await page.evaluate(() => window.__QA.clearLog());
+            await page.evaluate(({ level, scene }) => window.__QA.go('play', { level, scene }), { level: c.id, scene: c.i });
+            if (c.sc.type === 'sort') {
+              await page.waitForFunction((i) => { const s = window.__QA.scene(); return s && s.index === i && s.ready && s.phase === 'ask'; }, c.i, { timeout: 15000 });
+              for (const [n, it] of c.sc.items.entries()) if (it.to != null) await page.evaluate(([n, to]) => { document.querySelector(`[data-tap="item:${n}"]`)?.click(); document.querySelector(`[data-tap="bin:${to}"]`)?.click(); }, [n, it.to]);
+            }
+            // 말하기 장면은 가짜 마이크로 저절로 끝나요. 다음 장면으로 넘어가기 전에 재요.
+            const got = await page.waitForFunction(() => {
+              const ev = window.__QA.log().events.find((e) => e.ev === 'after-show');
+              if (!ev) return false;
+              const angle = (el) => { const cs = getComputedStyle(el); const m = /matrix\(([^)]+)\)/.exec(cs.transform); const [a, b] = m ? m[1].split(',').map(Number) : [1, 0]; return Math.abs((Math.atan2(b, a) * 180) / Math.PI) % 180; };
+              if (!document.querySelector('.props')) return { drove: ev.drove, tilted: false, tilt: 0 };
+              return { drove: ev.drove, tilted: document.querySelector('.props').classList.contains('fx-splash'),
+                tilt: Math.max(0, ...[...document.querySelectorAll('.prop:not(.gone) .peek')].map(angle)) };
+            }, null, { timeout: 40000, polling: 20 }).then((h) => h.jsonValue());
+            if (c.sc.type === 'say') {
+              if (typeof c.sc.onCorrect?.to === 'number' && !(got.drove?.run >= 0.3)) fail(`달린 거리가 무대 폭의 ${Math.round((got.drove?.run || 0) * 100)}% (30% 이상)`);
+              if (got.tilted || got.tilt > 1) fail(`정답 뒤에도 그림이 기울어 있어요 (${got.tilt.toFixed(1)}도)`);
+              continue;
+            }
+            await sleep(560);
+            const q = await page.evaluate(() => {
+              const s = window.__QA.stage(), layer = document.querySelector('.sort-layer');
+              const big = document.querySelector('.prop.big');
+              return s && layer ? { S: s.stage, cleared: layer.classList.contains('cleared'), sort: s.sort,
+                big: big ? s.props.find((p) => p.k === big.dataset.k)?.body : null,
+                shelves: [...layer.querySelectorAll('.sort-shelf')].filter((e) => Number(getComputedStyle(e).opacity) > 0.05).length,
+                riders: [...layer.querySelectorAll('.sort-bin')].map((e) => e.querySelectorAll('.rider').length) } : null;
+            });
+            if (!q) { rep.warn(`${at}: 연출을 재기 전에 장면이 넘어갔어요`); continue; }
+            if (!q.cleared || q.shelves) fail('정답 뒤에도 빈 선반이 남아 있어요');
+            const portrait = vp.height > vp.width;
+            const enter = c.sc.onCorrect?.enter, repair = enter && c.sc.onCorrect?.swap?.k === String(enter.k || enter.pic);
+            if (portrait && repair && !(q.big?.w >= q.S.w * 0.3)) fail(`고친 그림 폭이 ${q.big?.w}px (무대 폭의 30% = ${Math.round(q.S.w * 0.3)}px 이상)`);
+            if (portrait && !enter && !c.sc.onCorrect?.go && !(Math.max(...q.sort.bins.map((b) => b.w)) >= q.S.w * 0.3)) fail('정답 뒤 가장 큰 통이 무대 폭의 30% 보다 작아요');
+            (c.sc.bins || []).forEach((b, n) => {
+              if (!/^bus/.test(b.pic)) return;
+              // 창·지붕에 타는 것은 동물만(나머지는 통 위에 남아요)
+              const want = Math.min(4, c.sc.items.filter((it) => String(it.to) === String(b.k) && /^(dog|cat|rabbit|bear|duck|lion|elephant|cow|pig|bird|chick|fish|crab|turtle|octopus|whale)(-|$)/.test(it.pic)).length);
+              if (q.riders[n] < want) fail(`'${b.k}' 버스에 친구가 ${q.riders[n]}명만 보여요 (${want}명)`);
+            });
+          } catch (e) { fail('확인 중 멈춤 ' + e.message.split('\n')[0]); }
+        }
+      } catch (e) { rep.fail(`[${dev}] 정답 연출 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
+      await ctx.close();
+      if (!bad) rep.info(`정답 연출(달리기·기울기 0·선반 정리·통 크기·버스 친구) ${list.length}곳 (${dev})`);
     }));
   }
 

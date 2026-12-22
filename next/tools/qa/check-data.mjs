@@ -136,7 +136,18 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
         if (oc.anim != null && !SHOW.has(oc.anim)) rep.fail(`${a} onCorrect.anim '${oc.anim}' (허용: ${[...SHOW].join('·')})`);
         if (oc.fx != null && !FX.has(oc.fx)) rep.fail(`${a} onCorrect.fx '${oc.fx}' (허용: ${[...FX].join('·')})`);
         if (oc.anim == null && oc.fx == null && oc.say == null && oc.enter == null) rep.warn(`${a} onCorrect: anim·fx·say·enter 가 다 없어요`);
-        for (const key of ['to', 'target']) if (oc[key] != null && !ks.has(String(oc[key]))) rep.fail(`${a} onCorrect.${key} '${oc[key]}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
+        // to 가 숫자면 도착 x%: target(또는 연출 대상 소품)이 거기까지 달려가 서요
+        if (typeof oc.to === 'number') {
+          if (!(oc.to >= 0 && oc.to <= 100)) rep.fail(`${a} onCorrect.to: 도착 x 는 0~100`);
+          if (oc.target == null) rep.fail(`${a} onCorrect.to(숫자): 달려갈 소품 target 이 필요해요`);
+          if (oc.anim === 'board') rep.fail(`${a} onCorrect.to(숫자): anim 'board' 와 함께 못 써요`);
+        }
+        // go: 분류를 끝내고 대사와 함께 떠나는 통
+        if (oc.go != null) {
+          const keys = new Set((s.bins || []).map((b) => String(b?.k)));
+          if (s.type !== 'sort' || !Array.isArray(oc.go) || !oc.go.length || !oc.go.every((k) => keys.has(String(k)))) rep.fail(`${a} onCorrect.go: 분류 장면의 통 이름(bins.k) 배열이어야 해요`);
+        }
+        for (const key of ['to', 'target']) if (oc[key] != null && typeof oc[key] !== 'number' && !ks.has(String(oc[key]))) rep.fail(`${a} onCorrect.${key} '${oc[key]}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
         if (oc.anim === 'board' && oc.to == null && oc.target == null) rep.fail(`${a} onCorrect.anim 'board': 날아가 들어갈 소품 to 가 필요해요`);
         if (oc.anim === 'board' && s.type === 'say') rep.warn(`${a} onCorrect.anim 'board': 따라 말하기엔 날아갈 카드가 없어요(무시됨)`);
         if (oc.anim === 'pop') {

@@ -576,6 +576,12 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 .sort-item.sel .inner { transform: translateY(-12%) scale(1.08); filter: drop-shadow(0 -3px 0 var(--gold)) drop-shadow(2.6px 1.5px 0 var(--gold)) drop-shadow(-2.6px 1.5px 0 var(--gold)); }
 .sort-item.dragging { z-index: 4; scale: 1.1; transition: none; }
 .sort-item.placed { z-index: 3; scale: .45; }
+.sort-item.placed.kept { z-index: 1; }
+/* 정답 뒤: 빈 선반과 남은 물건은 사라지고 통이 커져요. 고치기 연출이면 통·담긴 것 모두 물러나요 */
+.sort-layer.cleared .sort-shelf, .sort-layer.cleared .sort-item:not(.placed) { opacity: 0; transition: opacity .3s; pointer-events: none; }
+.sort-layer.cleared .sort-bin { transition: left .5s, top .5s, width .5s, height .5s; }
+.sort-layer.repair { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.sort-bin .inner.flip > svg { transform: scaleX(-1); }
 .sort-item.placed.in { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
 .sort-bin.glow .inner { filter: var(--sticker) drop-shadow(0 0 16px var(--gold)) drop-shadow(0 0 8px var(--gold)); animation: glow 1s ease-in-out infinite; }
 /* 움직임 줄이기: 반짝임은 깜박이지 않고 금빛 테두리로만 남겨요 */
