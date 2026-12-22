@@ -30,10 +30,10 @@ export function catHead(K) {
   return h;
 }
 export function rabbitHead(K) {
-  const edge = 'stroke="#D9D3F0" stroke-width="1.4"';
-  const ear = (x, a) => el(x, -58, 13, 36, K.ball('white'), `${edge} ${turn(a, x, -58)}`) + el(x, -56, 6.5, 26, K.ball('pink'), turn(a, x, -58));
+  const edge = 'stroke="#BDB4E2" stroke-width="1.8"';
+  const ear = (x, a) => el(x, -58, 13, 36, K.ball('snow'), `${edge} ${turn(a, x, -58)}`) + el(x, -56, 6.5, 26, K.ball('pink'), turn(a, x, -58));
   let h = ear(-20, -9) + ear(22, 13);
-  h += el(0, 0, 50, 43, K.ball('white'), edge);
+  h += el(0, 0, 50, 43, K.ball('snow'), edge);
   h += gloss(-24, -25, 11, 5.5, -32, 0.95);
   h += eyesG([[-21, -3, 9.3], [17, -4, 9]]);
   h += pa('M-8 9 Q-2 6 4 9 Q1 15 -2 15 Q-5 15 -8 9 Z', P.pink[2]);
@@ -73,9 +73,9 @@ function cat() {
 function rabbit() {
   const K = kit3('rabbit');
   let s = shadow(K, 104, 176, 56);
-  s += el(140, 152, 13, 13, K.ball('white'), 'stroke="#D9D3F0" stroke-width="1.4"');
-  s += sit(K, 'white', 'white', null);
-  s += el(100, 130, 28, 6.5, P.white[2], 'opacity=".8"');
+  s += el(140, 152, 13, 13, K.ball('snow'), 'stroke="#BDB4E2" stroke-width="1.8"');
+  s += sit(K, 'snow', 'snow', null);
+  s += el(100, 130, 28, 6.5, P.snow[2], 'opacity=".7"');
   s += at(100, 101, 0.96, rabbitHead(K));
   return K.svg(s);
 }
