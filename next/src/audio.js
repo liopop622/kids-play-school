@@ -12,6 +12,20 @@ let voiceIndex = {};
 let audioIndex = { bgm: {}, sfx: {} };
 let ctx = null;
 let voiceGain, bgmGain, sfxGain;
+// 부모 화면의 소리 크기(0~100) → 실제 세기. 배경음악은 100 이어도 목소리를 덮지 않게 낮춰요.
+const BGM_MAX = 0.7, DUCK = 0.17; // DUCK: 말하는 동안 배경음악을 줄이는 비율
+let ducked = false;
+const vol = (key) => Math.min(100, Math.max(0, Number(store.settings()[key]) || 0)) / 100;
+const bgmLevel = () => vol('volBgm') * BGM_MAX * (ducked ? DUCK : 1);
+// 설정을 바꾼 뒤 부르면 지금 나는 소리에도 바로 적용돼요
+export function applyVolume() {
+  if (!ctx) return;
+  for (const [g, v] of [[voiceGain, vol('volVoice')], [bgmGain, bgmLevel()], [sfxGain, vol('volSfx')]]) {
+    g.gain.cancelScheduledValues(ctx.currentTime);
+    g.gain.setTargetAtTime(v, ctx.currentTime, 0.03);
+  }
+}
+export function levels() { return ctx ? { voice: voiceGain.gain.value, bgm: bgmGain.gain.value, sfx: sfxGain.gain.value } : null; }
 let skip = false;
 let current = null;    // { stop(), resolve }
 let bgm = { key: null, src: null };
@@ -39,9 +53,9 @@ export function unlock() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (AC && !ctx) {
       ctx = new AC();
-      voiceGain = ctx.createGain(); voiceGain.connect(ctx.destination);
-      bgmGain = ctx.createGain(); bgmGain.gain.value = 0.35; bgmGain.connect(ctx.destination);
-      sfxGain = ctx.createGain(); sfxGain.gain.value = 0.8; sfxGain.connect(ctx.destination);
+      voiceGain = ctx.createGain(); voiceGain.gain.value = vol('volVoice'); voiceGain.connect(ctx.destination);
+      bgmGain = ctx.createGain(); bgmGain.gain.value = bgmLevel(); bgmGain.connect(ctx.destination);
+      sfxGain = ctx.createGain(); sfxGain.gain.value = vol('volSfx'); sfxGain.connect(ctx.destination);
     }
     if (ctx && ctx.state !== 'running') ctx.resume();
     if (ctx) { // 아이폰: 터치 안에서 소리를 한 번 내야 이후 재생이 열려요
@@ -106,10 +120,11 @@ export function stop() {
 }
 
 function duck(on) {
+  ducked = on;
   if (!bgmGain || !ctx) return;
   const t = ctx.currentTime;
   bgmGain.gain.cancelScheduledValues(t);
-  bgmGain.gain.setTargetAtTime(on ? 0.06 : 0.35, t, 0.08);
+  bgmGain.gain.setTargetAtTime(bgmLevel(), t, 0.08);
 }
 
 function estimateMs(text, lang) {
@@ -152,7 +167,7 @@ export function say(world, text, lang) {
       }
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang === 'en' ? 'en-US' : 'ko-KR';
-      u.rate = 0.85; u.pitch = 1.15;
+      u.rate = 0.85; u.pitch = 1.15; u.volume = vol('volVoice');
       const vs = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.replace('_', '-').startsWith(u.lang.slice(0, 2)));
       if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0];
       // 아이폰에선 onend가 안 오기도 해서 길이 추정 타이머를 같이 둬요.
@@ -183,7 +198,7 @@ export function say(world, text, lang) {
 // ---- 효과음 ----
 export function sfx(name) {
   ev('sfx', { name });
-  if (!store.settings().sfx) return;
+  if (!vol('volSfx')) return;
   const f = audioIndex.sfx[name];
   if (!f) { qalog.missingSfx.add('sfx:' + name); return; }
   if (!ctx || skip) return;
@@ -198,7 +213,7 @@ export function music(key) {
   if (bgm.key === key && bgm.src) return;
   stopMusic();
   bgm.key = key;
-  if (!key || !store.settings().bgm) return;
+  if (!key || !vol('volBgm')) return;
   const f = audioIndex.bgm[key];
   if (!f) { qalog.missingSfx.add('bgm:' + key); return; }
   if (!ctx || skip) return;

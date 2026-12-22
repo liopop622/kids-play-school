@@ -99,3 +99,24 @@ body[data-screen="map"] #app, body[data-screen="levels"] #app { max-width: none;
   .zone:not(:first-child) .zone-host { width: min(56cqw, calc(88cqh - 88px), 340px); }
   .zone.has-resume:not(:first-child) .zone-host { width: min(52cqw, 62cqh, calc(88cqh - 88px)); }
 }
+
+/* ---- 부모 화면: 소리 크기 막대 ---- */
+.vols { background: #fff; border-radius: 22px; padding: 10px 16px 6px; box-shadow: 0 4px 0 rgba(43,36,64,.12), 0 6px 16px rgba(43,36,64,.08); }
+.vol-head { display: flex; align-items: center; gap: 8px; font-size: 20px; }
+.vol-head .ico { width: 28px; height: 28px; }
+.parent .vol { gap: 12px; font-size: 18px; }
+.vol-name { flex: none; width: 4.4em; }
+.vol b { flex: none; width: 2.6em; text-align: right; color: var(--ink2); }
+/* 누르는 높이 48px, 손잡이 32px: 어른이 엄지로 끌기 좋게 */
+.vol input { flex: 1; min-width: 0; height: 48px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: none; }
+.vol input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--ok) var(--v, 50%), #E8DCC8 var(--v, 50%)); }
+.vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid var(--ok); box-shadow: 0 2px 6px rgba(43,36,64,.3); }
+.vol input::-moz-range-track { height: 12px; border-radius: 6px; background: #E8DCC8; }
+.vol input::-moz-range-progress { height: 12px; border-radius: 6px; background: var(--ok); }
+.vol input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--ok); }
+@media (orientation: landscape) and (max-height: 700px) {
+  .vols { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; padding: 6px 14px; }
+  .vol-head { display: none; }
+  .parent .vols .vol { grid-column: auto; gap: 8px; font-size: 16px; }
+  .vol-name { width: auto; } .vol b { width: 2.2em; }
+}
