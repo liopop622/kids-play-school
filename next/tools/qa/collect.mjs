@@ -21,7 +21,9 @@ export function levelTexts(lv) {
     const w = `장면${i + 1}`;
     add(w + '.say', s.say); add(w + '.ask', s.ask); add(w + '.hint', s.hint); add(w + '.praise', s.praise); add(w + '.word', s.word);
     add(w + '.onCorrect.say', s.onCorrect?.say);
-    (s.tiles || []).forEach((t, k) => add(`${w}.tiles[${k}]`, t));
+    // 글자 찾기의 글자는 names 의 말로 읽어요
+    if (s.type === 'letter') Object.entries(s.names || {}).forEach(([k, t]) => add(`${w}.names.${k}`, t));
+    else (s.tiles || []).forEach((t, k) => add(`${w}.tiles[${k}]`, t));
     (s.items || []).forEach((x, k) => add(`${w}.items[${k}].say`, x.say));
     (s.bins || []).forEach((x, k) => add(`${w}.bins[${k}].label`, x.label));
     (s.props || []).forEach((p, k) => add(`${w}.props[${k}].found`, p.found));
@@ -29,4 +31,4 @@ export function levelTexts(lv) {
   });
   return out;
 }
-export const QUESTION_TYPES = new Set(['pick', 'say', 'count', 'spell', 'sort', 'find']);
+export const QUESTION_TYPES = new Set(['pick', 'say', 'count', 'spell', 'sort', 'find', 'letter', 'trace']);

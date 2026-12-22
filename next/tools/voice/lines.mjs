@@ -30,7 +30,7 @@ if (exists('content/lines.js')) {
 // 장면·판 안에서 소리로 읽는 필드 / 읽지 않는 필드 (모르는 글자 필드는 --check 에서 잡음)
 const SPOKEN = new Set(['title', 'intro', 'outro', 'say', 'ask', 'hint', 'praise', 'word', 'more', 'found', 'label', 'tiles']);
 const SILENT = new Set(['id', 'world', 'region', 'bg', 'pic', 'type', 'anim', 'fx', 'answer', 'subject', 'flip',
-  'sticker', 'hideBehind', 'target', 'to', 'k', 'items', 'choices', 'cover', 'targets', 'on', 'zone', 'swap', 'go']); // 그림·소품 id (schema.md)
+  'sticker', 'hideBehind', 'target', 'to', 'k', 'items', 'choices', 'cover', 'targets', 'on', 'zone', 'swap', 'go', 'letter', 'carrier', 'mover', 'path', 'look']); // 그림·소품 id (schema.md), letter 는 names 의 말로 읽음
 
 const out = new Map();
 const unknown = [];
@@ -53,6 +53,12 @@ function walk(world, lang, node, where, key = '') {
   if (!node || typeof node !== 'object') return;
   for (const [k, v] of Object.entries(node)) {
     const w = `${where}.${k}`;
+    // 글자 찾기: 읽는 말은 names 값. tiles·letter 글자 자체는 읽지 않아요.
+    if (node.type === 'letter' && k === 'tiles') continue;
+    if (k === 'names' && node.type === 'letter') {
+      for (const [ch, t] of Object.entries(v || {})) add(world, lang, t, `${w}.${ch}`);
+      continue;
+    }
     if (typeof v === 'string') {
       if (SPOKEN.has(k)) add(world, lang, v, w);
       else if (!SILENT.has(k)) unknown.push(w + ' = ' + JSON.stringify(v));

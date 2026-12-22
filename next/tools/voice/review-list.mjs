@@ -18,12 +18,13 @@ function sceneRows(sc) {
   add('이야기', sc.say);
   for (const p of sc.props || []) { add('누르면', p.tap?.say); add('눌러 보라고 권할 때', p.tap?.more); }
   add('질문', sc.ask);
-  add('따라 말할 말', sc.word);
+  if (sc.type === 'letter') for (const [ch, t] of Object.entries(sc.names || {})) add(`${ch === sc.letter ? '찾는 ' : ''}글자 ${ch} 를 누르면`, t);
+  add(sc.type === 'letter' ? '맞힌 뒤 낱말' : '따라 말할 말', sc.word);
   for (const p of sc.props || []) add('찾았을 때', p.found);
   for (const b of sc.bins || []) add('담는 곳', b.label);
   for (const it of sc.items || []) add('물건을 들 때', it.say);
-  add('글자 조각', sc.tiles);
-  add('힌트', sc.hint);
+  if (sc.type !== 'letter') add('글자 조각', sc.tiles);
+  add(sc.type === 'trace' ? '길 긋기 힌트' : '힌트', sc.hint);
   add('칭찬', sc.praise);
   add('정답 뒤', sc.onCorrect?.say);
   return rows;
