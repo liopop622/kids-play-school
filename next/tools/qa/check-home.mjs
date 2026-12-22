@@ -190,5 +190,31 @@ export default async function run({ browser, url, sink }) {
       await ctx.close();
     }
   }
+  // 4) 두 손가락: 한 손가락을 화면에 댄 채 다른 손가락으로 눌러도 딱 한 번 눌려요. 한 손가락 누르기도 한 번. 판 고르기의 집 = 지도.
+  {
+    const { ctx, page } = await newApp(browser, url, { sink });
+    try {
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+      const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) });
+      const at = async (id) => { await waitTap(page, id); await sleep(700); const t = await page.evaluate((id) => window.__QA.targets().find((x) => x.id === id), id); return [t.cx, t.cy]; };
+      const taps = (id) => page.evaluate((id) => window.__QA.log().events.filter((e) => e.ev === 'tap' && e.id === id).length, id);
+      await click(page, 'start'); await waitScreen(page, 'home');
+      const palm = [150, 12, 1]; // 누를 곳이 아닌 위쪽 빈 곳
+      const world = 'world:' + w.id, region = 'region:' + w.regions[0].id;
+      let p = await at(world);
+      await touch('touchStart', [palm]); await touch('touchStart', [palm, [...p, 2]]); await touch('touchEnd', [[...p, 2]]); // 두 번째 손가락만 떼요
+      await waitScreen(page, 'map'); await sleep(200);
+      await touch('touchEnd', []);
+      if (await taps(world) !== 1) rep.fail(`두 번째 손가락으로 월드를 눌렀는데 ${await taps(world)}번 눌렸어요 (한 번)`);
+      p = await at(region);
+      await touch('touchStart', [[...p, 3]]); await touch('touchEnd', []);
+      await waitScreen(page, 'levels'); await sleep(200);
+      if (await taps(region) !== 1) rep.fail(`한 손가락으로 지역을 눌렀는데 ${await taps(region)}번 눌렸어요 (한 번)`);
+      await click(page, 'home'); await waitScreen(page, 'map');
+      rep.info('두 번째 손가락 누르기 1번, 판 고르기의 집 → 지도');
+    } catch (e) { rep.fail('두 손가락 확인 중 멈춤: ' + e.message.split('\n')[0]); }
+    await ctx.close();
+  }
   return rep;
 }

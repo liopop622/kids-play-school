@@ -234,6 +234,7 @@ export async function findType(env, sc) {
         x.vw = x.cover ? 1.06 * x.cs2 * x.cbw * x.box : x.box * 0.8;
       }
       const rowH = (bandB - bandT) / rows;
+      // 가로: 오른쪽은 모래·모래성이라 그림의 "오른쪽 끝"이 72% 를 넘지 않게(V6)
       const fk = Math.min(1, (rowH - 8) / Math.max(...wet.map((x) => x.vh)), (W * (portrait ? 0.96 : 0.72)) / cols / Math.max(...wet.map((x) => x.vw)));
       // 가림 그림 폭은 누를 만큼(최소값) 지켜요
       const floorK = Math.max(0, ...items.filter((x) => x.cover).map((x) => minCover / (1.06 * x.cs2 * x.cbw * x.box)));
@@ -246,18 +247,20 @@ export async function findType(env, sc) {
         const q = inRow.indexOf(x);
         x.box *= k;
         const shift = rows > 1 ? (row ? 0.04 : -0.03) : 0;
-        x.slot = [(q + 0.5) / inRow.length + shift, rows > 1 ? row : j % 2];
+        x.slot = [((q + 0.5) / inRow.length + shift) * (portrait ? 1 : 0.72), rows > 1 ? row : j % 2];
+        x.half = (x.vw * k) / 2;
         const free = Math.max(0, rowH - x.vh * k);
         const t = bandT + row * rowH + free * (rows > 1 ? 0.5 : j % 2 ? 0.8 : 0.2);
         x.foot = t + (0.88 - x.visTop) * x.box;
       });
     }
-    for (const { el, slot: [fx, row], box, zone, foot } of items) {
+    for (const { el, slot: [fx, row], box, zone, foot, half } of items) {
       el.classList.add('find-spot');
       el.classList.toggle('front', !!row);
       const y = zone ? foot : row ? front : gy;
       // 물 위의 친구는 x 12~72% 안(가장자리의 모래·모래성 위에 얹히지 않게)
-      const x = Math.max(box * 0.5, Math.min(W - box * 0.5, W * (zone ? Math.max(0.12, Math.min(0.72, fx)) : fx)));
+      const wet = !zone ? W * fx : portrait ? W * Math.max(0.12, Math.min(0.72, fx)) : Math.max(half + 4, Math.min(W * 0.72 - half, W * fx));
+      const x = Math.max(box * 0.5, Math.min(W - box * 0.5, wet));
       Object.assign(el.style, { left: (x - box / 2).toFixed(1) + 'px', top: (y - box * 0.88).toFixed(1) + 'px', height: box.toFixed(1) + 'px', zIndex: '' });
       el.classList.toggle('cover-left', fx > 0.6); // 나온 뒤 가림 그림은 무대 안쪽으로 비켜요
     }

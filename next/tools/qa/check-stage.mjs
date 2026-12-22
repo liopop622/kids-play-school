@@ -68,7 +68,9 @@ function judgeLayout(dev, vp, st, sc, rep) {
   const frac = S.h / vp.height;
   if (portrait && (frac < 0.58 || frac > 0.68)) rep.fail(`${at} 무대 높이가 화면의 ${(frac * 100).toFixed(0)}% (세로 기준 58~68%)`);
   if (S.y + S.h > vp.height + 1 || S.x < -1 || S.x + S.w > vp.width + 1) rep.fail(`${at} 무대가 화면 밖으로 잘려요 (${S.x},${S.y} ${S.w}x${S.h})`);
-  const u = Math.max(64, Math.min(S.h * 0.3, S.w * 0.36));
+  // 큰 가로 화면의 이야기·고르기·말하기는 40% (play.js sizeUnits)
+  const big = !portrait && vp.width >= 701 && vp.height >= 701 && S.w > S.h && !['count', 'find', 'sort'].includes(sc.type);
+  const u = Math.max(64, Math.min(S.h * (big ? 0.4 : 0.3), S.w * 0.36));
   for (const p of st.props) {
     const s = (sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1;
     const want = Math.max(48, s * u);
@@ -174,7 +176,7 @@ export default async function run({ browser, url, sink }) {
       await ctx.close();
       if (!decorOk && counts.length) rep.warn('art 에 세기용 배경 끄기(scene(bgId,{decor:false}) 또는 sceneDecor(bgId,false))가 없어요 — 세기 장면 하늘의 별·구름이 셀 물건과 헷갈릴 수 있어요 (아트에게)');
     }
-    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', DEV['아이패드 세로']]]) {
+    for (const [dev, vp] of [['아이폰 세로', IPHONE], ['아이폰 가로', IPHONE_LAND], ['아이패드 세로', DEV['아이패드 세로']], ['아이패드 가로', { width: 1366, height: 1024 }], ['PC', { width: 1440, height: 810 }]]) {
       const { ctx, page } = await newApp(browser, url, { viewport: vp, sink });
       let bad = 0;
       try {
@@ -189,6 +191,8 @@ export default async function run({ browser, url, sink }) {
             await page.waitForFunction(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity).length === 0, null, { timeout: 3000, polling: 50 }).catch(() => {});
             const st = await page.evaluate(() => window.__QA.stage());
             if (st.count.length !== c.sc.n) { rep.fail(`${at}: 세기 물건이 ${st.count.length}개 (기대 ${c.sc.n})`); bad++; continue; }
+            // W1: 소품(주인공·로켓·상자)의 몸통이 세는 물건 상자의 절반보다 작으면 결과가 안 보여요
+            for (const p of st.props) if (st.countLayout && Math.max(p.body.w, p.body.h) < st.countLayout.cs * 0.5) { rep.fail(`${at}: 소품 '${p.k}' 몸통 ${p.body.w}x${p.body.h}px 이 세는 물건(${st.countLayout.cs}px)의 절반보다 작아요`); bad++; }
             const S = st.stage;
             const hits = [];
             const inset = (r) => ({ x: r.x + r.w * 0.1, y: r.y + r.h * 0.1, w: r.w * 0.8, h: r.h * 0.8 });

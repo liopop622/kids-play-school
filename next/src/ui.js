@@ -43,6 +43,31 @@ export function tap(el, id, fn, opts = {}) {
   return el;
 }
 
+// 한 손가락(또는 손바닥)을 화면에 댄 채 다른 손가락으로 누르면 브라우저가 click 을 만들지 않아요(만 3세에게 흔함).
+// 그 "두 번째 손가락"만 pointer 이벤트로 받아 click() 해 줘요. 첫 손가락·마우스·키보드는 브라우저 click 그대로.
+// 12px 넘게 움직였으면 누르기가 아니에요(끌기). 브라우저가 click 을 따로 만들어도 한 번만 눌려요.
+export function secondFingerTaps(doc = document) {
+  const down = new Map();
+  let last = null;
+  doc.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || e.isPrimary) return;
+    const el = e.target.closest?.('[data-tap]');
+    if (el) down.set(e.pointerId, { el, x: e.clientX, y: e.clientY });
+  }, true);
+  doc.addEventListener('pointercancel', (e) => down.delete(e.pointerId), true);
+  doc.addEventListener('pointerup', (e) => {
+    const d = down.get(e.pointerId);
+    down.delete(e.pointerId);
+    if (!d || !d.el.isConnected || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12) return;
+    if (!d.el.contains(doc.elementFromPoint(e.clientX, e.clientY))) return;
+    d.el.click();
+    last = { el: d.el, t: performance.now() };
+  }, true);
+  doc.addEventListener('click', (e) => {
+    if (e.isTrusted && last && performance.now() - last.t < 500 && last.el.contains(e.target)) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+}
+
 export function btn(id, cls, inner, fn, opts) {
   const b = h('button', { class: 'btn ' + (cls || ''), type: 'button', html: inner });
   return tap(b, id, fn, opts);

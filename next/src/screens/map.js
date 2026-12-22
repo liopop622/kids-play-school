@@ -116,6 +116,9 @@ export default {
           const q = boxes[k];
           Object.assign(hit.style, { left: (q.l - q.px).toFixed(1) + 'px', top: (q.t - q.py).toFixed(1) + 'px', width: (q.r - q.l).toFixed(1) + 'px', height: (q.b - q.t).toFixed(1) + 'px' });
           foot.style.left = ((q.l + q.r) / 2 - q.px).toFixed(1) + 'px';
+          // 자물쇠는 표지 한가운데에
+          const lockEl = foot.querySelector('.lock');
+          if (lockEl) foot.style.top = ((q.t + q.b) / 2 - q.py - lockEl.offsetHeight / 2).toFixed(1) + 'px';
           if (buddy) {
             const bw = buddy.offsetWidth || 72, bx = sp.x > 55 ? q.l - bw + 20 : q.r - 20;
             Object.assign(buddy.style, { left: Math.min(W - bw, Math.max(0, bx)).toFixed(1) + 'px', top: (q.py - bw + 12).toFixed(1) + 'px' });
@@ -127,7 +130,17 @@ export default {
       const resize = () => {
         const W = wrap.clientWidth, H = wrap.clientHeight;
         if (!W || !H) return;
-        const fw = Math.min(W, H * pm.aspect), fh = fw / pm.aspect;
+        let fw = Math.min(W, H * pm.aspect), lift = 0;
+        // 낮은 가로 화면(폰): 지역들이 가운데에 작게 몰려요. 누를 곳이 화면 안에 남는 만큼(최대 1.4배) 지도를 키우고,
+        // 지역들이 세로 가운데에 오게 올리거나 내려요(지도 그림은 판 밖까지 이어져요).
+        if (W > H && innerHeight <= 500) {
+          const ys = pm.spots.slice(0, info.length).map((s) => s.y / 100);
+          const lo = Math.min(...ys), hi = Math.max(...ys);
+          const k = Math.min(1.4, (W - 8) / fw, (H - 150) / Math.max(1, (hi - lo) * (fw / pm.aspect)));
+          if (k > 1) { fw *= k; lift = fw / pm.aspect * (0.5 - (lo + hi) / 2) + 35; }
+        }
+        const fh = fw / pm.aspect;
+        fit.style.top = lift.toFixed(1) + 'px';
         fit.style.width = fw.toFixed(1) + 'px'; fit.style.height = fh.toFixed(1) + 'px';
         place();
       };

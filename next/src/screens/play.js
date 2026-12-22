@@ -161,7 +161,7 @@ export default {
     }
     // many: 분류는 같은 친구가 둘이면 둘 다 보여요
     function seat(map, busId, rid, many) {
-      if (!rid || !hasWindows(busId)) return;
+      if (!rid || !hasWindows(busId) || !isFriend(rid)) return;
       const list = (map[busKey(busId)] ||= []);
       if ((many || !list.includes(rid)) && list.length < riderSlots(busId).length) list.push(rid);
     }
@@ -201,6 +201,7 @@ export default {
     function layout() {
       const W = stage.clientWidth, H = stage.clientHeight;
       if (!W || !H || !st.sc) return;
+      sizeUnits(W, H);
       const gy = groundOf(st.sc.bg);
       const k = Math.max(W / 1600, H / 1000);
       const off = (1000 * k - H) / 2;
@@ -214,6 +215,15 @@ export default {
       st.relayout?.();
       clampProps();
       layoutCount();
+    }
+    // 소품 단위(--u)와 구석 주인공 크기(--hw)는 px 로 넣어요. 큰 화면에서 flex 로 늘린 무대는 cqh 가 0 이 되어 최소값으로 떨어졌어요(W1).
+    // 큰 가로 화면의 이야기·고르기·말하기 장면은 캐릭터를 크게(무대 높이 40%, W5).
+    function sizeUnits(W, H) {
+      const big = innerWidth > innerHeight && innerWidth >= 701 && innerHeight >= 701;
+      const f = big && !['count', 'find', 'sort'].includes(st.sc.type) ? 0.4 : 0.3;
+      const u = Math.max(64, Math.min(H * f, W * 0.36));
+      stage.style.setProperty('--u', u.toFixed(1) + 'px');
+      stage.style.setProperty('--hw', Math.max(72, Math.min(W * 0.2, H * (big ? 0.3 : 0.24), big ? 260 : 180)).toFixed(1) + 'px');
     }
     // 배경: 화면 폭을 덮고, 그림의 바닥선이 무대 바닥선과 같은 화면 높이에 오게. 위가 모자라면 키우고, 아래가 모자라면 바닥색.
     function placeBg() {
@@ -442,6 +452,25 @@ export default {
       const col = getComputedStyle(tray).flexDirection === 'column';
       const cw = col ? Math.min(W * 0.86, (H - 24) / 3.15, 150) : Math.min(W * 0.29, H * 0.86, Math.max(260, Math.min(innerWidth, innerHeight) * 0.28));
       tray.style.setProperty('--cw', Math.max(64, cw).toFixed(1) + 'px');
+    }
+    // 무대 위에 겹치는 '다음'·말하기 버튼(큰 가로 화면): 소품을 가장 덜 가리는 구석에. 오른쪽 아래 → 왼쪽 아래 → 오른쪽 위 순.
+    function placeTray() {
+      Object.assign(tray.style, { left: '', right: '', top: '', bottom: '' });
+      if (getComputedStyle(tray).position !== 'absolute') return;
+      const wr = tray.parentElement.getBoundingClientRect();
+      const say = st.sc?.type === 'say';
+      const tw = say ? 300 : 140, th = say ? 160 : 140;
+      const boxes = [...propsEl.querySelectorAll('.prop:not(.gone)')].map((el) => bodyRect(el, w.id));
+      if (!hostEl.hidden) { const r = hostEl.getBoundingClientRect(); boxes.push({ x: r.left, y: r.top, w: r.width, h: r.height }); }
+      const spots = [
+        { css: { right: '16px', bottom: '8px' }, x: wr.right - 16 - tw, y: wr.bottom - 8 - th },
+        { css: { left: '16px', right: 'auto', bottom: '8px' }, x: wr.left + 16, y: wr.bottom - 8 - th },
+        { css: { right: '16px', top: '8px', bottom: 'auto' }, x: wr.right - 16 - tw, y: wr.top + 8 },
+      ];
+      const covered = (s) => boxes.reduce((n, b) => n + Math.max(0, Math.min(s.x + tw, b.x + b.w) - Math.max(s.x, b.x)) * Math.max(0, Math.min(s.y + th, b.y + b.h) - Math.max(s.y, b.y)), 0);
+      let best = spots[0], least = covered(spots[0]);
+      for (const s of spots.slice(1)) { const c = covered(s); if (c < least - 1) { best = s; least = c; } }
+      Object.assign(tray.style, best.css);
     }
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { layout(); layoutTray(); }) : null;
     ro?.observe(stage); ro?.observe(tray); ro?.observe(bgEl);
@@ -946,6 +975,7 @@ export default {
         }
         const next = btn('next', 'next-btn pop', ICON.next, () => {}, { label: '다음' });
         tray.append(next);
+        placeTray();
         setLive({ phase: 'next' });
         await new Promise((resolve, reject) => {
           let n = 0;
@@ -1069,6 +1099,7 @@ export default {
         mood('talk'); await say(sc.say); mood('idle');
         const steps = h('div', { class: 'say-steps' }, Array.from({ length: times }, () => h('i')));
         tray.append(steps);
+        placeTray();
         let useMic = store.settings().mic && mic.supported();
         let heard = 0;
         const fx = FX.includes(sc.fx) ? sc.fx : 'grow';
@@ -1215,6 +1246,7 @@ export default {
     function render(sc, i) {
       clearTemp();
       tray.innerHTML = '';
+      Object.assign(tray.style, { left: '', right: '', top: '', bottom: '' });
       overlay.innerHTML = '';
       overlay.style.removeProperty('--cs');
       countCfg = null; live.count = null; live.sort = null; live.water = null; st.relayout = null; st.sortStage = null; st.drove = null; st.onTapped = null;
@@ -1227,6 +1259,8 @@ export default {
       stage.parentElement.classList.toggle('no-tray', sc.type === 'find' || sc.type === 'sort');
       // 가로 화면에서 보기 칸이 비는 유형은 무대를 넓게
       stage.parentElement.classList.toggle('no-tray-l', sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length));
+      // 큰 가로 화면의 이야기·말하기: 무대를 아래까지 쓰고 '다음'·말하기 버튼은 오른쪽 아래에 겹쳐요(style.css .over-tray)
+      stage.parentElement.classList.toggle('over-tray', sc.type !== 'find' && sc.type !== 'sort' && sc.type !== 'count' && sc.type !== 'pick');
       hostEl.style.left = hostEl.style.top = hostEl.style.width = '';
       propsEl.innerHTML = '';
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));

@@ -10,10 +10,13 @@
 body[data-screen="map"], body[data-screen="levels"] { overflow: hidden; }
 body[data-screen="map"] #app, body[data-screen="levels"] #app { max-width: none; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
 .view-map, .view-levels { min-height: 0; gap: 6px; }
-.view-map .title, .view-levels .title, .view.has-wmap .title {
+.view-map .title, .view-levels .title, .view.has-wmap .title, .done-wrap .title {
   position: relative; z-index: 4; flex: none; align-self: center; width: max-content; max-width: 100%; margin: 0;
   font-size: 24px; padding: 4px 18px; border-radius: 999px; background: rgba(255,255,255,.86); box-shadow: 0 3px 0 rgba(43,36,64,.1);
 }
+
+/* 완료 화면 제목도 흰 알약 + 진한 글자(어느 배경에서도 읽히게, W9) */
+.done-wrap .title { color: var(--ink); white-space: nowrap; }
 
 /* 지도 그림은 viewBox 밖까지 보여요(아트가 사방으로 넉넉히 그려요). 바탕색은 그림이 닿지 않는 곳의 예비 */
 .view-map.has-wmap { padding: 0 8px calc(8px + var(--sab)); }
@@ -120,3 +123,25 @@ body[data-screen="map"] #app, body[data-screen="levels"] #app { max-width: none;
   .parent .vols .vol { grid-column: auto; gap: 8px; font-size: 16px; }
   .vol-name { width: auto; } .vol b { width: 2.2em; }
 }
+
+/* ---- 큰 화면 지도: 자물쇠·별 숫자·주인공을 지도 크기에 맞춰 크게(W8) ---- */
+@media (min-width: 700px) and (min-height: 600px) {
+  .spot-foot .lock { width: 60px; height: 60px; padding: 8px; }
+  .spot-foot .region-stars { font-size: 24px; padding: 4px 14px; }
+  .spot-foot .region-stars .ico { width: 32px; height: 32px; }
+  .map-host { width: 120px; height: 120px; }
+}
+/* ---- 홈 세로 이어하기: 말풍선은 오른쪽 하늘, 주인공은 왼쪽으로(얼굴·글자를 안 가리게, W6) ---- */
+@media (orientation: portrait) {
+  .resume-bubble, .zone:first-child > .resume-bubble { left: auto; right: 6px; }
+  .has-resume .zone-host, .has-resume:first-child .zone-host { left: 36%; }
+}
+/* ---- 홈 가로: 바다와 우주 하늘을 넓게 섞기(W7) ---- */
+@media (orientation: landscape) {
+  .world-map > .zone.zone-num > .bg-soft { left: calc(-1 * var(--blend-sky)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--blend-sky)); mask-image: linear-gradient(90deg, transparent, #000 var(--blend-sky)); }
+  .view-home .world-map { --blend-sky: clamp(120px, 22vw, 340px); }
+}
+@media (min-width: 700px) and (min-height: 600px) { .done-wrap .title { font-size: 30px; padding: 6px 24px; } }
+/* 아직 못 받은 별이 흰 이름표에서도 보이게 */
+.lv-label .stars3 .ico svg { filter: drop-shadow(0 0 1.2px rgba(43,36,64,.6)); }
+@media (orientation: landscape) and (max-height: 500px) { .done-wrap { --chrome: 250px; } .done-wrap .title { padding: 1px 14px; box-shadow: none; } }
