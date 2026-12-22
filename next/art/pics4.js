@@ -1,17 +1,22 @@
 // next/art/pics4.js — 아트 v3 견본: dog·cat·rabbit·car (같은 id의 이전 그림을 덮어씀). 머리 큰 짧은 비율, 왼쪽 위 광택.
-import { kit3, P, INK, el, rc, pa, ln, turn, gloss, shadow, eyesG, blush, smile } from './kit3.js';
+import { kit3, P, INK, MOUTH, TONGUE, el, rc, pa, ln, turn, gloss, shadow, eyesG, blush, smile } from './kit3.js';
+
+// 감은 눈 (아래로 볼록한 호) · 자는 입 (작은 동그라미)
+export const closedEyes = list => `<g class="eyes">${list.map(([x, y, q]) => ln(`M${x - q} ${y} Q${x} ${y + q * 1.1} ${x + q} ${y}`, INK, q * 0.45)).join('')}</g>`;
+export const snore = (x, y) => `<g class="mouth">` + el(x, y, 5.5, 5, MOUTH) + el(x, y + 2.2, 3.2, 1.8, TONGUE) + `</g>`;
 
 // 머리만 (원점 = 머리 가운데, 머리 반지름 약 50). bus-full 창 친구에도 같은 머리를 써요.
-export function dogHead(K) {
+// sleep=true: 감은 눈 + 작게 벌린 숨 쉬는 입 (dog-sleep)
+export function dogHead(K, sleep = false) {
   const ear = (s) => pa(`M${s * 30} -34 C${s * 56} -44 ${s * 72} -14 ${s * 64} 18 C${s * 60} 34 ${s * 44} 32 ${s * 40} 14 Z`, K.ball('brown'));
   let h = el(0, 0, 54, 47, K.ball('orange'));
   h += ear(-1) + ear(1);
   h += el(-4, 20, 30, 22, K.ball('cream'));
   h += gloss(-20, -31, 13, 6.5);
   h += ln('M-32 -22 Q-25 -29 -17 -25', P.brown[1], 4) + ln('M13 -26 Q21 -30 27 -23', P.brown[1], 4);
-  h += eyesG([[-23, -4, 9.5], [19, -5, 9.2]]);
+  h += sleep ? closedEyes([[-23, -3, 9.5], [19, -4, 9.2]]) : eyesG([[-23, -4, 9.5], [19, -5, 9.2]]);
   h += el(-4, 10, 9, 6.6, INK) + el(-6.5, 8, 2.8, 1.8, '#FFFFFF');
-  h += smile(-4, 22, 24, 15);
+  h += sleep ? snore(-4, 25) : smile(-4, 22, 24, 15);
   h += blush(K, -38, 15, 11) + blush(K, 33, 13, 11);
   return h;
 }

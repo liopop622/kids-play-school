@@ -27,25 +27,28 @@ function butterfly() {
   return K.svg(s);
 }
 
-// 관람차: 바퀴 가운데 = 그림 가운데(100,100). 'spin' 이 걸리면 받침대(.p10fw-stand)는 같은 속도로 거꾸로 돌아 제자리
+// 관람차: 받침(.stand) 뒤, 바퀴(.wheel) 앞의 두 층. 바퀴 가운데 = (100, 88) = .wheel 의 transform-origin.
+// 빙글(spin)은 엔진 CSS 가 .wheel 만 돌려요(그림 안에는 애니메이션 없음). 바퀴 아래끝(y 161)이 발판(y 165) 위라 돌아도 받침을 안 가려요.
 function ferrisWheel() {
   const K = kit3('p10fw');
-  const R = 60, at = i => { const a = (-90 + i * 60) * Math.PI / 180; return [100 + Math.cos(a) * R, 100 + Math.sin(a) * R]; };
-  const css = '<style>.a-spin .p10fw-stand{transform-box:view-box;transform-origin:100px 100px;animation:p10fw-back .8s}' +
-    '@keyframes p10fw-back{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}</style>';
-  let s = css + `<g class="p10fw-stand">` + shadow(K, 100, 177, 58, 6) +
-    ln('M100 100 L68 172 M100 100 L132 172', P.blue[2], 13) + ln('M98 108 L70 170', P.blue[0], 4) +
-    rc(52, 166, 32, 12, 6, K.down('yellow')) + rc(116, 166, 32, 12, 6, K.down('yellow')) + `</g>`;
-  // 바퀴: 테 + 살
-  s += el(100, 100, R, R, 'none', `stroke="${P.blue[1]}" stroke-width="10"`) + el(100, 100, R - 1.5, R - 1.5, 'none', `stroke="${P.blue[0]}" stroke-width="3"`);
-  for (let i = 0; i < 6; i++) { const [x, y] = at(i); s += ln(`M100 100 L${x.toFixed(1)} ${y.toFixed(1)}`, '#A18CE6', 6); }
-  s += el(100, 100, 16, 16, K.ball('yellow')) + el(100, 100, 6, 6, K.ball('orange')) + gloss(94, 93, 4.5, 2.4);
+  const CY = 88, R = 56, at = i => { const a = (-90 + i * 60) * Math.PI / 180; return [100 + Math.cos(a) * R, CY + Math.sin(a) * R]; };
+  // 받침: 넓게 벌린 두 다리 + 땅에 붙은 긴 발판 (발판 바닥 y 177 = 바닥선)
+  let s = `<g class="stand">` + shadow(K, 100, 177, 88, 8) +
+    ln(`M100 ${CY} L54 168 M100 ${CY} L146 168`, P.blue[2], 14) + ln('M96 101 L58 166', P.blue[0], 4) +
+    ln('M72 138 L128 138', P.blue[2], 8) +
+    rc(30, 164, 140, 13, 6.5, K.down('yellow')) + rc(40, 166.5, 120, 3, 1.5, '#FFFFFF', 'opacity=".55"') + `</g>`;
+  // 바퀴: 테 + 살 + 칸
+  s += `<g class="wheel" style="transform-box:view-box;transform-origin:100px ${CY}px">`;
+  s += el(100, CY, R, R, 'none', `stroke="${P.blue[1]}" stroke-width="10"`) + el(100, CY, R - 1.5, R - 1.5, 'none', `stroke="${P.blue[0]}" stroke-width="3"`);
+  for (let i = 0; i < 6; i++) { const [x, y] = at(i); s += ln(`M100 ${CY} L${x.toFixed(1)} ${y.toFixed(1)}`, '#A18CE6', 6); }
+  s += el(100, CY, 16, 16, K.ball('yellow')) + el(100, CY, 6, 6, K.ball('orange')) + gloss(94, CY - 7, 4.5, 2.4);
   // 칸 6개: 둥근 칸 + 빈 창
   ['red', 'yellow', 'green', 'blue', 'pink', 'violet'].forEach((c, i) => {
     const [x, y] = at(i);
-    s += el(x, y, 19, 18, K.ball(c)) + rc(x - 11, y - 8, 22, 13, 6, K.down('glass')) + ln(`M${(x - 6).toFixed(1)} ${(y - 3).toFixed(1)} q3 -3 8 -3`, W, 2.4) +
-      el(x - 8, y - 12, 6, 2.6, W, `opacity=".85" ${turn(-28, x - 8, y - 12)}`);
+    s += el(x, y, 18, 17, K.ball(c)) + rc(x - 10.5, y - 7.5, 21, 12.5, 6, K.down('glass')) + ln(`M${(x - 6).toFixed(1)} ${(y - 3).toFixed(1)} q3 -3 8 -3`, W, 2.4) +
+      el(x - 8, y - 11.5, 6, 2.5, W, `opacity=".85" ${turn(-28, x - 8, y - 11.5)}`);
   });
+  s += `</g>`;
   return K.svg(s);
 }
 

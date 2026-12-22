@@ -1,6 +1,7 @@
 // next/art/pics5.js — 아트 v3 동물·생물 11종. 견본 pics4.js와 같은 조각(kit3.js). 규칙: production/art/STYLE.md
 // 모두 밝게 웃는 얼굴(대사가 있는 친구들), 바닥선 y176, viewBox 200.
 import { kit3, P, INK, el, rc, pa, ln, turn, gloss, shadow, eyesG, blush, smile } from './kit3.js';
+import { closedEyes, snore } from './pics4.js';
 
 const at = (x, y, s, body) => `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
 const EDGE = 'stroke="#D9D3F0" stroke-width="1.4"';
@@ -159,6 +160,26 @@ const fishRed = () => fishOf('fishred', 'red', 'red');
 const fishBlue = () => fishOf('fishblue', 'blue', 'blue');
 const fishYellow = () => fishOf('fishyellow', 'lemon', 'lemon');
 
+// 사자 머리 (가운데 = (100, 78), 갈기 포함 반지름 약 70). sleep=true: 감은 눈 (lion-sleep, pics11)
+export function lionHead(K, sleep = false) {
+  // 갈기: 둥근 뭉치 고리
+  const hx = 100, hy = 78;
+  let m = '', s = '';
+  for (let i = 0; i < 12; i++) { const a = (i * 30 - 90) * Math.PI / 180; m += el(hx + Math.cos(a) * 52, hy + Math.sin(a) * 50, 19, 19, K.ball('orange')); }
+  s += m + el(hx, hy, 60, 58, P.orange[1]);
+  // 귀 + 얼굴
+  s += el(62, 38, 15, 15, K.ball('yellow')) + el(138, 38, 15, 15, K.ball('yellow'));
+  s += el(63, 39, 7.5, 7.5, K.ball('pink')) + el(137, 39, 7.5, 7.5, K.ball('pink'));
+  s += el(hx, hy + 3, 49, 45, K.ball('yellow'));
+  s += el(hx, hy + 22, 27, 20, K.ball('cream'));
+  s += gloss(78, 52, 12, 6);
+  s += sleep ? closedEyes([[79, 73, 9.4], [121, 73, 9.4]]) : eyesG([[79, 72, 9.4], [121, 72, 9.4]]);
+  s += pa('M91 85 Q100 81 109 85 Q105 95 100 95 Q95 95 91 85 Z', P.brown[2]) + el(96.5, 85.8, 3, 1.6, '#FFFFFF', 'opacity=".7"');
+  s += (sleep ? snore(100, 103) : smile(100, 101, 23, 15));
+  s += blush(K, 65, 94, 11) + blush(K, 135, 94, 11);
+  return s;
+}
+
 function lion() {
   const K = kit3('lion');
   let s = shadow(K, 102, 176, 66);
@@ -170,21 +191,7 @@ function lion() {
   s += el(66, 167, 18, 10, K.ball('yellow')) + el(136, 167, 18, 10, K.ball('yellow'));
   s += rc(79, 140, 19, 36, 9.5, K.ball('yellow')) + rc(105, 140, 19, 36, 9.5, K.ball('yellow'));
   s += el(88.5, 170, 12, 7.5, K.ball('cream')) + el(114.5, 170, 12, 7.5, K.ball('cream'));
-  // 갈기: 둥근 뭉치 고리
-  const hx = 100, hy = 78;
-  let m = '';
-  for (let i = 0; i < 12; i++) { const a = (i * 30 - 90) * Math.PI / 180; m += el(hx + Math.cos(a) * 52, hy + Math.sin(a) * 50, 19, 19, K.ball('orange')); }
-  s += m + el(hx, hy, 60, 58, P.orange[1]);
-  // 귀 + 얼굴
-  s += el(62, 38, 15, 15, K.ball('yellow')) + el(138, 38, 15, 15, K.ball('yellow'));
-  s += el(63, 39, 7.5, 7.5, K.ball('pink')) + el(137, 39, 7.5, 7.5, K.ball('pink'));
-  s += el(hx, hy + 3, 49, 45, K.ball('yellow'));
-  s += el(hx, hy + 22, 27, 20, K.ball('cream'));
-  s += gloss(78, 52, 12, 6);
-  s += eyesG([[79, 72, 9.4], [121, 72, 9.4]]);
-  s += pa('M91 85 Q100 81 109 85 Q105 95 100 95 Q95 95 91 85 Z', P.brown[2]) + el(96.5, 85.8, 3, 1.6, '#FFFFFF', 'opacity=".7"');
-  s += smile(100, 101, 23, 15);
-  s += blush(K, 65, 94, 11) + blush(K, 135, 94, 11);
+  s += lionHead(K);
   return K.svg(s);
 }
 
