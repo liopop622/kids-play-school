@@ -8,6 +8,7 @@ import * as store from '../store.js';
 import { scene, worldMap, host } from '../artlib.js';
 import { world as getWorld, lines, regionLevels } from '../content.js';
 import { regionOpen } from '../progress.js';
+import { MENU } from './home.js';
 
 // 잠긴 표지는 SVG 필터로 회색·살짝 흐리게 (Safari 는 SVG 요소에 CSS filter 함수를 적용하지 않아요)
 let lockSeq = 0;
@@ -46,7 +47,7 @@ export default {
       if (!x.open) { anim(el, 'shake'); audio.sfx('wrong'); await nav.say(w.id, lines(w.lang).locked); return; }
       nav.go('levels', { world: w.id, region: x.r.id });
     };
-    const title = h('h1', { class: 'title' }, w.nameLocal || w.name);
+    const title = h('h1', { class: 'title' }, MENU[w.id] || w.nameLocal || w.name);
     const starsChip = (x) => x.open
       ? h('div', { class: 'region-stars' }, h('span', { class: 'ico', html: ICON.star }), `${x.got}/${x.max}`)
       : h('div', { class: 'lock', html: ICON.lock });

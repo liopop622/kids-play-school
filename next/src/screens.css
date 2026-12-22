@@ -94,3 +94,8 @@ body[data-screen="map"] #app, body[data-screen="levels"] #app { max-width: none;
   .zone-host, .zone:last-child .zone-host { bottom: max(9%, 88px); }
 }
 @media (prefers-reduced-motion: reduce) { .lv-pic, .lv-spot.next .lv-disc { animation: none !important; } }
+/* 큰 세로 화면(아이패드): 위 장소의 이름표가 아래 주인공 머리를 가리지 않게 주인공을 자기 칸 안에 */
+@media (orientation: portrait) and (min-width: 700px) {
+  .zone:not(:first-child) .zone-host { width: min(56cqw, calc(88cqh - 88px), 340px); }
+  .zone.has-resume:not(:first-child) .zone-host { width: min(52cqw, 62cqh, calc(88cqh - 88px)); }
+}

@@ -11,7 +11,7 @@ import { C, lines, level as loadLevel, world as getWorld } from '../content.js';
 // 세로 화면에서 위→아래: 우주(하늘) → 마을(땅) → 바다. 한 그림으로 이어지게.
 const ORDER = ['num', 'ko', 'en'];
 // 월드 이름표: 무엇을 배우는 곳인지 한눈에 (월드 이름이 아니라 메뉴 이름)
-const MENU = { ko: '한글 마을', en: '영어 바다', num: '숫자 우주' };
+export const MENU = { ko: '한글 마을', en: '영어 바다', num: '숫자 우주' };
 const rank = (id) => (ORDER.indexOf(id) + 1) || 9;
 
 const worldStars = (w) => (w.regions || []).flatMap((r) => r.levels || []).reduce((n, id) => n + (store.levelResult(id)?.stars || 0), 0);
