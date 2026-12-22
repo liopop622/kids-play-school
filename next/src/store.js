@@ -80,7 +80,7 @@ export function levelResult(id) { return progress().levels[id] || null; }
 export function saveLevelResult(id, rating) {
   const p = progress();
   const old = p.levels[id] || { done: false, stars: 0, plays: 0 };
-  p.levels[id] = { done: true, stars: Math.max(old.stars, rating), plays: old.plays + 1 };
+  p.levels[id] = { ...old, done: true, stars: Math.max(old.stars, rating), plays: old.plays + 1 };
   write('progress', p);
   return p.levels[id];
 }
@@ -105,6 +105,14 @@ export function addSticker(pic) {
   s.push(pic);
   write('stickers', s);
   return true;
+}
+
+// 스티커북에서 이미 본 판의 스티커(새 스티커는 처음 볼 때 한 번 반짝). 진행 기록 안에 seen 으로 남겨요.
+export function markStickersSeen(levelIds) {
+  const p = progress();
+  let changed = false;
+  for (const id of levelIds) if (p.levels[id] && !p.levels[id].seen) { p.levels[id].seen = true; changed = true; }
+  if (changed) write('progress', p);
 }
 
 // ---- 기록 (부모 화면용): { 'YYYY-MM-DD': { plays, stars, correct, wrong, levels: [], missed: { item: n } } } ----

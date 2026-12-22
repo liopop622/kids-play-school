@@ -9,7 +9,7 @@ import * as audio from '../audio.js';
 import * as mic from '../mic.js';
 import * as store from '../store.js';
 import { pic, host, scene as sceneArt, ground as groundOf, water as waterOf, decorOffSupported, busWindows } from '../artlib.js';
-import { C, level as loadLevel, world as getWorld, lines } from '../content.js';
+import { C, level as loadLevel, world as getWorld, lines, stickerOf } from '../content.js';
 import { checkUnlocks, rating } from '../progress.js';
 import { T, wait, guard, Aborted } from '../timing.js';
 import { live } from '../live.js';
@@ -1415,10 +1415,10 @@ export default {
     const r = rating(st.helped);
     const res = store.saveLevelResult(lv.id, r);
     const unlocked = checkUnlocks().map((x) => x.id);
-    const sticker = (typeof lv.sticker === 'string' && lv.sticker) || (lv.scenes.find((s) => s.type === 'pick')?.answer) || lv.tags?.items?.find((x) => typeof x === 'string') || null;
+    const sticker = stickerOf(lv);
     const newSticker = store.addSticker(sticker);
     store.clearResume();
     ev('complete', { level: lv.id, rating: r, helped: st.helped });
-    nav.go('complete', { level: lv.id, bg: bgPic.dataset.bg, rating: r, best: res.stars, gained: st.gained, unlocked, sticker: newSticker ? sticker : null });
+    nav.go('complete', { level: lv.id, bg: bgPic.dataset.bg, rating: r, best: res.stars, gained: st.gained, unlocked, sticker: newSticker || (res.plays === 1 && sticker) ? sticker : null });
   },
 };

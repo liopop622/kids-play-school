@@ -32,6 +32,7 @@ export default async function run({ browser, url, sink }) {
     ['플레이', 'play', { level: levelId, scene: 1 }],
     ['판 완료', 'complete', { level: levelId, rating: 3, sticker: 'bus-full' }],
     ['홈(이어하기)', 'home', {}],
+    ['스티커북', 'stickers', {}],
     ['부모 입구', 'gate', {}],
     ['부모 설정', 'parent', {}],
   ];

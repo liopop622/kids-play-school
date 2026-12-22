@@ -2,11 +2,11 @@
 import { h, tap, btn, frame } from '../ui.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
-import { host, homeArt, levelArt } from '../artlib.js';
+import { host, homeArt, levelArt, pic } from '../artlib.js';
 import { ICON } from '../icons.js';
 import { fitViewBox } from '../bbox.js';
 import { live } from '../live.js';
-import { C, lines, level as loadLevel, world as getWorld } from '../content.js';
+import { C, lines, level as loadLevel, world as getWorld, stickerOf } from '../content.js';
 
 // 세로 화면에서 위→아래: 우주(하늘) → 마을(땅) → 바다. 한 그림으로 이어지게.
 const ORDER = ['num', 'ko', 'en'];
@@ -15,6 +15,13 @@ export const MENU = { ko: '한글 마을', en: '영어 바다', num: '숫자 우
 const rank = (id) => (ORDER.indexOf(id) + 1) || 9;
 
 const worldStars = (w) => (w.regions || []).flatMap((r) => r.levels || []).reduce((n, id) => n + (store.levelResult(id)?.stars || 0), 0);
+
+// 책 위로 빼꼼 내밀 새 스티커(스티커북에서 아직 안 본 것 중 마지막)
+async function newestUnseen() {
+  const done = store.progress().levels;
+  const ids = C.worlds.flatMap((w) => (w.regions || []).flatMap((r) => r.levels || [])).filter((id) => done[id]?.done && !done[id].seen);
+  return ids.length ? stickerOf(await loadLevel(ids[ids.length - 1])) : null;
+}
 
 // 땅 그림은 비율을 지켜 칸을 채워요(art 의 none 대신 slice). 세로 바다(land-en)는 위쪽 물결이 경계라 위 기준, 나머지는 바닥 기준.
 const land$ = (part) => homeArt(part).replace('preserveAspectRatio="none"', `preserveAspectRatio="${part === 'land-en' ? 'xMidYMin' : 'xMidYMax'} slice"`);
@@ -42,7 +49,7 @@ export default {
   id: 'home',
   async mount(view, p, nav) {
     live.homeReady = false;
-    frame({ home: 'none' });
+    frame({ home: 'none', onTrophy: () => nav.go('stickers') });
     audio.music('home');
     const show = store.settings().worlds;
     const worlds = C.worlds.filter((w) => !show || show.includes(w.id)).slice(0, 4).sort((a, b) => rank(a.id) - rank(b.id));
@@ -73,7 +80,15 @@ export default {
     // 설정(부모용): 화면 틀로 세요(누를 곳 4개 규칙 밖). 시작 화면의 부모 버튼과 같은 곳으로.
     const gear = btn('parent', 'home-gear', ICON.gear, () => nav.go('gate'), { label: '설정' });
     gear.dataset.frame = '1';
-    view.append(map, gear);
+    // 스티커북: 하늘에 둥실 뜬 책. 트로피 칩과 같은 일이라 화면 틀로 세요(누를 곳 4개 규칙 밖).
+    // 아직 안 본 스티커가 있으면 그 그림이 책 위로 빼꼼.
+    const book = btn('stickers', 'home-book', ICON.book, () => nav.go('stickers'), { label: '스티커북' });
+    book.dataset.frame = '1';
+    const fresh = await newestUnseen();
+    if (nav.signal.aborted) return;
+    if (fresh) book.append(h('span', { class: 'book-peek', html: pic(fresh) }));
+    view.append(map, gear, book);
+    fitViewBox(book.querySelector('.book-peek'));
     fitViewBox(map.querySelector('.bubble-pic'));
     const settle = setTimeout(() => { live.homeReady = true; }, 700); // 장면이 나타난 뒤
     nav.signal.addEventListener('abort', () => clearTimeout(settle), { once: true });

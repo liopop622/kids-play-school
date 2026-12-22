@@ -18,8 +18,9 @@ import play from './screens/play.js';
 import complete from './screens/complete.js';
 import gate from './screens/gate.js';
 import parent from './screens/parent.js';
+import stickers from './screens/stickers.js';
 
-const SCREENS = { start, home, map, levels, play, complete, gate, parent };
+const SCREENS = { start, home, map, levels, play, complete, gate, parent, stickers };
 const params = new URLSearchParams(location.search);
 
 let cur = { id: null, ctl: null, params: null };

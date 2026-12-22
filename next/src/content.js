@@ -45,6 +45,11 @@ export async function level(id) {
   return lv;
 }
 
+// 판의 스티커 그림 id: sticker, 없으면 듣고 고르기의 정답, 그것도 없으면 첫 낱말.
+export function stickerOf(lv) {
+  return (typeof lv?.sticker === 'string' && lv.sticker) || lv?.scenes?.find((s) => s.type === 'pick')?.answer || lv?.tags?.items?.find((x) => typeof x === 'string') || null;
+}
+
 // 지도에서 "있는 판"만 쓰기 위해 지역의 판 파일을 미리 확인해요.
 export async function regionLevels(r) {
   const out = [];

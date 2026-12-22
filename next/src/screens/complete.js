@@ -70,7 +70,7 @@ export default {
       await wait(250, nav.signal);
       const sparks = [0, 1, 2, 3, 4, 5].map((k) => h('i', { class: 'spark', html: ICON.star, style: {
         '--dx': Math.round(Math.cos(k * Math.PI / 3) * 70) + 'px', '--dy': Math.round(Math.sin(k * Math.PI / 3) * 70) + 'px' } }));
-      hero.append(h('div', { class: 'done-sticker' }, h('div', { class: 'sticker', html: pic(p.sticker) }), sparks));
+      hero.append(h('div', { class: 'done-sticker' }, h('div', { class: 'done-book', html: ICON.book, 'aria-hidden': 'true' }), h('div', { class: 'sticker', html: pic(p.sticker) }), sparks));
       fitViewBox(hero.querySelector('.sticker'));
       audio.sfx('star');
     }

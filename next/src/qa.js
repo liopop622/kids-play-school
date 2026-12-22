@@ -14,6 +14,8 @@ import { bodyRect, visRect } from './bbox.js';
 export function installQA({ go, screenId }) {
   const QA = {
     version: 2,
+    // 스티커북: 지금 쪽의 월드와 칸(채움·새것). 검사용.
+    stickerBook: () => (screenId() === 'stickers' && live.book ? { ...live.book } : null),
     screen: () => screenId(),
     // 홈 준비 완료: 홈 화면 애니메이션이 자리 잡은 뒤 true (봇이 기다림)
     screenReady: () => (screenId() === 'home' ? live.homeReady === true : screenId() != null),
