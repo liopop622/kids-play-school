@@ -39,7 +39,7 @@ export default {
     {
       bg: 'island',
       props: [
-        { pic: 'crab', x: 22, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.2, coverS: 1.1, found: 'A red crab! Snip, snip! I can come too. Hop on!' },
+        { pic: 'crab', x: 22, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.09, coverS: 1.15, found: 'A red crab! Snip, snip! I can come too. Hop on!' },
         { pic: 'turtle', x: 50, y: 86, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.12, coverS: 1.15, found: 'A green turtle! Green like a leaf. I swim slowly.' },
         { pic: 'chick', x: 80, y: 86, s: 0.55, ground: true, hideBehind: 'box', peek: 0.1, coverS: 1.15, found: 'A yellow chick! Cheep, cheep! I am so small.' },
       ],
@@ -86,7 +86,7 @@ export default {
       props: [
         { pic: 'duck', x: 36, y: 84, s: 1.0, ground: true, k: 'mom', tap: { say: ['Thank you, my friends!', 'My little duck is home.', 'Big hug!'], anim: 'bounce' } },
         { pic: 'duck', x: 58, y: 84, s: 0.55, ground: true, tap: { say: ['Quack! I am home.', 'I love my mommy.', 'Little hug!'], anim: 'jump' } },
-        { pic: 'boat', x: 83, y: 46, s: 0.8, tap: { say: ['Toot, toot! Bye bye!', 'The boat is red.', 'I will sail again.'], anim: 'wiggle' } },
+        { pic: 'boat', x: 50, y: 48, s: 0.8, tap: { say: ['Toot, toot! Bye bye!', 'The boat is red.', 'I will sail again.'], anim: 'wiggle' } },
       ],
       say: 'Duck is home. Mommy and baby hug. Everyone is so happy! What a good day on the sea!',
       type: 'story',

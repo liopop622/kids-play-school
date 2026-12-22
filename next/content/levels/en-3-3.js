@@ -15,7 +15,7 @@ export default {
     {
       bg: 'island',
       props: [
-        { pic: 'bird', x: 14, y: 30, s: 0.8, tap: { say: ['Tweet! What is inside?', 'I am a blue bird.', 'The box is shut.'], anim: 'spin' } },
+        { pic: 'bird', x: 76, y: 30, s: 0.8, tap: { say: ['Tweet! What is inside?', 'I am a blue bird.', 'The box is shut.'], anim: 'spin' } },
         { pic: 'turtle', x: 20, y: 86, s: 0.7, ground: true, tap: { say: ['Knock, knock! It is shut.', 'I am a green turtle.', 'We need help.'], anim: 'bounce' } },
         { pic: 'shell', x: 80, y: 86, s: 0.6, ground: true, tap: { say: ['A pink shell.', 'Listen. I hear the sea.', 'Not a key!'], anim: 'shake' } },
       ],
@@ -40,8 +40,8 @@ export default {
     {
       bg: 'island',
       props: [
-        { pic: 'octopus', x: 22, y: 86, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.15, coverS: 1.1, found: 'A pink octopus! Eight arms can help. I will help you.' },
-        { pic: 'fish-yellow', x: 50, y: 86, s: 0.55, ground: true, hideBehind: 'bush', peek: 0.12, coverS: 1.15, found: 'A yellow fish! It swam to us. Splash, I am here.' },
+        { pic: 'octopus', x: 22, y: 86, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.07, coverS: 1.45, found: 'A pink octopus! Eight arms can help. I will help you.' },
+        { pic: 'fish-yellow', x: 50, y: 86, s: 0.55, ground: true, hideBehind: 'bush', peek: 0.09, coverS: 1.25, found: 'A yellow fish! It swam to us. Splash, I am here.' },
         { pic: 'pig', x: 80, y: 86, s: 0.65, ground: true, hideBehind: 'box', peek: 0.1, coverS: 1.15, found: 'A pink pig! I found a clue! Oink, look over there.' },
       ],
       say: 'Friends are hiding. They have clues. Find them! Look left and look right. Come out, come out!',
@@ -70,7 +70,7 @@ export default {
       bg: 'island',
       props: [
         { pic: 'turtle', x: 12, y: 86, s: 0.7, ground: true },
-        { pic: 'key', x: 26, y: 72, s: 0.7 },
+        { pic: 'key', x: 50, y: 78, s: 0.7 },
         { pic: 'crab', x: 86, y: 86, s: 0.7, ground: true },
       ],
       say: 'Turn the key with me. Say it loud! Everyone holds on tight. Turn it round and round.',

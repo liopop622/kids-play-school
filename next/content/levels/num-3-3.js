@@ -59,9 +59,9 @@ export default {
       bg: 'star-field',
       props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
-        { pic: 'lion', x: 38, y: 84, s: 0.65, ground: true, hideBehind: 'bush', peek: 0.07, coverS: 1.15, found: '어흥! 사자예요. 배가 고파요.' },
+        { pic: 'lion', x: 38, y: 84, s: 0.65, ground: true, hideBehind: 'bush', peek: 0.03, coverS: 1.3, found: '어흥! 사자예요. 배가 고파요.' },
         { pic: 'rabbit', x: 62, y: 84, s: 0.6, ground: true, hideBehind: 'box', peek: 0.1, coverS: 1.15, found: '깡충! 토끼예요. 나도 먹을래요.' },
-        { pic: 'pig', x: 86, y: 84, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.1, coverS: 1.15, found: '꿀꿀! 돼지예요. 늦었어요.' },
+        { pic: 'pig', x: 86, y: 84, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.03, coverS: 1.35, found: '꿀꿀! 돼지예요. 늦었어요.' },
       ],
       say: '소풍 친구 셋이 숨었어요. 귀를 잘 봐요!',
       type: 'find',
@@ -84,8 +84,8 @@ export default {
     {
       bg: 'star-field',
       props: [
-        { pic: 'bear', x: 30, y: 84, s: 0.8, ground: true },
-        { pic: 'cookie', x: 46, y: 84, s: 0.45, ground: true },
+        { pic: 'bear', x: 22, y: 84, s: 0.8, ground: true },
+        { pic: 'cookie', x: 52, y: 84, s: 0.45, ground: true },
         { pic: 'lion', x: 92, y: 84, s: 0.65, ground: true },
         { pic: 'rabbit', x: 8, y: 84, s: 0.6, ground: true },
         { pic: 'pig', x: 72, y: 84, s: 0.65, ground: true },

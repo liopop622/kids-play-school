@@ -1,7 +1,7 @@
 // 빵빵 마을 · 버스 정류장 · 2판. 1단계: 낱말 듣고 그림 찾기 (탈것).
 // 이야기: 나무에서 못 내려오는 고양이 → 소방차, 상자 짐 → 트럭, 바다 → 배. 곤란할 때 소리로 알아맞혀 도와줄 탈것을 불러요.
 // 큰 탈것(트럭·배)은 가리지 않고 소리 단서(삐뽀삐뽀·부릉부릉·뿌우)로.
-// 길이(T-034): 장면마다 나레이션 2줄, 이야기 장면 누를 소품 3개 × 3마디. T-035: 소방차 정답 뒤 고양이가 내려옴(onCorrect.also).
+// 길이(T-034): 장면마다 나레이션 2줄, 이야기 장면 누를 소품 3개 × 3마디. T-035: 소방차가 나무 옆에 와서 남고(enter) 고양이가 내려옴(onCorrect.also).
 export default {
   id: 'ko-1-2',
   world: 'ko',
@@ -17,10 +17,10 @@ export default {
     {
       bg: 'town-road',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'tree', x: 62, y: 78, s: 1.6, ground: true },
-        { pic: 'cat', x: 59, y: 62, s: 0.7, tap: { say: ['야옹… 무서워요. 도와줘요!', '야옹야옹! 내려갈 수 없어요.', '야옹! 나무가 너무 높아요.'], anim: 'shake' } },
-        { pic: 'bird', x: 88, y: 20, s: 0.6, tap: { say: ['짹짹! 고양이가 못 내려와요.', '짹짹! 누가 좀 도와줘요.', '짹짹! 내가 날아서 불러 올까?'], anim: 'bounce' } },
+        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
+        { pic: 'tree', x: 54, y: 78, s: 1.6, ground: true },
+        { pic: 'cat', x: 51, y: 62, s: 0.7, tap: { say: ['야옹… 무서워요. 도와줘요!', '야옹야옹! 내려갈 수 없어요.', '야옹! 나무가 너무 높아요.'], anim: 'shake' } },
+        { pic: 'bird', x: 76, y: 22, s: 0.6, tap: { say: ['짹짹! 고양이가 못 내려와요.', '짹짹! 누가 좀 도와줘요.', '짹짹! 내가 날아서 불러 올까?'], anim: 'bounce' } },
         { pic: 'dog', x: 91, y: 84, s: 0.7, ground: true, tap: { say: ['멍멍! 고양이야, 힘내!', '멍멍! 내가 도와줄게요.', '멍멍! 나는 나무에 못 올라가요.'], anim: 'jump' } },
       ],
       say: '어머나! 고양이가 나무에서 못 내려와요. 높아서 무서워서 울고 있어요.',
@@ -29,9 +29,9 @@ export default {
     {
       bg: 'town-road',
       props: [
-        { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
-        { pic: 'tree', x: 64, y: 78, s: 1.6, ground: true },
-        { pic: 'cat', x: 61, y: 62, s: 0.7 },
+        { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
+        { pic: 'tree', x: 54, y: 78, s: 1.6, ground: true },
+        { pic: 'cat', x: 51, y: 62, s: 0.7 },
       ],
       say: '빵빵이는 사다리가 없어요. 어쩌지? 멀리서 삐뽀삐뽀 소리가 나요!',
       type: 'pick',
@@ -40,7 +40,7 @@ export default {
       choices: ['firetruck', 'bus', 'airplane'],
       hint: '삐뽀삐뽀 소리가 나요. 사다리가 있는 빨간 차예요.',
       praise: '삐뽀삐뽀! 소방차가 왔어요!',
-      onCorrect: { anim: 'board', to: 'tree', say: '소방차가 사다리를 쭉! 고양이야, 이리 와!', also: [{ k: 'cat', anim: 'jump', to: 'host' }] },
+      onCorrect: { enter: { pic: 'firetruck', k: 'firetruck', x: 85, y: 84, s: 1.0, ground: true }, say: '소방차가 사다리를 쭉! 고양이야, 이리 와!', also: [{ k: 'cat', anim: 'jump', to: 'firetruck' }] },
     },
     {
       bg: 'bus-stop',

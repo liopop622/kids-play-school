@@ -84,7 +84,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '우와! 씩씩하게 잘 외쳤어요!',
-      onCorrect: { target: 'truck', to: 66, say: '부릉부릉! 트럭이 토끼네 가게에 도착했어요. 토끼가 손을 흔들어요.', also: [{ k: 'rabbit', anim: 'jump' }] },
+      onCorrect: { target: 'truck', to: 58, say: '부릉부릉! 트럭이 토끼네 가게에 도착했어요. 토끼가 손을 흔들어요.', also: [{ k: 'rabbit', anim: 'jump' }] },
     },
     {
       bg: 'market',

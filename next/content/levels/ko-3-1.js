@@ -86,8 +86,9 @@ export default {
     {
       bg: 'market',
       props: [
-        { pic: 'bear', x: 14, y: 84, s: 0.7, ground: true },
-        { pic: 'box', x: 46, y: 84, s: 0.6, ground: true },
+        { pic: 'host', x: 9, y: 84, s: 0.7, ground: true },
+        { pic: 'bear', x: 30, y: 84, s: 0.7, ground: true },
+        { pic: 'cookie', x: 54, y: 84, s: 0.55, ground: true },
         { pic: 'elephant', x: 88, y: 84, s: 1.0, ground: true, k: 'guest' },
       ],
       say: '코끼리를 불러 쿠키를 줘요. 곰 아저씨랑 크게 말해요!',
@@ -96,7 +97,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '우와! 목소리가 정말 맛있게 들려요!',
-      onCorrect: { target: 'box', say: '코끼리가 달려와 쿠키를 냠냠! 곰 아저씨가 활짝 웃어요.', also: [{ k: 'guest', to: 'box' }, { k: 'bear', anim: 'jump' }] },
+      onCorrect: { target: 'cookie', say: '코끼리가 달려와 쿠키를 냠냠! 곰 아저씨가 활짝 웃어요.', also: [{ k: 'guest', to: 'cookie' }, { k: 'bear', anim: 'jump' }] },
     },
   ],
 };

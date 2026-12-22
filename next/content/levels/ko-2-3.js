@@ -84,10 +84,11 @@ export default {
     {
       bg: 'farm',
       props: [
+        { pic: 'host', x: 9, y: 84, s: 0.7, ground: true },
         { pic: 'hen', x: 50, y: 72, s: 1.1 },
-        { pic: 'chick', x: 7, y: 84, s: 0.45, k: 'c1', ground: true },
+        { pic: 'chick', x: 29, y: 84, s: 0.45, k: 'c1', ground: true },
         { pic: 'chick', x: 93, y: 84, s: 0.45, k: 'c2', ground: true },
-        { pic: 'chick', x: 19, y: 80, s: 0.45, k: 'c3' },
+        { pic: 'chick', x: 24, y: 93, s: 0.45, k: 'c3' },
         { pic: 'chick', x: 37, y: 91, s: 0.45, k: 'baby' },
         { pic: 'chick', x: 63, y: 91, s: 0.45, k: 'f1' },
         { pic: 'chick', x: 81, y: 80, s: 0.45, k: 'f2' },
