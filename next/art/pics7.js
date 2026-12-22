@@ -107,10 +107,11 @@ const SHAPES = {
   triangle: ['yellow', 'M100 36 L170 162 L30 162 Z', 16],
   square: ['blue', 'M40 42 L160 42 L160 162 L40 162 Z', 16],
 };
-function shape(kind) {
-  const [k, d, round] = SHAPES[kind];
+function shape(kind, color) {
+  const [own, d, round] = SHAPES[kind];
+  const k = color || own;
   const [l, c, dk] = P[k];
-  const K = kit3('shape' + kind);
+  const K = kit3('shape' + kind + (color || ''));
   const g = K.lin('g', [[0, l], [0.5, c], [1, c]], 0.35, 1);
   const body = (fill, edge) => pa(d, fill, round ? `stroke="${edge}" stroke-width="${round}" stroke-linejoin="round"` : '');
   let s = shadow(K, 100, 175, 74, 8);
@@ -128,4 +129,7 @@ export const PICS7 = {
   cow, pig,
   ...Object.fromEntries(Object.keys(NUMS).map(n => ['num-' + n, () => num(+n)])),
   'shape-circle': () => shape('circle'), 'shape-triangle': () => shape('triangle'), 'shape-square': () => shape('square'),
+  // 색만 다른 모양: 아이가 색이 아니라 모양을 보고 풀게 (num-2-2)
+  ...Object.fromEntries([['circle', 'blue'], ['circle', 'yellow'], ['triangle', 'red'], ['triangle', 'blue'], ['square', 'red'], ['square', 'yellow']]
+    .map(([kind, color]) => [`shape-${kind}-${color}`, () => shape(kind, color)])),
 };
