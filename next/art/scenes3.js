@@ -447,7 +447,7 @@ const DRAW = {
   'island-open'(K, D) { return DRAW.island(K, D, true); },
 
   island(K, D, open) {
-    let s = daySky(K, D);
+    let s = daySky(K, D, false);
     s += rc(0, 548, 1600, 452, 0, K.lin('sea', [[0, '#9BEAE6'], [0.4, '#6FD8E4'], [1, '#4FBCEC']])) + rc(0, 546, 1600, 8, 4, '#FFFFFF', 'opacity=".7"');
     s += full(K, 'M180 552 C220 516 310 514 360 552 Z', 'isl', '#D9F6E0', '#BDEBCB') + full(K, 'M1280 552 C1330 508 1430 508 1480 552 Z', 'isl2', '#D9F6E0', '#BDEBCB');
     [[120, 640], [420, 600], [1050, 596], [1380, 650]].forEach(([x, y]) => s += ln(`M${x} ${y} q28 -14 56 0 t56 0`, '#FFFFFF', 8, 'opacity=".75"'));
