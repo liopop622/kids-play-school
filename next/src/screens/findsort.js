@@ -8,6 +8,7 @@ import { h, tap, anim } from '../ui.js';
 import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { pic } from '../artlib.js';
+import { bodyOf } from '../bbox.js';
 import { Aborted, T } from '../timing.js';
 import { ev } from '../qalog.js';
 import { live } from '../live.js';
@@ -160,6 +161,51 @@ export async function findType(env, sc) {
     }, { group: 'find', label: k });
   }
   fitHits();
+
+  // ---- 배치: 데이터의 x·y 는 좌우 순서로만, s·coverS 는 서로의 크기 비율로만 써요 ----
+  // 세로는 뒷줄(바닥선)·앞줄(그 아래)로 엇갈려 크게, 가로도 같은 방식으로 한 칸씩 번갈아.
+  const SLOTS = { 1: [[0.5, 0]], 2: [[0.28, 0], [0.72, 1]], 3: [[0.23, 0], [0.5, 1], [0.77, 0]],
+    4: [[0.22, 1], [0.33, 0], [0.70, 1], [0.79, 0]], 5: [[0.17, 0], [0.33, 1], [0.5, 0], [0.67, 1], [0.83, 0]] };
+  function layout() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    const gy = (H * (live.ground?.pct ?? 84)) / 100;
+    const portrait = H > W;
+    const u = Math.max(64, Math.min(H * 0.3, W * 0.36));
+    const coverW = portrait ? Math.max(112, Math.min(W * 0.38, H * 0.24)) : Math.max(100, Math.min(H * 0.36, W * 0.2));
+    const data = (k) => (sc.props || []).find((p) => String(p.k || p.pic) === k) || {};
+    const els = [...propsEl.querySelectorAll('.prop')].sort((a, b) => (Number(data(a.dataset.k).x) || 0) - (Number(data(b.dataset.k).x) || 0));
+    const n = els.length;
+    if (!n) return;
+    const hidden = els.map((el) => data(el.dataset.k)).filter((p) => p.hideBehind);
+    const avg = hidden.reduce((a, p) => a + (Number(p.s) || 1), 0) / (hidden.length || 1);
+    const items = els.map((el, i) => {
+      const p = data(el.dataset.k), s = Number(p.s) || 1;
+      const slot = SLOTS[n]?.[i] || [(i + 0.5) / n, i % 2];
+      const depth = slot[1] ? 1.04 : 0.95;
+      let box;
+      const cover = el.querySelector(':scope > .cover > svg');
+      if (cover) {
+        const bw = (bodyOf(cover, 'cover:' + el.dataset.cover)?.w || 85) / 100;
+        const cs = Math.min(2, Number(p.coverS) || 1);
+        const rel = Math.max(0.95, Math.min(1.1, Math.sqrt(s / avg)));
+        box = Math.min(u * 1.4, (coverW * rel * depth) / (1.06 * cs * bw));
+      } else if (p.pic === 'host') box = u * Math.max(0.95, Math.min(1.1, s)); // 다른 장면의 주인공과 같은 크기
+      else box = Math.max(90, Math.min(u * 1.2, u * s)) * depth;
+      return { el, slot, box };
+    });
+    const big = Math.max(...items.map((x) => x.box));
+    const front = Math.max(gy, Math.min(H - Math.max(18, big * 0.16), gy + big * 1.05));
+    for (const { el, slot: [fx, row], box } of items) {
+      el.classList.add('find-spot');
+      const x = Math.max(box * 0.5, Math.min(W - box * 0.5, W * fx));
+      Object.assign(el.style, { left: x.toFixed(1) + 'px', top: (row ? front : gy).toFixed(1) + 'px', height: box.toFixed(1) + 'px', zIndex: row ? '2' : '1' });
+      el.classList.toggle('cover-left', fx > 0.6); // 나온 뒤 가림 그림은 무대 안쪽으로 비켜요
+    }
+    live.find = { cover: Math.round(coverW), front: Math.round(front), back: Math.round(gy) };
+  }
+  env.st.relayout = layout;
+  layout();
 
   // 빈 곳: 무대가 살짝 흔들려요
   const onEmpty = (e) => {
@@ -331,17 +377,22 @@ export async function sortType(env, sc) {
   function layout() {
     const W = stage.clientWidth, H = stage.clientHeight;
     if (!W || !H) return;
-    const gy = (H * (live.ground?.pct ?? 84)) / 100;
+    // 세로는 통을 바닥선보다 조금 앞(아래)에 놓아 위 하늘을 줄여요
+    const gy = (H * (live.ground?.pct ?? 84)) / 100 + (H > W ? H * 0.08 : 0);
     const B = Math.max(96, Math.min(H * 0.34, W * (bins.length > 1 ? 0.4 : 0.5), 300));
     const binTop = Math.min(gy - B * 0.88, H - B - 4);
+    // 주인공은 왼쪽 아래 땅에 크게(다른 장면 크기의 60% 이상)
+    const u = Math.max(64, Math.min(H * 0.3, W * 0.36));
+    if (!hostEl.hidden) {
+      const hs = Math.max(u * 0.65, Math.min(u * 0.9, H - (binTop + B) - 6));
+      Object.assign(hostEl.style, { width: hs + 'px', left: W * 0.015 + 'px', top: H - hs - 6 + 'px' });
+    }
     const centers = bins.length > 1 ? [0.26, 0.74] : [0.5];
     binEls.forEach((el, n) => Object.assign(el.style, { width: B + 'px', height: B + 'px', left: W * centers[n] - B / 2 + 'px', top: binTop + 'px' }));
 
     const gap = Math.max(10, W * 0.025), shelf = 14, pad = 8;
     const scales = items.map((it) => Math.max(0.6, Math.min(1.6, Number(it.s) || 1)));
     const maxS = Math.max(...scales), minS = Math.min(...scales);
-    const hostW = hostEl.hidden ? 0 : hostEl.offsetLeft + hostEl.offsetWidth;
-    const hostH = hostEl.hidden ? 0 : hostEl.offsetTop + hostEl.offsetHeight;
     const plan = (rowCount, topLimit) => {
       const per = Math.ceil(items.length / rowCount);
       const rows = [];
@@ -364,14 +415,9 @@ export async function sortType(env, sc) {
       const two = plan(2, topLimit);
       return one.over || two.unit > one.unit ? two : one;
     };
-    // 안내 캐릭터(왼쪽 위)와 겹치면 그 아래부터
-    let topLimit = 4, p = choose(topLimit);
-    const room = () => binTop - pad - topLimit - p.total;
-    let y = topLimit + Math.max(0, room()) * 0.7;
-    if (hostW && y < hostH + 4 && (W - Math.max(...p.widths)) / 2 < hostW + 4) {
-      topLimit = hostH + 4; p = choose(topLimit);
-      y = topLimit + Math.max(0, room()) * 0.7;
-    }
+    // 선반은 통 바로 위에(멀면 어디에 넣는지 안 이어져요)
+    const topLimit = 4, p = choose(topLimit);
+    let y = Math.max(topLimit, binTop - pad - p.total - Math.min(24, H * 0.04));
     layer.querySelectorAll('.sort-shelf').forEach((x) => x.remove());
     p.rows.forEach((r, n) => {
       const hh = p.heights[n];

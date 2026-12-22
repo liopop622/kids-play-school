@@ -373,8 +373,20 @@ export default async function run({ browser, url, sink }) {
             await sleep(700); // 나타나는 움직임이 끝난 뒤
             const r = await page.evaluate(() => {
               const S = document.querySelector('.stage').getBoundingClientRect();
-              return { S: { x: S.left, y: S.top, w: S.width, h: S.height }, t: window.__QA.targets().filter((t) => /^(find|item|bin):/.test(t.id)).map((t) => ({ ...t, hit: document.elementFromPoint(t.cx, t.cy)?.closest('[data-tap]')?.dataset.tap || null })) };
+              const st = window.__QA.stage();
+              return { covers: st.props.filter((p) => p.cover).map((p) => ({ k: p.k, w: p.vis.w })), top: Math.min(...st.props.map((p) => p.vis.y)), host: st.host,
+                S: { x: S.left, y: S.top, w: S.width, h: S.height }, t: window.__QA.targets().filter((t) => /^(find|item|bin):/.test(t.id)).map((t) => ({ ...t, hit: document.elementFromPoint(t.cx, t.cy)?.closest('[data-tap]')?.dataset.tap || null })) };
             });
+            if (c.sc.type === 'find') {
+              // M2-R1: 숨은 곳 그림은 만 3세가 알아보고 누를 만큼 크게, 화면 위 빈 하늘은 절반 이하
+              const min = dev === '아이폰 세로' ? 100 : 90;
+              for (const x of r.covers) if (x.w < min) { rep.fail(`${at}: 숨은 곳 '${x.k}' 그림 폭이 ${x.w}px (최소 ${min})`); bad++; }
+              const sky = (r.top - r.S.y) / r.S.h;
+              if (sky > 0.5) { rep.fail(`${at}: 무대 위쪽 빈 하늘이 ${Math.round(sky * 100)}% (절반 이하여야 해요)`); bad++; }
+            } else if (r.host) {
+              const u = Math.max(64, Math.min(r.S.h * 0.3, r.S.w * 0.36));
+              if (r.host.w < u * 0.6) { rep.fail(`${at}: 주인공이 ${r.host.w}px (다른 장면 ${Math.round(u)}px 의 60% 이상이어야 해요)`); bad++; }
+            }
             const want = c.sc.type === 'find' ? c.sc.targets.length : c.sc.items.length + c.sc.bins.length;
             if (r.t.length !== want) { rep.fail(`${at}: 누를 곳이 ${r.t.length}개 (기대 ${want})`); bad++; }
             for (const t of r.t) {

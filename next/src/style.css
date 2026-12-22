@@ -140,6 +140,9 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* 배경은 한 단계 뒤로: 채도를 낮추고 살짝 밝게 + 옅은 흰 안개. 따로 합성 레이어라 장면당 한 번만 그려요.
    (HTML 요소의 CSS filter — Safari 는 SVG 안 <g> 에는 적용하지 않아요) */
 .stage-bg { position: absolute; inset: 0; filter: saturate(.62) brightness(1.03); transform: translateZ(0); }
+.bg-pic { position: absolute; left: 0; right: 0; top: 0; height: 100%; }
+.bg-pic > svg { display: block; width: 100%; height: 100%; }
+.bg-floor { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, var(--floor, #E8E4DC) 36px); }
 .stage-bg::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.16); pointer-events: none; }
 .level-art .level-bg { filter: saturate(.62) brightness(1.03); }
 /* 누를 수 있는 것·주인공은 흰 스티커 테두리: 세 방향 drop-shadow(블러 0)라 가벼워요. 발밑 그림자는 그림 안에 있어요. */
@@ -247,6 +250,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 @media (orientation: landscape) and (max-height: 700px) {
   .bar { padding-top: calc(4px + var(--sat)); padding-bottom: 4px; }
   .play-wrap { flex-direction: row; }
+  .play-wrap.no-tray .tray, .play-wrap.no-tray-l .tray { display: none; }
   .stage { flex: 1; height: auto; min-height: 0; }
   .tray { flex: none; width: 28%; max-width: 260px; min-height: 0; flex-direction: column; }
   .choices { flex-direction: column; height: 100%; gap: 3%; }
@@ -544,7 +548,13 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 .prop.glow .inner, .prop.glow .cover { filter: var(--sticker) drop-shadow(0 0 14px var(--gold)) drop-shadow(0 0 6px var(--gold)); }
 .prop.glow .peek { animation: glow 1s ease-in-out infinite; }
 .sort-layer { position: absolute; inset: 0; pointer-events: none; }
-.sort-shelf { position: absolute; height: 14px; border-radius: 8px; background: #C98F5A; border: 2px solid #fff; box-shadow: 0 5px 0 rgba(43,36,64,.14); pointer-events: none; }
+.sort-shelf { position: absolute; height: 16px; border-radius: 9px; background: rgba(255,255,255,.62); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 6px 12px rgba(43,36,64,.18); pointer-events: none; } /* 어느 배경에도 어울리는 반투명 받침 */
+/* 찾기 배치(findsort.js): 발(88%)을 정한 높이에 */
+.prop.find-spot { transform: translate(-50%, -88%); }
+.prop.find-spot .hit { top: 52%; }
+.prop.find-spot.popped { z-index: 3 !important; } /* 나온 친구는 앞줄 가림 그림보다 앞 */
+.prop.find-spot.popped .cover { transform: translate(40%, 26%) scale(calc(.68 * var(--cover-s, 1))); }
+.prop.find-spot.popped.cover-left .cover { transform: translate(-40%, 26%) scale(calc(.68 * var(--cover-s, 1))); }
 .sort-bin, .sort-item { position: absolute; cursor: pointer; pointer-events: auto; }
 .sort-bin .inner, .sort-item .inner { width: 100%; height: 100%; filter: var(--sticker); }
 .sort-item { z-index: 2; touch-action: none; transition: translate .4s cubic-bezier(.3,1.2,.5,1), scale .4s, opacity .2s; }

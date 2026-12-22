@@ -25,6 +25,7 @@ export const SHOW_ANIMS = ['board', 'pop', 'jump'];
 export const FX = ['go', 'launch', 'splash', 'grow', 'fill'];
 // 주인공이 이미 타고 있는 그림(동물 탄 버스 등): 이 그림이 무대에 있으면 구석 안내 캐릭터는 숨겨요. 장면에 hostHidden:true 를 적어도 숨겨요.
 export const HOST_ABOARD = ['bus-full'];
+const FLOOR_FADE = 36; // 배경 아래끝과 바닥색이 겹쳐 번지는 높이(style.css .bg-floor 와 같음)
 const FX_MS = { go: 1300, launch: 1400, splash: 900, grow: 700, fill: 1000 };
 
 function shuffle(a) {
@@ -81,7 +82,9 @@ export default {
     audio.music(w.bgm || w.id);
 
     // ---- 화면 ----
-    const bgEl = h('div', { class: 'stage-bg' });
+    const bgFloor = h('div', { class: 'bg-floor' });
+    const bgPic = h('div', { class: 'bg-pic' });
+    const bgEl = h('div', { class: 'stage-bg' }, bgPic, bgFloor);
     const propsEl = h('div', { class: 'props' });
     const overlay = h('div', { class: 'stage-over' });
     const hostEl = h('div', { class: 'stage-host bob' });
@@ -166,12 +169,45 @@ export default {
       const gy = groundOf(st.sc.bg);
       const k = Math.max(W / 1600, H / 1000);
       const off = (1000 * k - H) / 2;
-      const pct = Math.max(55, Math.min(97, ((gy * k - off) / H) * 100));
+      let pct = Math.max(55, Math.min(97, ((gy * k - off) / H) * 100));
+      // 땅이 넓게 필요한 장면(찾기·분류, 가로의 6개 이상 세기)은 배경을 위로 올려 잘라요. 아래 빈 곳은 바닥색으로 이어요.
+      const want = groundWanted(st.sc, W, H);
+      const crop = want != null && want * 100 < pct - 0.5;
+      if (crop) {
+        const kk = Math.max(W / 1600, (want * H) / gy);
+        Object.assign(bgPic.style, { top: (want * H - gy * kk).toFixed(1) + 'px', height: (1000 * kk).toFixed(1) + 'px' });
+        const end = want * H + (1000 - gy) * kk;
+        bgFloor.style.top = (end - FLOOR_FADE).toFixed(1) + 'px';
+        bgFloor.hidden = end >= H;
+        pct = want * 100;
+      } else { bgPic.style.top = bgPic.style.height = ''; bgFloor.hidden = true; }
       stage.style.setProperty('--ground', pct.toFixed(2) + '%');
       live.ground = { pct: +pct.toFixed(2), units: gy };
+      st.relayout?.();
       clampProps();
       layoutCount();
-      st.relayout?.();
+    }
+    // 바닥선을 무대의 몇 % 에 둘지(null = 그림 그대로)
+    function groundWanted(sc, W, H) {
+      if (sc.type === 'find') return W > H ? 0.64 : 0.58; // 세로는 빈 하늘이 절반을 넘지 않게
+      if (sc.type === 'sort') return W > H ? 0.64 : 0.62;
+      if (sc.type === 'count' && (sc.n | 0) >= 6 && W > H && H < 600) return (H - 84) / H; // 두 줄(64px)이 모두 땅 위
+      return null;
+    }
+    // 배경의 맨 아래 바닥 면 색(그림 SVG 에서 읽어요)
+    function floorColor() {
+      const svg = bgPic.querySelector('svg');
+      if (!svg) return null;
+      for (const e of [...svg.querySelectorAll('path,rect')].reverse()) {
+        if (e.closest('defs,clipPath,mask,pattern')) continue;
+        let b; try { b = e.getBBox(); } catch { continue; }
+        if (b.width < 1590 || b.y < 500 || b.y + b.height < 999) continue;
+        const fill = e.getAttribute('fill') || '';
+        const id = /url\(#([^)]+)\)/.exec(fill)?.[1];
+        if (!id) return fill || null;
+        return svg.querySelector('#' + CSS.escape(id) + ' stop:last-of-type')?.getAttribute('stop-color') || null;
+      }
+      return null;
     }
     // 소품이 무대 밖으로 잘리지 않게: 눈에 보이는 몸통이 무대 안(양옆 1%)에 들어오도록 x 를 자동으로 보정해요(margin-left).
     // 아이폰 세로처럼 좁은 무대에서 가장자리 소품(종려나무·강아지·로켓)이 잘리는 걸 막아요. 작가 데이터는 그대로.
@@ -997,7 +1033,11 @@ export default {
       const noDecor = sc.type === 'count';
       // 보기 칸이 없는 유형은 세로에서 무대를 크게(style.css .no-tray)
       stage.parentElement.classList.toggle('no-tray', sc.type === 'find' || sc.type === 'sort');
-      bgEl.innerHTML = sceneArt(sc.bg, noDecor ? { decor: false } : undefined);
+      bgPic.innerHTML = sceneArt(sc.bg, noDecor ? { decor: false } : undefined);
+      bgFloor.style.setProperty('--floor', floorColor() || '#E8E4DC');
+      // 가로 화면에서 보기 칸이 비는 유형은 무대를 넓게
+      stage.parentElement.classList.toggle('no-tray-l', sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length));
+      hostEl.style.left = hostEl.style.top = hostEl.style.width = '';
       propsEl.innerHTML = '';
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));
       // 주인공이 무대에 소품으로 나오면 구석 안내 캐릭터는 숨겨요(한 화면에 두 번 나오지 않게)
