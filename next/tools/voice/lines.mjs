@@ -78,6 +78,7 @@ const used = new Set();
 for (const w of WORLDS) {
   const lang = w.lang;
   commonLines(w.id, lang);
+  const stickers = new Set(); // 이 월드의 판이 주는 스티커 그림
   for (const r of w.regions || []) {
     add(w.id, lang, r.name, `${w.id}.regions.${r.id}.name`);
     for (const id of r.levels || []) {
@@ -85,11 +86,13 @@ for (const w of WORLDS) {
       if (!exists(f)) { console.error(`(아직 없음) ${f}`); continue; }
       used.add(id + '.js');
       const lv = (await imp(f)).default;
+      if (lv.sticker) stickers.add(lv.sticker);
       walk(w.id, lang, lv, id);
     }
   }
   for (const [stage, items] of Object.entries(BANK[w.id] || {})) {
-    (items || []).forEach((it, i) => { if (w.id !== 'num') add(w.id, lang, it.word, `bank.${w.id}.${stage}[${i}].word`); });
+    // 숫자 월드 낱말은 스티커북에서 스티커 이름으로 읽어요(스티커로 쓰는 그림만).
+    (items || []).forEach((it, i) => { if (w.id !== 'num' || stickers.has(it.pic)) add(w.id, lang, it.word, `bank.${w.id}.${stage}[${i}].word`); });
   }
 }
 // 지도에 아직 안 걸린 판 파일도 뽑아 둠 (작가가 쓰는 중)
