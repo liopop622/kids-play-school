@@ -1,4 +1,5 @@
 // next/art/maps.js — 월드 지도 그림 3장 (T-019), 아트 v3 (scenes3.js 조각 재사용). viewBox 0 0 1000 1600 (세로 기준, 가로 화면은 엔진이 가운데 기준으로 맞춤).
+// 그림은 viewBox 밖으로도 이어진다(overflow="visible"): 가로 폭 150%, 세로 높이 100% 까지 땅·하늘·바다·우주 (M2 R5). viewBox·spots 는 그대로.
 // 지역 4곳이 아래(지역 1)에서 위(지역 4)로 굽은 길로 이어진다. 표지는 worlds.js 지역과 같다:
 //  ko  버스 정류장 · 동물 농장 · 알록달록 시장 · 놀이 공원(대관람차)
 //  en  Sunny Beach(파라솔) · Coral Reef(산호) · Treasure Island(보물 상자) · Deep Sea(커다란 조개 + 해파리)
@@ -37,7 +38,19 @@ function route(worldId, L) {
     d += ` C${c1.map(r1).join(' ')} ${c2.map(r1).join(' ')} ${p2.map(r1).join(' ')}`;
     for (let t = 0; t <= 1; t += 0.05) { const m = 1 - t; samples.push([m * m * m * p1[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * p2[0], m * m * m * p1[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * p2[1]]); }
   }
-  return { d, samples, sp };
+  // 화면 끝까지: viewBox 밖에서 들어오는(가로판은 나가기도 하는) 길 꼬리. 안쪽 길 모양은 그대로
+  const nums = d.match(/-?[\d.]+/g).map(Number), tail = [];
+  const bez = (a, b, c, e) => { for (let t = 0; t <= 1; t += 0.02) { const m = 1 - t; tail.push([0, 1].map(j => m * m * m * a[j] + 3 * m * m * t * b[j] + 3 * m * t * t * c[j] + t * t * t * e[j])); } };
+  const s0 = pts[0], h1 = [nums[2], nums[3]], c2 = [s0[0] - (h1[0] - s0[0]) * 1.6, s0[1] - (h1[1] - s0[1]) * 1.6];
+  const a = L ? [-2600, s0[1] + 120] : [s0[0] + (worldId === 'en' ? -90 : 90), 3400];
+  const c1 = L ? [-1500, s0[1] - 160] : [a[0] - 260, 2500];
+  bez(a, c1, c2, s0);
+  d = `M${a.map(r1).join(' ')} C${[...c1, ...c2, ...s0].map(r1).join(' ')} ` + d.slice(d.indexOf('C'));
+  if (L) {
+    const e = pts[pts.length - 1], n = nums.length, q = [2 * e[0] - nums[n - 4], 2 * e[1] - nums[n - 3]], q2 = [3100, e[1] + 220], z = [4200, e[1] - 60];
+    bez(e, q, q2, z); d += ` C${[...q, ...q2, ...z].map(r1).join(' ')}`;
+  }
+  return { d, samples, sp, tail };
 }
 // 길 그리기: 흰 테두리 띠 → 몸통 → 점선
 function road(d, o) {
@@ -98,15 +111,50 @@ const parkDeco = (K) => tree(K, 170, 4, 0.6); // 관람차 옆 나무: 누를 �
 
 const sizeOf = (L) => (L ? [1600, 1000] : [1000, 1600]);
 
+// ---------- 화면 끝까지 (viewBox 밖): 가로 폭의 150%, 세로 높이의 100% 까지 ----------
+const bleedBox = (W, H) => ({ x0: -1.5 * W, x1: 2.5 * W, y0: -H, y1: 2 * H });
+const wide = (B, y0, y1, fill, e = '') => rc(B.x0, y0, B.x1 - B.x0, y1 - y0, 0, fill, e);
+// 밖에 드문드문: 격자 + 흔들기. 안쪽(x 30~W-30, y yTop~yBot)은 건너뜀. 난수는 안쪽과 따로라 안쪽 배치는 그대로
+function scatter(W, H, o, make) {
+  let q = o.seed;
+  const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  const B = bleedBox(W, H), out = [];
+  for (let gy = o.top; gy < (o.bottom ?? B.y1); gy += o.step) for (let gx = B.x0; gx < B.x1; gx += o.step) {
+    const x = gx + rr() * o.step * 0.8, y = gy + rr() * o.step * 0.8, t = rr(), k = rr();
+    if (rr() > o.p) continue;
+    if (x > 40 && x < W - 40 && y < H - 30 && y > (o.inTop ?? -1e9)) continue;
+    if (o.road && o.road.some(p => Math.hypot(p[0] - x, p[1] - y) < 130)) continue;
+    out.push({ x, y, t, k });
+  }
+  return out.sort((a, b) => a.y - b.y).map(make).join('');
+}
+// 언덕 능선: 안쪽 곡선(inner: M 뒤 ~ x=W 까지)을 두고 양옆을 같은 높이의 봉우리로 이어 붙인 한 장의 면 (이음새 없음)
+function ridge(B, W, yL, yR, inner, up, bottom, step) {
+  let d = `M${B.x0} ${yL}`;
+  const n = Math.ceil(-B.x0 / step), w = -B.x0 / n;
+  for (let i = 0; i < n; i++) { const a = B.x0 + i * w; d += ` C${r1(a + w * 0.3)} ${yL - up * (i % 2 ? 0.7 : 1)} ${r1(a + w * 0.7)} ${yL - up * (i % 2 ? 0.7 : 1)} ${r1(a + w)} ${yL}`; }
+  d += ' ' + inner;
+  const m = Math.ceil((B.x1 - W) / step), v = (B.x1 - W) / m;
+  for (let i = 0; i < m; i++) { const a = W + i * v; d += ` C${r1(a + v * 0.3)} ${yR - up * (i % 2 ? 1 : 0.7)} ${r1(a + v * 0.7)} ${yR - up * (i % 2 ? 1 : 0.7)} ${r1(a + v)} ${yR}`; }
+  return d + ` L${B.x1} ${bottom} L${B.x0} ${bottom} Z`;
+}
+// 지도 SVG: viewBox 밖 그림이 보이게 (엔진은 화면 쪽에서 잘라요)
+const mapSvg = (K, s, L, id) => K.svg(s, L ? VBL : VB, `art map map-${id}` + (L ? ' map-land' : '')).replace('<svg ', '<svg overflow="visible" data-bleed="true" ');
+
 function mapKo(L) {
   const K = kit3(L ? 'mapkol' : 'mapko'); const R = route('ko', L); seed = 11; FAR = L ? 200 : 250;
   const [W, H] = sizeOf(L), top = L ? 250 : 180;
-  let s = rc(0, 0, W, H, 0, K.lin('sky', [[0, '#9ED8FF'], [(top - 60) / H, '#CDEBFF'], [(top + 20) / H, '#F6FCFF']]));
+  const B = bleedBox(W, H);
+  let s = wide(B, B.y0, H, K.linU('sky', [[0, '#9ED8FF'], [(top - 60) / H, '#CDEBFF'], [(top + 20) / H, '#F6FCFF']], 0, H));
+  // 위쪽·양옆 하늘의 구름
+  const cl = K.sym('cloud', () => cloud(0, 0, 1));
+  s += scatter(W, H, { seed: 5, step: 330, p: 0.45, top: B.y0, bottom: (L ? 140 : 80), inTop: -60 }, o => cl(o.x, o.y, 0.45 + o.k * 0.45));
   s += L ? sun(K, 220, 100, 50) + cloud(700, 90, 0.9) + cloud(1240, 150, 0.65) + cloud(480, 170, 0.5) + cloud(1500, 70, 0.55)
     : sun(K, 180, 70, 40) + cloud(560, 70, 0.75) + cloud(860, 130, 0.55) + cloud(380, 140, 0.45);
-  s += pa(L ? 'M0 270 C200 190 420 180 620 250 C820 170 1100 170 1300 250 C1440 200 1540 210 1600 240 L1600 400 L0 400 Z'
-    : 'M0 190 C120 120 260 110 380 170 C520 100 700 100 840 170 C920 130 960 140 1000 170 L1000 300 L0 300 Z', grad(K, 'far', '#D9F6E0', '#BDEBCB'));
-  s += pa(`M0 ${top + 20} C${W * 0.2} ${top - 30} ${W * 0.4} ${top + 30} ${W * 0.55} ${top + 10} C${W * 0.7} ${top - 20} ${W * 0.85} ${top + 20} ${W} ${top} L${W} ${H} L0 ${H} Z`, K.lin('grass', [[0, '#D0F4A8'], [0.4, '#B0E886'], [1, '#8FD968']]));
+  s += pa(L ? ridge(B, W, 270, 240, 'L0 270 C200 190 420 180 620 250 C820 170 1100 170 1300 250 C1440 200 1540 210 1600 240', 70, 400, 460)
+    : ridge(B, W, 190, 170, 'L0 190 C120 120 260 110 380 170 C520 100 700 100 840 170 C920 130 960 140 1000 170', 60, 300, 340), K.linU('far', [[0, '#D9F6E0'], [1, '#BDEBCB']], L ? 190 : 110, L ? 400 : 300));
+  s += pa(ridge(B, W, top + 20, top, `L0 ${top + 20} C${W * 0.2} ${top - 30} ${W * 0.4} ${top + 30} ${W * 0.55} ${top + 10} C${W * 0.7} ${top - 20} ${W * 0.85} ${top + 20} ${W} ${top}`, 34, B.y1, 520), K.linU('grass', [[0, '#D0F4A8'], [0.4, '#B0E886'], [1, '#8FD968']], top - 20, H));
+  s += scatter(W, H, { seed: 9, step: 420, p: 0.8, top: top + 130, inTop: top + 60 }, o => el(o.x, o.y, 140 + o.k * 140, 24 + o.t * 16, o.t < 0.5 ? '#D9F8B4' : '#8FD968', 'opacity=".35"'));
   for (let i = 0; i < 16; i++) s += el(rnd() * W, (L ? 380 : 300) + rnd() * (H - (L ? 400 : 330)), 140 + rnd() * 140, 24 + rnd() * 16, i % 2 ? '#D9F8B4' : '#8FD968', 'opacity=".35"');
   const pond = L ? [1330, 440] : [130, 1180];
   s += el(pond[0], pond[1], 126, 46, '#FFF0C4') + el(pond[0], pond[1] - 4, 110, 36, grad(K, 'pond', '#9BEAE6', '#4FBCEC')) + gloss(pond[0] - 55, pond[1] - 16, 24, 7, -10) + el(pond[0] + 40, pond[1] + 6, 22, 8, P.green[1]);
@@ -124,11 +172,19 @@ function mapKo(L) {
     else if (t < 0.52) s += bush(K, x, y, sc);
     else s += flower(K, x, y, ['#FFAFC0', '#FFDD55', '#FFFFFF', '#FF8A78'][i % 4], 1.15) + flower(K, x + 30, y + 10, ['#FFFFFF', '#FFAFC0'][i % 2], 0.9);
   });
+  // 밖의 나무·덤불·꽃
+  const FL = ['#FFAFC0', '#FFDD55', '#FFFFFF', '#FF8A78'];
+  const tr = K.sym('tree', () => tree(K, 0, 0, 1)), pn = K.sym('pine', () => pine(K, 0, 0, 1)), bs = K.sym('bush', () => bush(K, 0, 0, 1));
+  const fl = FL.map((c, i) => K.sym('flower' + i, () => flower(K, 0, 0, c, 1.15) + flower(K, 30, 10, FL[(i + 2) % 4], 0.9)));
+  s += scatter(W, H, { seed: 31, step: 215, p: 0.68, top: top + 90, inTop: top + 60, road: R.tail }, o => {
+    const sc = (0.3 + Math.min(1, o.y / H) * 0.36) * (L ? 0.9 : 1);
+    return o.t < 0.24 ? tr(o.x, o.y, sc * 0.95) : o.t < 0.34 ? pn(o.x, o.y, sc * 0.85) : o.t < 0.52 ? bs(o.x, o.y, sc) : fl[Math.floor(o.k * 4)](o.x, o.y, 1);
+  });
   [[busStopMark, 1.3], [farmMark, 1.2], [marketMark, 1.15], [parkMark, 1.0, parkDeco]].forEach(([f, k, deco], i) => {
     const at = (body) => g(R.sp[i][0], R.sp[i][1], k * (L ? 0.8 : 1), body);
     s += spot(i, at(f(K))) + (deco ? at(deco(K)) : '');
   });
-  return K.svg(s, L ? VBL : VB, 'art map map-ko' + (L ? ' map-land' : ''));
+  return mapSvg(K, s, L, 'ko');
 }
 
 // ================= 영어 바다 =================
@@ -180,15 +236,28 @@ function deepMark(K) {
 function mapEn(L) {
   const K = kit3(L ? 'mapenl' : 'mapen'); const R = route('en', L); seed = 23; FAR = L ? 200 : 250;
   const [W, H] = sizeOf(L);
-  let s = rc(0, 0, W, H, 0, K.lin('sea', [[0, '#5FB8EE'], [0.35, '#66CFEA'], [0.7, '#7FE0E0'], [1, '#C4F6EE']]));
-  [[120, 0.22], [430, 0.14], [760, 0.1]].forEach(([x, o]) => s += pa(`M${x} 0 L${x + 130} 0 L${x + 500} ${H} L${x + 250} ${H} Z`, K.lin('ray' + x, [[0, '#FFFFFF', o], [1, '#FFFFFF', 0]])));
+  const B = bleedBox(W, H);
+  let s = wide(B, B.y0, B.y1, K.linU('sea', [[0, '#5FB8EE'], [0.35, '#66CFEA'], [0.7, '#7FE0E0'], [1, '#C4F6EE']], 0, H));
+  // 햇살: 위아래 모두 옅어지며 끝남 (가장자리에 선이 생기지 않게)
+  const rays = [[-1100, 0.1], [-520, 0.16], [120, 0.22], [430, 0.14], [760, 0.1], [1350, 0.14], [1980, 0.1]];
+  rays.forEach(([x, o], i) => { const k = 250 / H, top = -0.6 * H; s += pa(`M${r1(x + k * top)} ${top} L${r1(x + 130 + k * top)} ${top} L${x + 500} ${H * 1.2} L${x + 250} ${H * 1.2} Z`,
+    K.linU('ray' + i, [[0, '#FFFFFF', 0], [0.6 / 1.6, '#FFFFFF', o], [1, '#FFFFFF', 0]], top, H)); });
   s += el(130, 30, 260, 110, K.rad('glow', [[0, '#FFFFFF', 0.75], [1, '#FFFFFF', 0]]));
   for (let i = 0; i < (L ? 46 : 40); i++) { const x = rnd() * W, y = L ? 60 + rnd() * 880 : 120 + rnd() * 1450, w = 28 + rnd() * 26; if (!far(x, y, R)) continue; s += ln(`M${r1(x - w)} ${r1(y)} q${r1(w / 2)} -13 ${r1(w)} 0 t${r1(w)} 0`, '#FFFFFF', 7, 'opacity=".7"'); }
   for (let i = 0; i < 12; i++) { const x = rnd() * W, y = L ? 100 + rnd() * 700 : 150 + rnd() * 1300; if (far(x, y, R)) s += fish(r1(x), r1(y), r1(0.8 + rnd() * 0.5), ['#FFE48A', '#FFC0D0', '#FFFFFF'][i % 3], 0.9); }
   for (let i = 0; i < 20; i++) { const x = rnd() * W, y = (L ? 60 : 100) + rnd() * (L ? 800 : 1300), q = 6 + rnd() * 10; if (far(x, y, R)) s += bubble(K, r1(x), r1(y), r1(q)); }
+  // 밖의 물결·물고기·공기 방울
+  const wv = K.sym('wave', () => ln('M-40 0 q20 -13 40 0 t40 0', '#FFFFFF', 7, 'opacity=".7"'));
+  const fs = ['#FFE48A', '#FFC0D0', '#FFFFFF'].map((c, i) => K.sym('fish' + i, () => fish(0, 0, 1, c, 0.9)));
+  const bb = K.sym('bubble', () => bubble(K, 0, 0, 10));
+  s += scatter(W, H, { seed: 41, step: 240, p: 0.75, top: B.y0, road: R.tail }, o => o.t < 0.6 ? wv(o.x, o.y, 0.8 + o.k * 0.5) : o.t < 0.76 ? fs[Math.floor(o.k * 3)](o.x, o.y, 0.8 + o.k * 0.5) : bb(o.x, o.y, 0.7 + o.k));
   s += road(R.d, { w: L ? 62 : 70, edge: '#FFFFFF', body: '#FFE3AE', dash: '#F9A54E' });
+  // 밖의 작은 섬 (야자수 · 산호 · 바위)
+  const isle = [() => sandIsle(K, 120) + palm(K, -30, -4, 0.55), () => sandIsle(K, 110) + coral(K, -40, -4, 0.8, 'pink') + coral(K, 40, 0, 0.65, 'orange') + brain(K, 0, -8, 26, 'yellow'),
+    () => sandIsle(K, 100) + rock(K, -10, 0, 0.6) + palm(K, 50, -2, 0.42, true)].map((f, i) => K.sym('isle' + i, f));
+  s += scatter(W, H, { seed: 57, step: 620, p: 0.6, top: B.y0 + 300, road: R.tail }, o => (o.x > -160 && o.x < W + 160 && o.y < H + 120) ? '' : isle[Math.floor(o.t * 3)](o.x, o.y, 0.7 + o.k * 0.45));
   [parasolMark, reefMark, treasureMark, deepMark].forEach((f, i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], L ? 0.95 : 1.15, f(K))); });
-  return K.svg(s, L ? VBL : VB, 'art map map-en' + (L ? ' map-land' : ''));
+  return mapSvg(K, s, L, 'en');
 }
 
 // ================= 숫자 우주 =================
@@ -225,16 +294,28 @@ function ringMark(K) {
 function mapNum(L) {
   const K = kit3(L ? 'mapnuml' : 'mapnum'); const R = route('num', L); seed = 37; FAR = L ? 200 : 250;
   const [W, H] = sizeOf(L);
-  let s = rc(0, 0, W, H, 0, K.lin('sky', [[0, '#5258C4'], [0.5, '#7B70DE'], [1, '#B9A0F2']]));
+  const B = bleedBox(W, H);
+  let s = wide(B, B.y0, B.y1, K.linU('sky', [[0, '#5258C4'], [0.5, '#7B70DE'], [1, '#B9A0F2']], 0, H));
   const neb = (id, c, x, y, rx, ry, a) => el(x, y, rx, ry, K.rad(id, [[0, c, 0.45], [1, c, 0]]), turn(a, x, y));
   s += neb('n1', '#F0C8FF', L ? 1100 : 720, L ? 260 : 420, 540, 200, -30) + neb('n2', '#9CEBFF', L ? 420 : 280, L ? 620 : 1020, 500, 180, 24) + neb('n3', '#FFC0DC', L ? 900 : 560, L ? 900 : 1400, 440, 150, -10);
+  [[-600, 0.2, 'n1'], [-1300, 0.7, 'n2'], [W + 600, 0.35, 'n3'], [W + 1300, 0.8, 'n1'], [W * 0.3, -0.45, 'n2'], [W * 0.7, 1.45, 'n1'], [-500, 1.3, 'n3'], [W + 500, 1.3, 'n2']].forEach(([x, y, id], i) => {
+    s += neb(id, { n1: '#F0C8FF', n2: '#9CEBFF', n3: '#FFC0DC' }[id], x, y * H, 500, 180, (i % 2 ? 24 : -26));
+  });
   const tw = K.rad('tw', [[0, '#FFFFFF', 1], [0.4, '#FFFFFF', 0.7], [1, '#FFFFFF', 0]]);
   for (let i = 0; i < (L ? 130 : 120); i++) { const x = rnd() * W, y = rnd() * H, q = 4 + rnd() * 8; if (!far(x, y, R) && rnd() < 0.5) continue; s += el(r1(x), r1(y), r1(q), r1(q), tw); }
   s += L ? planet(K, 70, 330, 46, 'aqua') + planet(K, 1530, 520, 34, 'orange', 'cream', -20) + planet(K, 800, 940, 26, 'rose')
     : planet(K, 90, 560, 46, 'aqua') + planet(K, 890, 1150, 38, 'orange', 'cream', -20) + planet(K, 880, 1500, 28, 'rose');
+  // 밖의 반짝이·행성
+  const tk = K.sym('tw', () => el(0, 0, 8, 8, tw));
+  s += scatter(W, H, { seed: 71, step: 165, p: 0.6, top: B.y0, road: R.tail }, o => tk(o.x, o.y, 0.55 + o.k * 0.9));
+  const pl = [['aqua', 'cream'], ['orange', 'cream'], ['rose', 'yellow'], ['yellow', null]].map(([c, ring], i) => K.sym('planet' + i, () => planet(K, 0, 0, 40, c, i % 2 ? null : ring, -16)));
+  s += scatter(W, H, { seed: 83, step: 520, p: 0.55, top: B.y0, road: R.tail }, o => (o.x > -90 && o.x < W + 90 && o.y > -90 && o.y < H + 90) ? '' : pl[Math.floor(o.t * 4)](o.x, o.y, 0.55 + o.k * 0.65));
   s += road(R.d, { w: L ? 56 : 64, edge: '#FFFFFF', body: '#C7B6F8', dash: '#FFDD55', dashArr: '1 30' });
+  // 밖의 작은 별·소행성
+  const ast = [() => planetoid(K, 90) + dome(K, -16, -4, 36, 'white', 'blue'), () => planetoid(K, 80) + star5(K, 0, -46, 26), () => planetoid(K, 70) + star5(K, -18, -30, 14, 'orange') + star5(K, 24, -44, 11, 'aqua')].map((f, i) => K.sym('ast' + i, f));
+  s += scatter(W, H, { seed: 97, step: 640, p: 0.55, top: B.y0 + 300, road: R.tail }, o => (o.x > -130 && o.x < W + 130 && o.y < H + 100) ? '' : ast[Math.floor(o.t * 3)](o.x, o.y, 0.7 + o.k * 0.5));
   [[rocketMark, 1.1], [moonTownMark, 1.3], [starMark, 1.1], [ringMark, 1.0]].forEach(([f, k], i) => { s += spot(i, g(R.sp[i][0], R.sp[i][1], k * (L ? 0.78 : 1), f(K))); });
-  return K.svg(s, L ? VBL : VB, 'art map map-num' + (L ? ' map-land' : ''));
+  return mapSvg(K, s, L, 'num');
 }
 
 const MAPS = { ko: mapKo, en: mapEn, num: mapNum };

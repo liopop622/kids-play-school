@@ -43,6 +43,17 @@ export function kit3(name) {
       const id = pre + tag;
       return def(id, `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops(list)}</linearGradient>`);
     },
+    // 그림 좌표로 정한 그라데이션 (끝 색이 밖으로 이어짐: 화면 끝까지 그리는 지도용)
+    linU(tag, list, y1, y2) {
+      const id = pre + tag;
+      return def(id, `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}">${stops(list)}</linearGradient>`);
+    },
+    // 되풀이 장식: 한 번만 정의하고 <use> 로 (tag 마다 처음 정의를 씀)
+    sym(tag, make) {
+      const id = pre + 's-' + tag;
+      if (!defs.has(id)) { const body = make(); defs.set(id, `<g id="${id}">${body}</g>`); }
+      return (x, y, k = 1) => `<use href="#${id}" transform="translate(${r(x)} ${r(y)}) scale(${Math.round(k * 100) / 100})"/>`;
+    },
     rad(tag, list) {
       const id = pre + tag;
       return def(id, `<radialGradient id="${id}">${stops(list)}</radialGradient>`);

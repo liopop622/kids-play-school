@@ -147,6 +147,9 @@ const corners = K => bush(K, 40, 1012, 1.7) + bush(K, 1565, 1012, 1.6);
 const flowers = (K, list, y = 950) => list.map(([x, c], i) => flower(K, x, y + (i % 2) * 14, c)).join('');
 const PINK = '#FFAFC0', WHITE = '#FFFFFF', SUNNY = '#FFDD55';
 
+// 흐린 빛 덮개: 맨 아래 120 에서 0 으로 (무대 아래를 바닥색으로 이을 때 색이 어긋나지 않게)
+const shade = (K, tag, o) => rc(0, 0, 1600, 1000, 0, K.lin(tag, [[0, '#5E6A9E', o], [0.88, '#5E6A9E', o], [1, '#5E6A9E', 0]]), 'data-shade="1"');
+
 // ================= 장면 =================
 const DRAW = {
   'town-road'(K, D) {
@@ -188,8 +191,8 @@ const DRAW = {
     if (wide) {
       // 넓은 바다: 물이 아래 끝까지(가운데), 모래는 아래 두 귀퉁이. 맨 아래 전폭 면이 바다라 무대의 남는 아래도 물색
       s += wave(470, 850, 120) + wave(960, 880, 130) + wave(690, 950, 120);
-      const L = 'M0 800 C140 806 250 860 320 920 C370 964 394 984 400 1000', R = 'M1600 796 C1460 804 1350 856 1280 920 C1234 962 1208 984 1200 1000';
-      s += pa(L + ' L0 1000 Z', K.lin('sand', [[0, '#FFF0C4'], [1, '#FFD995']])) + pa(R + ' L1600 1000 Z', K.lin('sand', [[0, '#FFF0C4'], [1, '#FFD995']]));
+      const L = 'M0 800 C140 806 250 850 320 904 C372 946 300 968 190 966 C110 964 50 958 0 964', R = 'M1600 796 C1460 804 1350 848 1280 904 C1228 946 1300 968 1410 966 C1490 964 1550 958 1600 964';
+      s += pa(L + ' Z', K.lin('sand', [[0, '#FFF0C4'], [1, '#FFD995']])) + pa(R + ' Z', K.lin('sand', [[0, '#FFF0C4'], [1, '#FFD995']]));
       s += ln(L, '#FFFFFF', 16) + ln(R, '#FFFFFF', 16);
     } else {
     // 물가
@@ -199,7 +202,7 @@ const DRAW = {
       seed = 3; for (let i = 0; i < 40; i++) s += el(rnd() * 1600, 830 + rnd() * 160, 4, 2.6, '#F2C77E', 'opacity=".7"');
     }
     // 파라솔 + 돗자리 + 비치볼 (왼쪽 끝에 작게: 주인공 뒤를 비워 둠)
-    s += `<g transform="translate(${wide ? '6 990' : '40 910'}) scale(${wide ? 0.48 : 0.66}) translate(-100 -910)">`;
+    s += `<g transform="translate(${wide ? '6 946' : '40 910'}) scale(${wide ? 0.48 : 0.66}) translate(-100 -910)">`;
     s += shadow(K, 270, 912, 170, 20) + pa('M130 880 L380 872 Q408 910 392 914 L130 922 Q108 918 130 880Z', K.down('blue')) + ln('M180 884 L164 914 M260 880 L250 912 M340 878 L338 908', '#FFFFFF', 14);
     s += rc(252, 690, 18, 205, 9, K.down('white'), 'stroke="#D9D3F0" stroke-width="1.4"');
     const um = [['red', 'M100 720 C110 650 170 600 250 590 C200 620 176 660 172 718 Q136 694 100 720Z'], ['white', 'M172 718 C176 660 200 620 250 590 C244 620 240 660 244 718 Q208 694 172 718Z'],
@@ -209,7 +212,7 @@ const DRAW = {
     s += shadow(K, 462, 902, 46, 8) + el(462, 866, 38, 38, K.ball('white')) + pa('M462 828 Q438 866 462 904 Q408 896 426 848 Q440 830 462 828Z', K.down('red')) + pa('M462 828 Q486 866 462 904 Q514 896 498 848 Q484 830 462 828Z', K.down('blue')) + el(462, 832, 9, 7, K.ball('yellow')) + gloss(448, 846, 12, 6);
     s += `</g>`;
     // 모래성 + 양동이 (오른쪽)
-    if (wide) s += `<g transform="translate(1590 984) scale(.64) translate(-1540 -900)">`;
+    if (wide) s += `<g transform="translate(1590 942) scale(.64) translate(-1540 -900)">`;
     s += shadow(K, 1310, 894, 170, 20);
     s += rc(1200, 790, 220, 102, 30, K.down('sand'));
     for (let x = 1216; x < 1410; x += 46) s += rc(x, 768, 30, 40, 13, K.down('sand'));
@@ -219,7 +222,7 @@ const DRAW = {
     if (wide) s += `</g>`;
     if (D && !wide) s += star5(K, 320, 960, 32, 'orange', 0.72) + star5(K, 1440, 946, 28, 'rose', 0.72);
     const shell = (x, y, c) => pa(`M${x - 24} ${y} C${x - 30} ${y - 34} ${x + 30} ${y - 34} ${x + 24} ${y} Q${x} ${y + 10} ${x - 24} ${y}Z`, K.ball(c)) + ln(`M${x} ${y} L${x} ${y - 22} M${x - 10} ${y} L${x - 16} ${y - 16} M${x + 10} ${y} L${x + 16} ${y - 16}`, '#FFFFFF', 4, 'opacity=".7"');
-    if (wide) s += shell(232, 978, 'rose') + shell(1340, 978, 'cream');
+    if (wide) s += shell(232, 946, 'rose') + shell(1340, 942, 'cream');
     else s += shell(430, 972, 'pink') + shell(1180, 970, 'cream') + shell(160, 954, 'rose');
     // 모서리 야자수
     s += palm(K, 1610, 920, 1.15, true);
@@ -330,16 +333,16 @@ const DRAW = {
     const skyRect = sky(K, [[0, '#8E9CC4'], [1, '#DCE3F0']]);
     s = s.replace(skyRect, skyRect + sk);
     // 전체에 아주 옅은 흐린 빛 (비 배경보다 밝게: 아직 비 오기 전)
-    return s + rc(0, 0, 1600, 1000, 0, '#5E6A9E', 'opacity=".07"');
+    return s + shade(K, 'dim', 0.07);
   },
 
   // 비 오는 농장: 흐린 농장 + 짙은 빛 + 빗줄기 + 웅덩이
   'farm-rain'(K, D) {
     // 하늘 'sky' 를 더 짙게 먼저 정의 (K.lin 은 첫 정의 우선)
     sky(K, [[0, '#8E9CC4'], [0.45, '#B4C0DC'], [0.68, '#DCE3F0']]);
-    let s = DRAW['farm-cloudy'](K, D).replace(/<rect [^>]*fill="#5E6A9E"[^>]*\/>(<\/rect>)?$/, '');
+    let s = DRAW['farm-cloudy'](K, D).replace(/<rect [^>]*data-shade[^>]*\/>$/, '');
     // 전체에 옅은 흐린 빛 + 빗줄기 (시드 고정)
-    s += rc(0, 0, 1600, 1000, 0, '#5E6A9E', 'opacity=".12"');
+    s += shade(K, 'dimr', 0.12);
     let drops = '';
     seed = 11; for (let i = 0; i < 130; i++) { const x = rnd() * 1660, y = rnd() * 950, l = 26 + rnd() * 26; drops += `M${r(x)} ${r(y)}l${r(-l * 0.22)} ${r(l)}`; }
     s += ln(drops, '#FFFFFF', 4.5, 'opacity=".55"');
@@ -378,7 +381,7 @@ const DRAW = {
     let s = daySky(K, D) + farHills(K);
     s += tree(K, 100, 730, 0.8) + pine(K, 230, 732, 0.7) + tree(K, 1480, 726, 0.8) + tree(K, 1010, 724, 0.6) + pine(K, 920, 724, 0.45);
     s += meadow(K, 740);
-    s += full(K, 'M560 740 C620 780 520 820 640 860 C760 900 1000 890 1160 940 L1320 1000 L1080 1000 C980 940 760 940 620 900 C460 860 540 790 500 740 Z', 'path', '#FFF6E2', '#FBE0B4');
+    s += full(K, 'M560 740 C620 780 520 820 640 860 C760 900 1000 890 1150 928 C1230 950 1210 978 1130 974 C960 962 760 940 620 900 C460 860 540 790 500 740 Z', 'path', '#FFF6E2', '#FBE0B4');
     // 그네 (왼쪽, x ≤ 510)
     s += shadow(K, 300, 862, 230, 18) + ln('M120 856 L180 582 L240 856 M370 856 L430 582 L490 856', P.blue[1], 24) + ln('M128 830 L176 604 M378 830 L426 604', '#FFFFFF', 6, 'opacity=".6"');
     s += rc(152, 560, 306, 34, 17, K.down('blue')) + ln('M266 592 L266 764 M344 592 L344 764', P.dark[0], 7) + rc(244, 756, 122, 26, 13, K.down('yellow'));
