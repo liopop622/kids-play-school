@@ -1,13 +1,13 @@
 // Ocean world · Deep Sea · level 1. Stage 3: short sentences, spell a three-letter word.
-// Story (3 levels): Cat's toy box fell into the sea. Level 1 brings back the toy bus.
+// Story (3 levels): Cat's box and friends fell into the sea. Level 1 brings back Bus.
 export default {
   id: 'en-4-1',
   world: 'en',
   region: 'en-4',
   order: 1,
   title: 'The Lost Bus',
-  intro: "Splash! Cat dropped her toys. Let's dive down deep!",
-  outro: 'The toy bus is back. Cat is happy! Good diving!',
+  intro: "Splash! Cat lost her friends. Let's dive down deep!",
+  outro: 'Bus is back. Cat is happy! Good diving!',
   sticker: 'octopus',
   cover: 'bus-red',
   tags: { subject: 'en', stage: 3, items: ['cat', 'bus-red', 'fish', 'crab'] },
@@ -16,11 +16,11 @@ export default {
       bg: 'beach',
       props: [
         { pic: 'host', x: 18, y: 64, s: 0.9 },
-        { pic: 'boat', x: 56, y: 64, s: 1.2, tap: { say: ['The boat rocks.', 'The box fell off.', 'Splash went the toys.'], anim: 'wiggle' } },
-        { pic: 'cat', x: 56, y: 50, s: 0.6, tap: { say: ['Meow! My toys are gone.', 'I had a red bus.', 'Can you help me?'], anim: 'shake' } },
-        { pic: 'sun', x: 86, y: 18, s: 0.7, tap: { say: ['The sun is warm.', 'The sea is big.', 'The toys are deep down.'], anim: 'spin' } },
+        { pic: 'boat', x: 50, y: 64, s: 1.2, tap: { say: ['The boat rocks.', 'The box fell off.', 'Splash! My friends fell.'], anim: 'wiggle' } },
+        { pic: 'cat', x: 84, y: 86, s: 0.7, ground: true, tap: { say: ['Meow! My friends are gone.', 'I had a red bus.', 'Can you help me?'], anim: 'shake' } },
+        { pic: 'sun', x: 86, y: 18, s: 0.7, tap: { say: ['The sun is warm.', 'The sea is big.', 'Look down, deep down.'], anim: 'spin' } },
       ],
-      say: 'Oh no! The cat is sad. Her toy box fell into the sea. The toys went down, down. The cat looks into the water. She wants her toy bus. Who can help her?',
+      say: 'Oh no! The cat is sad. Her box fell into the sea. Her friends went down, down. She wants the red bus. Who can help her?',
       type: 'story',
     },
     {
@@ -35,22 +35,22 @@ export default {
       choices: ['fish', 'cat', 'pig'],
       hint: 'It has a tail. It says blub, blub!',
       praise: 'Yes! The fish swims!',
-      onCorrect: { enter: { pic: 'fish', k: 'fish', x: 66, y: 50, s: 1.0 }, say: 'The fish says, I saw a red bus. It is very deep down. Swim with me to the toy. Follow me, follow me!' },
+      onCorrect: { enter: { pic: 'fish', k: 'fish', x: 66, y: 50, s: 1.0 }, say: 'The fish says, I saw a red bus. It is very deep down. Swim with me. Follow me, follow me!' },
     },
     {
       bg: 'deep-sea',
       props: [
         { pic: 'host', x: 14, y: 50, s: 0.8 },
         { pic: 'crab', x: 36, y: 86, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.2, found: 'A crab! The crab waves.' },
-        { pic: 'bus-red', x: 62, y: 86, s: 0.75, ground: true, hideBehind: 'seaweed', peek: 0.2, coverS: 1.3, found: 'A red bus! The toy bus is here.' },
+        { pic: 'bus-red', x: 62, y: 86, s: 0.75, ground: true, hideBehind: 'seaweed', peek: 0.2, coverS: 1.3, found: 'A red bus! Bus is here.' },
         { pic: 'octopus', x: 86, y: 86, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.1, coverS: 1.2, found: 'An octopus! The octopus smiles.' },
       ],
-      say: 'It is deep and blue here. Little lights shine on the sand. Where is the toy? Look and find!',
+      say: 'It is deep and blue here. Little lights shine on the sand. Where is Bus? Look and find!',
       type: 'find',
       targets: ['crab', 'bus-red', 'octopus'],
       hint: 'Look by the rocks and the seaweed.',
       praise: 'Great! You found the bus!',
-      onCorrect: { say: 'We have the toy bus. But the name tag is gone. Let us fix it. Then the cat will be happy. Look at the roof.', also: [{ k: 'host', anim: 'jump' }] },
+      onCorrect: { say: 'We found Bus! But the name tag is gone. Let us fix it. Look at the roof.', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'deep-sea',
@@ -65,7 +65,7 @@ export default {
       tiles: ['b', 'u', 'm'],
       blanks: [0, 1],
       on: 'bus',
-      ask: 'Can you spell bus?',
+      ask: 'Can you find the same letters?',
       hint: 'Bus starts with b. Then u.',
       praise: 'Wow! You made bus!',
       onCorrect: { target: 'bus', say: 'The bus lights up. Beep, beep! It can go now. The wheels go round and round.', also: [{ k: 'bus', anim: 'bounce' }] },
@@ -95,7 +95,7 @@ export default {
       times: 3,
       fx: 'launch',
       praise: 'Super! What a strong voice!',
-      onCorrect: { target: 'turtle', say: 'Up goes the turtle. Up goes the bus. The cat hugs her toy! Thank you, big turtle!', also: [{ k: 'bus-red', anim: 'spin' }, { k: 'host', anim: 'jump' }, { k: 'fish', anim: 'jump' }] },
+      onCorrect: { target: 'turtle', say: 'Up goes the turtle. Up goes the bus. The cat hugs the bus! Thank you, big turtle!', also: [{ k: 'bus-red', anim: 'spin' }, { k: 'host', anim: 'jump' }, { k: 'fish', anim: 'jump' }] },
     },
   ],
 };

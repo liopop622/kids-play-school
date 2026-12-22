@@ -15,7 +15,7 @@ export default {
     {
       bg: 'island',
       props: [
-        { pic: 'duck', x: 18, y: 84, s: 0.8, ground: true, tap: { say: ['Quack! I want my mommy.', 'I am a yellow duck.', 'Home is far away.'], anim: 'shake' } },
+        { pic: 'duck', x: 18, y: 84, s: 0.8, ground: true, tap: { say: ['Quack! I want my mommy.', 'I am a white duck.', 'Home is far away.'], anim: 'shake' } },
         { pic: 'turtle', x: 76, y: 84, s: 0.7, ground: true, tap: { say: ['I am a green turtle.', 'Slow, slow. I can help.', 'Look at the sea!'], anim: 'bounce' } },
         { pic: 'sun', x: 84, y: 20, s: 0.9, tap: { say: ['The sun is going down.', 'It is big and yellow.', 'Time to go home.'], anim: 'spin' } },
       ],
@@ -23,7 +23,7 @@ export default {
       type: 'story',
     },
     {
-      bg: 'island',
+      bg: 'beach',
       props: [
         { pic: 'duck', x: 20, y: 84, s: 0.7, ground: true },
       ],
@@ -34,13 +34,13 @@ export default {
       choices: ['boat', 'car', 'airplane'],
       hint: 'It floats on the water. A boat!',
       praise: 'Yes! A boat! Good listening!',
-      onCorrect: { enter: { pic: 'boat', k: 'boat', x: 70, y: 76, s: 1.2 }, say: 'A red boat comes. Hello, boat! Get ready to sail. Splash, splash! Duck is happy to see it.' },
+      onCorrect: { enter: { pic: 'boat', k: 'boat', x: 68, y: 56, s: 1.1 }, say: 'A red boat comes. Hello, boat! Get ready to sail. Splash, splash! Duck is happy to see it.' },
     },
     {
       bg: 'island',
       props: [
-        { pic: 'crab', x: 22, y: 86, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.09, coverS: 1.15, found: 'A red crab! Snip, snip! I can come too. Hop on!' },
-        { pic: 'turtle', x: 50, y: 86, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.12, coverS: 1.15, found: 'A green turtle! Green like a leaf. I swim slowly.' },
+        { pic: 'crab', x: 22, y: 86, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.14, coverS: 1.15, found: 'A red crab! Snip, snip! I can come too. Hop on!' },
+        { pic: 'turtle', x: 50, y: 86, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.3, coverS: 1.15, found: 'A green turtle! Green like a leaf. I swim slowly.' },
         { pic: 'chick', x: 80, y: 86, s: 0.55, ground: true, hideBehind: 'box', peek: 0.1, coverS: 1.15, found: 'A yellow chick! Cheep, cheep! I am so small.' },
       ],
       say: 'Friends want to ride too. Who is hiding? Find them! Look very well.',
@@ -51,9 +51,9 @@ export default {
       onCorrect: { say: 'A crab, a turtle, and a chick. They wave to Duck! Sit down and hold on. See you, little Duck!' },
     },
     {
-      bg: 'island',
+      bg: 'beach',
       props: [
-        { pic: 'boat', x: 72, y: 76, s: 1.2, k: 'boat' },
+        { pic: 'boat', x: 68, y: 56, s: 1.1, k: 'boat' },
         { pic: 'turtle', x: 34, y: 86, s: 0.55, ground: true },
         { pic: 'crab', x: 14, y: 86, s: 0.5, ground: true },
       ],
@@ -62,16 +62,17 @@ export default {
       ask: 'Who says quack, quack?',
       answer: 'duck',
       choices: ['duck', 'chick', 'pig'],
-      hint: 'Quack, quack! It is a yellow duck.',
-      praise: 'Right! The yellow duck!',
-      onCorrect: { anim: 'board', to: 'boat', say: 'The yellow duck hops on. Splash! Now all friends are here. We can go!' },
+      hint: 'It is a white duck.',
+      praise: 'Right! The white duck!',
+      onCorrect: { anim: 'board', to: 'boat', swap: { k: 'boat', pic: 'boat-duck' }, say: 'The white duck hops on. Splash! Now all friends are here. We can go!' },
     },
     {
-      bg: 'island',
+      bg: 'beach',
       props: [
-        { pic: 'boat', x: 14, y: 74, s: 1.1 },
-        { pic: 'duck', x: 14, y: 74, s: 0.45 },
-        { pic: 'duck', x: 88, y: 80, s: 1.0, ground: true, k: 'mom' },
+        { pic: 'boat-duck', k: 'boat', x: 16, y: 55, s: 1.1 },
+        { pic: 'duck', x: 84, y: 84, s: 1.0, ground: true, k: 'mom' },
+        { pic: 'turtle', x: 12, y: 88, s: 0.5, ground: true },
+        { pic: 'crab', x: 30, y: 90, s: 0.45, ground: true },
       ],
       say: 'Mommy Duck is over there. Call the boat! She waits by the water. Say it loud! The boat is ready to go. Wave to your friends.',
       type: 'say',
@@ -79,7 +80,7 @@ export default {
       times: 3,
       fx: 'splash',
       praise: 'Hooray! You called so well!',
-      onCorrect: { target: 'boat', to: 64, say: 'The boat sails to Mommy. Hello, Mommy Duck! Now they are together. Quack, quack! So happy! Thank you, little boat!', also: [{ k: 'duck', to: 'mom' }, { k: 'mom', anim: 'jump' }] },
+      onCorrect: { target: 'boat', to: 50, say: 'The boat sails to Mommy. Hello, Mommy Duck! Now they are together. Quack, quack! So happy! Thank you, little boat!', also: [{ k: 'mom', anim: 'jump' }, { k: 'turtle', anim: 'bounce' }, { k: 'crab', anim: 'wiggle' }] },
     },
     {
       bg: 'beach',

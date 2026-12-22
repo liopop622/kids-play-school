@@ -61,7 +61,7 @@ export default {
       props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'bear', x: 36, y: 84, s: 0.8, ground: true },
-        { pic: 'box', x: 58, y: 84, s: 0.7, ground: true },
+        { pic: 'box-cookie', k: 'box', x: 58, y: 84, s: 0.8, ground: true },
       ],
       say: '똑똑! 첫 손님이 와요. 크~ 소리 친구래요.',
       type: 'pick',
@@ -77,7 +77,7 @@ export default {
       props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
         { pic: 'bear', x: 32, y: 84, s: 0.75, ground: true, tap: { say: ['어서 오세요, 손님!', '갓 구운 쿠키가 있어요.', '냄새가 참 좋지요?'], anim: 'bounce' } },
-        { pic: 'box', x: 56, y: 84, s: 0.55, ground: true, tap: { say: ['상자 안에 쿠키가 있어요.', '바삭바삭 소리가 나요.', '케이크도 함께 있어요.'], anim: 'shake' } },
+        { pic: 'box-cookie', k: 'box', x: 56, y: 84, s: 0.7, ground: true, tap: { say: ['상자 안에 쿠키가 있어요.', '바삭바삭 소리가 나요.', '케이크도 함께 있어요.'], anim: 'shake' } },
         { pic: 'elephant', x: 88, y: 84, s: 0.95, ground: true, k: 'guest', tap: { say: ['뿌우! 나는 코끼리야.', '쿠키 냄새가 솔솔 나!', '긴 코로 냠냠 먹을래.'], anim: 'jump' } },
       ],
       say: '코끼리가 가게 앞에 섰어요. 쿠키를 먹고 싶대요.',
@@ -97,7 +97,7 @@ export default {
       times: 3,
       fx: 'grow',
       praise: '우와! 목소리가 정말 맛있게 들려요!',
-      onCorrect: { target: 'cookie', say: '코끼리가 달려와 쿠키를 냠냠! 곰 아저씨가 활짝 웃어요.', also: [{ k: 'guest', to: 'cookie' }, { k: 'bear', anim: 'jump' }] },
+      onCorrect: { anim: 'jump', target: 'cookie', to: 'guest', say: '코끼리가 달려와 쿠키를 냠냠! 곰 아저씨가 활짝 웃어요.', also: [{ k: 'bear', anim: 'jump' }] },
     },
   ],
 };

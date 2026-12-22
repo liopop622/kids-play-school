@@ -99,7 +99,7 @@ export default {
       say: '모두 탈 준비가 됐어요. 같이 세어요!',
       type: 'say',
       word: '하나, 둘, 셋!',
-      times: 3,
+      times: 1,
       fx: 'launch',
       praise: '우와! 또박또박 잘 셌어요!',
       onCorrect: { target: 'rocket', say: '슝! 첫째, 둘째, 셋째를 태우고 날아가요!', also: [{ k: 'rabbit', anim: 'ride', to: 'rocket' }, { k: 'duck', anim: 'ride', to: 'rocket' }, { k: 'turtle', anim: 'ride', to: 'rocket' }] },

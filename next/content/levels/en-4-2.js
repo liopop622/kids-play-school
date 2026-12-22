@@ -1,13 +1,13 @@
 // Ocean world · Deep Sea · level 2. Stage 3: short sentences, spell a three-letter word.
-// Follows level 1: the bus is home, now the toy dog is still in the deep sea, and it is dark.
+// Follows level 1: the bus is home, now Dog is still in the deep sea, and it is dark.
 export default {
   id: 'en-4-2',
   world: 'en',
   region: 'en-4',
   order: 2,
   title: 'Where Is the Dog?',
-  intro: "Splash! The toy dog is still down there. Let's find him! Come and help me look.",
-  outro: 'The toy dog is safe. Woof, woof! Well done!',
+  intro: "Splash! Dog is still down there. Let's find him! Come and help me look.",
+  outro: 'Dog is safe. Woof, woof! Well done!',
   sticker: 'whale',
   cover: 'dog',
   tags: { subject: 'en', stage: 3, items: ['dog', 'whale', 'turtle', 'octopus'] },
@@ -20,7 +20,7 @@ export default {
         { pic: 'seaweed', x: 64, y: 82, s: 1.0, ground: true, tap: { say: ['The seaweed dances.', 'Swish, swish!', 'No dog here.'], anim: 'wiggle' } },
         { pic: 'fish', x: 82, y: 34, s: 0.6, tap: { say: ['The fish jumps.', 'Blub! I heard a woof.', 'Go to the big whale.'], anim: 'jump' } },
       ],
-      say: 'We are back in the deep sea. The cat wants her toy dog. She cannot sleep without him. The sea is very big. Who can help us look?',
+      say: 'We are back in the deep sea. The cat wants her dog. She cannot sleep without him. The sea is very big. Who can help us look?',
       type: 'story',
     },
     {
@@ -40,6 +40,21 @@ export default {
     {
       bg: 'deep-sea',
       props: [
+        { pic: 'host', x: 12, y: 54, s: 0.8 },
+        { pic: 'whale', x: 44, y: 66, s: 1.2 },
+        { pic: 'fish', x: 84, y: 32, s: 0.6 },
+      ],
+      say: 'The whale can take us to the rocks. Tell the whale to swim. Say it loud!',
+      type: 'say',
+      word: 'Swim, whale, swim!',
+      times: 2,
+      fx: 'go',
+      praise: 'Hooray! The whale can hear you!',
+      onCorrect: { target: 'whale', to: 74, say: 'The whale swims to the rocks. Let us look for Dog!', also: [{ k: 'host', anim: 'jump' }, { k: 'fish', anim: 'jump' }] },
+    },
+    {
+      bg: 'deep-sea',
+      props: [
         { pic: 'host', x: 12, y: 50, s: 0.8 },
         { pic: 'octopus', x: 36, y: 86, s: 0.65, ground: true, hideBehind: 'seaweed', peek: 0.14, coverS: 1.3, found: 'The octopus hides. Hello!' },
         { pic: 'dog', x: 62, y: 86, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.14, coverS: 1.25, found: 'The dog sleeps! We found him.' },
@@ -50,7 +65,7 @@ export default {
       targets: ['octopus', 'dog', 'shell'],
       hint: 'Look by the seaweed and the rocks.',
       praise: 'Great looking! There he is!',
-      onCorrect: { say: 'The toy dog is here. Wake up, little dog! Open your eyes. We are your friends. What is his name?', also: [{ k: 'host', anim: 'jump' }] },
+      onCorrect: { say: 'Dog is here. Wake up, little dog! Open your eyes. We are your friends. What is his name?', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'deep-sea',
@@ -65,37 +80,21 @@ export default {
       tiles: ['d', 'o', 's'],
       blanks: [0, 1],
       on: 'dog',
-      ask: 'Can you spell dog?',
+      ask: 'Can you find the same letters?',
       hint: 'Dog starts with d. Then o.',
       praise: 'Wow! You made dog!',
       onCorrect: { target: 'dog', say: 'The dog wakes up. Woof, woof! The dog jumps. He is happy to see us.', also: [{ k: 'dog', anim: 'jump' }] },
     },
     {
-      bg: 'deep-sea',
+      bg: 'beach',
       props: [
-        { pic: 'host', x: 14, y: 50, s: 0.9 },
-        { pic: 'dog', x: 40, y: 86, s: 0.8, ground: true, tap: { say: ['Woof! I was asleep.', 'I want to go up.', 'I love the cat.'], anim: 'jump' } },
-        { pic: 'whale', x: 70, y: 52, s: 1.3, tap: { say: ['The whale smiles.', 'Ride on my back.', 'Hold on tight!'], anim: 'bounce' } },
-        { pic: 'octopus', x: 88, y: 86, s: 0.6, ground: true, tap: { say: ['The octopus waves.', 'Bye bye, little dog!', 'Come again soon.'], anim: 'wiggle' } },
+        { pic: 'host', x: 14, y: 64, s: 0.9 },
+        { pic: 'cat', x: 34, y: 86, s: 0.7, ground: true, tap: { say: ['Meow! My dog!', 'The cat jumps.', 'Thank you, friends!'], anim: 'jump' } },
+        { pic: 'dog', x: 64, y: 86, s: 0.7, ground: true, tap: { say: ['I love the cat.', 'Woof! I was asleep.'], anim: 'bounce' } },
+        { pic: 'whale', x: 82, y: 42, s: 1.0, tap: { say: ['The whale smiles.', 'Bye bye, little dog!', 'Come again soon.'], anim: 'wiggle' } },
       ],
-      say: 'The whale gives the dog a ride. The dog is not scared now. The fish come to say goodbye.',
+      say: 'The whale swims up. The dog rides on top. Splash! The cat hugs her dog. What a good day! The cat claps her paws!',
       type: 'story',
-    },
-    {
-      bg: 'deep-sea',
-      props: [
-        { pic: 'host', x: 12, y: 54, s: 0.8 },
-        { pic: 'whale', x: 42, y: 66, s: 1.4 },
-        { pic: 'dog', x: 42, y: 50, s: 0.55 },
-        { pic: 'fish', x: 84, y: 32, s: 0.6 },
-      ],
-      say: 'The whale is ready. The cat waits up on the boat. Tell the whale to swim. Say it loud!',
-      type: 'say',
-      word: 'Swim, whale, swim!',
-      times: 3,
-      fx: 'go',
-      praise: 'Hooray! The whale can hear you!',
-      onCorrect: { target: 'whale', to: 66, say: 'The whale swims up. The dog rides on top. Splash! They are at the boat. The cat hugs her dog. What a good day! The cat claps her paws!', also: [{ k: 'dog', to: 'whale' }, { k: 'host', anim: 'jump' }, { k: 'fish', anim: 'jump' }] },
     },
   ],
 };

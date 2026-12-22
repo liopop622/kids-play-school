@@ -41,7 +41,7 @@ export default {
       bg: 'island',
       props: [
         { pic: 'octopus', x: 22, y: 86, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.07, coverS: 1.45, found: 'A pink octopus! Eight arms can help. I will help you.' },
-        { pic: 'fish-yellow', x: 50, y: 86, s: 0.55, ground: true, hideBehind: 'bush', peek: 0.09, coverS: 1.25, found: 'A yellow fish! It swam to us. Splash, I am here.' },
+        { pic: 'fish-yellow', x: 50, y: 86, s: 0.55, ground: true, hideBehind: 'bush', peek: 0.2, coverS: 1.2, found: 'A yellow fish! It swam to us. Splash, I am here.' },
         { pic: 'pig', x: 80, y: 86, s: 0.65, ground: true, hideBehind: 'box', peek: 0.1, coverS: 1.15, found: 'A pink pig! I found a clue! Oink, look over there.' },
       ],
       say: 'Friends are hiding. They have clues. Find them! Look left and look right. Come out, come out!',
@@ -64,7 +64,7 @@ export default {
       choices: ['key', 'shell', 'star'],
       hint: 'It is gold. It opens a lock.',
       praise: 'Wow! You got the key!',
-      onCorrect: { enter: { pic: 'key', k: 'key', x: 30, y: 70, s: 0.8 }, say: 'A gold key! Now we can open the box. Good job, friends!' },
+      onCorrect: { enter: { pic: 'key', k: 'key', x: 46, y: 70, s: 0.8 }, say: 'A gold key! Now we can open the box. Good job, friends!' },
     },
     {
       bg: 'island',

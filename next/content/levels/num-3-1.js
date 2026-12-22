@@ -1,5 +1,5 @@
-// 숫자 우주 · 별빛 들판 · 1판. 2단계: 1~10 세기, 숫자 4·6 모양.
-// 이야기: 별빛 기차가 어두워 못 간다 → 별 넷을 모으고, 친구를 찾고, 병아리 여섯을 태워 달려요.
+// 숫자 우주 · 별빛 들판 · 1판. 2단계: 1~10 세기, 숫자 6·7 모양.
+// 이야기: 별빛 기차가 어두워 못 간다 → 별 여섯을 모으고, 친구를 찾고, 병아리 일곱을 태워 달려요.
 export default {
   id: 'num-3-1',
   world: 'num',
@@ -10,29 +10,29 @@ export default {
   outro: '삐삐! 기차가 도착했어요. 친구들이 만났어요!',
   sticker: 'train',
   cover: 'train',
-  tags: { subject: 'num', stage: 2, items: [4, 6] },
+  tags: { subject: 'num', stage: 2, items: [6, 7] },
   scenes: [
     {
       bg: 'star-field',
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
         { pic: 'train', x: 46, y: 84, s: 1.1, ground: true, tap: { say: ['칙… 칙… 기차가 힘이 없어요.', '불이 꺼져서 깜깜해요.', '별빛이 있으면 갈 수 있어요.'], anim: 'shake' } },
-        { pic: 'num-4', x: 68, y: 38, s: 0.7, tap: { say: ['이건 숫자 사예요.', '별이 네 개 필요해요.', '사! 의자처럼 생겼어요.'], anim: 'spin' } },
+        { pic: 'num-6', x: 68, y: 38, s: 0.7, tap: { say: ['이건 숫자 육이에요.', '별이 여섯 개 필요해요.', '손가락 여섯 개를 펴 봐요.'], anim: 'spin' } },
         { pic: 'rabbit', x: 86, y: 84, s: 0.7, ground: true, tap: { say: ['깡충! 기차를 타고 싶어요.', '깡충! 저 끝에 가야 해요.', '빨리 가면 좋겠어요.'], anim: 'jump' } },
       ],
-      say: '삐삐! 별빛 기차가 멈춰 섰어요. 별이 네 개 있어야 가요.',
+      say: '삐삐! 별빛 기차가 멈춰 섰어요. 별이 여섯 개 있어야 가요.',
       type: 'story',
     },
     {
       bg: 'star-field',
       props: [],
-      say: '별을 모아 기차에 넣어요. 네 개예요!',
+      say: '별을 모아 기차에 넣어요. 여섯 개예요!',
       type: 'count',
       pic: 'star',
-      n: 4,
+      n: 6,
       ask: '별을 하나씩 눌러 세어 볼까?',
-      praise: '삐삐! 별 네 개 다 모았어요!',
-      onCorrect: { enter: { pic: 'train', k: 'train', x: 50, y: 84, s: 1.2, ground: true }, anim: 'board', to: 'train', say: '하나, 둘, 셋, 넷! 기차가 반짝 켜졌어요.' },
+      praise: '삐삐! 별 여섯 개, 다 모았어요!',
+      onCorrect: { enter: { pic: 'train', k: 'train', x: 50, y: 84, s: 1.2, ground: true }, anim: 'board', to: 'train', say: '하나부터 여섯까지! 기차가 반짝 켜졌어요.' },
     },
     {
       bg: 'star-field',
@@ -55,22 +55,25 @@ export default {
       say: '어머, 병아리들이 나란히 줄 섰어요. 몇 마리일까요?',
       type: 'count',
       pic: 'chick',
-      n: 6,
+      n: 7,
       ask: '병아리는 몇 마리일까? 숫자를 골라요.',
-      choices: [6, 4, 8],
+      choices: [7, 5, 9],
       hint: '손가락으로 하나씩 짚어 세어 봐요.',
-      praise: '맞았어요! 숫자 육, 여섯 마리!',
-      onCorrect: { say: '육은 동그란 배가 있어요. 모두 기차를 타고 싶대요!' },
+      praise: '맞았어요! 숫자 칠, 일곱 마리!',
+      onCorrect: { say: '일곱 마리나 있어요! 모두 기차를 타고 싶대요!' },
     },
     {
       bg: 'star-field',
       props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'train', x: 42, y: 84, s: 1.0, ground: true, tap: { say: ['칙칙! 이제 힘이 나요.', '친구들이 다 모였어요.', '별빛 길을 달릴 거예요.'], anim: 'bounce' } },
-        { pic: 'num-6', x: 66, y: 36, s: 0.7, tap: { say: ['이건 숫자 육이에요.', '병아리는 여섯 마리!', '손가락 여섯 개를 펴 봐요.'], anim: 'spin' } },
+        { pic: 'num-7', x: 66, y: 36, s: 0.7, tap: { say: ['이건 숫자 칠이에요.', '병아리는 일곱 마리!'], anim: 'spin' } },
         { pic: 'rabbit', x: 61, y: 84, s: 0.5, ground: true },
         { pic: 'cat', x: 73, y: 84, s: 0.5, ground: true },
         { pic: 'bear', x: 87, y: 84, s: 0.6, ground: true, tap: { say: ['곰도 탈 준비를 해요.', '반짝반짝 별이 예뻐!', '어서 출발해요.'], anim: 'jump' } },
+        { pic: 'chick', k: 'h1', x: 30, y: 94, s: 0.35 },
+        { pic: 'chick', k: 'h2', x: 44, y: 94, s: 0.35 },
+        { pic: 'chick', k: 'h3', x: 58, y: 94, s: 0.35 },
       ],
       say: '친구들이 기차 옆에 모였어요. 이제 출발할 시간이에요!',
       type: 'story',
@@ -78,9 +81,11 @@ export default {
     {
       bg: 'star-field',
       props: [
-        { pic: 'host', x: 7, y: 84, s: 0.6, ground: true },
-        { pic: 'train', x: 24, y: 84, s: 1.0, ground: true },
-        { pic: 'pig', x: 89, y: 84, s: 0.7, ground: true },
+        { pic: 'train', x: 30, y: 84, s: 1.1, ground: true },
+        { pic: 'rabbit', x: 22, y: 68, s: 0.35 },
+        { pic: 'cat', x: 30, y: 68, s: 0.35 },
+        { pic: 'bear', x: 38, y: 68, s: 0.35 },
+        { pic: 'pig', x: 89, y: 84, s: 0.75, ground: true },
       ],
       say: '저 끝에서 돼지가 기차를 기다려요. 크게 외쳐요!',
       type: 'say',
@@ -88,7 +93,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '우와! 기차처럼 씩씩해요!',
-      onCorrect: { target: 'train', to: 62, say: '칙칙폭폭! 기차가 돼지를 만났어요. 모두 반가워요!', also: [{ k: 'pig', anim: 'jump' }, { k: 'host', anim: 'jump' }] },
+      onCorrect: { target: 'pig', to: 66, say: '칙칙폭폭! 기차가 돼지를 만났어요. 모두 반가워요!', also: [{ k: 'train', anim: 'bounce' }, { k: 'rabbit', anim: 'jump' }, { k: 'cat', anim: 'jump' }, { k: 'bear', anim: 'jump' }] },
     },
   ],
 };

@@ -35,7 +35,7 @@ export default {
       choices: ['airplane', 'boat', 'car'],
       hint: 'It has wings. It goes zoom!',
       praise: 'Yes! An airplane! Great!',
-      onCorrect: { enter: { pic: 'airplane', k: 'plane', x: 46, y: 22, s: 1.2 }, say: 'Zoom! A blue airplane comes to help. It brings a surprise. Fruit is coming down!' },
+      onCorrect: { enter: { pic: 'airplane', k: 'plane', x: 60, y: 10, s: 1.2 }, say: 'Zoom! A blue airplane comes to help. It brings a surprise. Fruit is coming down!' },
     },
     {
       bg: 'island',

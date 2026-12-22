@@ -44,7 +44,7 @@ export default {
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
         { pic: 'apple', x: 38, y: 84, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.2, coverS: 1.15, found: '사과다! 빨갛고 동그란 사과예요.' },
         { pic: 'banana', x: 62, y: 84, s: 0.6, ground: true, hideBehind: 'box', peek: 0.2, coverS: 1.15, found: '바나나다! 노랗고 길쭉한 바나나예요.' },
-        { pic: 'strawberry', x: 86, y: 84, s: 0.6, ground: true, hideBehind: 'tree', peek: 0.18, coverS: 1.15, found: '딸기다! 작고 빨간 딸기예요.' },
+        { pic: 'strawberry', x: 86, y: 84, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.22, coverS: 1.15, found: '딸기다! 작고 빨간 딸기예요.' },
       ],
       say: '과일이 시장에 꼭꼭 숨었어요. 셋을 찾아 줘요!',
       type: 'find',
@@ -75,7 +75,7 @@ export default {
       bg: 'market',
       props: [
         { pic: 'host', x: 7, y: 84, s: 0.6, ground: true },
-        { pic: 'truck', x: 24, y: 84, s: 1.1, ground: true },
+        { pic: 'truck-fruit', k: 'truck', x: 34, y: 84, s: 0.9, ground: true },
         { pic: 'rabbit', x: 90, y: 84, s: 0.7, ground: true },
       ],
       say: '토끼가 저 끝에서 기다려요. 같이 외쳐요!',
@@ -84,7 +84,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '우와! 씩씩하게 잘 외쳤어요!',
-      onCorrect: { target: 'truck', to: 58, say: '부릉부릉! 트럭이 토끼네 가게에 도착했어요. 토끼가 손을 흔들어요.', also: [{ k: 'rabbit', anim: 'jump' }] },
+      onCorrect: { target: 'truck', to: 64, say: '부릉부릉! 트럭이 토끼네 가게에 도착했어요. 토끼가 손을 흔들어요.', also: [{ k: 'rabbit', anim: 'jump' }] },
     },
     {
       bg: 'market',

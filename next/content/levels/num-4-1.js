@@ -39,6 +39,22 @@ export default {
     {
       bg: 'ring-planet',
       props: [
+        { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
+        { pic: 'rabbit', x: 36, y: 84, s: 0.65, ground: true },
+        { pic: 'bear', x: 56, y: 84, s: 0.75, ground: true },
+        { pic: 'balloon', x: 76, y: 50, s: 1.0 },
+      ],
+      say: '풍선을 더 크게 불어요. 같이 외쳐요!',
+      type: 'say',
+      word: '하나 더!',
+      times: 2,
+      fx: 'grow',
+      praise: '삐삐! 목소리가 정말 커졌어요!',
+      onCorrect: { target: 'balloon', say: '풍선이 커다래졌어요. 모두 폴짝폴짝 춤을 춰요!', also: [{ k: 'rabbit', anim: 'jump' }, { k: 'bear', anim: 'jump' }, { k: 'host', anim: 'jump' }] },
+    },
+    {
+      bg: 'ring-planet',
+      props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
         { pic: 'chick', x: 38, y: 84, s: 0.55, ground: true, hideBehind: 'bush', peek: 0.12, coverS: 1.15, k: 'c1', found: '삐약! 병아리 하나예요.' },
         { pic: 'chick', x: 62, y: 84, s: 0.55, ground: true, hideBehind: 'box', peek: 0.12, coverS: 1.15, k: 'c2', found: '삐약! 하나 더! 이제 둘이에요.' },
@@ -74,22 +90,6 @@ export default {
       ],
       say: '손님들이 모였어요. 쿠키도 풍선도 넉넉해요. 이제 잔치 종을 울려요.',
       type: 'story',
-    },
-    {
-      bg: 'ring-planet',
-      props: [
-        { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
-        { pic: 'rabbit', x: 36, y: 84, s: 0.65, ground: true },
-        { pic: 'bear', x: 56, y: 84, s: 0.75, ground: true },
-        { pic: 'balloon', x: 76, y: 50, s: 1.0 },
-      ],
-      say: '풍선을 더 크게 불어요. 같이 외쳐요!',
-      type: 'say',
-      word: '하나 더!',
-      times: 3,
-      fx: 'grow',
-      praise: '삐삐! 목소리가 정말 커졌어요!',
-      onCorrect: { target: 'balloon', say: '풍선이 커다래졌어요. 모두 폴짝폴짝 춤을 춰요!', also: [{ k: 'rabbit', anim: 'jump' }, { k: 'bear', anim: 'jump' }, { k: 'host', anim: 'jump' }] },
     },
   ],
 };

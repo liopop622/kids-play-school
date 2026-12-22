@@ -20,7 +20,7 @@ export default {
         { pic: 'turtle', x: 54, y: 72, s: 0.7, tap: { say: ['I am a big turtle.', 'Slow, slow. I am too slow.', 'Call a bus!'], anim: 'bounce' } },
         { pic: 'shell', x: 87, y: 86, s: 0.6, ground: true, tap: { say: ['Ring, ring! School time!', 'I am a pink shell.', 'Hurry, hurry!'], anim: 'spin' } },
       ],
-      say: 'Oh no! School starts soon. The little fish cannot swim so far.',
+      say: 'Oh no! School starts soon. The little fish cannot swim so far. They need a ride. Can you help them?',
       type: 'story',
     },
     {
