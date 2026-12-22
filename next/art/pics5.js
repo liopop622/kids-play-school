@@ -131,27 +131,33 @@ function elephant() {
   return K.svg(s);
 }
 
-function fish() {
-  const K = kit3('fish');
+// 같은 몸, 색만 다름: fish(주황 몸 + 노란 지느러미), fish-red/blue/yellow(몸·지느러미 같은 계열)
+function fishOf(name, body, fin) {
+  const K = kit3(name);
   let s = shadow(K, 100, 176, 50);
   // 꼬리·등·배 지느러미
-  s += pa('M142 108 C158 86 170 70 186 68 C194 84 186 100 176 108 C188 118 194 134 184 150 C168 148 156 132 142 116 Z', K.ball('yellow'));
-  s += pa('M74 60 C84 34 112 28 134 40 C130 50 130 58 132 68 Z', K.ball('yellow'));
-  s += el(90, 108, 69, 57, K.ball('orange'));
+  s += pa('M142 108 C158 86 170 70 186 68 C194 84 186 100 176 108 C188 118 194 134 184 150 C168 148 156 132 142 116 Z', K.ball(fin));
+  s += pa('M74 60 C84 34 112 28 134 40 C130 50 130 58 132 68 Z', K.ball(fin));
+  s += el(90, 108, 69, 57, K.ball(body));
   // 흰 줄무늬
   s += pa('M126 62 C142 86 142 130 126 154 C120 157 116 158 111 160 C128 132 128 84 112 57 C118 58 122 60 126 62 Z', K.down('white'));
-  s += pa('M98 156 C104 170 118 174 130 170 C128 160 122 152 112 150 Z', K.ball('yellow'));
+  s += pa('M98 156 C104 170 118 174 130 170 C128 160 122 152 112 150 Z', K.ball(fin));
   s += gloss(58, 72, 15, 7.5);
   s += eyesG([[50, 98, 10.5], [91, 98, 10.5]]);
   s += blush(K, 37, 122, 10) + blush(K, 105, 121, 11);
   s += smile(70, 116, 28, 18);
   // 옆 지느러미
-  s += pa('M126 108 C142 104 156 114 154 126 C144 134 130 128 124 118 Z', K.ball('yellow'));
+  s += pa('M126 108 C142 104 156 114 154 126 C144 134 130 128 124 118 Z', K.ball(fin));
   // 거품
   const bub = (x, y, r) => el(x, y, r, r, K.ball('glass'), 'stroke="#B5DAF7" stroke-width="1.6"') + el(x - r * 0.3, y - r * 0.35, r * 0.28, r * 0.28, '#FFFFFF');
   s += bub(24, 62, 9) + bub(38, 38, 6);
   return K.svg(s);
 }
+
+const fish = () => fishOf('fish', 'orange', 'yellow');
+const fishRed = () => fishOf('fishred', 'red', 'red');
+const fishBlue = () => fishOf('fishblue', 'blue', 'blue');
+const fishYellow = () => fishOf('fishyellow', 'lemon', 'lemon');
 
 function lion() {
   const K = kit3('lion');
@@ -270,4 +276,4 @@ function whale() {
   return K.svg(s);
 }
 
-export const PICS5 = { bear, bird, chick, crab, duck, elephant, fish, lion, octopus, turtle, whale };
+export const PICS5 = { bear, bird, chick, crab, duck, elephant, fish, 'fish-red': fishRed, 'fish-blue': fishBlue, 'fish-yellow': fishYellow, lion, octopus, turtle, whale };

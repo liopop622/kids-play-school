@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>M2-R3 배경</title>
+<style>body{margin:0;padding:12px;background:#FFF7EA;font:13px sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:10px}figure{margin:0}svg{display:block;width:100%;height:auto;border-radius:16px}</style>
+<script type="module">
+import { scene } from '../../next/art/index.js';
+for (const id of ['farm-rain', 'farm-cloudy', 'beach', 'beach-wide']) document.body.insertAdjacentHTML('beforeend', `<figure>${scene(id)}<figcaption>${id}</figcaption></figure>`);
+document.body.dataset.ready = "1";
+</script>

@@ -30,25 +30,28 @@ function face(K, cx, cy, w, h, rim = '#DA3440', rx = 16) {
 // ---------------- 탈것 ----------------
 // 파란 버스: 시트 버스 옆모습 (긴 옆면 + 오른쪽 앞유리 얼굴). 탄 친구 칸(버스 뒤 지붕 위)은 BUSBLUE_WINDOWS
 const BB_WIN = [[21, 72, 27, 34], [53, 72, 27, 34], [85, 72, 27, 34]];
-function busBlue() {
-  const K = kit3('p6busblue');
+function busOf(name, c, tail) {
+  const K = kit3(name);
   let s = shadow(K, 100, 175, 94, 9);
   s += el(182, 160, 10, 15, K.ball('tyre'));
   // 지붕 돌출
-  s += rc(48, 40, 62, 18, 8, K.down('blue')) + rc(58, 43, 40, 4, 2, W, 'opacity=".55"');
-  s += pa('M10 80 C10 62 22 52 42 52 L150 52 C176 52 190 68 191 92 L192 142 C192 156 184 162 172 162 L24 162 C14 162 10 154 10 142 Z', K.down('blue'));
+  s += rc(48, 40, 62, 18, 8, K.down(c)) + rc(58, 43, 40, 4, 2, W, 'opacity=".55"');
+  s += pa('M10 80 C10 62 22 52 42 52 L150 52 C176 52 190 68 191 92 L192 142 C192 156 184 162 172 162 L24 162 C14 162 10 154 10 142 Z', K.down(c));
   s += rc(10, 114, 112, 9, 3, W, 'opacity=".95"') + rc(10, 128, 112, 4, 2, P.dark[2], 'opacity=".75"');
-  for (const [x, y, w, h] of BB_WIN) s += rc(x - 2, y - 2, w + 4, h + 4, 10, P.blue[2], 'opacity=".45"') + pane(K, x, y, w, h, 8);
-  s += ln('M118 64 L118 150', P.blue[2], 3, 'opacity=".6"');
-  s += face(K, 154, 92, 62, 56, P.blue[2]);
+  for (const [x, y, w, h] of BB_WIN) s += rc(x - 2, y - 2, w + 4, h + 4, 10, P[c][2], 'opacity=".45"') + pane(K, x, y, w, h, 8);
+  s += ln('M118 64 L118 150', P[c][2], 3, 'opacity=".6"');
+  s += face(K, 154, 92, 62, 56, P[c][2]);
   s += gloss(36, 61, 16, 4.5, -6, 0.8);
-  s += rc(11, 138, 8, 13, 4, K.ball('red'));
+  s += rc(11, 138, 8, 13, 4, K.ball(tail));
   s += rc(4, 82, 9, 22, 4.5, K.down('dark')) + rc(190, 84, 9, 24, 4.5, K.down('dark'));
   s += lamp(K, 133, 138) + lamp(K, 178, 138);
   s += bumper(K, 118, 150, 78) ;
   s += wheel(K, 45, 156, 20) + wheel(K, 102, 156, 20);
   return K.svg(s);
 }
+const busBlue = () => busOf('p6busblue', 'blue', 'red');
+const busRed = () => busOf('p6busred', 'red', 'yellow');
+
 // 탄 친구: 버스 뒤에서 지붕 위로 고개를 내밀어요. 지붕선(몸 y52, 돌출부 y40)보다 칸 위쪽 60%가 위로.
 export const BUSBLUE_WINDOWS = [[8, 18], [50, 4], [106, 16]].map(([x, y]) => ({ x: x / 200, y: y / 200, w: 0.3, h: 0.3 }));
 
@@ -192,7 +195,7 @@ function banana() {
 }
 
 // 딸기 (원점 = 몸 가운데, 반지름 약 56). strawberry와 cake-full이 같은 것을 씀
-function berry(K) {
+export function berry(K) {
   let s = pa('M0 -40 C38 -46 60 -26 56 2 C52 32 24 58 0 58 C-24 58 -52 32 -56 2 C-60 -26 -38 -46 0 -40 Z', K.ball('red'));
   [[-32, -12], [-10, -6], [14, -8], [36, -14], [-40, 10], [-20, 16], [4, 14], [28, 12], [-24, 34], [0, 36], [22, 32], [2, 50]].forEach(([x, y]) => { s += el(x, y, 3, 4.4, P.yellow[0]); });
   s += pa('M0 -46 C10 -54 30 -50 40 -40 C30 -36 22 -36 16 -34 C20 -28 20 -22 18 -18 C10 -22 4 -28 0 -32 C-4 -28 -10 -22 -18 -18 C-20 -22 -20 -28 -16 -34 C-22 -36 -30 -36 -40 -40 C-30 -50 -10 -54 0 -46 Z', K.ball('green'));
@@ -205,14 +208,19 @@ function strawberry() {
   return K.svg(shadow(K, 100, 175, 48) + `<g transform="translate(100 110) scale(1.12)">${berry(K)}</g>`);
 }
 
-function cakeBase(full) {
-  const K = kit3(full ? 'p6cakefull' : 'p6cake');
+// 딸기 없는 케이크 몸 (pics8 cake-ten 도 씀)
+export function cakeBody(K) {
   let s = shadow(K, 100, 175, 94, 10);
   s += el(100, 162, 92, 16, K.down('blue'));
   s += pa('M18 112 L18 148 C18 178 182 178 182 148 L182 112 Z', K.down('cream'));
   s += pa('M18 112 L18 132 C18 144 30 144 33 136 C36 130 46 132 46 142 C48 156 64 156 66 144 C68 136 80 138 82 148 C84 160 100 162 102 148 C104 140 118 140 120 150 C124 162 138 158 138 146 C140 136 154 136 156 144 C160 152 170 148 170 138 C172 130 182 134 182 128 L182 112 Z', K.down('pink'));
   s += el(100, 112, 82, 32, K.ball('cream'));
   s += gloss(36, 106, 13, 4.5, -18, 0.95);
+  return s;
+}
+function cakeBase(full) {
+  const K = kit3(full ? 'p6cakefull' : 'p6cake');
+  let s = cakeBody(K);
   // 딸기 자리 4곳
   const spots = [[43, 110], [80, 124], [120, 124], [157, 110]];
   for (const [x, y] of spots) {
@@ -276,8 +284,8 @@ function basket() {
 }
 
 // 빈 바구니: basket 과 같은 자리·크기. 위가 열려 속이 보임
-function basketEmpty() {
-  const K = kit3('p6basket0');
+export function basketEmpty(inside = null, name = 'p6basket0') {
+  const K = kit3(name);
   let s = shadow(K, 100, 175, 82);
   s += ln('M40 106 C40 30 160 30 160 106', K.down('brown'), 15) + ln('M46 92 C52 54 78 46 96 45', P.brown[0], 4);
   // 속: 어두운 안쪽 + 안쪽 벽 결
@@ -287,10 +295,20 @@ function basketEmpty() {
   s += pa('M18 108 C36 138 164 138 182 108 L162 162 C160 172 152 176 142 176 L58 176 C48 176 40 172 38 162 Z', K.down('orange'));
   s += [144, 160].map((y, i) => ln(`M${38 + i * 3} ${y} L${162 - i * 3} ${y}`, P.orange[2], 4, 'opacity=".6"')).join('');
   s += [60, 80, 100, 120, 140].map(x => ln(`M${x} 138 L${100 + (x - 100) * 0.9} 172`, P.orange[0], 5, 'opacity=".75"')).join('');
+  if (inside) s += inside(K);
   // 앞 테두리
   s += ln('M24 109 C40 136 160 136 176 109', P.orange[2], 17) + ln('M24 108 C40 134 160 134 176 108', P.orange[1], 13) + ln('M36 115 C52 126 74 128 92 128', W, 4, 'opacity=".55"');
   return K.svg(s);
 }
+
+// 별 바구니: basket-empty 와 같은 몸·자리, 안에 별 3개 (앞 테두리 뒤)
+const starIn = (K, cx, cy, r, a) => {
+  const pts = []; for (let i = 0; i < 10; i++) { const t = -Math.PI / 2 + i * Math.PI / 5 + a * Math.PI / 180, rr = i % 2 ? r * 0.55 : r; pts.push(f1(cx + Math.cos(t) * rr) + ' ' + f1(cy + Math.sin(t) * rr)); }
+  const d = 'M' + pts.join(' L') + 'Z';
+  return pa(d, P.yellow[2], `stroke="${P.yellow[2]}" stroke-width="10" stroke-linejoin="round"`) +
+    pa(d, K.ball('yellow'), `stroke="${P.yellow[1]}" stroke-width="4" stroke-linejoin="round"`) + gloss(cx - r * 0.2, cy - r * 0.25, r * 0.2, r * 0.1, -45, 0.9);
+};
+const basketStar = () => basketEmpty(K => starIn(K, 55, 94, 27, -12) + starIn(K, 145, 94, 27, 12) + starIn(K, 100, 85, 31, 0), 'p6basketstar');
 
 function box() {
   const K = kit3('p6box');
@@ -495,7 +513,7 @@ function shell() {
 }
 
 export const PICS6 = {
-  airplane, boat, firetruck, rocket, train, truck, 'bus-blue': busBlue,
-  apple, banana, cake, 'cake-full': cakeFull, cookie, strawberry, ball, balloon, basket, 'basket-empty': basketEmpty, box, house, star,
+  airplane, boat, firetruck, rocket, train, truck, 'bus-blue': busBlue, 'bus-red': busRed,
+  apple, banana, cake, 'cake-full': cakeFull, cookie, strawberry, ball, balloon, basket, 'basket-empty': () => basketEmpty(), 'basket-star': basketStar, box, house, star,
   bush, cloud, 'cloud-big': cloud, moon, 'moon-sad': moonSad, 'moon-sleep': moonSleep, palm, rock, seaweed, shell, sun, tree, wave,
 };

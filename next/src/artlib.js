@@ -62,6 +62,14 @@ export function homeArt(part) { return call('homeArt', part) || ''; }
 // 버스 창 칸 [{x,y,w,h}] 0~1 (없으면 [])
 export function busWindows(id) { try { const r = art && typeof art.busWindows === 'function' ? art.busWindows(id) : []; return Array.isArray(r) ? r : []; } catch { return []; } }
 export function icon(name) { return call('icon', name); }
+// 배경의 물 영역 [위, 아래] (scene viewBox 0~1000). art 가 sceneWater(bgId) 를 내보내면 그것, 없으면 아래 표. 물이 없거나 온통 물속이면 null.
+const WATER = { beach: [548, 778] };
+export function water(bg) {
+  let a = null;
+  try { a = art && typeof art.sceneWater === 'function' ? art.sceneWater(bg) : null; } catch { a = null; }
+  if (!Array.isArray(a) || a.length < 2) return WATER[bg] || null;
+  return a.map((v) => (Number(v) <= 1 ? Number(v) * 1000 : Number(v)));
+}
 // 배경의 바닥선 높이(scene viewBox 0~1000 단위, 또는 0~1 비율). art 가 sceneGround(bgId) 를 내보내면 그것, 없으면 840(84%).
 export const GROUND_DEFAULT = 840;
 export function ground(bg) {

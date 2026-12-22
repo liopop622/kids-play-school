@@ -21,6 +21,9 @@ export function levelTexts(lv) {
     const w = `장면${i + 1}`;
     add(w + '.say', s.say); add(w + '.ask', s.ask); add(w + '.hint', s.hint); add(w + '.praise', s.praise); add(w + '.word', s.word);
     add(w + '.onCorrect.say', s.onCorrect?.say);
+    (s.items || []).forEach((x, k) => add(`${w}.items[${k}].say`, x.say));
+    (s.bins || []).forEach((x, k) => add(`${w}.bins[${k}].label`, x.label));
+    (s.props || []).forEach((p, k) => add(`${w}.props[${k}].found`, p.found));
     (s.props || []).forEach((p, k) => p.tap && ([].concat(p.tap.say).forEach((t, q) => add(`${w}.props[${k}].tap.say[${q}]`, t)), add(`${w}.props[${k}].tap.more`, p.tap.more)));
   });
   return out;

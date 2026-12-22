@@ -12,6 +12,8 @@ export const P = {
   white: ['#FFFFFF', '#FBF8FC', '#D9D3F0'],
   cream: ['#FFFDF6', '#FFF1DC', '#F0D3B6'],
   pink: ['#FFD3DC', '#FFAFC0', '#F0859E'],
+  lemon: ['#FFFBB0', '#FFEA3D', '#EFC400'], // 노란 물고기 (주황과 확실히 다른 레몬색)
+  snow: ['#FFFFFF', '#F4F0FB', '#BDB4E2'], // 흰 토끼: 밝은 땅에 묻히지 않게 그늘이 조금 더 진함
   green: ['#B9EC8C', '#86D45F', '#55B047'],
   violet: ['#D3A8FF', '#A86CEB', '#7A43C4'],
   dark: ['#8A8696', '#66626F', '#45414F'],

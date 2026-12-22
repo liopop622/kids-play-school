@@ -11,7 +11,7 @@
 # 문장 목록은 lines.mjs 가 next/content/ 에서 뽑아요. 파일 이름 = 키(vkey) 라서 문장이 바뀌면 그 문장만 새로 만들어요.
 # 목소리·속도·후처리를 바꾸면 manifest.json 의 설정 지문이 달라져 그 월드 문장만 다시 만들어요.
 # --prune: 지금 문장 목록에 없는 옛 mp3 를 지워요.
-import argparse, hashlib, json, os, subprocess, sys, tempfile, time
+import argparse, glob, hashlib, json, os, subprocess, sys, tempfile, time
 import numpy as np
 
 VOICE = {  # 월드별 나레이터: (목소리 스타일, 말 빠르기 — Supertonic 기본 1.05, 작을수록 느림)
@@ -175,6 +175,7 @@ def main():
     ap.add_argument('--only', default='')
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--prune', action='store_true')
+    ap.add_argument('--shard', help='i/n: 문장을 n묶음으로 나눠 i번째(0부터)만 만들어요. 여러 개를 함께 돌린 뒤 --shard 없이 한 번 더 돌리면 합쳐져요')
     ap.add_argument('--limit', type=int, default=0, help='월드마다 최대 N개만 (파이프라인 시험용)')
     ap.add_argument('--lines', default='', help='lines.json 을 직접 줄 때')
     ap.add_argument('--whisper', default='', help='faster-whisper 모델 폴더 (있으면 받아쓰기로 후보 고르기)')
@@ -202,6 +203,15 @@ def main():
 
     man_path = os.path.join(OUT, 'manifest.json')
     manifest = json.load(open(man_path)) if os.path.exists(man_path) else {}
+    # 나눠 만든 묶음(manifest.part-*.json) 합치기. 묶음 파일은 한 문장마다 저장해서 중간에 멈춰도 이어 만들 수 있어요.
+    parts = sorted(glob.glob(os.path.join(OUT, 'manifest.part-*.json')))
+    for p in parts:
+        manifest.update(json.load(open(p)))
+    shard = tuple(int(x) for x in a.shard.split('/')) if a.shard else None
+    part_path = os.path.join(OUT, f'manifest.part-{shard[0]}.json') if shard else None
+    part = json.load(open(part_path)) if part_path and os.path.exists(part_path) else {}
+    if shard:
+        lines = [l for l in lines if int(l['key'].split('_')[1], 16) % shard[1] == shard[0]]
 
     sys.path.insert(0, a.helper)
     import soundfile as sf
@@ -283,8 +293,16 @@ def main():
             if say_text != text:
                 manifest[key]['spoken'] = say_text
             made += 1
+            if shard:
+                part[key] = manifest[key]
+                with open(part_path + '.tmp', 'w') as f:
+                    json.dump(part, f, ensure_ascii=False)
+                os.replace(part_path + '.tmp', part_path)
             print(f'  {key}  {text}  [시도 {tries + 1}, 점수 {sc:.2f}' + ('' if c is None else f', CER {c:.2f} → {hyp}') + ']', flush=True)
 
+    if shard:
+        print(f'묶음 {a.shard} 끝: 새로 {made}개 ({time.time() - t0:.0f}s)')
+        return
     wanted = {l['key'] for l in lines}
     if a.prune:
         for f in os.listdir(OUT):
@@ -297,6 +315,8 @@ def main():
         json.dump(index, f, indent=0, sort_keys=True); f.write('\n')
     with open(man_path, 'w') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=0, sort_keys=True); f.write('\n')
+    for p in parts:
+        os.remove(p)
     missing = sorted(wanted - set(index))
     print(f'새로 {made}개 ({time.time() - t0:.0f}s), 모두 {len(index)}개, 빠진 문장 {len(missing)}개')
     for k in missing[:20]:

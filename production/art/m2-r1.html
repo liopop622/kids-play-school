@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>M2-R1 그림</title>
+<style>body{margin:0;padding:16px;background:#FFF8EC;font:12px system-ui;color:#6B5A45}
+.g{display:grid;grid-template-columns:repeat(6,200px);gap:8px}.c{background:#fff;border-radius:16px;text-align:center}
+.c svg{width:200px;height:200px;display:block}.s{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;width:1240px}
+.s div{width:64px;height:64px;border-radius:12px}.s svg{width:64px;height:64px;display:block}</style></head><body>
+<div class="g" id="g"></div>
+<div class="s" id="a" style="background:#fff;padding:8px"></div>
+<div class="s" id="b" style="background:#F6E7B8;padding:8px"></div>
+<div class="s" id="c" style="background:#BFEAC0;padding:8px"></div>
+<script type="module">
+import { pic } from '../../next/art/index.js';
+const q = new URLSearchParams(location.search).get('ids');
+const ids = q ? q.split(',') : ['cow','pig','bus-blue','bus-red','fish','fish-red','fish-blue','fish-yellow','num-1','num-2','num-3','num-4','num-5','num-6','num-7','num-8','num-9','num-10','shape-circle','shape-triangle','shape-square','basket-empty','basket-star','cake-full','rabbit','dog','cat','duck','strawberry','star'];
+for (const id of ids) {
+  g.insertAdjacentHTML('beforeend', `<div class="c">${pic(id) || '없음'}${id}</div>`);
+  for (const e of [a, b, c]) e.insertAdjacentHTML('beforeend', `<div>${pic(id) || ''}</div>`);
+}
+document.body.dataset.ready = '1';
+</script></body></html>

@@ -110,7 +110,7 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .level-card { min-height: 0; padding: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; color: var(--ink); }
 .level-art { position: relative; height: clamp(120px, calc((100dvh - 440px) / 3), 260px); overflow: hidden; container-type: size; }
 .level-art .level-bg { opacity: 1; animation: level-drift 7s ease-in-out infinite alternate; }
-.level-pic { position: absolute; left: 50%; bottom: 2%; width: min(94cqh, 66cqw); aspect-ratio: 1; margin-left: calc(min(94cqh, 66cqw) / -2); z-index: 1; transform-origin: 50% 90%; animation: level-hop 2.8s ease-in-out infinite; }
+.level-pic { position: absolute; left: 50%; bottom: 2%; width: min(84cqh, 66cqw); aspect-ratio: 1; margin-left: calc(min(84cqh, 66cqw) / -2); z-index: 1; transform-origin: 50% 90%; animation: level-hop 2.8s ease-in-out infinite; }
 .level-card:nth-child(2) .level-pic { animation-name: level-sway; }
 .level-card:nth-child(3) .level-pic { animation-name: level-float; }
 .level-band { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; flex: 1; }
@@ -140,12 +140,15 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* 배경은 한 단계 뒤로: 채도를 낮추고 살짝 밝게 + 옅은 흰 안개. 따로 합성 레이어라 장면당 한 번만 그려요.
    (HTML 요소의 CSS filter — Safari 는 SVG 안 <g> 에는 적용하지 않아요) */
 .stage-bg { position: absolute; inset: 0; filter: saturate(.62) brightness(1.03); transform: translateZ(0); }
+.bg-pic { position: absolute; left: 0; right: 0; top: 0; height: 100%; }
+.bg-pic > svg { display: block; width: 100%; height: 100%; }
+.bg-floor { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, var(--floor, #E8E4DC) 36px); }
 .stage-bg::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.16); pointer-events: none; }
 .level-art .level-bg { filter: saturate(.62) brightness(1.03); }
 /* 누를 수 있는 것·주인공은 흰 스티커 테두리: 세 방향 drop-shadow(블러 0)라 가벼워요. 발밑 그림자는 그림 안에 있어요. */
 :root { --sticker: drop-shadow(0 -2.4px 0 #fff) drop-shadow(2.1px 1.2px 0 #fff) drop-shadow(-2.1px 1.2px 0 #fff); }
 .prop .inner, .prop .cover, .count-item .inner, .stage-host > .host-art, .fly-pic > svg, .level-pic { filter: var(--sticker); }
-.props { position: absolute; inset: 0; }
+.props { position: absolute; inset: 0; z-index: 0; }
 .prop { position: absolute; height: max(48px, calc(var(--s, 1) * var(--u))); aspect-ratio: 1; transform: translate(-50%, -50%); }
 /* ground: 그림의 발(viewBox y 176/200 = 88%)이 배경 바닥선에 닿게 */
 .prop.ground { top: var(--ground, 84%); transform: translate(-50%, -88%); }
@@ -163,6 +166,8 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 /* 숨은 친구는 조금 떠 있어 머리 쪽 약 30%가 가림 그림 위로 보이고, 발은 가림 그림 뒤에 숨어요 */
 .prop.hid .peek { transform: translateY(var(--peek-y, -20%)); }
 .prop.popped .peek { transition-duration: .5s; }
+.prop.popped .peek { z-index: 2; } /* 나온 친구는 가림 그림보다 앞: 내려앉아도 얼굴이 안 가려져요 */
+.prop.popped .cover { z-index: 0; }
 .prop.popped .cover { transform: translate(38%, 22%) scale(calc(.82 * var(--cover-s, 1))); }
 .prop.hid .cover.a-wiggle { animation: wiggle .3s 2; }
 /* 말하기 단계별 효과(진행 비율 --fx) */
@@ -235,10 +240,17 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .toggle.danger b { color: #D9534F; }
 .small { color: var(--ink2); text-align: center; }
 
+/* 세로: 보기 칸이 없는 유형(find·sort)은 무대를 크게(화면 높이 80%까지) */
+@media (orientation: portrait) {
+  .play-wrap.no-tray .stage { flex: 1; height: auto; max-height: 80dvh; }
+  .play-wrap.no-tray .tray { display: none; }
+}
+
 /* ---- 가로 화면: 장면은 왼쪽 넓게, 누를 곳은 오른쪽 ---- */
 @media (orientation: landscape) and (max-height: 700px) {
   .bar { padding-top: calc(4px + var(--sat)); padding-bottom: 4px; }
   .play-wrap { flex-direction: row; }
+  .play-wrap.no-tray .tray, .play-wrap.no-tray-l .tray { display: none; }
   .stage { flex: 1; height: auto; min-height: 0; }
   .tray { flex: none; width: 28%; max-width: 260px; min-height: 0; flex-direction: column; }
   .choices { flex-direction: column; height: 100%; gap: 3%; }
@@ -271,17 +283,18 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
 .a-shake { animation: shake .5s; } .a-spin { animation: spin .8s; } .a-go { animation: go .9s ease-in-out; }
 .a-win { animation: win .9s; } .a-fx { animation: jump .6s; } .a-rev { animation: rev .4s; }
 @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-12px); } 40% { transform: translateX(12px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
-@keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes bounce { 0%,100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-18%) scale(1.05, .95); } 60% { transform: translateY(0) scale(1.08, .9); } }
-@keyframes jump { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-30%); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes go { 0%,100% { transform: translateX(0); } 45% { transform: translateX(60%); } 55% { transform: translateX(60%) scaleX(-1); } }
-@keyframes win { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(-4deg); } 100% { transform: scale(1); } }
-@keyframes glow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
-@keyframes listen { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-@keyframes rev { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-6%) rotate(-2deg); } 70% { transform: translateX(-3%) rotate(1deg); } }
+/* 움직임은 translate·rotate·scale 속성만 써요: 자리·크기를 잡는 transform 을 덮어쓰면 가림이 작아지고 숨은 단서가 사라져요(T15) */
+@keyframes shake { 0%,100% { translate: 0 0; } 20% { translate: -12px 0; } 40% { translate: 12px 0; } 60% { translate: -8px 0; } 80% { translate: 8px 0; } }
+@keyframes wiggle { 0%,100% { rotate: 0deg; } 25% { rotate: -8deg; } 75% { rotate: 8deg; } }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes bounce { 0%,100% { translate: 0 0; scale: 1 1; } 30% { translate: 0 -18%; scale: 1.05 .95; } 60% { translate: 0 0; scale: 1.08 .9; } }
+@keyframes jump { 0%,100% { translate: 0 0; } 40% { translate: 0 -30%; } }
+@keyframes spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes go { 0%,100% { translate: 0 0; scale: 1 1; } 45% { translate: 60% 0; scale: 1 1; } 55% { translate: 60% 0; scale: -1 1; } }
+@keyframes win { 0% { scale: 1; rotate: 0deg; } 40% { scale: 1.18; rotate: -4deg; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes glow { 0%,100% { scale: 1; } 50% { scale: 1.07; } }
+@keyframes listen { 0%,100% { scale: 1; } 50% { scale: 1.12; } }
+@keyframes rev { 0%,100% { translate: 0 0; rotate: 0deg; } 30% { translate: -6% 0; rotate: -2deg; } 70% { translate: -3% 0; rotate: 1deg; } }
 @keyframes spark { 0% { transform: translate(0,0) scale(.3); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
 @keyframes puff { 0% { transform: scale(.3); opacity: .9; } 100% { transform: translate(0, 30px) scale(2.2); opacity: 0; } }
 @keyframes enter { from { opacity: .3; transform: translateX(16px); } to { opacity: 1; transform: none; } }
@@ -364,6 +377,10 @@ html[lang="en"] body, .lang-en { font-family: "Baloo 2", "Jua", system-ui, sans-
   .view-map .title, .view.has-wmap .title { margin: 0; font-size: 24px; }
 }
 
+/* 탈것에 올라탄 소품(also anim:'ride'): 탈것 .peek 안이라 탈것과 함께 움직여요 */
+.passenger { position: absolute; z-index: 3; pointer-events: none; }
+.ride-art { width: 100%; height: 100%; }
+.ride-art.flip > svg { transform: scaleX(-1); }
 /* 버스에 탄 친구 (T-039, R7): 바탕·자르기 없이 버스 그림 뒤 층. 지붕 뒤에서 고개를 내밀어요 */
 .riders { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .inner > svg, .host-art > svg { position: relative; z-index: 1; }
@@ -527,3 +544,45 @@ body[data-screen="home"] .bar .btn { pointer-events: auto; }
 @keyframes floaty { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.04); } }
 @keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(26px); } }
 @media (prefers-reduced-motion: reduce) { .st-move, .zone-move, .level-pic, .level-bg, .bubble-float, .start-hop, .st-cloud, .start-btn::after { animation: none !important; } }
+
+/* ---- 찾기 · 분류 ---- */
+/* 흔들림: translate 만 써서 자리 잡는 transform 과 섞이지 않게 */
+.a-nudge { animation: nudge .5s; }
+@keyframes nudge { 0%,100% { translate: 0 0; } 20% { translate: -10px 0; } 40% { translate: 10px 0; } 60% { translate: -6px 0; } 80% { translate: 6px 0; } }
+.prop.found .inner { filter: drop-shadow(0 -2.4px 0 var(--gold)) drop-shadow(2.1px 1.2px 0 var(--gold)) drop-shadow(-2.1px 1.2px 0 var(--gold)); }
+.prop.glow .inner, .prop.glow .cover { filter: var(--sticker) drop-shadow(0 0 14px var(--gold)) drop-shadow(0 0 6px var(--gold)); }
+.prop.glow .peek { animation: glow 1s ease-in-out infinite; }
+.sort-layer { position: absolute; inset: 0; pointer-events: none; }
+.sort-shelf { position: absolute; height: 16px; border-radius: 9px; background: rgba(255,255,255,.62); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 6px 12px rgba(43,36,64,.18); pointer-events: none; } /* 어느 배경에도 어울리는 반투명 받침 */
+/* 찾기 배치(findsort.js): left·top 으로 자리를 잡고 소품에 transform·z-index 를 주지 않아요.
+   그래야 .peek·.cover 의 z-index 가 무대 전체 층이 돼서, 나온 친구가 옆 소품의 가림보다도 앞에 그려져요. */
+.prop.find-spot { transform: none; }
+.prop.find-spot .peek { z-index: 1; }
+.prop.find-spot .cover { z-index: 2; }
+.prop.find-spot.front .peek { z-index: 3; }
+.prop.find-spot.front .cover { z-index: 4; }
+.prop.find-spot .hit { top: 52%; z-index: 12; }
+.prop.find-spot.front .hit { z-index: 13; }
+.prop.find-spot .hit[data-tap^="find:"] { z-index: 14; } /* 찾을 것은 장식·주인공의 누를 곳보다 위 */
+.prop.find-spot.front .hit[data-tap^="find:"] { z-index: 15; }
+.prop.find-spot.popped .peek { z-index: 10; }
+.prop.find-spot.popped .cover { z-index: 0; }
+.prop.find-spot.popped .cover { transform: translate(40%, 26%) scale(calc(.68 * var(--cover-s, 1))); }
+.prop.find-spot.popped.cover-left .cover { transform: translate(-40%, 26%) scale(calc(.68 * var(--cover-s, 1))); }
+.sort-bin, .sort-item { position: absolute; cursor: pointer; pointer-events: auto; }
+.sort-bin .inner, .sort-item .inner { position: relative; width: 100%; height: 100%; filter: var(--sticker); }
+.sort-item { z-index: 2; touch-action: none; transition: translate .4s cubic-bezier(.3,1.2,.5,1), scale .4s, opacity .2s; }
+.sort-item .inner { pointer-events: none; transition: transform .2s; }
+.sort-item.sel .inner { transform: translateY(-12%) scale(1.08); filter: drop-shadow(0 -3px 0 var(--gold)) drop-shadow(2.6px 1.5px 0 var(--gold)) drop-shadow(-2.6px 1.5px 0 var(--gold)); }
+.sort-item.dragging { z-index: 4; scale: 1.1; transition: none; }
+.sort-item.placed { z-index: 3; scale: .45; }
+.sort-item.placed.kept { z-index: 1; }
+/* 정답 뒤: 빈 선반과 남은 물건은 사라지고 통이 커져요. 고치기 연출이면 통·담긴 것 모두 물러나요 */
+.sort-layer.cleared .sort-shelf, .sort-layer.cleared .sort-item:not(.placed) { opacity: 0; transition: opacity .3s; pointer-events: none; }
+.sort-layer.cleared .sort-bin { transition: left .5s, top .5s, width .5s, height .5s; }
+.sort-layer.repair { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.sort-bin .inner.flip > svg { transform: scaleX(-1); }
+.sort-item.placed.in { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.sort-bin.glow .inner { filter: var(--sticker) drop-shadow(0 0 16px var(--gold)) drop-shadow(0 0 8px var(--gold)); animation: glow 1s ease-in-out infinite; }
+/* 움직임 줄이기: 반짝임은 깜박이지 않고 금빛 테두리로만 남겨요 */
+@media (prefers-reduced-motion: reduce) { .prop.glow .peek, .sort-bin.glow .inner { animation: none !important; } }

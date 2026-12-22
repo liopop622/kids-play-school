@@ -4,6 +4,7 @@ import * as audio from '../audio.js';
 import * as store from '../store.js';
 import { host, homeArt, levelArt } from '../artlib.js';
 import { ICON } from '../icons.js';
+import { fitViewBox } from '../bbox.js';
 import { live } from '../live.js';
 import { C, lines, level as loadLevel, world as getWorld } from '../content.js';
 
@@ -66,6 +67,7 @@ export default {
       map.append(z);
     }
     view.append(map);
+    fitViewBox(map.querySelector('.bubble-pic'));
     const settle = setTimeout(() => { live.homeReady = true; }, 700); // 장면이 나타난 뒤
     nav.signal.addEventListener('abort', () => clearTimeout(settle), { once: true });
     // 다음 날 첫 방문이면 "또 왔구나", 아니면 세션 첫 홈에서만 처음 인사

@@ -55,19 +55,21 @@ export default {
     },
     {
       bg: 'bus-stop',
-      props: [
-        { pic: 'host', x: 16, y: 84, s: 1.0, ground: true },
-        { pic: 'box', k: 'box', x: 50, y: 86, s: 0.7, ground: true },
-        { pic: 'box', k: 'box2', x: 74, y: 86, s: 0.6, ground: true },
+      props: [],
+      say: '상자가 너무 많아요. 영차! 트럭에 실어요.',
+      type: 'sort',
+      items: [
+        { pic: 'box', to: 'truck', say: '영차! 상자 하나.' },
+        { pic: 'ball', to: 'truck', say: '통통! 공도 실어요.' },
+        { pic: 'bird', say: '짹짹! 나는 짐이 아니에요.' },
+        { pic: 'box', to: 'truck', say: '상자 하나 더!' },
       ],
-      say: '상자가 너무 많아요. 영차영차, 무거워요! 부릉부릉 소리가 나요.',
-      type: 'pick',
-      ask: '짐을 싣게 트럭을 불러 줄까?',
-      answer: 'truck',
-      choices: ['truck', 'train', 'airplane'],
-      hint: '부릉부릉 소리가 나요. 짐칸이 커다란 차예요.',
-      praise: '영차! 트럭이 왔어요!',
-      onCorrect: { say: '트럭이 상자를 영차영차 실어요. 고마워, 트럭! 이제 길이 시원해요.' },
+      bins: [
+        { k: 'truck', pic: 'truck', label: '트럭' },
+      ],
+      hint: '상자와 공을 트럭에 실어요.',
+      praise: '영차! 트럭에 다 실었어요!',
+      onCorrect: { say: '부릉부릉! 고마워, 트럭!' },
     },
     {
       bg: 'beach',
@@ -82,7 +84,7 @@ export default {
       choices: ['boat', 'train', 'truck'],
       hint: '뿌우~ 소리가 나요. 물 위에 둥둥 떠요.',
       praise: '뿌우! 배가 왔어요. 최고예요!',
-      onCorrect: { say: '배가 둥실 왔어요. 빵빵이가 올라탔어요. 출발 준비!' },
+      onCorrect: { enter: { pic: 'boat', k: 'boat', x: 66, y: 66, s: 1.1 }, say: '배가 둥실둥실 왔어요. 이제 바다를 건너요!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'beach',
@@ -96,7 +98,7 @@ export default {
       times: 3,
       fx: 'go',
       praise: '빵빵! 인사 소리가 바다까지 들려요!',
-      onCorrect: { fx: 'go', target: 'boat', say: '둥실둥실, 바다를 건너가요. 빵빵!' },
+      onCorrect: { fx: 'go', target: 'boat', say: '배가 둥실둥실 떠나요. 친구들아, 기다려!', also: [{ k: 'host', anim: 'ride', to: 'boat' }] },
     },
   ],
 };

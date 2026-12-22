@@ -17,8 +17,8 @@ Object.assign(P, {
 });
 
 export const GROUND3 = {
-  'town-road': 0.86, beach: 0.85, 'under-sea': 0.86, 'launch-pad': 0.84, space: 0.86,
-  farm: 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
+  'town-road': 0.86, beach: 0.85, 'beach-wide': 0.78, 'under-sea': 0.86, 'launch-pad': 0.84, space: 0.86,
+  farm: 0.86, 'farm-rain': 0.86, 'farm-cloudy': 0.86, market: 0.86, park: 0.87, reef: 0.86, island: 0.86, 'deep-sea': 0.86, 'moon-town': 0.82, 'star-field': 0.86, 'ring-planet': 0.86,
 };
 
 const r = v => Math.round(v * 10) / 10;
@@ -133,9 +133,10 @@ export const dome = (K, x, y, q, c, door = 'yellow') => shadow(K, x + q * 0.08, 
 const rays = (K, list) => list.map(([x, o]) => pa(`M${x} 0 L${x + 120} 0 L${x + 450} 1000 L${x + 230} 1000 Z`, K.lin('ray' + x, [[0, '#FFFFFF', o], [1, '#FFFFFF', 0]]))).join('');
 
 // ---------------- 낮 공통 ----------------
-function daySky(K, decor) {
+// sunOn=false: 이야기에서 해가 따로 나오는 배경(해가 둘이 되지 않게)
+function daySky(K, decor, sunOn = true) {
   let s = sky(K, [[0, '#9ED8FF'], [0.45, '#CDEBFF'], [0.68, '#F6FCFF']]);
-  if (decor) s += sun(K, 300, 170) + cloud(640, 150, 1.05) + cloud(1220, 115, 0.85) + cloud(1480, 270, 0.6) + cloud(100, 340, 0.55);
+  if (decor) s += (sunOn ? sun(K, 300, 170) : '') + cloud(640, 150, 1.05) + cloud(1220, 115, 0.85) + cloud(1480, 270, 0.6) + cloud(100, 340, 0.55);
   return s;
 }
 const farHills = K =>
@@ -171,11 +172,11 @@ const DRAW = {
     return s;
   },
 
-  beach(K, D) {
-    let s = daySky(K, D);
+  beach(K, D, wide = false) {
+    let s = daySky(K, D, false);
     s += full(K, 'M1220 552 C1260 500 1350 494 1420 552 Z', 'isl', '#D9F6E0', '#BDEBCB') + full(K, 'M180 552 C220 520 290 518 340 552 Z', 'isl2', '#D9F6E0', '#BDEBCB');
     // 바다
-    s += rc(0, 548, 1600, 260, 0, K.lin('sea', [[0, '#9BEAE6'], [0.4, '#6FD8E4'], [1, '#4FBCEC']])) + rc(0, 546, 1600, 8, 4, '#FFFFFF', 'opacity=".7"');
+    s += rc(0, 548, 1600, wide ? 452 : 260, 0, K.lin('sea', [[0, '#9BEAE6'], [0.4, '#6FD8E4'], [1, '#4FBCEC']])) + rc(0, 546, 1600, 8, 4, '#FFFFFF', 'opacity=".7"');
     // 먼 등대 (x 1040) + 돛단배
     s += pa('M1006 554 Q1040 518 1096 554 Z', K.down('sand'));
     s += rc(1022, 418, 44, 126, 20, K.down('white'), 'stroke="#D9D3F0" stroke-width="1.4"') + rc(1022, 448, 44, 22, 4, K.down('red')) + rc(1022, 494, 44, 22, 4, K.down('red')) +
@@ -184,13 +185,21 @@ const DRAW = {
     s += `<g transform="translate(1290 552) scale(.6) translate(-516 -562)">` + (pa('M460 532 L572 532 Q564 562 540 562 L488 562 Q468 562 460 532Z', K.down('red')) + pa('M516 524 L516 450 Q566 490 564 524 Z', K.down('white')) + pa('M506 524 L506 470 Q472 500 470 524 Z', K.down('yellow'))) + '</g>';
     const wave = (x, y, w) => ln(`M${x} ${y} q${w / 4} -14 ${w / 2} 0 t${w / 2} 0`, '#FFFFFF', 8, 'opacity=".75"');
     s += wave(620, 600, 90) + wave(1340, 596, 90) + wave(840, 670, 120) + wave(120, 690, 120) + wave(1180, 716, 120) + wave(600, 740, 130);
+    if (wide) {
+      // 넓은 바다: 물이 아래 끝까지(가운데), 모래는 아래 두 귀퉁이. 맨 아래 전폭 면이 바다라 무대의 남는 아래도 물색
+      s += wave(470, 850, 120) + wave(960, 880, 130) + wave(690, 950, 120);
+      const L = 'M0 800 C140 806 250 860 320 920 C370 964 394 984 400 1000', R = 'M1600 796 C1460 804 1350 856 1280 920 C1234 962 1208 984 1200 1000';
+      s += pa(L + ' L0 1000 Z', K.lin('sand', [[0, '#FFF0C4'], [1, '#FFD995']])) + pa(R + ' L1600 1000 Z', K.lin('sand', [[0, '#FFF0C4'], [1, '#FFD995']]));
+      s += ln(L, '#FFFFFF', 16) + ln(R, '#FFFFFF', 16);
+    } else {
     // 물가
-    s += pa('M0 778 C260 756 520 770 800 782 C1080 796 1340 768 1600 776 L1600 1000 L0 1000 Z', '#F4D398');
-    s += ln('M0 778 C260 756 520 770 800 782 C1080 796 1340 768 1600 776', '#FFFFFF', 18);
-    s += full(K, 'M0 810 C300 794 600 800 800 808 C1000 818 1300 798 1600 806 L1600 1000 L0 1000 Z', 'sand', '#FFF0C4', '#FFD995');
-    seed = 3; for (let i = 0; i < 40; i++) s += el(rnd() * 1600, 830 + rnd() * 160, 4, 2.6, '#F2C77E', 'opacity=".7"');
+      s += pa('M0 778 C260 756 520 770 800 782 C1080 796 1340 768 1600 776 L1600 1000 L0 1000 Z', '#F4D398');
+      s += ln('M0 778 C260 756 520 770 800 782 C1080 796 1340 768 1600 776', '#FFFFFF', 18);
+      s += full(K, 'M0 810 C300 794 600 800 800 808 C1000 818 1300 798 1600 806 L1600 1000 L0 1000 Z', 'sand', '#FFF0C4', '#FFD995');
+      seed = 3; for (let i = 0; i < 40; i++) s += el(rnd() * 1600, 830 + rnd() * 160, 4, 2.6, '#F2C77E', 'opacity=".7"');
+    }
     // 파라솔 + 돗자리 + 비치볼 (왼쪽 끝에 작게: 주인공 뒤를 비워 둠)
-    s += `<g transform="translate(40 910) scale(.66) translate(-100 -910)">`;
+    s += `<g transform="translate(${wide ? '6 990' : '40 910'}) scale(${wide ? 0.48 : 0.66}) translate(-100 -910)">`;
     s += shadow(K, 270, 912, 170, 20) + pa('M130 880 L380 872 Q408 910 392 914 L130 922 Q108 918 130 880Z', K.down('blue')) + ln('M180 884 L164 914 M260 880 L250 912 M340 878 L338 908', '#FFFFFF', 14);
     s += rc(252, 690, 18, 205, 9, K.down('white'), 'stroke="#D9D3F0" stroke-width="1.4"');
     const um = [['red', 'M100 720 C110 650 170 600 250 590 C200 620 176 660 172 718 Q136 694 100 720Z'], ['white', 'M172 718 C176 660 200 620 250 590 C244 620 240 660 244 718 Q208 694 172 718Z'],
@@ -200,19 +209,25 @@ const DRAW = {
     s += shadow(K, 462, 902, 46, 8) + el(462, 866, 38, 38, K.ball('white')) + pa('M462 828 Q438 866 462 904 Q408 896 426 848 Q440 830 462 828Z', K.down('red')) + pa('M462 828 Q486 866 462 904 Q514 896 498 848 Q484 830 462 828Z', K.down('blue')) + el(462, 832, 9, 7, K.ball('yellow')) + gloss(448, 846, 12, 6);
     s += `</g>`;
     // 모래성 + 양동이 (오른쪽)
+    if (wide) s += `<g transform="translate(1590 984) scale(.64) translate(-1540 -900)">`;
     s += shadow(K, 1310, 894, 170, 20);
     s += rc(1200, 790, 220, 102, 30, K.down('sand'));
     for (let x = 1216; x < 1410; x += 46) s += rc(x, 768, 30, 40, 13, K.down('sand'));
     s += rc(1232, 704, 156, 98, 26, K.down('sand')) + rc(1262, 624, 96, 96, 28, K.down('sand')) + rc(1288, 738, 44, 66, 22, P.sand[2]);
     s += rc(1305, 558, 10, 76, 5, K.down('brown')) + pa('M1315 560 L1356 574 Q1362 578 1356 582 L1315 594 Z', K.down('red')) + gloss(1288, 648, 18, 9);
     s += rc(1462, 838, 66, 62, 20, K.down('green')) + el(1495, 840, 34, 10, P.green[2]) + ln('M1468 838 Q1495 790 1522 838', P.yellow[1], 8);
-    if (D) s += star5(K, 320, 960, 32, 'orange', 0.72) + star5(K, 1440, 946, 28, 'rose', 0.72);
+    if (wide) s += `</g>`;
+    if (D && !wide) s += star5(K, 320, 960, 32, 'orange', 0.72) + star5(K, 1440, 946, 28, 'rose', 0.72);
     const shell = (x, y, c) => pa(`M${x - 24} ${y} C${x - 30} ${y - 34} ${x + 30} ${y - 34} ${x + 24} ${y} Q${x} ${y + 10} ${x - 24} ${y}Z`, K.ball(c)) + ln(`M${x} ${y} L${x} ${y - 22} M${x - 10} ${y} L${x - 16} ${y - 16} M${x + 10} ${y} L${x + 16} ${y - 16}`, '#FFFFFF', 4, 'opacity=".7"');
-    s += shell(430, 972, 'pink') + shell(1180, 970, 'cream') + shell(160, 954, 'rose');
+    if (wide) s += shell(232, 978, 'rose') + shell(1340, 978, 'cream');
+    else s += shell(430, 972, 'pink') + shell(1180, 970, 'cream') + shell(160, 954, 'rose');
     // 모서리 야자수
     s += palm(K, 1610, 920, 1.15, true);
     return s;
   },
+
+  // 넓은 바다: beach 와 같은 수평선(548), 모래는 아래 귀퉁이만 (세로 화면 파도 찾기용)
+  'beach-wide'(K, D) { return DRAW.beach(K, D, true); },
 
   'under-sea'(K, D) {
     let s = sky(K, [[0, '#D9FBF8'], [0.35, '#9FEAEA'], [0.75, '#6FD0E6'], [1, '#55B4E6']]);
@@ -281,7 +296,7 @@ const DRAW = {
   },
 
   farm(K, D) {
-    let s = daySky(K, D) + farHills(K);
+    let s = daySky(K, D, false) + farHills(K);
     s += full(K, 'M0 700 C300 660 700 650 1000 668 C1300 688 1500 668 1600 680 L1600 800 L0 800 Z', 'field', '#FFEA9A', '#F4D46C');
     for (let i = 0; i < 8; i++) s += ln(`M${i * 220 + 20} 698 Q${i * 220 + 70} 724 ${i * 220 + 130} 750`, '#EDC456', 10, 'opacity=".55"');
     // 풍차
@@ -301,6 +316,35 @@ const DRAW = {
     const hay = (x, y, k) => G(x, y, k, shadow(K, 0, 2, 84, 11) + rc(-64, -74, 128, 76, 34, K.down('yellow')) + [-30, 0, 30].map(a => rc(a - 3, -66, 6, 62, 3, P.yellow[2], 'opacity=".45"')).join('') + gloss(-34, -56, 16, 8));
     s += hay(360, 866, 0.9) + hay(1300, 876, 1);
     s += flowers(K, [[220, PINK], [480, WHITE], [1120, WHITE], [1440, PINK]]) + corners(K);
+    return s;
+  },
+
+  // 흐린 농장: farm 과 같은 배치·바닥선. 흐린 하늘(해 없음) + 회색 구름. 비는 'farm-rain' 만
+  'farm-cloudy'(K, D) {
+    // 하늘 그라데이션 'sky' 를 흐린 색으로 먼저 정의해 두면 farm 의 하늘이 이 색을 씀 (K.lin 은 첫 정의 우선)
+    sky(K, [[0, '#A9BEE3'], [0.45, '#CBD9EF'], [0.68, '#EDF1F8']]);
+    let s = DRAW.farm(K, false);
+    const grey = (x, y, k) => G(x, y, k, pa('M-130 40 C-168 40 -176 -14 -130 -22 C-134 -68 -70 -88 -42 -56 C-24 -112 74 -108 84 -46 C130 -62 170 -16 140 16 C160 30 140 40 118 40 Z', K.lin('gc', [[0, '#E6E9F6'], [0.6, '#C2C7E0'], [1, '#A3A9CC']])) + gloss(-40, -62, 24, 9, -22, 0.6));
+    const sk = D ? grey(230, 150, 1.25) + grey(640, 110, 1.05) + grey(1060, 180, 1.15) + grey(1440, 120, 1.2) + grey(860, 300, 0.6) + grey(90, 320, 0.7) : '';
+    // 구름은 하늘 바로 뒤에 (언덕보다 뒤)
+    const skyRect = sky(K, [[0, '#8E9CC4'], [1, '#DCE3F0']]);
+    s = s.replace(skyRect, skyRect + sk);
+    // 전체에 아주 옅은 흐린 빛 (비 배경보다 밝게: 아직 비 오기 전)
+    return s + rc(0, 0, 1600, 1000, 0, '#5E6A9E', 'opacity=".07"');
+  },
+
+  // 비 오는 농장: 흐린 농장 + 짙은 빛 + 빗줄기 + 웅덩이
+  'farm-rain'(K, D) {
+    // 하늘 'sky' 를 더 짙게 먼저 정의 (K.lin 은 첫 정의 우선)
+    sky(K, [[0, '#8E9CC4'], [0.45, '#B4C0DC'], [0.68, '#DCE3F0']]);
+    let s = DRAW['farm-cloudy'](K, D).replace(/<rect [^>]*fill="#5E6A9E"[^>]*\/>(<\/rect>)?$/, '');
+    // 전체에 옅은 흐린 빛 + 빗줄기 (시드 고정)
+    s += rc(0, 0, 1600, 1000, 0, '#5E6A9E', 'opacity=".12"');
+    let drops = '';
+    seed = 11; for (let i = 0; i < 130; i++) { const x = rnd() * 1660, y = rnd() * 950, l = 26 + rnd() * 26; drops += `M${r(x)} ${r(y)}l${r(-l * 0.22)} ${r(l)}`; }
+    s += ln(drops, '#FFFFFF', 4.5, 'opacity=".55"');
+    // 물웅덩이
+    s += [[640, 950, 92], [960, 935, 76], [800, 988, 60]].map(([x, y, w]) => el(x, y, w, w * 0.16, '#CFE4FA', 'opacity=".85"') + el(x, y, w * 0.45, w * 0.07, 'none', 'stroke="#FFFFFF" stroke-width="3" opacity=".8"')).join('');
     return s;
   },
 

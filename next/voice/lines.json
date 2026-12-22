@@ -9,12 +9,49 @@
   ]
  },
  {
+  "key": "en_008de949",
+  "world": "en",
+  "lang": "en",
+  "text": "Look at the water and the sand.",
+  "from": [
+   "en-1-2.scenes[1].hint"
+  ]
+ },
+ {
   "key": "en_00e37a30",
   "world": "en",
   "lang": "en",
   "text": "Swish, swish!",
   "from": [
-   "en-1-2.scenes[3].props[3].tap.say[1]"
+   "en-1-2.scenes[3].props[3].tap.say[1]",
+   "en-2-1.scenes[4].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_01194a26",
+  "world": "en",
+  "lang": "en",
+  "text": "Two yellow fish and one red crab! Everyone is here. Let us have a party!",
+  "from": [
+   "en-2-2.scenes[3].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_011de834",
+  "world": "en",
+  "lang": "en",
+  "text": "Mommy! Little Turtle gives a big hug. She is home! Mommy is so happy. Big turtle and little turtle. Bye bye, friends!",
+  "from": [
+   "en-1-2.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_0177379c",
+  "world": "en",
+  "lang": "en",
+  "text": "I am so happy.",
+  "from": [
+   "en-2-3.scenes[5].props[2].tap.say[1]"
   ]
  },
  {
@@ -36,6 +73,24 @@
   ]
  },
  {
+  "key": "en_04bcb641",
+  "world": "en",
+  "lang": "en",
+  "text": "A pink shell drum!",
+  "from": [
+   "en-2-2.scenes[4].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_05ae1fd3",
+  "world": "en",
+  "lang": "en",
+  "text": "Big splash for you!",
+  "from": [
+   "en-2-3.scenes[5].props[3].tap.say[1]"
+  ]
+ },
+ {
   "key": "en_06438523",
   "world": "en",
   "lang": "en",
@@ -54,12 +109,67 @@
   ]
  },
  {
+  "key": "en_083b46de",
+  "world": "en",
+  "lang": "en",
+  "text": "Red, red! Like an apple.",
+  "from": [
+   "en-2-1.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
   "key": "en_08493ab3",
   "world": "en",
   "lang": "en",
   "text": "Snip! Peekaboo! Hello, crab! Now I have three friends. Hooray!",
   "from": [
    "en-1-1.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_085b19e0",
+  "world": "en",
+  "lang": "en",
+  "text": "Little hug!",
+  "from": [
+   "en-2-3.scenes[5].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_086cb8b0",
+  "world": "en",
+  "lang": "en",
+  "text": "Thank you, my friend.",
+  "from": [
+   "en-2-3.scenes[5].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_089ae00b",
+  "world": "en",
+  "lang": "en",
+  "text": "A yellow fish! Yellow like the sun.",
+  "from": [
+   "en-2-1.scenes[2].props[3].found",
+   "en-2-2.scenes[3].props[1].found"
+  ]
+ },
+ {
+  "key": "en_0a43fe2a",
+  "world": "en",
+  "lang": "en",
+  "text": "I am a red crab.",
+  "from": [
+   "en-2-2.scenes[4].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_0a87a335",
+  "world": "en",
+  "lang": "en",
+  "text": "You found Mommy Fish! She is big and yellow. Hello, Mommy Fish!",
+  "from": [
+   "en-2-3.scenes[3].onCorrect.say"
   ]
  },
  {
@@ -72,12 +182,31 @@
   ]
  },
  {
-  "key": "en_0e1cda9c",
+  "key": "en_0cf9254e",
   "world": "en",
   "lang": "en",
-  "text": "The whale is big. Whoosh!",
+  "text": "Splash! The fish are late. They need a bus!",
   "from": [
-   "en-1-2.scenes[1].hint"
+   "en-2-1.intro"
+  ]
+ },
+ {
+  "key": "en_0d2f0141",
+  "world": "en",
+  "lang": "en",
+  "text": "I am a pink shell.",
+  "from": [
+   "en-2-1.scenes[0].props[3].tap.say[1]",
+   "en-2-1.scenes[4].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_0d8e37c2",
+  "world": "en",
+  "lang": "en",
+  "text": "I will help you.",
+  "from": [
+   "en-2-3.scenes[0].props[2].tap.say[2]"
   ]
  },
  {
@@ -100,15 +229,6 @@
   ]
  },
  {
-  "key": "en_1077b4d1",
-  "world": "en",
-  "lang": "en",
-  "text": "Look at the waves! Something goes blub, blub. I see a little fin.",
-  "from": [
-   "en-1-1.scenes[1].say"
-  ]
- },
- {
   "key": "en_10bc2abf",
   "world": "en",
   "lang": "en",
@@ -127,6 +247,24 @@
   ]
  },
  {
+  "key": "en_11c9e5bf",
+  "world": "en",
+  "lang": "en",
+  "text": "A big red bus! It is red like an apple!",
+  "from": [
+   "en-2-1.scenes[1].props[1].found"
+  ]
+ },
+ {
+  "key": "en_13400c60",
+  "world": "en",
+  "lang": "en",
+  "text": "A big whale! You are so big!",
+  "from": [
+   "en-2-3.scenes[1].props[1].found"
+  ]
+ },
+ {
   "key": "en_16266f55",
   "world": "en",
   "lang": "en",
@@ -136,12 +274,93 @@
   ]
  },
  {
-  "key": "en_1cbfa549",
+  "key": "en_1640176f",
   "world": "en",
   "lang": "en",
-  "text": "Splash! Turtle is in the sea! Good job, friends! Turtle is happy.",
+  "text": "Look at the color. Red to red. Blue to blue.",
   "from": [
-   "en-1-2.scenes[2].onCorrect.say"
+   "en-2-2.scenes[2].hint"
+  ]
+ },
+ {
+  "key": "en_1686f3a6",
+  "world": "en",
+  "lang": "en",
+  "text": "A pink shell! So pretty!",
+  "from": [
+   "en-1-2.scenes[1].props[1].found"
+  ]
+ },
+ {
+  "key": "en_17060f64",
+  "world": "en",
+  "lang": "en",
+  "text": "You found them all!",
+  "from": [
+   "en-2-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "en_17e37e16",
+  "world": "en",
+  "lang": "en",
+  "text": "Yes! Great helpers!",
+  "from": [
+   "en-2-3.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "en_18920d83",
+  "world": "en",
+  "lang": "en",
+  "text": "Splash! Little Yellow Fish lost Mommy. Help me look!",
+  "from": [
+   "en-2-3.intro"
+  ]
+ },
+ {
+  "key": "en_1971b322",
+  "world": "en",
+  "lang": "en",
+  "text": "Thank you, friends! We play together now. Splash, splash! What a happy day! Bye bye! See you soon!",
+  "from": [
+   "en-1-1.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_197c7b05",
+  "world": "en",
+  "lang": "en",
+  "text": "Two blue fish and one red fish. You are safe now! Come with me. Let us go home!",
+  "from": [
+   "en-2-2.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_1a1b3824",
+  "world": "en",
+  "lang": "en",
+  "text": "Beep, beep! The buses take them home. Bye bye, red bus! Bye bye, blue bus! See you soon!",
+  "from": [
+   "en-2-2.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_1b01d34d",
+  "world": "en",
+  "lang": "en",
+  "text": "A blue fish on the blue bus!",
+  "from": [
+   "en-2-2.scenes[2].items[1].say"
+  ]
+ },
+ {
+  "key": "en_1b0cc7c8",
+  "world": "en",
+  "lang": "en",
+  "text": "I am little.",
+  "from": [
+   "en-2-3.scenes[0].props[1].tap.say[0]"
   ]
  },
  {
@@ -154,12 +373,48 @@
   ]
  },
  {
+  "key": "en_1ea170bc",
+  "world": "en",
+  "lang": "en",
+  "text": "A blue fish! Hello, blue!",
+  "from": [
+   "en-2-2.scenes[1].props[1].found"
+  ]
+ },
+ {
   "key": "en_211f202d",
   "world": "en",
   "lang": "en",
   "text": "The crab says snip, snip!",
   "from": [
    "en-1-1.scenes[4].hint"
+  ]
+ },
+ {
+  "key": "en_21414a6d",
+  "world": "en",
+  "lang": "en",
+  "text": "Red, blue, yellow. All fish are home!",
+  "from": [
+   "en-2-2.outro"
+  ]
+ },
+ {
+  "key": "en_22d1b959",
+  "world": "en",
+  "lang": "en",
+  "text": "An octopus. That is not Mommy. Bye bye!",
+  "from": [
+   "en-2-3.scenes[3].props[2].found"
+  ]
+ },
+ {
+  "key": "en_23496b17",
+  "world": "en",
+  "lang": "en",
+  "text": "I am a big turtle.",
+  "from": [
+   "en-2-1.scenes[0].props[2].tap.say[0]"
   ]
  },
  {
@@ -172,12 +427,48 @@
   ]
  },
  {
+  "key": "en_24072de5",
+  "world": "en",
+  "lang": "en",
+  "text": "Snip, snip! A red crab!",
+  "from": [
+   "en-2-2.scenes[3].props[3].found"
+  ]
+ },
+ {
+  "key": "en_245a33df",
+  "world": "en",
+  "lang": "en",
+  "text": "Hello, car! Welcome to the party!",
+  "from": [
+   "en-1-3.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_24f886ef",
+  "world": "en",
+  "lang": "en",
+  "text": "Great! You found them!",
+  "from": [
+   "en-2-2.scenes[1].praise"
+  ]
+ },
+ {
   "key": "en_25fa9777",
   "world": "en",
   "lang": "en",
   "text": "Blub, blub! Hello!",
   "from": [
    "en-1-1.scenes[3].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_28d2a0ee",
+  "world": "en",
+  "lang": "en",
+  "text": "Red and blue!",
+  "from": [
+   "en-2-2.scenes[5].word"
   ]
  },
  {
@@ -208,6 +499,34 @@
   ]
  },
  {
+  "key": "en_2cf875a5",
+  "world": "en",
+  "lang": "en",
+  "text": "Beep, beep! A red car!",
+  "from": [
+   "en-1-3.scenes[1].props[3].found"
+  ]
+ },
+ {
+  "key": "en_2d0a2860",
+  "world": "en",
+  "lang": "en",
+  "text": "Hurry, hurry!",
+  "from": [
+   "en-2-1.scenes[0].props[3].tap.say[2]",
+   "en-2-1.scenes[4].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_2d7b008e",
+  "world": "en",
+  "lang": "en",
+  "text": "Look! Shell School. The fish are happy. Good morning, school!",
+  "from": [
+   "en-2-1.scenes[5].onCorrect.say"
+  ]
+ },
+ {
   "key": "en_2dd09f2d",
   "world": "en",
   "lang": "en",
@@ -217,12 +536,48 @@
   ]
  },
  {
+  "key": "en_2e02163e",
+  "world": "en",
+  "lang": "en",
+  "text": "Beep, beep! Big red bus!",
+  "from": [
+   "en-2-1.scenes[4].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_2e6353a8",
+  "world": "en",
+  "lang": "en",
+  "text": "Yellow fish, hop on!",
+  "from": [
+   "en-2-1.scenes[3].items[2].say"
+  ]
+ },
+ {
+  "key": "en_2e9e7b8c",
+  "world": "en",
+  "lang": "en",
+  "text": "Look at the waves! Blub, blub. Find the fish!",
+  "from": [
+   "en-1-1.scenes[1].say"
+  ]
+ },
+ {
   "key": "en_2f69f5a5",
   "world": "en",
   "lang": "en",
   "text": "four",
   "from": [
    "lines.en.numbers[3]"
+  ]
+ },
+ {
+  "key": "en_2f816949",
+  "world": "en",
+  "lang": "en",
+  "text": "Big Fish, Little Fish",
+  "from": [
+   "en-2-3.title"
   ]
  },
  {
@@ -262,6 +617,15 @@
   ]
  },
  {
+  "key": "en_3593cec4",
+  "world": "en",
+  "lang": "en",
+  "text": "Boom, boom!",
+  "from": [
+   "en-2-2.scenes[4].props[3].tap.say[1]"
+  ]
+ },
+ {
   "key": "en_35b0e5d7",
   "world": "en",
   "lang": "en",
@@ -280,12 +644,39 @@
   ]
  },
  {
+  "key": "en_36ad14ad",
+  "world": "en",
+  "lang": "en",
+  "text": "Whoosh! A big whale swam by. The fish are lost!",
+  "from": [
+   "en-2-2.scenes[0].say"
+  ]
+ },
+ {
+  "key": "en_3754b96c",
+  "world": "en",
+  "lang": "en",
+  "text": "Hop in! The big red bus is full of fish.",
+  "from": [
+   "en-2-1.scenes[4].say"
+  ]
+ },
+ {
   "key": "en_3786c908",
   "world": "en",
   "lang": "en",
   "text": "Snip! I know the way.",
   "from": [
    "en-1-2.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_3866af53",
+  "world": "en",
+  "lang": "en",
+  "text": "Big Mommy!",
+  "from": [
+   "en-2-3.scenes[4].word"
   ]
  },
  {
@@ -298,12 +689,12 @@
   ]
  },
  {
-  "key": "en_3ae4232a",
+  "key": "en_39f9a911",
   "world": "en",
   "lang": "en",
-  "text": "Yes! A big whale!",
+  "text": "Dance with me!",
   "from": [
-   "en-1-2.scenes[1].praise"
+   "en-2-2.scenes[4].props[1].tap.say[2]"
   ]
  },
  {
@@ -316,12 +707,39 @@
   ]
  },
  {
+  "key": "en_3c4dc1ea",
+  "world": "en",
+  "lang": "en",
+  "text": "Big fish follow Whale. Little fish follow Crab.",
+  "from": [
+   "en-2-3.scenes[2].say"
+  ]
+ },
+ {
   "key": "en_3f301a49",
   "world": "en",
   "lang": "en",
   "text": "Open, close! A happy shell.",
   "from": [
    "en-1-1.scenes[3].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_3f599b08",
+  "world": "en",
+  "lang": "en",
+  "text": "A big blue fish! So big!",
+  "from": [
+   "en-2-3.scenes[2].items[2].say"
+  ]
+ },
+ {
+  "key": "en_3fd30d4b",
+  "world": "en",
+  "lang": "en",
+  "text": "Look for tails and claws.",
+  "from": [
+   "en-2-2.scenes[3].hint"
   ]
  },
  {
@@ -334,12 +752,75 @@
   ]
  },
  {
+  "key": "en_40bb746c",
+  "world": "en",
+  "lang": "en",
+  "text": "Who is still hiding? Find all three!",
+  "from": [
+   "en-2-2.scenes[3].say"
+  ]
+ },
+ {
+  "key": "en_4202df78",
+  "world": "en",
+  "lang": "en",
+  "text": "Big hug!",
+  "from": [
+   "en-2-3.scenes[5].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_4419d35f",
+  "world": "en",
+  "lang": "en",
+  "text": "A red fish! Red like an apple.",
+  "from": [
+   "en-2-1.scenes[2].props[1].found"
+  ]
+ },
+ {
   "key": "en_4478d30c",
   "world": "en",
   "lang": "en",
   "text": "Tap the arrow. Let us go!",
   "from": [
    "lines.en.nextCue"
+  ]
+ },
+ {
+  "key": "en_44c49617",
+  "world": "en",
+  "lang": "en",
+  "text": "Yellow like a banana!",
+  "from": [
+   "en-2-2.scenes[4].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_452320ac",
+  "world": "en",
+  "lang": "en",
+  "text": "Mommy! It is a big yellow fish!",
+  "from": [
+   "en-2-3.scenes[3].props[3].found"
+  ]
+ },
+ {
+  "key": "en_45699a34",
+  "world": "en",
+  "lang": "en",
+  "text": "Surprise! A party cake for you! Yum, yum! Happy color party!",
+  "from": [
+   "en-2-2.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_4790f1bc",
+  "world": "en",
+  "lang": "en",
+  "text": "Red, blue, yellow. Three more fish! Come with us.",
+  "from": [
+   "en-2-1.scenes[2].onCorrect.say"
   ]
  },
  {
@@ -361,12 +842,75 @@
   ]
  },
  {
+  "key": "en_47e7945e",
+  "world": "en",
+  "lang": "en",
+  "text": "A little crab! Snip, snip!",
+  "from": [
+   "en-1-2.scenes[1].props[2].found"
+  ]
+ },
+ {
+  "key": "en_4886d4dd",
+  "world": "en",
+  "lang": "en",
+  "text": "Red fish, hop on!",
+  "from": [
+   "en-2-1.scenes[3].items[0].say"
+  ]
+ },
+ {
+  "key": "en_49417dbf",
+  "world": "en",
+  "lang": "en",
+  "text": "Yes! You found the big whale!",
+  "from": [
+   "en-1-2.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "en_4b59cc7f",
+  "world": "en",
+  "lang": "en",
+  "text": "Oh! Three more friends are late. Find the little tails!",
+  "from": [
+   "en-2-1.scenes[2].say"
+  ]
+ },
+ {
   "key": "en_4c30529b",
   "world": "en",
   "lang": "en",
   "text": "Wow! Hi, crab!",
   "from": [
    "en-1-1.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "en_4ccec773",
+  "world": "en",
+  "lang": "en",
+  "text": "Mommy is here!",
+  "from": [
+   "en-2-3.scenes[5].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_4e0d7e9b",
+  "world": "en",
+  "lang": "en",
+  "text": "Mommy swims to her baby. Big Mommy, little baby. A big, big hug! Thank you, friends!",
+  "from": [
+   "en-2-3.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_5016ad90",
+  "world": "en",
+  "lang": "en",
+  "text": "A red fish! Hello, red!",
+  "from": [
+   "en-2-2.scenes[1].props[2].found"
   ]
  },
  {
@@ -416,12 +960,21 @@
   ]
  },
  {
-  "key": "en_54934727",
+  "key": "en_54a4a13c",
   "world": "en",
   "lang": "en",
-  "text": "Where is the whale?",
+  "text": "Who is hiding? Look, look! Find them!",
   "from": [
-   "en-1-2.scenes[1].ask"
+   "en-2-3.scenes[3].say"
+  ]
+ },
+ {
+  "key": "en_54d0c0e1",
+  "world": "en",
+  "lang": "en",
+  "text": "The big whale says, look over there! Swim with me. Come on, little fish!",
+  "from": [
+   "en-2-3.scenes[1].onCorrect.say"
   ]
  },
  {
@@ -431,6 +984,33 @@
   "text": "Splash! Let's help Little Turtle. She wants to go home.",
   "from": [
    "en-1-2.intro"
+  ]
+ },
+ {
+  "key": "en_57829278",
+  "world": "en",
+  "lang": "en",
+  "text": "I want to go home.",
+  "from": [
+   "en-2-2.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_58f8bc9b",
+  "world": "en",
+  "lang": "en",
+  "text": "Whoosh! Good job!",
+  "from": [
+   "en-2-3.scenes[5].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_58f98fc8",
+  "world": "en",
+  "lang": "en",
+  "text": "Sorry! I swam too fast.",
+  "from": [
+   "en-2-2.scenes[0].props[1].tap.say[1]"
   ]
  },
  {
@@ -470,12 +1050,21 @@
   ]
  },
  {
-  "key": "en_5dd5bc4e",
+  "key": "en_5d385434",
   "world": "en",
   "lang": "en",
-  "text": "Vroom! Hello, car! Thank you for coming. Welcome to the party!",
+  "text": "Hooray! You did it!",
   "from": [
-   "en-1-3.scenes[1].onCorrect.say"
+   "en-2-3.scenes[3].praise"
+  ]
+ },
+ {
+  "key": "en_5ea20cc5",
+  "world": "en",
+  "lang": "en",
+  "text": "Super! You know your colors!",
+  "from": [
+   "en-2-2.scenes[5].praise"
   ]
  },
  {
@@ -497,6 +1086,33 @@
   ]
  },
  {
+  "key": "en_60e0d076",
+  "world": "en",
+  "lang": "en",
+  "text": "My mommy is big.",
+  "from": [
+   "en-2-3.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_6118c6ef",
+  "world": "en",
+  "lang": "en",
+  "text": "Boo hoo. A little yellow fish is crying. Where is Mommy?",
+  "from": [
+   "en-2-3.scenes[0].say"
+  ]
+ },
+ {
+  "key": "en_619886a7",
+  "world": "en",
+  "lang": "en",
+  "text": "Call a bus!",
+  "from": [
+   "en-2-1.scenes[0].props[2].tap.say[2]"
+  ]
+ },
+ {
   "key": "en_61c66c5b",
   "world": "en",
   "lang": "en",
@@ -506,12 +1122,21 @@
   ]
  },
  {
-  "key": "en_631f2db5",
+  "key": "en_64fe6270",
   "world": "en",
   "lang": "en",
-  "text": "Beep, beep! I hear a sound on the sand. I see a red roof behind the rock.",
+  "text": "Splash, splash!",
   "from": [
-   "en-1-3.scenes[1].say"
+   "en-2-2.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_66256e85",
+  "world": "en",
+  "lang": "en",
+  "text": "Help me, please!",
+  "from": [
+   "en-2-2.scenes[0].props[2].tap.say[2]"
   ]
  },
  {
@@ -524,21 +1149,49 @@
   ]
  },
  {
-  "key": "en_667e879e",
-  "world": "en",
-  "lang": "en",
-  "text": "Where is the car?",
-  "from": [
-   "en-1-3.scenes[1].ask"
-  ]
- },
- {
   "key": "en_670001f6",
   "world": "en",
   "lang": "en",
   "text": "whale",
   "from": [
-   "bank.en.1[8].word"
+   "bank.en.1[8].word",
+   "bank.en.2[6].word"
+  ]
+ },
+ {
+  "key": "en_672c9ca5",
+  "world": "en",
+  "lang": "en",
+  "text": "I am red.",
+  "from": [
+   "en-2-2.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_67320c2e",
+  "world": "en",
+  "lang": "en",
+  "text": "We need helpers. Big ones and little ones!",
+  "from": [
+   "en-2-3.scenes[1].say"
+  ]
+ },
+ {
+  "key": "en_676e89a4",
+  "world": "en",
+  "lang": "en",
+  "text": "Blue fish, hop on!",
+  "from": [
+   "en-2-1.scenes[3].items[1].say"
+  ]
+ },
+ {
+  "key": "en_682449ed",
+  "world": "en",
+  "lang": "en",
+  "text": "Big fish and little fish. Now, let's find Mommy! Look, look!",
+  "from": [
+   "en-2-3.scenes[2].onCorrect.say"
   ]
  },
  {
@@ -548,6 +1201,33 @@
   "text": "Splash! A party! But my friends are far away. Who can bring them?",
   "from": [
    "en-1-3.intro"
+  ]
+ },
+ {
+  "key": "en_6ac995ac",
+  "world": "en",
+  "lang": "en",
+  "text": "Wow! Good helping!",
+  "from": [
+   "en-2-1.scenes[3].praise"
+  ]
+ },
+ {
+  "key": "en_6cca7b42",
+  "world": "en",
+  "lang": "en",
+  "text": "Yes! You found a ride!",
+  "from": [
+   "en-2-1.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "en_70f30e0a",
+  "world": "en",
+  "lang": "en",
+  "text": "Bye, little fish!",
+  "from": [
+   "en-2-3.scenes[5].props[3].tap.say[2]"
   ]
  },
  {
@@ -569,21 +1249,75 @@
   ]
  },
  {
-  "key": "en_77ab010b",
+  "key": "en_72223803",
   "world": "en",
   "lang": "en",
-  "text": "Hello, whale! You are so big! Whale says, follow me! Splash, splash!",
+  "text": "Put the friends on the red bus.",
   "from": [
-   "en-1-2.scenes[1].onCorrect.say"
+   "en-2-1.scenes[3].hint"
   ]
  },
  {
-  "key": "en_77cfbbcd",
+  "key": "en_72c682f8",
   "world": "en",
   "lang": "en",
-  "text": "Thank you, friends! We play together now. Splash, splash! What a happy day!",
+  "text": "Wow! You see so well!",
   "from": [
-   "en-1-1.scenes[5].onCorrect.say"
+   "en-2-2.scenes[3].praise"
+  ]
+ },
+ {
+  "key": "en_73290d17",
+  "world": "en",
+  "lang": "en",
+  "text": "Big Mommy, little baby. Together again!",
+  "from": [
+   "en-2-3.outro"
+  ]
+ },
+ {
+  "key": "en_744aef0c",
+  "world": "en",
+  "lang": "en",
+  "text": "Big, big, big me!",
+  "from": [
+   "en-2-3.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_74f08e55",
+  "world": "en",
+  "lang": "en",
+  "text": "Great job! Red and blue!",
+  "from": [
+   "en-2-2.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "en_759b929e",
+  "world": "en",
+  "lang": "en",
+  "text": "Snip! Little claws.",
+  "from": [
+   "en-2-3.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_7611e820",
+  "world": "en",
+  "lang": "en",
+  "text": "A blue bus! It is blue like the sea!",
+  "from": [
+   "en-2-1.scenes[1].props[2].found"
+  ]
+ },
+ {
+  "key": "en_77fa1d27",
+  "world": "en",
+  "lang": "en",
+  "text": "Three fish! Swim with me!",
+  "from": [
+   "en-1-1.scenes[1].props[3].found"
   ]
  },
  {
@@ -593,6 +1327,15 @@
   "text": "train",
   "from": [
    "bank.en.1[3].word"
+  ]
+ },
+ {
+  "key": "en_78c3a5d4",
+  "world": "en",
+  "lang": "en",
+  "text": "Big fish to the big whale. Little fish to the little crab.",
+  "from": [
+   "en-2-3.scenes[2].hint"
   ]
  },
  {
@@ -614,21 +1357,21 @@
   ]
  },
  {
-  "key": "en_795e44a8",
-  "world": "en",
-  "lang": "en",
-  "text": "Where is the fish?",
-  "from": [
-   "en-1-1.scenes[1].ask"
-  ]
- },
- {
   "key": "en_7b34569a",
   "world": "en",
   "lang": "en",
   "text": "Fish says blub, blub!",
   "from": [
    "en-1-1.scenes[3].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_7c0060fe",
+  "world": "en",
+  "lang": "en",
+  "text": "Snip! A party crab!",
+  "from": [
+   "en-1-3.scenes[1].props[2].found"
   ]
  },
  {
@@ -650,12 +1393,75 @@
   ]
  },
  {
+  "key": "en_7ce747d2",
+  "world": "en",
+  "lang": "en",
+  "text": "Another blue fish! Blue, blue!",
+  "from": [
+   "en-2-2.scenes[1].props[3].found"
+  ]
+ },
+ {
+  "key": "en_7db0d3e5",
+  "world": "en",
+  "lang": "en",
+  "text": "Look for blue tails and red tails.",
+  "from": [
+   "en-2-2.scenes[1].hint"
+  ]
+ },
+ {
+  "key": "en_7e0d8952",
+  "world": "en",
+  "lang": "en",
+  "text": "I am late for school!",
+  "from": [
+   "en-2-1.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_7e1c0b2a",
+  "world": "en",
+  "lang": "en",
+  "text": "Fish, hop on the big red bus!",
+  "from": [
+   "en-2-1.scenes[3].say"
+  ]
+ },
+ {
+  "key": "en_8285bd2b",
+  "world": "en",
+  "lang": "en",
+  "text": "Two fish! Blub, blub!",
+  "from": [
+   "en-1-1.scenes[1].props[2].found"
+  ]
+ },
+ {
+  "key": "en_82e60dda",
+  "world": "en",
+  "lang": "en",
+  "text": "One more blue fish! Hop on!",
+  "from": [
+   "en-2-2.scenes[2].items[3].say"
+  ]
+ },
+ {
   "key": "en_85722cd7",
   "world": "en",
   "lang": "en",
   "text": "Snip, snip! Party!",
   "from": [
    "en-1-3.scenes[3].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_86152134",
+  "world": "en",
+  "lang": "en",
+  "text": "A blue fish! Blue like the sea.",
+  "from": [
+   "en-2-1.scenes[2].props[2].found"
   ]
  },
  {
@@ -677,12 +1483,39 @@
   ]
  },
  {
+  "key": "en_891ad890",
+  "world": "en",
+  "lang": "en",
+  "text": "Go, bus, go!",
+  "from": [
+   "en-2-1.scenes[5].word"
+  ]
+ },
+ {
   "key": "en_8aa894b8",
   "world": "en",
   "lang": "en",
   "text": "Octopus waves. Hi!",
   "from": [
    "en-1-1.scenes[3].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_8b0153b1",
+  "world": "en",
+  "lang": "en",
+  "text": "What a big, happy voice!",
+  "from": [
+   "en-2-3.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "en_8b98a1b0",
+  "world": "en",
+  "lang": "en",
+  "text": "Snip! Party time!",
+  "from": [
+   "en-2-2.scenes[4].props[1].tap.say[0]"
   ]
  },
  {
@@ -709,7 +1542,8 @@
   "lang": "en",
   "text": "crab",
   "from": [
-   "bank.en.1[6].word"
+   "bank.en.1[6].word",
+   "bank.en.2[7].word"
   ]
  },
  {
@@ -731,15 +1565,6 @@
   ]
  },
  {
-  "key": "en_91050cde",
-  "world": "en",
-  "lang": "en",
-  "text": "Beep, beep! A little red car.",
-  "from": [
-   "en-1-3.scenes[1].hint"
-  ]
- },
- {
   "key": "en_93233ffc",
   "world": "en",
   "lang": "en",
@@ -749,12 +1574,76 @@
   ]
  },
  {
+  "key": "en_932f1a23",
+  "world": "en",
+  "lang": "en",
+  "text": "Toot, toot! Hello, boat! Now I have two friends. Fish and boat. Yay! Toot, toot, boat!",
+  "from": [
+   "en-1-1.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_93349161",
+  "world": "en",
+  "lang": "en",
+  "text": "I see little tails. Find the fish!",
+  "from": [
+   "en-2-2.scenes[1].say"
+  ]
+ },
+ {
+  "key": "en_963b508d",
+  "world": "en",
+  "lang": "en",
+  "text": "blue fish",
+  "from": [
+   "bank.en.2[4].word"
+  ]
+ },
+ {
+  "key": "en_967e0911",
+  "world": "en",
+  "lang": "en",
+  "text": "A big red fish! Go to the whale.",
+  "from": [
+   "en-2-3.scenes[2].items[0].say"
+  ]
+ },
+ {
   "key": "en_96b7214a",
   "world": "en",
   "lang": "en",
   "text": "Where is the plane?",
   "from": [
    "en-1-3.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "en_980fa8b6",
+  "world": "en",
+  "lang": "en",
+  "text": "Big, big bus!",
+  "from": [
+   "en-2-1.scenes[4].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_98b2dd5a",
+  "world": "en",
+  "lang": "en",
+  "text": "Splash! Hello, fish! You are my first friends. I am so happy!",
+  "from": [
+   "en-1-1.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_99253ed4",
+  "world": "en",
+  "lang": "en",
+  "text": "I am a big whale.",
+  "from": [
+   "en-2-2.scenes[0].props[1].tap.say[0]",
+   "en-2-3.scenes[0].props[2].tap.say[0]"
   ]
  },
  {
@@ -785,6 +1674,15 @@
   ]
  },
  {
+  "key": "en_9c6fede5",
+  "world": "en",
+  "lang": "en",
+  "text": "A little blue fish! Go to the crab.",
+  "from": [
+   "en-2-3.scenes[2].items[1].say"
+  ]
+ },
+ {
   "key": "en_9c8a053a",
   "world": "en",
   "lang": "en",
@@ -799,16 +1697,26 @@
   "lang": "en",
   "text": "A ball! Bounce, bounce!",
   "from": [
-   "en-1-1.scenes[0].props[1].tap.say[0]"
+   "en-1-1.scenes[0].props[1].tap.say[0]",
+   "en-1-3.scenes[1].props[1].found"
   ]
  },
  {
-  "key": "en_9e934261",
+  "key": "en_9d85f2cb",
   "world": "en",
   "lang": "en",
-  "text": "Whoosh! Something big is in the water. It is very, very big!",
+  "text": "A big whale! Whoosh!",
   "from": [
-   "en-1-2.scenes[1].say"
+   "en-1-2.scenes[1].props[3].found"
+  ]
+ },
+ {
+  "key": "en_9e7287d7",
+  "world": "en",
+  "lang": "en",
+  "text": "I am a little crab.",
+  "from": [
+   "en-2-3.scenes[0].props[3].tap.say[0]"
   ]
  },
  {
@@ -818,6 +1726,15 @@
   "text": "Let us say it together!",
   "from": [
    "lines.en.together"
+  ]
+ },
+ {
+  "key": "en_a0c08bd4",
+  "world": "en",
+  "lang": "en",
+  "text": "I love my little one.",
+  "from": [
+   "en-2-3.scenes[5].props[1].tap.say[1]"
   ]
  },
  {
@@ -875,12 +1792,30 @@
   ]
  },
  {
+  "key": "en_a71cec83",
+  "world": "en",
+  "lang": "en",
+  "text": "Hooray! What a strong voice!",
+  "from": [
+   "en-2-1.scenes[5].praise"
+  ]
+ },
+ {
   "key": "en_a80d1d13",
   "world": "en",
   "lang": "en",
   "text": "Zoom! I can fly high.",
   "from": [
    "en-1-3.scenes[3].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_a83dca93",
+  "world": "en",
+  "lang": "en",
+  "text": "Whoosh! Who can help us? Find three friends!",
+  "from": [
+   "en-1-2.scenes[1].say"
   ]
  },
  {
@@ -899,6 +1834,15 @@
   "text": "Hello!",
   "from": [
    "en-1-1.scenes[5].word"
+  ]
+ },
+ {
+  "key": "en_ab3cb13c",
+  "world": "en",
+  "lang": "en",
+  "text": "Splash! A big whale swam by. Help the fish go home!",
+  "from": [
+   "en-2-2.intro"
   ]
  },
  {
@@ -929,6 +1873,15 @@
   ]
  },
  {
+  "key": "en_aeb14667",
+  "world": "en",
+  "lang": "en",
+  "text": "The Big Red Bus",
+  "from": [
+   "en-2-1.title"
+  ]
+ },
+ {
   "key": "en_aeb44395",
   "world": "en",
   "lang": "en",
@@ -947,12 +1900,21 @@
   ]
  },
  {
-  "key": "en_b151d005",
+  "key": "en_b034a2b2",
   "world": "en",
   "lang": "en",
-  "text": "Toot, toot! Hello, boat! Now I have two friends. Yay!",
+  "text": "red bus",
   "from": [
-   "en-1-1.scenes[2].onCorrect.say"
+   "bank.en.2[0].word"
+  ]
+ },
+ {
+  "key": "en_b0d96985",
+  "world": "en",
+  "lang": "en",
+  "text": "A red fish on the red bus!",
+  "from": [
+   "en-2-2.scenes[2].items[0].say"
   ]
  },
  {
@@ -961,7 +1923,8 @@
   "lang": "en",
   "text": "Wiggle, wiggle! Seaweed dances.",
   "from": [
-   "en-1-2.scenes[3].props[3].tap.say[0]"
+   "en-1-2.scenes[3].props[3].tap.say[0]",
+   "en-2-1.scenes[4].props[3].tap.say[0]"
   ]
  },
  {
@@ -974,12 +1937,50 @@
   ]
  },
  {
+  "key": "en_b2aed0a2",
+  "world": "en",
+  "lang": "en",
+  "text": "Everyone is home. Crab has a color party!",
+  "from": [
+   "en-2-2.scenes[4].say"
+  ]
+ },
+ {
+  "key": "en_b30c18e1",
+  "world": "en",
+  "lang": "en",
+  "text": "Beep, beep! Who is on the sand? Find them!",
+  "from": [
+   "en-1-3.scenes[1].say"
+  ]
+ },
+ {
+  "key": "en_b31d56e7",
+  "world": "en",
+  "lang": "en",
+  "text": "blue bus",
+  "from": [
+   "en-2-1.scenes[3].bins[1].label",
+   "bank.en.2[1].word"
+  ]
+ },
+ {
+  "key": "en_b52e3c19",
+  "world": "en",
+  "lang": "en",
+  "text": "yellow fish",
+  "from": [
+   "bank.en.2[5].word"
+  ]
+ },
+ {
   "key": "en_b5bda71f",
   "world": "en",
   "lang": "en",
   "text": "turtle",
   "from": [
-   "bank.en.1[7].word"
+   "bank.en.1[7].word",
+   "bank.en.2[8].word"
   ]
  },
  {
@@ -992,12 +1993,30 @@
   ]
  },
  {
+  "key": "en_b7404bfb",
+  "world": "en",
+  "lang": "en",
+  "text": "The big red bus is for us. Beep, beep! Let us go!",
+  "from": [
+   "en-2-1.scenes[1].onCorrect.say"
+  ]
+ },
+ {
   "key": "en_b7ee3327",
   "world": "en",
   "lang": "en",
   "text": "Everyone is here! Car, plane, and bus. Let's shout hooray!",
   "from": [
    "en-1-3.scenes[5].say"
+  ]
+ },
+ {
+  "key": "en_b8fe3842",
+  "world": "en",
+  "lang": "en",
+  "text": "Look at me!",
+  "from": [
+   "en-2-2.scenes[4].props[2].tap.say[2]"
   ]
  },
  {
@@ -1016,6 +2035,15 @@
   "text": "Hooray!",
   "from": [
    "en-1-3.scenes[5].word"
+  ]
+ },
+ {
+  "key": "en_ba0b184d",
+  "world": "en",
+  "lang": "en",
+  "text": "Call Mommy with me!",
+  "from": [
+   "en-2-3.scenes[4].say"
   ]
  },
  {
@@ -1064,6 +2092,15 @@
   ]
  },
  {
+  "key": "en_bd24b7bd",
+  "world": "en",
+  "lang": "en",
+  "text": "A little crab! You are so little!",
+  "from": [
+   "en-2-3.scenes[1].props[2].found"
+  ]
+ },
+ {
   "key": "en_be248829",
   "world": "en",
   "lang": "en",
@@ -1073,21 +2110,13 @@
   ]
  },
  {
-  "key": "en_be599e4f",
-  "world": "en",
-  "lang": "en",
-  "text": "Peekaboo! Splash! Hello, fish! You are my first friend. I am so happy.",
-  "from": [
-   "en-1-1.scenes[1].onCorrect.say"
-  ]
- },
- {
   "key": "en_bebfab0e",
   "world": "en",
   "lang": "en",
   "text": "octopus",
   "from": [
-   "bank.en.1[9].word"
+   "bank.en.1[9].word",
+   "bank.en.2[9].word"
   ]
  },
  {
@@ -1097,6 +2126,15 @@
   "text": "Oh no! I am alone. Where are my friends? Maybe they play peekaboo. Come with me!",
   "from": [
    "en-1-1.scenes[0].say"
+  ]
+ },
+ {
+  "key": "en_bfcd0f21",
+  "world": "en",
+  "lang": "en",
+  "text": "Oh no! School starts soon. The little fish cannot swim so far.",
+  "from": [
+   "en-2-1.scenes[0].say"
   ]
  },
  {
@@ -1115,6 +2153,42 @@
   "text": "Where is the boat?",
   "from": [
    "en-1-1.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "en_c1bbc311",
+  "world": "en",
+  "lang": "en",
+  "text": "I will help too.",
+  "from": [
+   "en-2-3.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_c2b6612b",
+  "world": "en",
+  "lang": "en",
+  "text": "Big red bus! Everyone is on. Sit down, little fish.",
+  "from": [
+   "en-2-1.scenes[3].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_c48976c9",
+  "world": "en",
+  "lang": "en",
+  "text": "A fish! Hi, fish!",
+  "from": [
+   "en-1-1.scenes[1].props[1].found"
+  ]
+ },
+ {
+  "key": "en_c59a1e8c",
+  "world": "en",
+  "lang": "en",
+  "text": "I am blue.",
+  "from": [
+   "en-2-2.scenes[0].props[3].tap.say[1]"
   ]
  },
  {
@@ -1172,6 +2246,15 @@
   ]
  },
  {
+  "key": "en_ca701b88",
+  "world": "en",
+  "lang": "en",
+  "text": "A little blue fish! Hello, blue fish!",
+  "from": [
+   "en-2-3.scenes[1].props[3].found"
+  ]
+ },
+ {
   "key": "en_cc20e756",
   "world": "en",
   "lang": "en",
@@ -1208,6 +2291,15 @@
   ]
  },
  {
+  "key": "en_d14a2269",
+  "world": "en",
+  "lang": "en",
+  "text": "A little crab! Snip, snip! Hello!",
+  "from": [
+   "en-2-1.scenes[1].props[3].found"
+  ]
+ },
+ {
   "key": "en_d2252db4",
   "world": "en",
   "lang": "en",
@@ -1226,6 +2318,33 @@
   ]
  },
  {
+  "key": "en_d2414c81",
+  "world": "en",
+  "lang": "en",
+  "text": "Red fish go on the red bus. Blue fish go on the blue bus.",
+  "from": [
+   "en-2-2.scenes[2].say"
+  ]
+ },
+ {
+  "key": "en_d266be0e",
+  "world": "en",
+  "lang": "en",
+  "text": "Splash! Turtle is in the sea! Good job, friends! Turtle is happy. Swim, little turtle!",
+  "from": [
+   "en-1-2.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_d48d1152",
+  "world": "en",
+  "lang": "en",
+  "text": "Look for a yellow tail.",
+  "from": [
+   "en-2-3.scenes[3].hint"
+  ]
+ },
+ {
   "key": "en_d4c1e094",
   "world": "en",
   "lang": "en",
@@ -1241,6 +2360,15 @@
   "text": "eight",
   "from": [
    "lines.en.numbers[7]"
+  ]
+ },
+ {
+  "key": "en_d540a750",
+  "world": "en",
+  "lang": "en",
+  "text": "Our school is the big shell. Call the bus!",
+  "from": [
+   "en-2-1.scenes[5].say"
   ]
  },
  {
@@ -1271,12 +2399,40 @@
   ]
  },
  {
+  "key": "en_d9cf306b",
+  "world": "en",
+  "lang": "en",
+  "text": "A little red fish! So little!",
+  "from": [
+   "en-2-3.scenes[2].items[3].say"
+  ]
+ },
+ {
+  "key": "en_daa232c1",
+  "world": "en",
+  "lang": "en",
+  "text": "Where is my red home?",
+  "from": [
+   "en-2-2.scenes[0].props[2].tap.say[0]"
+  ]
+ },
+ {
   "key": "en_dcb746fb",
   "world": "en",
   "lang": "en",
   "text": "boat",
   "from": [
-   "bank.en.1[2].word"
+   "bank.en.1[2].word",
+   "bank.en.2[2].word"
+  ]
+ },
+ {
+  "key": "en_dce7721d",
+  "world": "en",
+  "lang": "en",
+  "text": "One more red fish! Hop on!",
+  "from": [
+   "en-2-2.scenes[2].items[2].say"
   ]
  },
  {
@@ -1286,15 +2442,6 @@
   "text": "Honk, honk! Something big is coming. I see a big blue roof!",
   "from": [
    "en-1-3.scenes[4].say"
-  ]
- },
- {
-  "key": "en_dfa352ab",
-  "world": "en",
-  "lang": "en",
-  "text": "Mommy! Little Turtle gives a big hug. She is home! Mommy is so happy.",
-  "from": [
-   "en-1-2.scenes[5].onCorrect.say"
   ]
  },
  {
@@ -1334,6 +2481,43 @@
   ]
  },
  {
+  "key": "en_e2077d2b",
+  "world": "en",
+  "lang": "en",
+  "text": "Color Fish Go Home",
+  "from": [
+   "en-2-2.title"
+  ]
+ },
+ {
+  "key": "en_e2bca7ac",
+  "world": "en",
+  "lang": "en",
+  "text": "Ring, ring! School time!",
+  "from": [
+   "en-2-1.scenes[0].props[3].tap.say[0]",
+   "en-2-1.scenes[4].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_e3b87534",
+  "world": "en",
+  "lang": "en",
+  "text": "I can spin.",
+  "from": [
+   "en-2-2.scenes[4].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_e5737116",
+  "world": "en",
+  "lang": "en",
+  "text": "red fish",
+  "from": [
+   "bank.en.2[3].word"
+  ]
+ },
+ {
   "key": "en_e5a6937e",
   "world": "en",
   "lang": "en",
@@ -1361,6 +2545,15 @@
   ]
  },
  {
+  "key": "en_e875bc33",
+  "world": "en",
+  "lang": "en",
+  "text": "Big red bus!",
+  "from": [
+   "en-2-1.scenes[3].bins[0].label"
+  ]
+ },
+ {
   "key": "en_eba2b720",
   "world": "en",
   "lang": "en",
@@ -1379,12 +2572,57 @@
   ]
  },
  {
+  "key": "en_ecf2526c",
+  "world": "en",
+  "lang": "en",
+  "text": "My mommy is yellow.",
+  "from": [
+   "en-2-3.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "en_ed063af6",
+  "world": "en",
+  "lang": "en",
+  "text": "Where is my blue home?",
+  "from": [
+   "en-2-2.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "en_ed1d2420",
+  "world": "en",
+  "lang": "en",
+  "text": "A turtle. That is not Mommy. Bye bye, turtle!",
+  "from": [
+   "en-2-3.scenes[3].props[1].found"
+  ]
+ },
+ {
+  "key": "en_ed81a0fd",
+  "world": "en",
+  "lang": "en",
+  "text": "Big red bus, go! We are at school!",
+  "from": [
+   "en-2-1.outro"
+  ]
+ },
+ {
   "key": "en_ed9fec1f",
   "world": "en",
   "lang": "en",
   "text": "Hello, octopus! Home is that way. Thank you! Swim, swim, swim!",
   "from": [
    "en-1-2.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_ee16ba9c",
+  "world": "en",
+  "lang": "en",
+  "text": "We need a ride. Find two buses and a crab!",
+  "from": [
+   "en-2-1.scenes[1].say"
   ]
  },
  {
@@ -1406,6 +2644,27 @@
   ]
  },
  {
+  "key": "en_ef358e4c",
+  "world": "en",
+  "lang": "en",
+  "text": "Look by the bush and the rocks.",
+  "from": [
+   "en-1-3.scenes[1].hint",
+   "en-2-1.scenes[1].hint",
+   "en-2-1.scenes[2].hint",
+   "en-2-3.scenes[1].hint"
+  ]
+ },
+ {
+  "key": "en_f0d81670",
+  "world": "en",
+  "lang": "en",
+  "text": "Play with me!",
+  "from": [
+   "en-2-2.scenes[4].props[3].tap.say[2]"
+  ]
+ },
+ {
   "key": "en_f1499467",
   "world": "en",
   "lang": "en",
@@ -1415,12 +2674,39 @@
   ]
  },
  {
+  "key": "en_f431c4b3",
+  "world": "en",
+  "lang": "en",
+  "text": "Super! Big and little!",
+  "from": [
+   "en-2-3.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "en_f4d5739b",
+  "world": "en",
+  "lang": "en",
+  "text": "Turtle, you can ride too!",
+  "from": [
+   "en-2-1.scenes[3].items[3].say"
+  ]
+ },
+ {
   "key": "en_f58abf80",
   "world": "en",
   "lang": "en",
   "text": "Great! Hi, octopus!",
   "from": [
    "en-1-2.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "en_f5a891f5",
+  "world": "en",
+  "lang": "en",
+  "text": "Big hug! Everyone is so happy.",
+  "from": [
+   "en-2-3.scenes[5].say"
   ]
  },
  {
@@ -1442,6 +2728,15 @@
   ]
  },
  {
+  "key": "en_f74f9e03",
+  "world": "en",
+  "lang": "en",
+  "text": "Slow, slow. I am too slow.",
+  "from": [
+   "en-2-1.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
   "key": "en_f80654e2",
   "world": "en",
   "lang": "en",
@@ -1460,12 +2755,30 @@
   ]
  },
  {
-  "key": "en_f94e4a9f",
+  "key": "en_f9c615d7",
   "world": "en",
   "lang": "en",
-  "text": "Yes! Hi, fish!",
+  "text": "Vroom! Hold on tight.",
   "from": [
-   "en-1-1.scenes[1].praise"
+   "en-2-1.scenes[4].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "en_f9fd1a7a",
+  "world": "en",
+  "lang": "en",
+  "text": "Say the colors with me. Red and blue!",
+  "from": [
+   "en-2-2.scenes[5].say"
+  ]
+ },
+ {
+  "key": "en_fa0ec184",
+  "world": "en",
+  "lang": "en",
+  "text": "Another yellow fish! Hello, yellow!",
+  "from": [
+   "en-2-2.scenes[3].props[2].found"
   ]
  },
  {
@@ -1487,12 +2800,57 @@
   ]
  },
  {
+  "key": "en_fd28f6a5",
+  "world": "en",
+  "lang": "en",
+  "text": "Hello, whale! Whale says, follow me! Splash, splash! Come on, Turtle!",
+  "from": [
+   "en-1-2.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "en_fdb4bfc6",
+  "world": "en",
+  "lang": "en",
+  "text": "Yes! You found the fish!",
+  "from": [
+   "en-1-1.scenes[1].praise"
+  ]
+ },
+ {
   "key": "en_feb3e937",
   "world": "en",
   "lang": "en",
   "text": "Where is the octopus?",
   "from": [
    "en-1-2.scenes[4].ask"
+  ]
+ },
+ {
+  "key": "en_ffb9b74a",
+  "world": "en",
+  "lang": "en",
+  "text": "I am a red fish.",
+  "from": [
+   "en-2-1.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_01e6d454",
+  "world": "ko",
+  "lang": "ko",
+  "text": "까만 구름이 점점 가까이 와요.",
+  "from": [
+   "ko-2-1.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_03ba6770",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매! 배에서 꼬르륵 소리가 나요.",
+  "from": [
+   "ko-2-2.scenes[0].props[1].tap.say[0]"
   ]
  },
  {
@@ -1505,12 +2863,48 @@
   ]
  },
  {
+  "key": "ko_03ecf477",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꿀꿀! 비 맞으면 추워요.",
+  "from": [
+   "ko-2-1.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_042e2489",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 병아리! 내 이름이에요.",
+  "from": [
+   "ko-2-3.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
   "key": "ko_04da1d85",
   "world": "ko",
   "lang": "ko",
   "text": "사",
   "from": [
    "gate.digit[4]"
+  ]
+ },
+ {
+  "key": "ko_05118307",
+  "world": "ko",
+  "lang": "ko",
+  "text": "소 바구니에 스~, 사과를 담아 줘요!",
+  "from": [
+   "ko-2-2.scenes[3].say"
+  ]
+ },
+ {
+  "key": "ko_0543f1c8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 브~, 버스! 파란 지붕이 보여요.",
+  "from": [
+   "ko-2-3.scenes[1].hint"
   ]
  },
  {
@@ -1532,6 +2926,15 @@
   ]
  },
  {
+  "key": "ko_0764667e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꼬꼬! 우리 아가들 어디 있니?",
+  "from": [
+   "ko-2-3.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
   "key": "ko_07c60585",
   "world": "ko",
   "lang": "ko",
@@ -1546,7 +2949,35 @@
   "lang": "ko",
   "text": "강아지",
   "from": [
-   "bank.ko.1[7].word"
+   "bank.ko.1[7].word",
+   "bank.ko.2[0].word"
+  ]
+ },
+ {
+  "key": "ko_088463ef",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꽥꽥! 울지 마, 아가야.",
+  "from": [
+   "ko-2-3.scenes[0].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_088e61c0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "비야, 그만!",
+  "from": [
+   "ko-2-1.scenes[5].word"
+  ]
+ },
+ {
+  "key": "ko_089e1b9c",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 소! 내 이름은 소예요.",
+  "from": [
+   "ko-2-2.scenes[0].props[1].tap.say[2]"
   ]
  },
  {
@@ -1577,12 +3008,48 @@
   ]
  },
  {
+  "key": "ko_0cc0698d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꽥꽥! 아까 저쪽에서 봤어.",
+  "from": [
+   "ko-2-3.scenes[0].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_0db89d07",
+  "world": "ko",
+  "lang": "ko",
+  "text": "여기가 따뜻한 집이에요.",
+  "from": [
+   "ko-2-1.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_0e1143d0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 바나나는 간식이에요.",
+  "from": [
+   "ko-2-1.scenes[2].items[1].say"
+  ]
+ },
+ {
   "key": "ko_0fd85d96",
   "world": "ko",
   "lang": "ko",
   "text": "곰돌이 찾았다! 정말 잘했어요!",
   "from": [
    "ko-1-3.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "ko_10448d46",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어흥! 나도 한 입만!",
+  "from": [
+   "ko-2-2.scenes[4].props[2].tap.say[2]"
   ]
  },
  {
@@ -1595,6 +3062,15 @@
   ]
  },
  {
+  "key": "ko_10b07d80",
+  "world": "ko",
+  "lang": "ko",
+  "text": "사과 하나 더! 데굴데굴.",
+  "from": [
+   "ko-2-2.scenes[3].items[2].say"
+  ]
+ },
+ {
   "key": "ko_12f8f43a",
   "world": "ko",
   "lang": "ko",
@@ -1604,12 +3080,12 @@
   ]
  },
  {
-  "key": "ko_1371d843",
+  "key": "ko_132666ce",
   "world": "ko",
   "lang": "ko",
-  "text": "둥실둥실, 바다를 건너가요. 빵빵!",
+  "text": "그~, 고양이!",
   "from": [
-   "ko-1-2.scenes[5].onCorrect.say"
+   "ko-2-1.scenes[3].items[2].say"
   ]
  },
  {
@@ -1640,12 +3116,48 @@
   ]
  },
  {
+  "key": "ko_18572d6f",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~, 공! 데굴데굴.",
+  "from": [
+   "ko-2-1.scenes[2].items[0].say"
+  ]
+ },
+ {
+  "key": "ko_18e6c268",
+  "world": "ko",
+  "lang": "ko",
+  "text": "돼지",
+  "from": [
+   "bank.ko.2[4].word"
+  ]
+ },
+ {
+  "key": "ko_192508fc",
+  "world": "ko",
+  "lang": "ko",
+  "text": "톡톡! 아무것도 없어요.",
+  "from": [
+   "ko-2-2.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
   "key": "ko_195b691e",
   "world": "ko",
   "lang": "ko",
   "text": "냠냠! 바나나 맛있대요!",
   "from": [
    "ko-1-3.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "ko_19b57b12",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 스~, 새!",
+  "from": [
+   "ko-2-2.scenes[4].props[4].tap.say[0]"
   ]
  },
  {
@@ -1667,12 +3179,39 @@
   ]
  },
  {
+  "key": "ko_1b869db9",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 버스! 파란 버스예요.",
+  "from": [
+   "ko-2-3.scenes[4].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_1b94bd0d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 배! 둥둥 배 장난감이에요.",
+  "from": [
+   "ko-2-3.scenes[3].items[3].say"
+  ]
+ },
+ {
   "key": "ko_1bfcd3fc",
   "world": "ko",
   "lang": "ko",
   "text": "육",
   "from": [
    "gate.digit[6]"
+  ]
+ },
+ {
+  "key": "ko_1c60618f",
+  "world": "ko",
+  "lang": "ko",
+  "text": "멍멍! 그~, 강아지!",
+  "from": [
+   "ko-2-1.scenes[1].props[1].found"
   ]
  },
  {
@@ -1694,12 +3233,21 @@
   ]
  },
  {
-  "key": "ko_1e2d9c6c",
+  "key": "ko_1e7e08ca",
   "world": "ko",
   "lang": "ko",
-  "text": "트럭이 상자를 영차영차 실어요. 고마워, 트럭! 이제 길이 시원해요.",
+  "text": "그~, 그~ 소리 나는 걸 담아요.",
   "from": [
-   "ko-1-2.scenes[3].onCorrect.say"
+   "ko-2-1.scenes[2].hint"
+  ]
+ },
+ {
+  "key": "ko_1f028557",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~ 소리 친구를 버스에 태워 줘요!",
+  "from": [
+   "ko-2-3.scenes[3].say"
   ]
  },
  {
@@ -1709,6 +3257,25 @@
   "text": "칠",
   "from": [
    "gate.digit[7]"
+  ]
+ },
+ {
+  "key": "ko_2054d2fe",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 브~ 소리 나는 걸 골라요.",
+  "from": [
+   "ko-2-3.scenes[3].hint"
+  ]
+ },
+ {
+  "key": "ko_210c3a24",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~",
+  "from": [
+   "ko-2-1.scenes[2].bins[0].label",
+   "ko-2-1.scenes[3].bins[0].label"
   ]
  },
  {
@@ -1730,12 +3297,31 @@
   ]
  },
  {
+  "key": "ko_21940189",
+  "world": "ko",
+  "lang": "ko",
+  "text": "소한테 같이 말해요. 사과!",
+  "from": [
+   "ko-2-2.scenes[5].say"
+  ]
+ },
+ {
+  "key": "ko_229a8204",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약! 언니 오빠가 안 보여요.",
+  "from": [
+   "ko-2-3.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
   "key": "ko_23d1be0e",
   "world": "ko",
   "lang": "ko",
   "text": "곰",
   "from": [
-   "bank.ko.1[11].word"
+   "bank.ko.1[11].word",
+   "bank.ko.2[2].word"
   ]
  },
  {
@@ -1748,21 +3334,58 @@
   ]
  },
  {
+  "key": "ko_24e71d30",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꽥꽥! 노란 친구들이 뛰어갔어.",
+  "from": [
+   "ko-2-3.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
   "key": "ko_25ec80ae",
   "world": "ko",
   "lang": "ko",
   "text": "오리",
   "from": [
-   "bank.ko.1[10].word"
+   "bank.ko.1[10].word",
+   "bank.ko.2[7].word"
   ]
  },
  {
-  "key": "ko_28833d08",
+  "key": "ko_26edb328",
   "world": "ko",
   "lang": "ko",
-  "text": "배가 둥실 왔어요. 빵빵이가 올라탔어요. 출발 준비!",
+  "text": "사과, 새, 소! 모두 스~ 소리예요.",
   "from": [
-   "ko-1-2.scenes[4].onCorrect.say"
+   "ko-2-2.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_27006795",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 사과 또 쏙! 가득 찼어요.",
+  "from": [
+   "ko-2-2.scenes[3].items[3].say"
+  ]
+ },
+ {
+  "key": "ko_27391aa7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "토~, 토끼! 내 이름이에요.",
+  "from": [
+   "ko-2-1.scenes[4].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_2792e94e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 삐약 소리를 들었어요.",
+  "from": [
+   "ko-2-3.scenes[4].props[2].tap.say[1]"
   ]
  },
  {
@@ -1771,7 +3394,8 @@
   "lang": "ko",
   "text": "공",
   "from": [
-   "bank.ko.1[17].word"
+   "bank.ko.1[17].word",
+   "bank.ko.2[17].word"
   ]
  },
  {
@@ -1781,6 +3405,24 @@
   "text": "부릉부릉, 언덕길을 올라가요. 강아지와 토끼도 신나요! 파티가 가까워요.",
   "from": [
    "ko-1-1.scenes[3].say"
+  ]
+ },
+ {
+  "key": "ko_2a21b8a0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "공, 기차, 거북. 모두 그~ 소리예요!",
+  "from": [
+   "ko-2-1.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_2a3fea0e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "곰이 창문으로 손을 흔들어요.",
+  "from": [
+   "ko-2-1.scenes[4].props[2].tap.say[1]"
   ]
  },
  {
@@ -1802,12 +3444,48 @@
   ]
  },
  {
+  "key": "ko_3108ab86",
+  "world": "ko",
+  "lang": "ko",
+  "text": "덤불, 상자, 나무를 잘 살펴봐요.",
+  "from": [
+   "ko-2-1.scenes[1].hint"
+  ]
+ },
+ {
+  "key": "ko_320be219",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어흥! 사자가 말해요. 나도 같이 도울게!",
+  "from": [
+   "ko-2-2.scenes[1].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_321ae493",
   "world": "ko",
   "lang": "ko",
   "text": "도시락 바구니가 가득해요!",
   "from": [
    "ko-1-3.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_3254602a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "친구들을 기다리고 있어요.",
+  "from": [
+   "ko-2-1.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_32b1c905",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 병아리! 버스에 폴짝!",
+  "from": [
+   "ko-2-3.scenes[3].items[0].say"
   ]
  },
  {
@@ -1847,12 +3525,48 @@
   ]
  },
  {
+  "key": "ko_34c4072a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약! 나를 찾았네! 나무 뒤야.",
+  "from": [
+   "ko-2-3.scenes[2].props[3].found"
+  ]
+ },
+ {
+  "key": "ko_355f69f1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~",
+  "from": [
+   "ko-2-2.scenes[3].bins[0].label"
+  ]
+ },
+ {
   "key": "ko_357811be",
   "world": "ko",
   "lang": "ko",
   "text": "바람이 불어요. 솨아~",
   "from": [
    "ko-1-1.scenes[3].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_35b07a2e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "영차! 상자 하나.",
+  "from": [
+   "ko-1-2.scenes[3].items[0].say"
+  ]
+ },
+ {
+  "key": "ko_37fb14cb",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 바구니가 비었어요.",
+  "from": [
+   "ko-2-2.scenes[0].props[3].tap.say[1]"
   ]
  },
  {
@@ -1874,6 +3588,24 @@
   ]
  },
  {
+  "key": "ko_38dd6bc4",
+  "world": "ko",
+  "lang": "ko",
+  "text": "후드득 후드득! 비가 내려요.",
+  "from": [
+   "ko-2-1.scenes[4].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_3921deac",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꽥! 나는 오~, 오리야.",
+  "from": [
+   "ko-2-3.scenes[3].items[1].say"
+  ]
+ },
+ {
   "key": "ko_3a01148e",
   "world": "ko",
   "lang": "ko",
@@ -1888,7 +3620,8 @@
   "lang": "ko",
   "text": "자동차",
   "from": [
-   "bank.ko.1[1].word"
+   "bank.ko.1[1].word",
+   "bank.ko.2[12].word"
   ]
  },
  {
@@ -1901,12 +3634,39 @@
   ]
  },
  {
+  "key": "ko_3d6869bb",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 곧 비가 와요. 친구들을 집에 데려가요!",
+  "from": [
+   "ko-2-1.intro"
+  ]
+ },
+ {
+  "key": "ko_3f49d320",
+  "world": "ko",
+  "lang": "ko",
+  "text": "부릉! 브~, 버스예요!",
+  "from": [
+   "ko-2-3.scenes[1].praise"
+  ]
+ },
+ {
   "key": "ko_3f60655d",
   "world": "ko",
   "lang": "ko",
   "text": "짹짹짹! 소방차 멋져요.",
   "from": [
    "ko-1-2.scenes[2].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_3faefb1d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "상자와 공을 트럭에 실어요.",
+  "from": [
+   "ko-1-2.scenes[3].hint"
   ]
  },
  {
@@ -1919,12 +3679,40 @@
   ]
  },
  {
+  "key": "ko_40ed1e84",
+  "world": "ko",
+  "lang": "ko",
+  "text": "소가 배불러요. 새도 사자도 함께 냠냠!",
+  "from": [
+   "ko-2-2.outro"
+  ]
+ },
+ {
+  "key": "ko_40eff7b8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 태우기 솜씨가 멋져요!",
+  "from": [
+   "ko-2-3.scenes[3].praise"
+  ]
+ },
+ {
+  "key": "ko_417087a0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약! 나도 여기! 상자 속이야.",
+  "from": [
+   "ko-2-3.scenes[2].props[2].found"
+  ]
+ },
+ {
   "key": "ko_41b374ba",
   "world": "ko",
   "lang": "ko",
   "text": "배",
   "from": [
-   "bank.ko.1[3].word"
+   "bank.ko.1[3].word",
+   "bank.ko.2[11].word"
   ]
  },
  {
@@ -1964,6 +3752,15 @@
   ]
  },
  {
+  "key": "ko_43d0d3f8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매! 고마워, 빵빵아.",
+  "from": [
+   "ko-2-2.scenes[4].props[1].tap.say[1]"
+  ]
+ },
+ {
   "key": "ko_45698956",
   "world": "ko",
   "lang": "ko",
@@ -1979,6 +3776,15 @@
   "text": "꽥꽥! 친구들을 불러 와요.",
   "from": [
    "ko-1-3.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_4858e625",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 다 왔어요.",
+  "from": [
+   "ko-2-3.scenes[4].props[1].tap.say[1]"
   ]
  },
  {
@@ -2000,12 +3806,30 @@
   ]
  },
  {
+  "key": "ko_492ea9df",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 조금만 더 가요.",
+  "from": [
+   "ko-2-3.scenes[4].props[2].tap.say[2]"
+  ]
+ },
+ {
   "key": "ko_49728429",
   "world": "ko",
   "lang": "ko",
   "text": "코끼리에게 바나나를 줄까?",
   "from": [
    "ko-1-3.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "ko_4a77ea93",
+  "world": "ko",
+  "lang": "ko",
+  "text": "통통! 공도 실어요.",
+  "from": [
+   "ko-1-2.scenes[3].items[1].say"
   ]
  },
  {
@@ -2041,7 +3865,9 @@
   "lang": "ko",
   "text": "트럭",
   "from": [
-   "bank.ko.1[5].word"
+   "ko-1-2.scenes[3].bins[0].label",
+   "bank.ko.1[5].word",
+   "bank.ko.2[14].word"
   ]
  },
  {
@@ -2054,12 +3880,75 @@
   ]
  },
  {
+  "key": "ko_508edd4c",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꼭꼭 숨은 친구가 셋이에요. 귀를 찾아 눌러요!",
+  "from": [
+   "ko-2-1.scenes[1].say"
+  ]
+ },
+ {
+  "key": "ko_50d9f4c9",
+  "world": "ko",
+  "lang": "ko",
+  "text": "덤불, 상자, 나무 둘레를 눌러 봐요.",
+  "from": [
+   "ko-2-2.scenes[2].hint"
+  ]
+ },
+ {
   "key": "ko_52057550",
   "world": "ko",
   "lang": "ko",
   "text": "깡충깡충! 토끼를 태워 줄까?",
   "from": [
    "ko-1-1.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "ko_5247cd53",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어머! 진짜 병아리 같아요!",
+  "from": [
+   "ko-2-3.scenes[5].praise"
+  ]
+ },
+ {
+  "key": "ko_52f84617",
+  "world": "ko",
+  "lang": "ko",
+  "text": "야옹! 그~, 고양이!",
+  "from": [
+   "ko-2-1.scenes[1].props[2].found"
+  ]
+ },
+ {
+  "key": "ko_53a4dd8b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 스~, 사과를 끌어 담아요.",
+  "from": [
+   "ko-2-2.scenes[3].hint"
+  ]
+ },
+ {
+  "key": "ko_562b8c8f",
+  "world": "ko",
+  "lang": "ko",
+  "text": "병아리들을 불러요. 다 같이 삐약!",
+  "from": [
+   "ko-2-3.scenes[5].say"
+  ]
+ },
+ {
+  "key": "ko_565fff24",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~, 곰!",
+  "from": [
+   "ko-2-1.scenes[3].items[3].say"
   ]
  },
  {
@@ -2090,6 +3979,15 @@
   ]
  },
  {
+  "key": "ko_58a868a6",
+  "world": "ko",
+  "lang": "ko",
+  "text": "비 오기 전에 집으로",
+  "from": [
+   "ko-2-1.title"
+  ]
+ },
+ {
   "key": "ko_590bd89e",
   "world": "ko",
   "lang": "ko",
@@ -2117,12 +4015,39 @@
   ]
  },
  {
+  "key": "ko_5d936253",
+  "world": "ko",
+  "lang": "ko",
+  "text": "상자",
+  "from": [
+   "bank.ko.2[18].word"
+  ]
+ },
+ {
+  "key": "ko_5dbea66b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "부릉부릉! 파란 버스가 왔어요. 병아리야, 타!",
+  "from": [
+   "ko-2-3.scenes[1].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_5de41620",
   "world": "ko",
   "lang": "ko",
   "text": "동물 농장",
   "from": [
    "ko.regions.ko-2.name"
+  ]
+ },
+ {
+  "key": "ko_5e102084",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 빙글빙글 날아요.",
+  "from": [
+   "ko-2-2.scenes[4].props[4].tap.say[1]"
   ]
  },
  {
@@ -2135,6 +4060,15 @@
   ]
  },
  {
+  "key": "ko_5e6fa1b1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "톡톡! 지붕에 빗소리가 나요.",
+  "from": [
+   "ko-2-1.scenes[4].props[3].tap.say[1]"
+  ]
+ },
+ {
   "key": "ko_5fa6bc8a",
   "world": "ko",
   "lang": "ko",
@@ -2144,12 +4078,49 @@
   ]
  },
  {
+  "key": "ko_607c2b7c",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹! 소야, 맛있게 먹어.",
+  "from": [
+   "ko-2-2.scenes[4].props[4].tap.say[2]"
+  ]
+ },
+ {
   "key": "ko_621d34b8",
   "world": "ko",
   "lang": "ko",
   "text": "바나나",
   "from": [
-   "bank.ko.1[15].word"
+   "bank.ko.1[15].word",
+   "bank.ko.2[15].word"
+  ]
+ },
+ {
+  "key": "ko_63576c1d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~, 기차! 칙칙폭폭.",
+  "from": [
+   "ko-2-1.scenes[2].items[2].say"
+  ]
+ },
+ {
+  "key": "ko_63d27f02",
+  "world": "ko",
+  "lang": "ko",
+  "text": "와! 소리가 아주 또렷해요!",
+  "from": [
+   "ko-2-2.scenes[5].praise"
+  ]
+ },
+ {
+  "key": "ko_64081d3a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 새! 내 이름은 새예요.",
+  "from": [
+   "ko-2-2.scenes[0].props[3].tap.say[2]"
   ]
  },
  {
@@ -2171,12 +4142,39 @@
   ]
  },
  {
+  "key": "ko_6713685b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "딩동댕! 잘 담았어요!",
+  "from": [
+   "ko-2-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "ko_675244cf",
+  "world": "ko",
+  "lang": "ko",
+  "text": "숨은 병아리가 셋이에요. 노란 깃털을 찾아 눌러요!",
+  "from": [
+   "ko-2-3.scenes[2].say"
+  ]
+ },
+ {
   "key": "ko_68664cc3",
   "world": "ko",
   "lang": "ko",
   "text": "반짝반짝! 파티하기 좋은 날!",
   "from": [
    "ko-1-1.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_686e46de",
+  "world": "ko",
+  "lang": "ko",
+  "text": "최고! 숨바꼭질 대장이에요!",
+  "from": [
+   "ko-2-3.scenes[2].praise"
   ]
  },
  {
@@ -2198,12 +4196,21 @@
   ]
  },
  {
-  "key": "ko_6c53453c",
+  "key": "ko_69c42799",
   "world": "ko",
   "lang": "ko",
-  "text": "상자가 너무 많아요. 영차영차, 무거워요! 부릉부릉 소리가 나요.",
+  "text": "사과!",
   "from": [
-   "ko-1-2.scenes[3].say"
+   "ko-2-2.scenes[5].word"
+  ]
+ },
+ {
+  "key": "ko_6c268592",
+  "world": "ko",
+  "lang": "ko",
+  "text": "똑똑! 문이 활짝 열렸어요.",
+  "from": [
+   "ko-2-1.scenes[0].props[3].tap.say[1]"
   ]
  },
  {
@@ -2213,6 +4220,51 @@
   "text": "짹짹! 버스가 씽씽 달려요.",
   "from": [
    "ko-1-1.scenes[3].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_6cb04855",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 바나나! 달콤한 간식이에요.",
+  "from": [
+   "ko-2-3.scenes[3].items[2].say"
+  ]
+ },
+ {
+  "key": "ko_6e7dbe12",
+  "world": "ko",
+  "lang": "ko",
+  "text": "영차! 정말 잘 담았어요!",
+  "from": [
+   "ko-2-2.scenes[3].praise"
+  ]
+ },
+ {
+  "key": "ko_6e88d5a6",
+  "world": "ko",
+  "lang": "ko",
+  "text": "모두 집에 쏙! 토끼는 빵빵이가 태워요.",
+  "from": [
+   "ko-2-1.scenes[3].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_6eadb811",
+  "world": "ko",
+  "lang": "ko",
+  "text": "바구니",
+  "from": [
+   "bank.ko.2[19].word"
+  ]
+ },
+ {
+  "key": "ko_6ed3639e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "병아리",
+  "from": [
+   "bank.ko.2[9].word"
   ]
  },
  {
@@ -2234,12 +4286,48 @@
   ]
  },
  {
+  "key": "ko_70441fe9",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어흥! 스~, 사자 맞아요!",
+  "from": [
+   "ko-2-2.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "ko_70e84806",
+  "world": "ko",
+  "lang": "ko",
+  "text": "이번엔 브~, 브~ 소리예요. 타고 갈 것이 필요해요.",
+  "from": [
+   "ko-2-3.scenes[1].say"
+  ]
+ },
+ {
+  "key": "ko_731678f9",
+  "world": "ko",
+  "lang": "ko",
+  "text": "쿵쿵! 그~, 곰!",
+  "from": [
+   "ko-2-1.scenes[1].props[3].found"
+  ]
+ },
+ {
   "key": "ko_7403faec",
   "world": "ko",
   "lang": "ko",
   "text": "어? 길이 끝났어요. 바다를 건너야 해요. 뿌우~ 소리가 나요!",
   "from": [
    "ko-1-2.scenes[4].say"
+  ]
+ },
+ {
+  "key": "ko_745b73e7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약삐약! 병아리들이 엄마를 만났어요!",
+  "from": [
+   "ko-2-3.scenes[5].onCorrect.say"
   ]
  },
  {
@@ -2270,12 +4358,30 @@
   ]
  },
  {
+  "key": "ko_77749209",
+  "world": "ko",
+  "lang": "ko",
+  "text": "부릉부릉! 고마워, 트럭!",
+  "from": [
+   "ko-1-2.scenes[3].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_79a24697",
   "world": "ko",
   "lang": "ko",
   "text": "빵빵, 출발!",
   "from": [
    "ko-1-1.scenes[5].word"
+  ]
+ },
+ {
+  "key": "ko_7a8b2d40",
+  "world": "ko",
+  "lang": "ko",
+  "text": "배가 둥실둥실 왔어요. 이제 바다를 건너요!",
+  "from": [
+   "ko-1-2.scenes[4].onCorrect.say"
   ]
  },
  {
@@ -2294,6 +4400,15 @@
   "text": "아홉",
   "from": [
    "lines.ko.numbers[8]"
+  ]
+ },
+ {
+  "key": "ko_7d2e93b6",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 스~, 사자! 천천히 들어 봐요.",
+  "from": [
+   "ko-2-2.scenes[1].hint"
   ]
  },
  {
@@ -2320,7 +4435,17 @@
   "lang": "ko",
   "text": "토끼",
   "from": [
-   "bank.ko.1[9].word"
+   "bank.ko.1[9].word",
+   "bank.ko.2[8].word"
+  ]
+ },
+ {
+  "key": "ko_81ae84c3",
+  "world": "ko",
+  "lang": "ko",
+  "text": "강아지, 고양이, 곰. 모두 집에 쏙!",
+  "from": [
+   "ko-2-1.outro"
   ]
  },
  {
@@ -2329,7 +4454,17 @@
   "lang": "ko",
   "text": "고양이",
   "from": [
-   "bank.ko.1[8].word"
+   "bank.ko.1[8].word",
+   "bank.ko.2[1].word"
+  ]
+ },
+ {
+  "key": "ko_82f06f02",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 사과를 찾아볼까?",
+  "from": [
+   "ko-2-2.scenes[0].props[3].tap.say[0]"
   ]
  },
  {
@@ -2347,7 +4482,8 @@
   "lang": "ko",
   "text": "기차",
   "from": [
-   "bank.ko.1[2].word"
+   "bank.ko.1[2].word",
+   "bank.ko.2[13].word"
   ]
  },
  {
@@ -2360,12 +4496,57 @@
   ]
  },
  {
+  "key": "ko_857ad409",
+  "world": "ko",
+  "lang": "ko",
+  "text": "배가 둥실둥실 떠나요. 친구들아, 기다려!",
+  "from": [
+   "ko-1-2.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_860a70c7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~ 소리 친구들을 집에 데려다줘요!",
+  "from": [
+   "ko-2-1.scenes[3].say"
+  ]
+ },
+ {
+  "key": "ko_862ba0b6",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약삐약! 무서워요.",
+  "from": [
+   "ko-2-3.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_874aa7b1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "영차! 트럭에 다 실었어요!",
+  "from": [
+   "ko-1-2.scenes[3].praise"
+  ]
+ },
+ {
   "key": "ko_88f15f37",
   "world": "ko",
   "lang": "ko",
   "text": "오",
   "from": [
    "gate.digit[5]"
+  ]
+ },
+ {
+  "key": "ko_89682ab1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꿀꿀! 친구들이 안 보여요.",
+  "from": [
+   "ko-2-1.scenes[0].props[2].tap.say[2]"
   ]
  },
  {
@@ -2378,12 +4559,12 @@
   ]
  },
  {
-  "key": "ko_8c1e60f3",
+  "key": "ko_8b931411",
   "world": "ko",
   "lang": "ko",
-  "text": "곰이 사과를 아삭! 다 같이 배불러요.",
+  "text": "음매, 음매! 소의 바구니가 텅 비었어요. 우리가 도와줄까요?",
   "from": [
-   "ko-1-3.scenes[5].onCorrect.say"
+   "ko-2-2.scenes[0].say"
   ]
  },
  {
@@ -2405,6 +4586,15 @@
   ]
  },
  {
+  "key": "ko_8cc24e8a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "아삭아삭! 소가 사과를 다 먹었어요.",
+  "from": [
+   "ko-2-2.scenes[5].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_8ff1b3a2",
   "world": "ko",
   "lang": "ko",
@@ -2423,6 +4613,24 @@
   ]
  },
  {
+  "key": "ko_93e5ac41",
+  "world": "ko",
+  "lang": "ko",
+  "text": "집 안에서 멍멍! 야옹!",
+  "from": [
+   "ko-2-1.scenes[4].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_95cfb063",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~ 장난감도 상자에 담아 가요!",
+  "from": [
+   "ko-2-1.scenes[2].say"
+  ]
+ },
+ {
   "key": "ko_96c9c258",
   "world": "ko",
   "lang": "ko",
@@ -2438,6 +4646,33 @@
   "text": "와, 새 길이 열렸어요!",
   "from": [
    "lines.ko.unlock"
+  ]
+ },
+ {
+  "key": "ko_99870ca8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매! 스~, 소예요. 배가 꼬르륵!",
+  "from": [
+   "ko-2-2.scenes[2].props[3].found"
+  ]
+ },
+ {
+  "key": "ko_9b93e700",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매! 빨간 사과가 먹고 싶어요.",
+  "from": [
+   "ko-2-2.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_9b9557ba",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매! 빨리 먹고 싶어요.",
+  "from": [
+   "ko-2-2.scenes[4].props[1].tap.say[2]"
   ]
  },
  {
@@ -2468,12 +4703,39 @@
   ]
  },
  {
+  "key": "ko_9ee60765",
+  "world": "ko",
+  "lang": "ko",
+  "text": "냠냠 시간이에요! 모두 소 둘레에 모였어요.",
+  "from": [
+   "ko-2-2.scenes[4].say"
+  ]
+ },
+ {
   "key": "ko_9f6da68e",
   "world": "ko",
   "lang": "ko",
   "text": "해님도 파티에 가고 싶대요.",
   "from": [
    "ko-1-1.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_a04e577a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~, 거북! 느릿느릿.",
+  "from": [
+   "ko-2-1.scenes[2].items[3].say"
+  ]
+ },
+ {
+  "key": "ko_a1e4fbd7",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 바나나! 스~ 소리가 아니에요.",
+  "from": [
+   "ko-2-2.scenes[3].items[1].say"
   ]
  },
  {
@@ -2513,15 +4775,6 @@
   ]
  },
  {
-  "key": "ko_a4102705",
-  "world": "ko",
-  "lang": "ko",
-  "text": "짐을 싣게 트럭을 불러 줄까?",
-  "from": [
-   "ko-1-2.scenes[3].ask"
-  ]
- },
- {
   "key": "ko_a4955c14",
   "world": "ko",
   "lang": "ko",
@@ -2531,12 +4784,39 @@
   ]
  },
  {
+  "key": "ko_a711263a",
+  "world": "ko",
+  "lang": "ko",
+  "text": "이번엔 스~, 스~ 소리예요. 덤불 뒤에 누가 왔어요.",
+  "from": [
+   "ko-2-2.scenes[1].say"
+  ]
+ },
+ {
   "key": "ko_a7a2e48e",
   "world": "ko",
   "lang": "ko",
   "text": "안녕! 어디로 놀러 갈까?",
   "from": [
    "lines.ko.hello"
+  ]
+ },
+ {
+  "key": "ko_a84b6634",
+  "world": "ko",
+  "lang": "ko",
+  "text": "찾았다! 스~, 사과! 빨간 사과예요.",
+  "from": [
+   "ko-2-2.scenes[2].props[1].found"
+  ]
+ },
+ {
+  "key": "ko_a8d5f3c6",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약! 나 여기 있어! 덤불 뒤야.",
+  "from": [
+   "ko-2-3.scenes[2].props[1].found"
   ]
  },
  {
@@ -2564,6 +4844,15 @@
   "text": "출발 준비! 어? 나무 뒤에 길쭉한 귀가 쫑긋! 토끼도 파티에 가고 싶대요. 누구일까요?",
   "from": [
    "ko-1-1.scenes[2].say"
+  ]
+ },
+ {
+  "key": "ko_ad45f0c3",
+  "world": "ko",
+  "lang": "ko",
+  "text": "우르릉! 곧 비가 올 거예요.",
+  "from": [
+   "ko-2-1.scenes[0].props[1].tap.say[0]"
   ]
  },
  {
@@ -2603,12 +4892,66 @@
   ]
  },
  {
+  "key": "ko_b4a52f35",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약삐약! 아기 병아리가 혼자 울어요. 엄마 닭이 아기들을 찾아요.",
+  "from": [
+   "ko-2-3.scenes[0].say"
+  ]
+ },
+ {
+  "key": "ko_b51c0d54",
+  "world": "ko",
+  "lang": "ko",
+  "text": "척척! 정말 잘 골랐어요!",
+  "from": [
+   "ko-2-1.scenes[3].praise"
+  ]
+ },
+ {
   "key": "ko_b551697e",
   "world": "ko",
   "lang": "ko",
   "text": "짹짹! 나도 같이 갈래.",
   "from": [
    "ko-1-1.scenes[3].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_b573bcc1",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~, 그~ 소리 친구를 골라요.",
+  "from": [
+   "ko-2-1.scenes[3].hint"
+  ]
+ },
+ {
+  "key": "ko_b5f99043",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 스~, 새예요. 날개를 파닥파닥!",
+  "from": [
+   "ko-2-2.scenes[2].props[2].found"
+  ]
+ },
+ {
+  "key": "ko_b62dbcab",
+  "world": "ko",
+  "lang": "ko",
+  "text": "구름아, 조금만 내려 줘.",
+  "from": [
+   "ko-2-1.scenes[4].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_b7450eed",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 브~! 브~ 소리 차는 뭘까?",
+  "from": [
+   "ko-2-3.scenes[1].ask"
   ]
  },
  {
@@ -2657,6 +5000,24 @@
   ]
  },
  {
+  "key": "ko_ba0d53ce",
+  "world": "ko",
+  "lang": "ko",
+  "text": "깡충깡충! 버스 안은 뽀송해요.",
+  "from": [
+   "ko-2-1.scenes[4].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_ba207257",
+  "world": "ko",
+  "lang": "ko",
+  "text": "상자 하나 더!",
+  "from": [
+   "ko-1-2.scenes[3].items[3].say"
+  ]
+ },
+ {
   "key": "ko_ba269b7b",
   "world": "ko",
   "lang": "ko",
@@ -2666,12 +5027,30 @@
   ]
  },
  {
+  "key": "ko_bb6348f5",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꼬꼬! 삐약 소리가 들리니?",
+  "from": [
+   "ko-2-3.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
   "key": "ko_bb909b5b",
   "world": "ko",
   "lang": "ko",
   "text": "삐뽀삐뽀! 소방차를 불러 줄까?",
   "from": [
    "ko-1-2.scenes[1].ask"
+  ]
+ },
+ {
+  "key": "ko_bc865811",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매, 배고파요",
+  "from": [
+   "ko-2-2.title"
   ]
  },
  {
@@ -2693,12 +5072,57 @@
   ]
  },
  {
-  "key": "ko_c1eb51b0",
+  "key": "ko_c0365440",
   "world": "ko",
   "lang": "ko",
-  "text": "영차! 트럭이 왔어요!",
+  "text": "부릉부릉! 농장 끝에 왔어요. 작은 소리가 들려요.",
   "from": [
-   "ko-1-2.scenes[3].praise"
+   "ko-2-3.scenes[4].say"
+  ]
+ },
+ {
+  "key": "ko_c07c197f",
+  "world": "ko",
+  "lang": "ko",
+  "text": "바구니가 텅 비었어요.",
+  "from": [
+   "ko-2-2.scenes[0].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_c0bc2f4e",
+  "world": "ko",
+  "lang": "ko",
+  "text": "우와! 눈이 정말 밝아요!",
+  "from": [
+   "ko-2-1.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "ko_c237d3d0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꼬꼬댁! 엄마가 찾고 있어.",
+  "from": [
+   "ko-2-3.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_c290bf06",
+  "world": "ko",
+  "lang": "ko",
+  "text": "비가 그치고 해님이 나왔어요!",
+  "from": [
+   "ko-2-1.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_c335798d",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 사과! 바구니에 쏙!",
+  "from": [
+   "ko-2-2.scenes[3].items[0].say"
   ]
  },
  {
@@ -2711,12 +5135,39 @@
   ]
  },
  {
+  "key": "ko_c43f3723",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어흥! 내가 바구니를 지켜요.",
+  "from": [
+   "ko-2-2.scenes[4].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_c480ddda",
+  "world": "ko",
+  "lang": "ko",
+  "text": "가득 채워 줄까요?",
+  "from": [
+   "ko-2-2.scenes[0].props[2].tap.say[2]"
+  ]
+ },
+ {
   "key": "ko_c48f3f9f",
   "world": "ko",
   "lang": "ko",
   "text": "통통! 높이 튀어요.",
   "from": [
    "ko-1-3.scenes[3].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_c4e44621",
+  "world": "ko",
+  "lang": "ko",
+  "text": "소",
+  "from": [
+   "bank.ko.2[3].word"
   ]
  },
  {
@@ -2729,12 +5180,48 @@
   ]
  },
  {
+  "key": "ko_c6a21a14",
+  "world": "ko",
+  "lang": "ko",
+  "text": "곰이 사과를 아삭! 코끼리도 냠냠! 다 같이 배불러요.",
+  "from": [
+   "ko-1-3.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "ko_c801b9b0",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~",
+  "from": [
+   "ko-2-3.scenes[3].bins[0].label"
+  ]
+ },
+ {
   "key": "ko_c80310f2",
   "world": "ko",
   "lang": "ko",
   "text": "데굴데굴! 공이 굴러요.",
   "from": [
    "ko-1-3.scenes[3].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_c86aada4",
+  "world": "ko",
+  "lang": "ko",
+  "text": "후드득! 비가 와요. 그래도 괜찮아요. 모두 따뜻해요!",
+  "from": [
+   "ko-2-1.scenes[4].say"
+  ]
+ },
+ {
+  "key": "ko_c8c0e2c8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "노란 것이 살짝 보여요. 잘 봐요.",
+  "from": [
+   "ko-2-3.scenes[2].hint"
   ]
  },
  {
@@ -2765,12 +5252,30 @@
   ]
  },
  {
-  "key": "ko_ca513f88",
+  "key": "ko_ca1fd90a",
   "world": "ko",
   "lang": "ko",
-  "text": "부릉부릉 소리가 나요. 짐칸이 커다란 차예요.",
+  "text": "삐약삐약, 어디 있니",
   "from": [
-   "ko-1-2.scenes[3].hint"
+   "ko-2-3.title"
+  ]
+ },
+ {
+  "key": "ko_ca3a6f26",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어흥! 스~, 사자!",
+  "from": [
+   "ko-2-2.scenes[4].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_cae96c7c",
+  "world": "ko",
+  "lang": "ko",
+  "text": "병아리, 바나나, 배. 모두 브~ 소리예요!",
+  "from": [
+   "ko-2-3.scenes[3].onCorrect.say"
   ]
  },
  {
@@ -2792,12 +5297,39 @@
   ]
  },
  {
+  "key": "ko_cca35318",
+  "world": "ko",
+  "lang": "ko",
+  "text": "깡충! 나는 빵빵 버스에 탈래요.",
+  "from": [
+   "ko-2-1.scenes[4].props[1].tap.say[0]"
+  ]
+ },
+ {
   "key": "ko_ccb35e76",
   "world": "ko",
   "lang": "ko",
   "text": "빵빵이와 도와주는 차",
   "from": [
    "ko-1-2.title"
+  ]
+ },
+ {
+  "key": "ko_ce4909a8",
+  "world": "ko",
+  "lang": "ko",
+  "text": "상자가 너무 많아요. 영차! 트럭에 실어요.",
+  "from": [
+   "ko-1-2.scenes[3].say"
+  ]
+ },
+ {
+  "key": "ko_ce9ae672",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~ 소리 셋이 숨었어요. 사과, 새, 소를 찾아요!",
+  "from": [
+   "ko-2-2.scenes[2].say"
   ]
  },
  {
@@ -2810,12 +5342,30 @@
   ]
  },
  {
+  "key": "ko_cfeda632",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 나는 짐이 아니에요.",
+  "from": [
+   "ko-1-2.scenes[3].items[2].say"
+  ]
+ },
+ {
   "key": "ko_d13a5d67",
   "world": "ko",
   "lang": "ko",
   "text": "해님이 반짝! 좋은 날이에요.",
   "from": [
    "ko-1-1.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_d2b2f542",
+  "world": "ko",
+  "lang": "ko",
+  "text": "어머나! 까만 구름이 와요. 곧 비가 온대요. 친구들이 젖으면 어쩌죠?",
+  "from": [
+   "ko-2-1.scenes[0].say"
   ]
  },
  {
@@ -2828,6 +5378,24 @@
   ]
  },
  {
+  "key": "ko_d3e1c6ef",
+  "world": "ko",
+  "lang": "ko",
+  "text": "뚝뚝! 빗방울이 떨어져요.",
+  "from": [
+   "ko-2-1.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_d4f0a032",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 병아리가 길을 잃었어요. 같이 찾아요!",
+  "from": [
+   "ko-2-3.intro"
+  ]
+ },
+ {
   "key": "ko_d5170f74",
   "world": "ko",
   "lang": "ko",
@@ -2837,12 +5405,22 @@
   ]
  },
  {
+  "key": "ko_d5714c77",
+  "world": "ko",
+  "lang": "ko",
+  "text": "부릉부릉! 천천히 가요.",
+  "from": [
+   "ko-2-3.scenes[4].props[1].tap.say[0]"
+  ]
+ },
+ {
   "key": "ko_d623e80d",
   "world": "ko",
   "lang": "ko",
   "text": "사자",
   "from": [
-   "bank.ko.1[12].word"
+   "bank.ko.1[12].word",
+   "bank.ko.2[5].word"
   ]
  },
  {
@@ -2900,6 +5478,15 @@
   ]
  },
  {
+  "key": "ko_d9a97b74",
+  "world": "ko",
+  "lang": "ko",
+  "text": "브~, 병아리! 셋 다 찾았어요. 그런데 아직 둘이 더 있대요!",
+  "from": [
+   "ko-2-3.scenes[2].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_d9d2d639",
   "world": "ko",
   "lang": "ko",
@@ -2945,12 +5532,39 @@
   ]
  },
  {
+  "key": "ko_e0772ef4",
+  "world": "ko",
+  "lang": "ko",
+  "text": "그~, 강아지!",
+  "from": [
+   "ko-2-1.scenes[3].items[0].say"
+  ]
+ },
+ {
+  "key": "ko_e3caf798",
+  "world": "ko",
+  "lang": "ko",
+  "text": "강아지, 고양이, 곰. 모두 그~ 소리예요!",
+  "from": [
+   "ko-2-1.scenes[1].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_e5e5b4af",
   "world": "ko",
   "lang": "ko",
   "text": "코끼리도 곰도 배불러요. 다 같이 소풍!",
   "from": [
    "ko-1-3.outro"
+  ]
+ },
+ {
+  "key": "ko_e6ab1900",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약!",
+  "from": [
+   "ko-2-3.scenes[5].word"
   ]
  },
  {
@@ -2981,6 +5595,33 @@
   ]
  },
  {
+  "key": "ko_e91e0f4f",
+  "world": "ko",
+  "lang": "ko",
+  "text": "삐약삐약! 병아리들이 모두 만났어요!",
+  "from": [
+   "ko-2-3.outro"
+  ]
+ },
+ {
+  "key": "ko_e94c2f86",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짝짝짝! 셋 다 찾았어요!",
+  "from": [
+   "ko-2-2.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "ko_ea1a7b12",
+  "world": "ko",
+  "lang": "ko",
+  "text": "깡충! 나는 토~, 토끼야.",
+  "from": [
+   "ko-2-1.scenes[3].items[1].say"
+  ]
+ },
+ {
   "key": "ko_eafaf115",
   "world": "ko",
   "lang": "ko",
@@ -2990,12 +5631,22 @@
   ]
  },
  {
+  "key": "ko_ebda6d28",
+  "world": "ko",
+  "lang": "ko",
+  "text": "바구니에 빨간 사과가 가득해요! 소가 꼬리를 살랑살랑.",
+  "from": [
+   "ko-2-2.scenes[3].onCorrect.say"
+  ]
+ },
+ {
   "key": "ko_ed128d76",
   "world": "ko",
   "lang": "ko",
   "text": "버스",
   "from": [
-   "bank.ko.1[0].word"
+   "bank.ko.1[0].word",
+   "bank.ko.2[10].word"
   ]
  },
  {
@@ -3005,6 +5656,24 @@
   "text": "빵빵이는 사다리가 없어요. 어쩌지? 멀리서 삐뽀삐뽀 소리가 나요!",
   "from": [
    "ko-1-2.scenes[1].say"
+  ]
+ },
+ {
+  "key": "ko_ed3ff70b",
+  "world": "ko",
+  "lang": "ko",
+  "text": "꿀꿀! 나는 벌써 갈 준비됐어요.",
+  "from": [
+   "ko-2-1.scenes[0].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "ko_ee531cff",
+  "world": "ko",
+  "lang": "ko",
+  "text": "우와! 목소리가 정말 커요!",
+  "from": [
+   "ko-2-1.scenes[5].praise"
   ]
  },
  {
@@ -3022,7 +5691,8 @@
   "lang": "ko",
   "text": "사과",
   "from": [
-   "bank.ko.1[14].word"
+   "bank.ko.1[14].word",
+   "bank.ko.2[16].word"
   ]
  },
  {
@@ -3032,6 +5702,15 @@
   "text": "뿌우! 코로 물을 쭉!",
   "from": [
    "ko-1-3.scenes[3].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "ko_f5e53958",
+  "world": "ko",
+  "lang": "ko",
+  "text": "짹짹! 상자 쪽에서 소리가 나요.",
+  "from": [
+   "ko-2-3.scenes[4].props[2].tap.say[0]"
   ]
  },
  {
@@ -3053,6 +5732,24 @@
   ]
  },
  {
+  "key": "ko_f8ad4937",
+  "world": "ko",
+  "lang": "ko",
+  "text": "모두 방긋 웃어요.",
+  "from": [
+   "ko-2-1.scenes[4].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "ko_f8b5a4de",
+  "world": "ko",
+  "lang": "ko",
+  "text": "스~, 스~! 스~ 소리 친구는 누굴까?",
+  "from": [
+   "ko-2-2.scenes[1].ask"
+  ]
+ },
+ {
   "key": "ko_f90623d8",
   "world": "ko",
   "lang": "ko",
@@ -3062,12 +5759,48 @@
   ]
  },
  {
+  "key": "ko_fad63c30",
+  "world": "ko",
+  "lang": "ko",
+  "text": "새",
+  "from": [
+   "bank.ko.2[6].word"
+  ]
+ },
+ {
+  "key": "ko_fb2cb445",
+  "world": "ko",
+  "lang": "ko",
+  "text": "이제 해님을 불러요. 크게 외쳐요!",
+  "from": [
+   "ko-2-1.scenes[5].say"
+  ]
+ },
+ {
   "key": "ko_fb3f1551",
   "world": "ko",
   "lang": "ko",
   "text": "삐뽀삐뽀 소리가 나요. 사다리가 있는 빨간 차예요.",
   "from": [
    "ko-1-2.scenes[1].hint"
+  ]
+ },
+ {
+  "key": "ko_fba14d09",
+  "world": "ko",
+  "lang": "ko",
+  "text": "빵빵! 소가 배고프대요. 맛있는 밥을 찾아요!",
+  "from": [
+   "ko-2-2.intro"
+  ]
+ },
+ {
+  "key": "ko_fc34f2a5",
+  "world": "ko",
+  "lang": "ko",
+  "text": "음매! 사과 냄새가 좋아요.",
+  "from": [
+   "ko-2-2.scenes[4].props[1].tap.say[0]"
   ]
  },
  {
@@ -3125,12 +5858,48 @@
   ]
  },
  {
+  "key": "num_015ac69c",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 나는 삼 번 집에 살아요.",
+  "from": [
+   "num-2-1.scenes[0].props[5].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_0315e0ac",
+  "world": "num",
+  "lang": "ko",
+  "text": "모양이 똑같은 숫자를 찾아요.",
+  "from": [
+   "num-2-1.scenes[3].hint"
+  ]
+ },
+ {
+  "key": "num_039c2cea",
+  "world": "num",
+  "lang": "ko",
+  "text": "동그란 창문을 기다려요.",
+  "from": [
+   "num-2-2.scenes[1].props[1].tap.say[0]"
+  ]
+ },
+ {
   "key": "num_03af0728",
   "world": "num",
   "lang": "ko",
   "text": "깡충깡충! 별이 없어서 깜깜해요.",
   "from": [
    "num-1-2.scenes[3].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_0407493a",
+  "world": "num",
+  "lang": "ko",
+  "text": "고마워요, 삐삐!",
+  "from": [
+   "num-2-1.scenes[5].props[5].tap.say[0]"
   ]
  },
  {
@@ -3143,6 +5912,15 @@
   ]
  },
  {
+  "key": "num_0abf69c6",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 별 선물이에요.",
+  "from": [
+   "num-2-1.scenes[5].props[5].tap.say[1]"
+  ]
+ },
+ {
   "key": "num_0c1bc8ad",
   "world": "num",
   "lang": "ko",
@@ -3152,12 +5930,57 @@
   ]
  },
  {
+  "key": "num_0ec04713",
+  "world": "num",
+  "lang": "ko",
+  "text": "잔치 집은 칠 번 집이에요. 문을 두드려요!",
+  "from": [
+   "num-2-3.scenes[2].say"
+  ]
+ },
+ {
   "key": "num_10ba1339",
   "world": "num",
   "lang": "ko",
   "text": "여기 별이 떨어져 있어요. 바구니를 들고 주우러 가요!",
   "from": [
    "num-1-2.scenes[1].say"
+  ]
+ },
+ {
+  "key": "num_11bc311b",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 로켓이 고장 났어요. 고쳐 주세요!",
+  "from": [
+   "num-2-2.intro"
+  ]
+ },
+ {
+  "key": "num_127f2e4b",
+  "world": "num",
+  "lang": "ko",
+  "text": "세모! 뾰족한 곳이 셋이에요.",
+  "from": [
+   "num-2-2.scenes[2].props[1].found"
+  ]
+ },
+ {
+  "key": "num_13e5c790",
+  "world": "num",
+  "lang": "ko",
+  "text": "삼이 또 있어요!",
+  "from": [
+   "num-2-1.scenes[3].items[2].say"
+  ]
+ },
+ {
+  "key": "num_14da36b5",
+  "world": "num",
+  "lang": "ko",
+  "text": "삼",
+  "from": [
+   "num-2-1.scenes[3].bins[0].label"
   ]
  },
  {
@@ -3176,6 +5999,15 @@
   "text": "토끼들이 별을 받았어요. 달 마을이 반짝하려고 해요. 같이 외쳐요!",
   "from": [
    "num-1-2.scenes[5].say"
+  ]
+ },
+ {
+  "key": "num_18259645",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐걱삐걱! 고쳐 주세요.",
+  "from": [
+   "num-2-2.scenes[0].props[1].tap.say[0]"
   ]
  },
  {
@@ -3215,6 +6047,33 @@
   ]
  },
  {
+  "key": "num_1bac96c5",
+  "world": "num",
+  "lang": "ko",
+  "text": "상자 안이 텅 비었어요.",
+  "from": [
+   "num-2-1.scenes[0].props[4].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_1d870308",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 상자에서 별 선물이 쏟아졌어요. 토끼들이 기다려요.",
+  "from": [
+   "num-2-1.scenes[0].say"
+  ]
+ },
+ {
+  "key": "num_1f0b1fee",
+  "world": "num",
+  "lang": "ko",
+  "text": "톡톡! 여기에 붙여 주세요.",
+  "from": [
+   "num-2-2.scenes[1].props[1].tap.say[1]"
+  ]
+ },
+ {
   "key": "num_215723bc",
   "world": "num",
   "lang": "ko",
@@ -3251,6 +6110,15 @@
   ]
  },
  {
+  "key": "num_25474487",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기를 하나씩 눌러 열까지 올려 볼까?",
+  "from": [
+   "num-2-3.scenes[4].ask"
+  ]
+ },
+ {
   "key": "num_25566f4b",
   "world": "num",
   "lang": "ko",
@@ -3269,12 +6137,66 @@
   ]
  },
  {
+  "key": "num_2708298a",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 집집마다 선물이 왔어요. 고마워요!",
+  "from": [
+   "num-2-1.scenes[5].say"
+  ]
+ },
+ {
+  "key": "num_2762f05c",
+  "world": "num",
+  "lang": "ko",
+  "text": "창문이 필요해요. 창문은 동그란 모양이에요.",
+  "from": [
+   "num-2-2.scenes[1].say"
+  ]
+ },
+ {
   "key": "num_28a34c0f",
   "world": "num",
   "lang": "ko",
   "text": "빈 바구니예요. 별을 담을까요?",
   "from": [
    "num-1-2.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_2a3bc934",
+  "world": "num",
+  "lang": "ko",
+  "text": "오리 넷, 병아리 다섯, 별 다섯. 달에 왔어요!",
+  "from": [
+   "num-1-1.outro"
+  ]
+ },
+ {
+  "key": "num_2abb34a2",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 어서 들어와요.",
+  "from": [
+   "num-2-3.scenes[2].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_2c96b5f4",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 기다릴게요.",
+  "from": [
+   "num-2-1.scenes[0].props[5].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_2e3631d9",
+  "world": "num",
+  "lang": "ko",
+  "text": "반짝반짝 예뻐요.",
+  "from": [
+   "num-2-1.scenes[5].props[5].tap.say[2]"
   ]
  },
  {
@@ -3287,12 +6209,93 @@
   ]
  },
  {
+  "key": "num_2fbe179d",
+  "world": "num",
+  "lang": "ko",
+  "text": "동그란 단추를 하나씩 눌러 세어 볼까?",
+  "from": [
+   "num-2-2.scenes[4].ask"
+  ]
+ },
+ {
+  "key": "num_2fcf7add",
+  "world": "num",
+  "lang": "ko",
+  "text": "세모가 하나 더 있었어요!",
+  "from": [
+   "num-2-2.scenes[2].props[3].found"
+  ]
+ },
+ {
+  "key": "num_2ff7932a",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기는 몇 개일까? 숫자를 골라요.",
+  "from": [
+   "num-2-3.scenes[3].ask"
+  ]
+ },
+ {
+  "key": "num_30181c81",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기를 많이 많이 따 왔어요!",
+  "from": [
+   "num-2-3.scenes[3].say"
+  ]
+ },
+ {
   "key": "num_30883def",
   "world": "num",
   "lang": "ko",
   "text": "꽥꽥! 로켓 타고 싶어요.",
   "from": [
    "num-1-1.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_308f7769",
+  "world": "num",
+  "lang": "ko",
+  "text": "네모난 문이에요.",
+  "from": [
+   "num-2-2.scenes[0].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_30b7ff92",
+  "world": "num",
+  "lang": "ko",
+  "text": "힝, 내 케이크에 딸기가 없어요.",
+  "from": [
+   "num-2-3.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_3131f3b2",
+  "world": "num",
+  "lang": "ko",
+  "text": "바위와 상자 위를 잘 봐요.",
+  "from": [
+   "num-2-2.scenes[2].hint"
+  ]
+ },
+ {
+  "key": "num_31b12eda",
+  "world": "num",
+  "lang": "ko",
+  "text": "열어 볼까? 반짝!",
+  "from": [
+   "num-2-1.scenes[5].props[6].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_32ea88d7",
+  "world": "num",
+  "lang": "ko",
+  "text": "둥실둥실 생일 풍선!",
+  "from": [
+   "num-2-3.scenes[0].props[3].tap.say[0]"
   ]
  },
  {
@@ -3314,6 +6317,15 @@
   ]
  },
  {
+  "key": "num_370bbd57",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 달 마을에 선물을 배달해요.",
+  "from": [
+   "num-2-1.intro"
+  ]
+ },
+ {
   "key": "num_3933b6a3",
   "world": "num",
   "lang": "ko",
@@ -3323,12 +6335,30 @@
   ]
  },
  {
+  "key": "num_39c7a64d",
+  "world": "num",
+  "lang": "ko",
+  "text": "세모!",
+  "from": [
+   "num-2-2.scenes[3].items[0].say"
+  ]
+ },
+ {
   "key": "num_39e2c05f",
   "world": "num",
   "lang": "ko",
   "text": "슝! 오리도 병아리도 신나요.",
   "from": [
    "num-1-1.scenes[5].props[0].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_3ab6f543",
+  "world": "num",
+  "lang": "ko",
+  "text": "똑같은 모양끼리 끌어 놓아요.",
+  "from": [
+   "num-2-2.scenes[3].hint"
   ]
  },
  {
@@ -3368,21 +6398,48 @@
   ]
  },
  {
-  "key": "num_3ec09012",
+  "key": "num_403f919f",
   "world": "num",
   "lang": "ko",
-  "text": "곰돌이도 탔어요. 이제 외롭지 않아요. 우주로 출발 준비, 같이 외쳐요!",
+  "text": "딱딱! 정말 잘 맞췄어요!",
   "from": [
-   "num-1-3.scenes[2].say"
+   "num-2-2.scenes[3].praise"
   ]
  },
  {
-  "key": "num_43844b6b",
+  "key": "num_42a1d694",
   "world": "num",
   "lang": "ko",
-  "text": "오리 둘, 병아리 셋, 별 다섯. 달에 왔어요!",
+  "text": "맞았어요! 병아리 다섯!",
   "from": [
-   "num-1-1.outro"
+   "num-1-1.scenes[2].praise"
+  ]
+ },
+ {
+  "key": "num_446c8053",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 열 개 다 올렸어요!",
+  "from": [
+   "num-2-3.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "num_44907fb2",
+  "world": "num",
+  "lang": "ko",
+  "text": "모양 로켓 고치기",
+  "from": [
+   "num-2-2.title"
+  ]
+ },
+ {
+  "key": "num_44ecce53",
+  "world": "num",
+  "lang": "ko",
+  "text": "빨간 풍선이에요.",
+  "from": [
+   "num-2-3.scenes[0].props[3].tap.say[2]"
   ]
  },
  {
@@ -3422,12 +6479,57 @@
   ]
  },
  {
+  "key": "num_4a078b4a",
+  "world": "num",
+  "lang": "ko",
+  "text": "이건 숫자 십이에요.",
+  "from": [
+   "num-2-1.scenes[5].props[7].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_4a5ac77e",
+  "world": "num",
+  "lang": "ko",
+  "text": "친구들도 아직 안 왔어요.",
+  "from": [
+   "num-2-3.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_4b4a7ddf",
+  "world": "num",
+  "lang": "ko",
+  "text": "우와! 로켓이 힘이 났어요!",
+  "from": [
+   "num-2-2.scenes[5].praise"
+  ]
+ },
+ {
   "key": "num_4b623017",
   "world": "num",
   "lang": "ko",
   "text": "별빛 들판",
   "from": [
    "num.regions.num-3.name"
+  ]
+ },
+ {
+  "key": "num_4b9310a1",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기 열 개! 생일 축하해요!",
+  "from": [
+   "num-2-3.outro"
+  ]
+ },
+ {
+  "key": "num_4bfa24be",
+  "world": "num",
+  "lang": "ko",
+  "text": "세모",
+  "from": [
+   "num-2-2.scenes[3].bins[0].label"
   ]
  },
  {
@@ -3440,12 +6542,12 @@
   ]
  },
  {
-  "key": "num_4dbd8458",
+  "key": "num_4ca12629",
   "world": "num",
   "lang": "ko",
-  "text": "하나, 둘, 셋. 병아리도 탔어요. 삐약삐약!",
+  "text": "네모가 하나 더!",
   "from": [
-   "num-1-1.scenes[2].onCorrect.say"
+   "num-2-2.scenes[3].items[2].say"
   ]
  },
  {
@@ -3467,12 +6569,57 @@
   ]
  },
  {
+  "key": "num_4f8979dc",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 선물 들고 왔어요.",
+  "from": [
+   "num-2-3.scenes[1].props[2].found"
+  ]
+ },
+ {
   "key": "num_50057b3b",
   "world": "num",
   "lang": "ko",
   "text": "둘",
   "from": [
    "lines.ko.numbers[1]"
+  ]
+ },
+ {
+  "key": "num_50d2ceda",
+  "world": "num",
+  "lang": "ko",
+  "text": "동글동글 동그라미!",
+  "from": [
+   "num-2-2.scenes[1].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_52ef35df",
+  "world": "num",
+  "lang": "ko",
+  "text": "이건 숫자 칠이에요.",
+  "from": [
+   "num-2-3.scenes[2].props[2].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_53605249",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나부터 여덟까지! 로켓이 튼튼해요.",
+  "from": [
+   "num-2-2.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_53819de1",
+  "world": "num",
+  "lang": "ko",
+  "text": "공도 동그라미 모양이에요.",
+  "from": [
+   "num-2-2.scenes[1].props[3].tap.say[0]"
   ]
  },
  {
@@ -3539,6 +6686,42 @@
   ]
  },
  {
+  "key": "num_5bd22cb6",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나, 둘, 셋. 친구가 다 왔어요!",
+  "from": [
+   "num-2-3.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_5e7f3ee2",
+  "world": "num",
+  "lang": "ko",
+  "text": "선물은 여기에 놓아요.",
+  "from": [
+   "num-2-3.scenes[2].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_60d1eb97",
+  "world": "num",
+  "lang": "ko",
+  "text": "토끼가 말해요. 고마워, 정말 행복해!",
+  "from": [
+   "num-2-3.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_616efb37",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 내 선물 어디 있어요?",
+  "from": [
+   "num-2-1.scenes[0].props[5].tap.say[0]"
+  ]
+ },
+ {
   "key": "num_636cefc9",
   "world": "num",
   "lang": "ko",
@@ -3554,6 +6737,24 @@
   "text": "삐삐! 떨어진 별을 달 마을에 배달해요.",
   "from": [
    "num-1-2.intro"
+  ]
+ },
+ {
+  "key": "num_63b9c40c",
+  "world": "num",
+  "lang": "ko",
+  "text": "촛불이 반짝!",
+  "from": [
+   "num-2-3.scenes[0].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_643ef3a3",
+  "world": "num",
+  "lang": "ko",
+  "text": "삼! 볼록볼록 두 번이에요.",
+  "from": [
+   "num-2-1.scenes[0].props[6].tap.say[1]"
   ]
  },
  {
@@ -3584,12 +6785,39 @@
   ]
  },
  {
+  "key": "num_660e2346",
+  "world": "num",
+  "lang": "ko",
+  "text": "쿵! 네모예요.",
+  "from": [
+   "num-2-2.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_662ecf41",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 오리 넷, 다 셌어요!",
+  "from": [
+   "num-1-1.scenes[1].praise"
+  ]
+ },
+ {
   "key": "num_66dc7865",
   "world": "num",
   "lang": "ko",
   "text": "삐삐! 곧 불이 반짝 켜져요.",
   "from": [
    "num-1-1.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_6783eafc",
+  "world": "num",
+  "lang": "ko",
+  "text": "삼!",
+  "from": [
+   "num-2-1.scenes[3].items[0].say"
   ]
  },
  {
@@ -3611,6 +6839,15 @@
   ]
  },
  {
+  "key": "num_69f1bd0c",
+  "world": "num",
+  "lang": "ko",
+  "text": "맞아요! 숫자 구, 아홉 개!",
+  "from": [
+   "num-2-3.scenes[3].praise"
+  ]
+ },
+ {
   "key": "num_6b8741e2",
   "world": "num",
   "lang": "ko",
@@ -3626,6 +6863,15 @@
   "text": "별 셋, 토끼 셋. 달 마을이 반짝반짝!",
   "from": [
    "num-1-2.outro"
+  ]
+ },
+ {
+  "key": "num_6cc1876a",
+  "world": "num",
+  "lang": "ko",
+  "text": "길쭉한 귀가 쫑긋 보여요.",
+  "from": [
+   "num-2-3.scenes[1].hint"
   ]
  },
  {
@@ -3665,6 +6911,15 @@
   ]
  },
  {
+  "key": "num_71dfdc3a",
+  "world": "num",
+  "lang": "ko",
+  "text": "뾰족한 곳이 없어요.",
+  "from": [
+   "num-2-2.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
   "key": "num_728cd801",
   "world": "num",
   "lang": "ko",
@@ -3674,12 +6929,39 @@
   ]
  },
  {
+  "key": "num_72ffadf7",
+  "world": "num",
+  "lang": "ko",
+  "text": "슝! 고친 로켓이 하늘로 날아가요!",
+  "from": [
+   "num-2-2.scenes[5].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_73f107ca",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 배달을 정말 잘해요!",
+  "from": [
+   "num-2-1.scenes[3].praise"
+  ]
+ },
+ {
   "key": "num_73f94c7b",
   "world": "num",
   "lang": "ko",
   "text": "휘익! 별이 스쳐 가요.",
   "from": [
    "num-1-1.scenes[5].props[0].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_747b0e9c",
+  "world": "num",
+  "lang": "ko",
+  "text": "맞았어요! 숫자 칠, 일곱 마리!",
+  "from": [
+   "num-2-1.scenes[2].praise"
   ]
  },
  {
@@ -3719,6 +7001,24 @@
   ]
  },
  {
+  "key": "num_7893e111",
+  "world": "num",
+  "lang": "ko",
+  "text": "열 개! 로켓이 반짝반짝해요.",
+  "from": [
+   "num-2-1.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_7a14df07",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나, 둘, 셋, 넷, 다섯. 병아리도 탔어요!",
+  "from": [
+   "num-1-1.scenes[2].onCorrect.say"
+  ]
+ },
+ {
   "key": "num_7b7fecd7",
   "world": "num",
   "lang": "ko",
@@ -3728,12 +7028,39 @@
   ]
  },
  {
+  "key": "num_7c0d06dd",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 케이크에 딸기가 하나도 없어요. 토끼가 속상해요.",
+  "from": [
+   "num-2-3.scenes[0].say"
+  ]
+ },
+ {
+  "key": "num_7cde3253",
+  "world": "num",
+  "lang": "ko",
+  "text": "통통! 데굴데굴!",
+  "from": [
+   "num-2-2.scenes[1].props[3].tap.say[1]"
+  ]
+ },
+ {
   "key": "num_7d93ce16",
   "world": "num",
   "lang": "ko",
   "text": "삐삐! 별을 가득 담고 싶어요.",
   "from": [
    "num-1-2.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_7e4e1a00",
+  "world": "num",
+  "lang": "ko",
+  "text": "데굴데굴! 동그라미예요.",
+  "from": [
+   "num-2-2.scenes[0].props[2].tap.say[0]"
   ]
  },
  {
@@ -3755,12 +7082,75 @@
   ]
  },
  {
+  "key": "num_833f69bf",
+  "world": "num",
+  "lang": "ko",
+  "text": "맛있는 냄새가 나요.",
+  "from": [
+   "num-2-3.scenes[2].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_8363527f",
+  "world": "num",
+  "lang": "ko",
+  "text": "세모 둘, 네모 하나. 다 찾았어요!",
+  "from": [
+   "num-2-2.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_83a1b7cf",
+  "world": "num",
+  "lang": "ko",
+  "text": "창문이 빠졌어요.",
+  "from": [
+   "num-2-2.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_83bd553a",
+  "world": "num",
+  "lang": "ko",
+  "text": "조각 셋이 숨었어요. 뾰족한 끝을 찾아요!",
+  "from": [
+   "num-2-2.scenes[2].say"
+  ]
+ },
+ {
+  "key": "num_83ced3a5",
+  "world": "num",
+  "lang": "ko",
+  "text": "뾰족한 곳이 넷이에요.",
+  "from": [
+   "num-2-2.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_83e4029e",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 열까지 셌어요.",
+  "from": [
+   "num-2-1.scenes[5].props[7].tap.say[2]"
+  ]
+ },
+ {
   "key": "num_845a28ca",
   "world": "num",
   "lang": "ko",
   "text": "곰돌이 쿠키를 하나씩 눌러 세어 볼까?",
   "from": [
    "num-1-3.scenes[4].ask"
+  ]
+ },
+ {
+  "key": "num_851074b3",
+  "world": "num",
+  "lang": "ko",
+  "text": "멍멍! 강아지 둘이 탔어요. 곰돌이도 타러 가요!",
+  "from": [
+   "num-1-3.scenes[1].onCorrect.say"
   ]
  },
  {
@@ -3782,12 +7172,39 @@
   ]
  },
  {
+  "key": "num_867a2654",
+  "world": "num",
+  "lang": "ko",
+  "text": "로켓, 발사!",
+  "from": [
+   "num-2-2.scenes[5].word"
+  ]
+ },
+ {
+  "key": "num_86a36ccb",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나부터 여섯까지! 상자가 꽉 찼어요.",
+  "from": [
+   "num-2-1.scenes[1].onCorrect.say"
+  ]
+ },
+ {
   "key": "num_877de99a",
   "world": "num",
   "lang": "ko",
   "text": "별을 하나씩 눌러 로켓에 넣자!",
   "from": [
    "num-1-1.scenes[3].ask"
+  ]
+ },
+ {
+  "key": "num_88f15f37",
+  "world": "num",
+  "lang": "ko",
+  "text": "오",
+  "from": [
+   "num-2-1.scenes[3].bins[1].label"
   ]
  },
  {
@@ -3800,12 +7217,21 @@
   ]
  },
  {
-  "key": "num_8c08e2dd",
+  "key": "num_8947a2f8",
   "world": "num",
   "lang": "ko",
-  "text": "맞았어요! 병아리 셋!",
+  "text": "네모!",
   "from": [
-   "num-1-1.scenes[2].praise"
+   "num-2-2.scenes[3].items[1].say"
+  ]
+ },
+ {
+  "key": "num_8a3ebb71",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 배달 끝! 선물이 도착했어요.",
+  "from": [
+   "num-2-1.outro"
   ]
  },
  {
@@ -3818,12 +7244,57 @@
   ]
  },
  {
+  "key": "num_8ccfdfab",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기 케이크가 완성됐어요!",
+  "from": [
+   "num-2-3.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_8d05b8ab",
+  "world": "num",
+  "lang": "ko",
+  "text": "모두 로켓에 탔어요. 이제 안 쓸쓸해요. 같이 외쳐요!",
+  "from": [
+   "num-1-3.scenes[2].say"
+  ]
+ },
+ {
+  "key": "num_8d78c083",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 여덟 개 다 붙였어요!",
+  "from": [
+   "num-2-2.scenes[4].praise"
+  ]
+ },
+ {
   "key": "num_8ed639de",
   "world": "num",
   "lang": "ko",
   "text": "냠냠! 곰이 쿠키를 맛있게 먹어요. 이제 케이크가 필요해요!",
   "from": [
    "num-1-3.scenes[4].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_8f0a3968",
+  "world": "num",
+  "lang": "ko",
+  "text": "달그락! 별이 빠져나갔어요.",
+  "from": [
+   "num-2-1.scenes[0].props[4].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_8f9203f6",
+  "world": "num",
+  "lang": "ko",
+  "text": "별을 하나씩 눌러 열까지 세어 볼까?",
+  "from": [
+   "num-2-1.scenes[4].ask"
   ]
  },
  {
@@ -3836,12 +7307,75 @@
   ]
  },
  {
+  "key": "num_90bd59a9",
+  "world": "num",
+  "lang": "ko",
+  "text": "친구 토끼 셋이 숨었어요. 귀를 찾아요!",
+  "from": [
+   "num-2-3.scenes[1].say"
+  ]
+ },
+ {
+  "key": "num_914f9a5b",
+  "world": "num",
+  "lang": "ko",
+  "text": "와아! 열까지 다 셌어요!",
+  "from": [
+   "num-2-1.scenes[4].praise"
+  ]
+ },
+ {
+  "key": "num_920eb661",
+  "world": "num",
+  "lang": "ko",
+  "text": "날개도 빠졌어요.",
+  "from": [
+   "num-2-2.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
   "key": "num_9294e9e7",
   "world": "num",
   "lang": "ko",
   "text": "와, 별이 반짝반짝! 달 마을이 보여요. 달에 내려서 곰돌이 생일 쿠키를 나눠요.",
   "from": [
    "num-1-3.scenes[3].say"
+  ]
+ },
+ {
+  "key": "num_939cb3a2",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나 더! 딸기 열 개를 케이크에 올려요.",
+  "from": [
+   "num-2-3.scenes[4].say"
+  ]
+ },
+ {
+  "key": "num_948366d3",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충, 도와줄래요?",
+  "from": [
+   "num-2-3.scenes[0].props[1].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_95f12721",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 별 여섯 개, 다 모았어요!",
+  "from": [
+   "num-2-1.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "num_962d04fa",
+  "world": "num",
+  "lang": "ko",
+  "text": "삼 번 집을 찾아요.",
+  "from": [
+   "num-2-1.scenes[0].props[6].tap.say[2]"
   ]
  },
  {
@@ -3854,12 +7388,30 @@
   ]
  },
  {
+  "key": "num_977046d5",
+  "world": "num",
+  "lang": "ko",
+  "text": "우와! 조각을 다 찾았네요!",
+  "from": [
+   "num-2-2.scenes[2].praise"
+  ]
+ },
+ {
   "key": "num_97b0716d",
   "world": "num",
   "lang": "ko",
   "text": "반짝!",
   "from": [
    "num-1-2.scenes[5].word"
+  ]
+ },
+ {
+  "key": "num_97d85b18",
+  "world": "num",
+  "lang": "ko",
+  "text": "달님처럼 동그래요.",
+  "from": [
+   "num-2-2.scenes[1].props[2].tap.say[2]"
   ]
  },
  {
@@ -3890,6 +7442,15 @@
   ]
  },
  {
+  "key": "num_99e34f50",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐의 달 마을 배달",
+  "from": [
+   "num-2-1.title"
+  ]
+ },
+ {
   "key": "num_9a94bf19",
   "world": "num",
   "lang": "ko",
@@ -3899,21 +7460,30 @@
   ]
  },
  {
-  "key": "num_9b3a9f85",
-  "world": "num",
-  "lang": "ko",
-  "text": "삐삐! 오리 둘, 다 셌어요!",
-  "from": [
-   "num-1-1.scenes[1].praise"
-  ]
- },
- {
   "key": "num_9bc1c105",
   "world": "num",
   "lang": "ko",
   "text": "강아지 둘, 쿠키 다섯, 딸기 넷. 곰돌이 생일 축하해요!",
   "from": [
    "num-1-3.outro"
+  ]
+ },
+ {
+  "key": "num_9ca89ccd",
+  "world": "num",
+  "lang": "ko",
+  "text": "날개도 문도 딱 맞아요!",
+  "from": [
+   "num-2-2.scenes[3].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_9fd5d015",
+  "world": "num",
+  "lang": "ko",
+  "text": "이제 집에 갈 시간이에요. 별을 열 개 모아요!",
+  "from": [
+   "num-2-1.scenes[4].say"
   ]
  },
  {
@@ -3962,12 +7532,48 @@
   ]
  },
  {
+  "key": "num_a655a937",
+  "world": "num",
+  "lang": "ko",
+  "text": "동그라미, 세모, 네모. 로켓을 다 고쳤어요!",
+  "from": [
+   "num-2-2.outro"
+  ]
+ },
+ {
+  "key": "num_a665cf23",
+  "world": "num",
+  "lang": "ko",
+  "text": "오, 하나 더 있어요!",
+  "from": [
+   "num-2-1.scenes[3].items[3].say"
+  ]
+ },
+ {
   "key": "num_a9368b71",
   "world": "num",
   "lang": "ko",
   "text": "오리를 하나씩 눌러 세어 볼까?",
   "from": [
    "num-1-1.scenes[1].ask"
+  ]
+ },
+ {
+  "key": "num_a9f8afa2",
+  "world": "num",
+  "lang": "ko",
+  "text": "오!",
+  "from": [
+   "num-2-1.scenes[3].items[1].say"
+  ]
+ },
+ {
+  "key": "num_aa57c362",
+  "world": "num",
+  "lang": "ko",
+  "text": "삼 번 집, 오 번 집. 배달 완료!",
+  "from": [
+   "num-2-1.scenes[3].onCorrect.say"
   ]
  },
  {
@@ -3989,6 +7595,24 @@
   ]
  },
  {
+  "key": "num_ad754012",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기를 올려 주세요.",
+  "from": [
+   "num-2-3.scenes[0].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_b19f4c8b",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 늦어서 미안해요.",
+  "from": [
+   "num-2-3.scenes[1].props[3].found"
+  ]
+ },
+ {
   "key": "num_b2e893d7",
   "world": "num",
   "lang": "ko",
@@ -4007,12 +7631,21 @@
   ]
  },
  {
-  "key": "num_b5ab6815",
+  "key": "num_b5d9d2d2",
   "world": "num",
   "lang": "ko",
-  "text": "하나, 둘. 오리가 로켓에 쏙쏙! 꽥꽥, 신나요!",
+  "text": "세모 하나 더!",
   "from": [
-   "num-1-1.scenes[1].onCorrect.say"
+   "num-2-2.scenes[3].items[3].say"
+  ]
+ },
+ {
+  "key": "num_b6841678",
+  "world": "num",
+  "lang": "ko",
+  "text": "이건 숫자 삼이에요.",
+  "from": [
+   "num-2-1.scenes[0].props[6].tap.say[0]"
   ]
  },
  {
@@ -4025,12 +7658,30 @@
   ]
  },
  {
-  "key": "num_b86474d8",
+  "key": "num_b9445cf2",
   "world": "num",
   "lang": "ko",
-  "text": "멍멍! 손님 강아지 둘이 로켓에 탔어요. 곰돌이도 쿵쿵 따라 탔어요!",
+  "text": "별 선물을 상자에 담아요. 여섯 개예요!",
   "from": [
-   "num-1-3.scenes[1].onCorrect.say"
+   "num-2-1.scenes[1].say"
+  ]
+ },
+ {
+  "key": "num_ba805907",
+  "world": "num",
+  "lang": "ko",
+  "text": "일곱 마리! 토끼가 정말 많아요.",
+  "from": [
+   "num-2-1.scenes[2].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_ba893024",
+  "world": "num",
+  "lang": "ko",
+  "text": "이제 동그란 단추를 붙여요. 반짝 단추가 많아요.",
+  "from": [
+   "num-2-2.scenes[4].say"
   ]
  },
  {
@@ -4040,6 +7691,42 @@
   "text": "휘익! 별 사이를 날아요.",
   "from": [
    "num-1-3.scenes[3].props[0].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_bb153521",
+  "world": "num",
+  "lang": "ko",
+  "text": "토끼는 몇 마리일까? 숫자를 골라요.",
+  "from": [
+   "num-2-1.scenes[2].ask"
+  ]
+ },
+ {
+  "key": "num_be68d4eb",
+  "world": "num",
+  "lang": "ko",
+  "text": "날개는 세모, 문은 네모예요. 맞춰 넣어요!",
+  "from": [
+   "num-2-2.scenes[3].say"
+  ]
+ },
+ {
+  "key": "num_be7599de",
+  "world": "num",
+  "lang": "ko",
+  "text": "다 고쳤어요! 같이 크게 외쳐요.",
+  "from": [
+   "num-2-2.scenes[5].say"
+  ]
+ },
+ {
+  "key": "num_bf591a40",
+  "world": "num",
+  "lang": "ko",
+  "text": "상자에 선물이 도착!",
+  "from": [
+   "num-2-1.scenes[5].props[6].tap.say[0]"
   ]
  },
  {
@@ -4058,6 +7745,42 @@
   "text": "꽥꽥! 오리들이 로켓에 타고 싶대요. 한 줄로 서 있어요.",
   "from": [
    "num-1-1.scenes[1].say"
+  ]
+ },
+ {
+  "key": "num_c31a9ab0",
+  "world": "num",
+  "lang": "ko",
+  "text": "손가락으로 하나씩 짚어 세어 봐요.",
+  "from": [
+   "num-2-1.scenes[2].hint"
+  ]
+ },
+ {
+  "key": "num_c46d5d09",
+  "world": "num",
+  "lang": "ko",
+  "text": "축하해!",
+  "from": [
+   "num-2-3.scenes[5].word"
+  ]
+ },
+ {
+  "key": "num_c48cf318",
+  "world": "num",
+  "lang": "ko",
+  "text": "달 토끼 생일 잔치",
+  "from": [
+   "num-2-3.title"
+  ]
+ },
+ {
+  "key": "num_c55652ac",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 토끼를 정말 잘 찾아요!",
+  "from": [
+   "num-2-3.scenes[1].praise"
   ]
  },
  {
@@ -4088,12 +7811,48 @@
   ]
  },
  {
+  "key": "num_c7c14760",
+  "world": "num",
+  "lang": "ko",
+  "text": "문이 활짝 열렸어요!",
+  "from": [
+   "num-2-3.scenes[2].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_cb1c56aa",
+  "world": "num",
+  "lang": "ko",
+  "text": "동그란 창문이에요.",
+  "from": [
+   "num-2-2.scenes[0].props[2].tap.say[2]"
+  ]
+ },
+ {
   "key": "num_cc840ee6",
   "world": "num",
   "lang": "ko",
   "text": "으르렁? 아니, 안녕!",
   "from": [
    "num-1-3.scenes[0].props[1].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_ccc98c09",
+  "world": "num",
+  "lang": "ko",
+  "text": "네모",
+  "from": [
+   "num-2-2.scenes[3].bins[1].label"
+  ]
+ },
+ {
+  "key": "num_ccf024a8",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 토끼가 활짝 웃어요!",
+  "from": [
+   "num-2-3.scenes[5].praise"
   ]
  },
  {
@@ -4112,6 +7871,24 @@
   "text": "달 마을 별이 없어졌대요.",
   "from": [
    "num-1-2.scenes[0].props[3].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_ce4f329a",
+  "world": "num",
+  "lang": "ko",
+  "text": "동글동글 굴러가요.",
+  "from": [
+   "num-2-2.scenes[1].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_cf120ead",
+  "world": "num",
+  "lang": "ko",
+  "text": "별을 하나씩 눌러 세어 볼까?",
+  "from": [
+   "num-2-1.scenes[1].ask"
   ]
  },
  {
@@ -4160,12 +7937,57 @@
   ]
  },
  {
+  "key": "num_d2f51355",
+  "world": "num",
+  "lang": "ko",
+  "text": "딸기가 필요해요!",
+  "from": [
+   "num-2-3.scenes[2].props[3].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_d40fa2af",
+  "world": "num",
+  "lang": "ko",
+  "text": "열 개! 손가락도 열 개예요.",
+  "from": [
+   "num-2-1.scenes[5].props[7].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_d423259d",
+  "world": "num",
+  "lang": "ko",
+  "text": "칠! 지팡이처럼 생겼어요.",
+  "from": [
+   "num-2-3.scenes[2].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_d576544e",
+  "world": "num",
+  "lang": "ko",
+  "text": "달 토끼들이 마중 나왔어요. 몇 마리일까요?",
+  "from": [
+   "num-2-1.scenes[2].say"
+  ]
+ },
+ {
   "key": "num_d6cc1eb0",
   "world": "num",
   "lang": "ko",
   "text": "쿵쿵! 오늘은 내 생일이에요.",
   "from": [
    "num-1-3.scenes[0].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_d734dbc0",
+  "world": "num",
+  "lang": "ko",
+  "text": "하얀 케이크예요.",
+  "from": [
+   "num-2-3.scenes[0].props[2].tap.say[0]"
   ]
  },
  {
@@ -4205,6 +8027,51 @@
   ]
  },
  {
+  "key": "num_dafc6699",
+  "world": "num",
+  "lang": "ko",
+  "text": "일곱! 칠 번 집이에요.",
+  "from": [
+   "num-2-3.scenes[2].props[2].tap.say[2]"
+  ]
+ },
+ {
+  "key": "num_db3f438f",
+  "world": "num",
+  "lang": "ko",
+  "text": "살살! 펑 터지면 안 돼요.",
+  "from": [
+   "num-2-3.scenes[0].props[3].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_dbcf430a",
+  "world": "num",
+  "lang": "ko",
+  "text": "하나, 둘, 셋, 넷. 오리가 로켓에 쏙쏙!",
+  "from": [
+   "num-1-1.scenes[1].onCorrect.say"
+  ]
+ },
+ {
+  "key": "num_dbe31379",
+  "world": "num",
+  "lang": "ko",
+  "text": "뾰족한 곳이 하나도 없어요.",
+  "from": [
+   "num-2-2.scenes[1].props[2].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_dc0186cc",
+  "world": "num",
+  "lang": "ko",
+  "text": "선물에 숫자가 있어요. 같은 숫자 집에 배달해요!",
+  "from": [
+   "num-2-1.scenes[3].say"
+  ]
+ },
+ {
   "key": "num_dcb1842a",
   "world": "num",
   "lang": "ko",
@@ -4241,12 +8108,30 @@
   ]
  },
  {
+  "key": "num_ded1faa3",
+  "world": "num",
+  "lang": "ko",
+  "text": "이제 토끼에게 같이 말해요!",
+  "from": [
+   "num-2-3.scenes[5].say"
+  ]
+ },
+ {
   "key": "num_dfbc63f4",
   "world": "num",
   "lang": "ko",
   "text": "삐삐! 강아지 둘, 정답이에요!",
   "from": [
    "num-1-3.scenes[1].praise"
+  ]
+ },
+ {
+  "key": "num_e01522b5",
+  "world": "num",
+  "lang": "ko",
+  "text": "창문으로 달을 볼래요.",
+  "from": [
+   "num-2-2.scenes[1].props[1].tap.say[2]"
   ]
  },
  {
@@ -4259,12 +8144,57 @@
   ]
  },
  {
+  "key": "num_e26b6fbf",
+  "world": "num",
+  "lang": "ko",
+  "text": "삐삐! 달 토끼 생일이에요. 잔치를 도와요!",
+  "from": [
+   "num-2-3.intro"
+  ]
+ },
+ {
   "key": "num_e3484a61",
   "world": "num",
   "lang": "ko",
   "text": "달 마을에 내렸어요. 깜깜해서 아무것도 안 보여요. 토끼들이 기다려요.",
   "from": [
    "num-1-2.scenes[3].say"
+  ]
+ },
+ {
+  "key": "num_e48bb95e",
+  "world": "num",
+  "lang": "ko",
+  "text": "딩동! 배달이에요.",
+  "from": [
+   "num-2-1.scenes[5].props[6].tap.say[1]"
+  ]
+ },
+ {
+  "key": "num_e5ede0a5",
+  "world": "num",
+  "lang": "ko",
+  "text": "깡충! 나도 잔치에 갈래요.",
+  "from": [
+   "num-2-3.scenes[1].props[1].found"
+  ]
+ },
+ {
+  "key": "num_e894de00",
+  "world": "num",
+  "lang": "ko",
+  "text": "똑똑! 잔치하러 왔어요.",
+  "from": [
+   "num-2-3.scenes[2].props[1].tap.say[0]"
+  ]
+ },
+ {
+  "key": "num_e933b5bc",
+  "world": "num",
+  "lang": "ko",
+  "text": "구는 동그란 머리에 긴 다리예요.",
+  "from": [
+   "num-2-3.scenes[3].onCorrect.say"
   ]
  },
  {
@@ -4313,12 +8243,30 @@
   ]
  },
  {
+  "key": "num_ee517df8",
+  "world": "num",
+  "lang": "ko",
+  "text": "네모! 뾰족한 곳이 넷이에요.",
+  "from": [
+   "num-2-2.scenes[2].props[2].found"
+  ]
+ },
+ {
   "key": "num_eec7fa60",
   "world": "num",
   "lang": "ko",
   "text": "삐삐! 친구들과 로켓 타고 달에 가요.",
   "from": [
    "num-1-1.intro"
+  ]
+ },
+ {
+  "key": "num_ef7236b0",
+  "world": "num",
+  "lang": "ko",
+  "text": "별을 다시 모아야 해요.",
+  "from": [
+   "num-2-1.scenes[0].props[4].tap.say[2]"
   ]
  },
  {
@@ -4385,6 +8333,15 @@
   ]
  },
  {
+  "key": "num_f8efd77f",
+  "world": "num",
+  "lang": "ko",
+  "text": "쿵! 로켓이 넘어졌어요. 모양 조각이 떨어졌어요.",
+  "from": [
+   "num-2-2.scenes[0].say"
+  ]
+ },
+ {
   "key": "num_f99e0145",
   "world": "num",
   "lang": "ko",
@@ -4399,7 +8356,8 @@
   "lang": "ko",
   "text": "하나씩 짚으며 천천히 세어 봐요.",
   "from": [
-   "num-1-2.scenes[2].hint"
+   "num-1-2.scenes[2].hint",
+   "num-2-3.scenes[3].hint"
   ]
  },
  {

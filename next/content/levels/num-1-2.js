@@ -35,7 +35,7 @@ export default {
       n: 3,
       ask: '별을 하나씩 눌러 주워 볼까?',
       praise: '삐삐! 별 셋, 다 주웠어요!',
-      onCorrect: { anim: 'board', to: 'basket', say: '바구니에 쏙, 쏙, 쏙! 별이 반짝반짝해요.' },
+      onCorrect: { anim: 'board', to: 'basket', swap: { k: 'basket', pic: 'basket-star' }, say: '바구니에 쏙, 쏙, 쏙! 별이 반짝반짝해요.' },
     },
     {
       bg: 'launch-pad',
@@ -68,6 +68,7 @@ export default {
       props: [
         { pic: 'host', x: 14, y: 84, s: 1.0, ground: true },
         { pic: 'moon-sleep', k: 'moon', x: 84, y: 18, s: 0.7 },
+        { pic: 'basket-star', x: 86, y: 87, s: 0.6, ground: true },
       ],
       say: '달 토끼들이 별을 기다려요. 별이 모두 바구니에 있어요.',
       type: 'count',

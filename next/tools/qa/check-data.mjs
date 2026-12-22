@@ -2,8 +2,8 @@
 import { Report, STRICT, MS } from './lib.mjs';
 import { collect, levelTexts, QUESTION_TYPES } from './collect.mjs';
 
-const TYPES_NOW = new Set(['story', 'pick', 'say', 'count']);   // 엔진이 지금 돌리는 유형
-const TYPES_LATER = new Set(['spell', 'sort', 'find']);         // M2
+const TYPES_NOW = new Set(['story', 'pick', 'say', 'count', 'find', 'sort']);   // 엔진이 지금 돌리는 유형
+const TYPES_LATER = new Set(['spell']);                          // 아직 없음
 const CATS = new Set(['vehicle', 'animal', 'food', 'body', 'color', 'shape', 'thing']);
 const ANIMS = new Set(['bounce', 'jump', 'wiggle', 'shake', 'spin', 'go']);
 const FX = new Set(['go', 'launch', 'splash', 'grow', 'fill']);
@@ -89,6 +89,8 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
       if (p.k != null && !isStr(p.k)) rep.fail(`${a} props[${k}].k: 글자여야 해요`);
       if (ks.has(name)) rep.fail(`${a} props[${k}]: 장면 안 이름 '${name}' 이 겹쳐요 (같은 그림을 두 번 쓰면 k 로 이름을 나눠 주세요)`);
       ks.set(name, p);
+      if (p.zone != null && !['water', 'sand'].includes(p.zone)) rep.fail(`${a} props[${k}].zone: 'water'|'sand'`);
+      if (p.zone != null && s.type !== 'find') rep.warn(`${a} props[${k}].zone: 찾기 장면에서만 써요(다른 장면은 x·y 그대로)`);
       if (p.ground != null && typeof p.ground !== 'boolean') rep.fail(`${a} props[${k}].ground: true/false`);
       if (p.flip != null && typeof p.flip !== 'boolean') rep.fail(`${a} props[${k}].flip: true/false`);
       if (p.hideBehind != null) {
@@ -114,11 +116,38 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
     if (oc != null) {
       if (typeof oc !== 'object' || Array.isArray(oc)) rep.fail(`${a} onCorrect: { anim?, to?, fx?, target?, say?, swap? } 모양이어야 해요`);
       else {
+        // enter: 밖에서 들어와 남는 그림. 이 k 는 to·target·swap·also 에서도 쓸 수 있어요.
+        if (oc.enter != null) {
+          const e = oc.enter;
+          if (!e || typeof e !== 'object' || Array.isArray(e) || !isStr(e.pic)) rep.fail(`${a} onCorrect.enter: { pic, x, y, s, ground?, k? } 모양이어야 해요`);
+          else {
+            const bad = (n) => typeof e[n] !== 'number' || !(e[n] >= 0 && e[n] <= 100);
+            if (bad('x')) rep.fail(`${a} onCorrect.enter.x: 0~100 숫자 필요`);
+            if (e.ground !== true && bad('y')) rep.fail(`${a} onCorrect.enter.y: 0~100 숫자 필요 (ground:true 면 생략 가능)`);
+            if (e.s != null && !(typeof e.s === 'number' && e.s > 0 && e.s <= 3)) rep.fail(`${a} onCorrect.enter.s: 0~3 크기 배율`);
+            if (e.ground != null && typeof e.ground !== 'boolean') rep.fail(`${a} onCorrect.enter.ground: true/false`);
+            if (e.k != null && !isStr(e.k)) rep.fail(`${a} onCorrect.enter.k: 이름(글자)`);
+            const ek = String(e.k || e.pic);
+            if (ks.has(ek)) rep.fail(`${a} onCorrect.enter: 이름 '${ek}' 이 장면 소품과 겹쳐요 (k 를 따로 적어 주세요)`);
+            else ks.set(ek, e);
+          }
+        }
         if (s.type === 'story') rep.warn(`${a} onCorrect: 이야기 장면엔 정답이 없어 쓰이지 않아요`);
         if (oc.anim != null && !SHOW.has(oc.anim)) rep.fail(`${a} onCorrect.anim '${oc.anim}' (허용: ${[...SHOW].join('·')})`);
         if (oc.fx != null && !FX.has(oc.fx)) rep.fail(`${a} onCorrect.fx '${oc.fx}' (허용: ${[...FX].join('·')})`);
-        if (oc.anim == null && oc.fx == null && oc.say == null) rep.warn(`${a} onCorrect: anim·fx·say 가 다 없어요`);
-        for (const key of ['to', 'target']) if (oc[key] != null && !ks.has(String(oc[key]))) rep.fail(`${a} onCorrect.${key} '${oc[key]}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
+        if (oc.anim == null && oc.fx == null && oc.say == null && oc.enter == null) rep.warn(`${a} onCorrect: anim·fx·say·enter 가 다 없어요`);
+        // to 가 숫자면 도착 x%: target(또는 연출 대상 소품)이 거기까지 달려가 서요
+        if (typeof oc.to === 'number') {
+          if (!(oc.to >= 0 && oc.to <= 100)) rep.fail(`${a} onCorrect.to: 도착 x 는 0~100`);
+          if (oc.target == null) rep.fail(`${a} onCorrect.to(숫자): 달려갈 소품 target 이 필요해요`);
+          if (oc.anim === 'board') rep.fail(`${a} onCorrect.to(숫자): anim 'board' 와 함께 못 써요`);
+        }
+        // go: 분류를 끝내고 대사와 함께 떠나는 통
+        if (oc.go != null) {
+          const keys = new Set((s.bins || []).map((b) => String(b?.k)));
+          if (s.type !== 'sort' || !Array.isArray(oc.go) || !oc.go.length || !oc.go.every((k) => keys.has(String(k)))) rep.fail(`${a} onCorrect.go: 분류 장면의 통 이름(bins.k) 배열이어야 해요`);
+        }
+        for (const key of ['to', 'target']) if (oc[key] != null && typeof oc[key] !== 'number' && !ks.has(String(oc[key]))) rep.fail(`${a} onCorrect.${key} '${oc[key]}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
         if (oc.anim === 'board' && oc.to == null && oc.target == null) rep.fail(`${a} onCorrect.anim 'board': 날아가 들어갈 소품 to 가 필요해요`);
         if (oc.anim === 'board' && s.type === 'say') rep.warn(`${a} onCorrect.anim 'board': 따라 말하기엔 날아갈 카드가 없어요(무시됨)`);
         if (oc.anim === 'pop') {
@@ -140,7 +169,8 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
             if (!x || typeof x !== 'object' || x.k == null) { rep.fail(`${a} onCorrect.also[${j}]: k(소품 이름)가 필요해요`); return; }
             if (!ks.has(String(x.k))) rep.fail(`${a} onCorrect.also[${j}].k '${x.k}': 이 장면에 그런 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
             if (x.to != null && !ks.has(String(x.to))) rep.fail(`${a} onCorrect.also[${j}].to '${x.to}': 이 장면에 그런 소품(k)이 없어요`);
-            if (x.anim != null && !ANIMS.has(x.anim)) rep.fail(`${a} onCorrect.also[${j}].anim '${x.anim}' (허용: ${[...ANIMS].join('·')})`);
+            if (x.anim != null && x.anim !== 'ride' && !ANIMS.has(x.anim)) rep.fail(`${a} onCorrect.also[${j}].anim '${x.anim}' (허용: ${[...ANIMS].join('·')}·ride)`);
+            if (x.anim === 'ride' && (x.to == null || String(x.to) === String(x.k))) rep.fail(`${a} onCorrect.also[${j}]: ride 는 to(탈것 소품 k, 자기 말고)가 필요해요`);
             if (x.anim == null && x.to == null) rep.warn(`${a} onCorrect.also[${j}]: anim 도 to 도 없어요(기본 jump)`);
           });
         }
@@ -150,6 +180,43 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
     if (s.type === 'story' && taps > 3) rep.fail(`${a}: 누를 수 있는 그림 ${taps}개 + 다음 버튼 = ${taps + 1}개 (화면당 최대 4개 → 누르는 그림은 3개까지)`);
     if (TYPES_LATER.has(s.type)) { rep.fail(`${a}: '${s.type}' 유형은 M2 에서 엔진이 생겨요`); return; }
     if (!TYPES_NOW.has(s.type)) { rep.fail(`${a}: 모르는 유형 '${s.type}'`); return; }
+    if (s.type === 'find') {
+      if (!isStr(s.hint)) rep.fail(`${a}: hint 없음`);
+      if (s.praise != null && !isStr(s.praise)) rep.fail(`${a}: praise 는 글자`);
+      const tg = s.targets;
+      if (!Array.isArray(tg) || tg.length < 1 || tg.length > 3 || new Set(tg).size !== tg.length) rep.fail(`${a}: targets 는 서로 다른 소품 이름 1~3개`);
+      else for (const k of tg) {
+        const p = ks.get(String(k));
+        if (!p) rep.fail(`${a}: targets '${k}' 인 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
+        else if (!isStr(p.found)) rep.fail(`${a}: 찾을 소품 '${k}' 에 found 대사가 없어요`);
+      }
+    }
+    if (s.type === 'sort') {
+      if (!isStr(s.hint)) rep.fail(`${a}: hint 없음`);
+      if (s.praise != null && !isStr(s.praise)) rep.fail(`${a}: praise 는 글자`);
+      const bins = Array.isArray(s.bins) ? s.bins : [], items = Array.isArray(s.items) ? s.items : [];
+      if (bins.length < 1 || bins.length > 2) rep.fail(`${a}: bins 는 1~2개`);
+      if (items.length < 2 || items.length > 4) rep.fail(`${a}: items 는 2~4개`);
+      const keys = new Set();
+      bins.forEach((b, j) => {
+        if (!isStr(b?.k) || !isStr(b?.pic)) rep.fail(`${a} bins[${j}]: k·pic 필요`);
+        if (keys.has(b?.k)) rep.fail(`${a} bins[${j}]: k '${b.k}' 가 겹쳐요`);
+        keys.add(b?.k);
+        if (b?.label != null && !isStr(b.label)) rep.fail(`${a} bins[${j}].label: 글자`);
+        if (b?.s != null && (!isNum(b.s) || b.s < 0.5 || b.s > 1.5)) rep.fail(`${a} bins[${j}].s: 0.5~1.5 크기 비율`);
+        if (b?.swap != null && !isStr(b.swap)) rep.fail(`${a} bins[${j}].swap: 그림 id(글자) — 처음 담기면 바뀔 그림`);
+      });
+      items.forEach((it, j) => {
+        if (!isStr(it?.pic)) rep.fail(`${a} items[${j}]: pic 필요`);
+        if (it?.s != null && (!isNum(it.s) || it.s <= 0)) rep.fail(`${a} items[${j}].s: 0보다 큰 숫자`);
+        if (it?.say != null && !isStr(it.say)) rep.fail(`${a} items[${j}].say: 글자`);
+        if (it?.to != null && !keys.has(it.to)) rep.fail(`${a} items[${j}].to '${it.to}': 그런 통(bins.k)이 없어요`);
+        if (it?.to == null && bins.length > 1) rep.fail(`${a} items[${j}]: 통이 둘이면 모든 물건에 to 가 필요해요`);
+      });
+      items.forEach((it, j) => { if (!isStr(it?.say)) rep.warn(`${a} items[${j}]: say 가 없어 집어도 이름을 말하지 않아요`); });
+      if (!items.some((it) => it?.to != null)) rep.fail(`${a}: 통에 넣을 물건(to)이 하나도 없어요`);
+      for (const b of bins) if (!items.some((it) => it?.to === b?.k)) rep.warn(`${a}: 통 '${b?.k}' 에 넣을 물건이 없어요`);
+    }
     if (s.type === 'pick') {
       for (const k of ['ask', 'answer', 'hint', 'praise']) if (!isStr(s[k])) rep.fail(`${a}: ${k} 없음`);
       if (!Array.isArray(s.choices) || s.choices.length !== 3 || new Set(s.choices).size !== 3) rep.fail(`${a}: choices 는 서로 다른 그림 3개`);

@@ -12,7 +12,7 @@ export default {
   outro: 'Car, plane, bus. All friends came to the party! Hooray!',
   sticker: 'airplane',
   cover: 'airplane',
-  tags: { subject: 'en', stage: 1, items: ['car', 'airplane', 'bus-blue'] },
+  tags: { subject: 'en', stage: 1, items: ['car', 'airplane', 'bus-blue', 'dog', 'cat', 'duck', 'bear'] },
   scenes: [
     {
       bg: 'beach',
@@ -28,17 +28,17 @@ export default {
     {
       bg: 'beach',
       props: [
-        { pic: 'host', x: 16, y: 64, s: 1.0 },
-        { pic: 'car', x: 66, y: 90, s: 0.9, ground: true, hideBehind: 'rock', peek: 0.25, coverS: 1.4 },
+        { pic: 'host', x: 12, y: 64, s: 0.9 },
+        { pic: 'ball', x: 34, y: 87, s: 0.5, ground: true, hideBehind: 'bush', peek: 0.15, coverS: 1.2, found: 'A ball! Bounce, bounce!' },
+        { pic: 'crab', x: 60, y: 87, s: 0.6, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.15, found: 'Snip! A party crab!' },
+        { pic: 'car', x: 86, y: 87, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.25, coverS: 1.4, found: 'Beep, beep! A red car!' },
       ],
-      say: 'Beep, beep! I hear a sound on the sand. I see a red roof behind the rock.',
-      type: 'pick',
-      ask: 'Where is the car?',
-      answer: 'car',
-      choices: ['car', 'bus-blue', 'train'],
-      hint: 'Beep, beep! A little red car.',
+      say: 'Beep, beep! Who is on the sand? Find them!',
+      type: 'find',
+      targets: ['ball', 'crab', 'car'],
+      hint: 'Look by the bush and the rocks.',
       praise: 'Yes! The car is here!',
-      onCorrect: { anim: 'pop', target: 'car', say: 'Vroom! Hello, car! Thank you for coming. Welcome to the party!', also: [{ k: 'host', anim: 'jump' }] },
+      onCorrect: { say: 'Hello, car! Welcome to the party!', also: [{ k: 'host', anim: 'jump' }] },
     },
     {
       bg: 'beach',

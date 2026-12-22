@@ -34,6 +34,7 @@ export function installQA({ go, screenId }) {
     },
     // ---- 더 있는 것 ----
     giveUp: (on = true) => { live.noGiveUp = !on; return !live.noGiveUp; }, // 3번 다시 말한 뒤 주인공이 대신 보여 주기
+    water: () => live.water || null,
     fast: (factor = 1) => { setScale(factor); return factor; },
     go: (id, p) => go(id, p),
     state: () => store.snapshot(),
@@ -68,6 +69,12 @@ export function installQA({ go, screenId }) {
         // 세기 번호표: 물건 상자와 번호표 자리, 번호표 한가운데에서 맨 위에 보이는 것이 번호표인지
         badges: [...st.querySelectorAll('.count-item .badge')].map((b) => { const r = b.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
           return { ...R(b), text: b.textContent, onTop: top === b || b.contains(top), box: R(b.parentElement) }; }),
+        // 분류: 통·물건의 눈에 보이는 몸통
+        sort: (() => {
+          const box = (el) => { const b = bodyRect(el, live.scene?.world); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; };
+          const bins = [...st.querySelectorAll('.sort-bin')];
+          return bins.length ? { bins: bins.map(box), items: [...st.querySelectorAll('.sort-item')].map(box) } : null;
+        })(),
         bg: live.scene?.bg || null, decorOff: !!live.scene?.decorOff,
         choices: [...document.querySelectorAll('.choice')].map(R),
       };

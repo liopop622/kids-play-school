@@ -1,5 +1,5 @@
 // 이야기 플레이: 장면 6개, 위쪽 진행 점, 다시 듣기, 집 버튼은 길게 눌러야 나감.
-// 문제 유형: story · pick · say · count (spell·sort·find 는 M2)
+// 문제 유형: story · pick · say · count · find · sort(뒤 둘은 findsort.js). spell 은 아직 없어요.
 // 공통 반응: 정답 = 칭찬 + 장면 움직임(onCorrect) + 별 1개 / 오답 = 흔들림 + "다시 해 볼까?"(감점 없음)
 //           2번 틀리면 정답 반짝 / 8초 무반응이면 문제 다시 말하기(최대 3번)
 // 무대: 세로는 화면 높이 약 62%, 보기 칸은 남은 공간 가운데. 소품 크기는 무대에 비례(style.css --u).
@@ -8,24 +8,47 @@ import { ICON } from '../icons.js';
 import * as audio from '../audio.js';
 import * as mic from '../mic.js';
 import * as store from '../store.js';
-import { pic, host, scene as sceneArt, ground as groundOf, decorOffSupported, busWindows } from '../artlib.js';
-import { level as loadLevel, world as getWorld, lines } from '../content.js';
+import { pic, host, scene as sceneArt, ground as groundOf, water as waterOf, decorOffSupported, busWindows } from '../artlib.js';
+import { C, level as loadLevel, world as getWorld, lines } from '../content.js';
 import { checkUnlocks, rating } from '../progress.js';
 import { T, wait, guard, Aborted } from '../timing.js';
 import { live } from '../live.js';
 import { ev } from '../qalog.js';
-import { bodyOf, bodyRect, visRect } from '../bbox.js';
+import { bodyOf, bodyRect, visRect, coveredRatio, shownRatio } from '../bbox.js';
+import { findType, sortType } from './findsort.js';
 
 export const IDLE_MS = 8000;
 export const MAX_REPROMPT = 3;
 export const LISTEN_MS = 5000;
 export const ANIMS = ['bounce', 'jump', 'wiggle', 'shake', 'spin', 'go'];
+// also 의 anim:'ride'(to 필수): 소품이 탈것에 타고 함께 움직여요. 버스 창에 보이는 '친구'는 동물(은행 cat:'animal', 색 붙은 id 포함).
+const FRIENDS = ['dog', 'cat', 'rabbit', 'bear', 'duck', 'lion', 'elephant', 'cow', 'pig', 'bird', 'chick', 'fish', 'crab', 'turtle', 'octopus', 'whale'];
+function isFriend(id) {
+  const base = String(id || '').split('-')[0];
+  if (FRIENDS.includes(base)) return true;
+  return Object.values(C.bank || {}).some((w) => Object.values(w || {}).some((l) => (l || []).some((x) => x.pic === id && x.cat === 'animal')));
+}
+const busKey = (id) => (id === 'bus' ? 'ko' : String(id));
+const hasWindows = (id) => !!id && id !== 'bus-full' && busWindows(id).length > 0;
+// 버스에 탄 친구 자리: 그림의 창 칸 + 모자라면 마지막 두 칸 간격을 이어 지붕에(4명까지 모두 보이게)
+const MAX_RIDERS = 4;
+function riderSlots(id) {
+  const w = busWindows(id).slice();
+  while (w.length >= 2 && w.length < MAX_RIDERS) {
+    const a = w[w.length - 2], b = w[w.length - 1];
+    w.push({ x: Math.min(1 - b.w, b.x + (b.x - a.x)), y: b.y + Math.min(0, b.y - a.y) - 0.05, w: b.w, h: b.h });
+  }
+  return w;
+}
 export const SHOW_ANIMS = ['board', 'pop', 'jump'];
 export const FX = ['go', 'launch', 'splash', 'grow', 'fill'];
 // 주인공이 이미 타고 있는 그림(동물 탄 버스 등): 이 그림이 무대에 있으면 구석 안내 캐릭터는 숨겨요. 장면에 hostHidden:true 를 적어도 숨겨요.
 export const HOST_ABOARD = ['bus-full'];
+const FLOOR_FADE = 36; // 배경 아래끝과 바닥색이 겹쳐 번지는 높이(style.css .bg-floor 와 같음)
 const FX_MS = { go: 1300, launch: 1400, splash: 900, grow: 700, fill: 1000 };
 
+// 찾기 장면에서 물 위에 놓는 소품
+export const inWater = (p) => (p.zone || (p.hideBehind === 'wave' || p.pic === 'boat' ? 'water' : null)) === 'water';
 function shuffle(a) {
   const b = a.slice();
   for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
@@ -37,7 +60,9 @@ export function levelTexts(lv, L) {
   const t = [lv.title, lv.intro, lv.outro, L.retry, L.sayCue, L.sayAgain, L.tapCue, L.together, L.nextCue, L.tapMore, ...L.numbers];
   for (const s of lv.scenes) {
     t.push(s.say, s.ask, s.hint, s.praise, s.word, s.onCorrect?.say);
-    for (const p of s.props || []) if (p.tap) t.push(...[].concat(p.tap.say), p.tap.more);
+    for (const x of s.items || []) t.push(x.say);
+    for (const x of s.bins || []) t.push(x.label);
+    for (const p of s.props || []) { t.push(p.found); if (p.tap) t.push(...[].concat(p.tap.say), p.tap.more); }
   }
   return t.filter(Boolean);
 }
@@ -69,7 +94,7 @@ export default {
     const L = lines(w.lang);
     if (w.lang === 'en') view.classList.add('lang-en');
     const say = (text) => guard(nav.say(w.id, text), signal);
-    const st = { riders: [], tapped: new Set(), mistakes: 0, helped: 0, gained: 0, narrating: false, queued: null, mood: 'idle', sc: null, index: 0 };
+    const st = { riders: {}, tapped: new Set(), mistakes: 0, helped: 0, gained: 0, narrating: false, queued: null, mood: 'idle', sc: null, index: 0 };
     const temp = new Set(); // 무대 밖(body)에 잠깐 붙인 날아가는 그림들
     const clearTemp = () => { temp.forEach((x) => x.remove()); temp.clear(); };
     signal.addEventListener('abort', clearTemp, { once: true });
@@ -78,7 +103,9 @@ export default {
     audio.music(w.bgm || w.id);
 
     // ---- 화면 ----
-    const bgEl = h('div', { class: 'stage-bg' });
+    const bgFloor = h('div', { class: 'bg-floor' });
+    const bgPic = h('div', { class: 'bg-pic' });
+    const bgEl = h('div', { class: 'stage-bg' }, bgPic, bgFloor);
     const propsEl = h('div', { class: 'props' });
     const overlay = h('div', { class: 'stage-over' });
     const hostEl = h('div', { class: 'stage-host bob' });
@@ -105,49 +132,62 @@ export default {
     // 버스에 탄 친구(T-039, R7): 바탕·자르기 없이 버스 그림보다 "뒤" 층에 그려요(지붕 뒤에서 고개를 내민 모습).
     // 버스 그림과 같은 부모 안이라 버스가 움직이거나 표정이 바뀌어도 함께 가요. 칸(busWindows)은 그림 상자 기준 0~1, y 는 음수 가능.
     // 장면이 바뀌어도 이어져요(st.riders). bus-full 은 그림에 이미 있어요.
+    // st.riders 는 버스(그림 id)마다 따로: { 'ko': [...], 'bus-red': [...] }. 소품·안내 캐릭터·분류 통 어디에 그려도 같은 친구가 타 있어요.
     function busIdOf(el) { const p = el.dataset?.pic; return p === 'host' ? w.id : p; }
     function paintRiders() {
       const targets = [[hostArt, hostEl.hidden ? null : w.id]];
       propsEl.querySelectorAll('.prop').forEach((el) => { targets.push([el.querySelector('.inner'), el.classList.contains('gone') ? null : busIdOf(el)]); });
+      overlay.querySelectorAll('.sort-bin').forEach((el) => { targets.push([el.querySelector('.inner'), el.dataset.pic]); });
       for (const [box, id] of targets) {
         if (!box) continue;
-        const wins = id && id !== 'bus-full' ? busWindows(id) : [];
-        const riders = st.riders.slice(0, wins.length);
+        const wins = hasWindows(id) ? riderSlots(id) : [];
+        const riders = wins.length ? (st.riders[busKey(id)] || []).slice(0, wins.length) : [];
         const flip = box.classList.contains('flip');
         const key = riders.length ? `${id}:${flip}:${riders.join()}` : '';
         const old = box.querySelector(':scope > .riders');
         if ((old?.dataset.key || '') === key) continue;
-        const had = old ? [...old.children].map((x) => x.dataset.rider) : [];
+        const had = old ? old.children.length : 0;
         old?.remove();
         if (!key) continue;
         const layer = h('div', { class: 'riders', 'data-key': key });
         riders.forEach((rid, i) => {
           const b = wins[i];
-          layer.append(h('div', { class: 'rider' + (had.includes(rid) ? '' : ' new'), 'data-rider': rid,
+          layer.append(h('div', { class: 'rider' + (i < had ? '' : ' new'), 'data-rider': rid,
             style: { left: (flip ? 1 - b.x - b.w : b.x) * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' }, html: pic(rid) }));
         });
         box.prepend(layer);
       }
     }
-    function addRider(dst, rid) {
-      if (!rid || st.riders.includes(rid) || !busWindows(busIdOf(dst)).length) return;
-      if (busIdOf(dst) !== 'bus-full' && st.riders.length < busWindows(busIdOf(dst)).length) st.riders.push(rid);
-      paintRiders();
+    // many: 분류는 같은 친구가 둘이면 둘 다 보여요
+    function seat(map, busId, rid, many) {
+      if (!rid || !hasWindows(busId)) return;
+      const list = (map[busKey(busId)] ||= []);
+      if ((many || !list.includes(rid)) && list.length < riderSlots(busId).length) list.push(rid);
     }
+    function addRider(dst, rid, many) { seat(st.riders, busIdOf(dst), rid, many); paintRiders(); }
     mood('idle');
-    // 중간 장면부터 열어도(이어하기) 앞 장면에서 탄 친구를 창에 채워 둬요: 판 데이터의 앞 장면 onCorrect 에서 계산.
+    // 중간 장면부터 열어도(이어하기) 앞 장면에서 탄 친구를 창에 채워 둬요: 판 데이터의 분류(통이 버스)와 onCorrect(board·pop·jump·also ride)에서 계산.
     function ridersBefore(upto) {
-      const out = [];
+      const out = {};
       for (let j = 0; j < upto; j++) {
-        const s0 = lv.scenes[j], oc = s0 && s0.onCorrect;
-        if (!oc || typeof oc !== 'object' || !oc.to) continue;
-        const dstProp = (s0.props || []).find((q) => q.k === oc.to || q.pic === oc.to);
-        const dstId = oc.to === 'host' || dstProp?.pic === 'host' ? w.id : dstProp?.pic;
-        if (!dstId || !busWindows(dstId).length) continue;
-        let rid = null;
-        if (oc.anim === 'board') rid = s0.type === 'pick' ? String(s0.answer || '') : null;
-        else if (oc.anim === 'pop' || oc.anim === 'jump') { const t = (s0.props || []).find((q) => q.k === oc.target || q.pic === oc.target); rid = t?.pic || null; }
-        if (rid && !out.includes(rid) && out.length < busWindows(dstId).length) out.push(rid);
+        const s0 = lv.scenes[j];
+        if (!s0) continue;
+        if (s0.type === 'sort') for (const it of s0.items || []) {
+          const bin = (s0.bins || []).find((b) => b.k === it.to);
+          if (bin && isFriend(it.pic)) seat(out, bin.pic, it.pic, true);
+        }
+        const oc = s0.onCorrect;
+        if (!oc || typeof oc !== 'object') continue;
+        const find = (k) => (s0.props || []).find((q) => q.k === k || q.pic === k) || (oc.enter && (oc.enter.k || oc.enter.pic) === k ? oc.enter : null);
+        const idOf = (k) => { const q = k === 'host' ? { pic: 'host' } : find(k); return q?.pic === 'host' ? w.id : q?.pic; };
+        if (oc.to) {
+          if (oc.anim === 'board' && s0.type === 'pick') seat(out, idOf(oc.to), String(s0.answer || ''));
+          else if (oc.anim === 'pop' || oc.anim === 'jump') seat(out, idOf(oc.to), find(oc.target)?.pic);
+        }
+        for (const x of Array.isArray(oc.also) ? oc.also : []) {
+          const rid = x?.anim === 'ride' && x.to != null ? find(x.k)?.pic : null;
+          if (rid && rid !== 'host' && isFriend(rid)) seat(out, idOf(x.to), rid);
+        }
       }
       return out;
     }
@@ -163,11 +203,47 @@ export default {
       const gy = groundOf(st.sc.bg);
       const k = Math.max(W / 1600, H / 1000);
       const off = (1000 * k - H) / 2;
-      const pct = Math.max(55, Math.min(97, ((gy * k - off) / H) * 100));
+      let pct = Math.max(55, Math.min(97, ((gy * k - off) / H) * 100));
+      // 땅이 넓게 필요한 장면(찾기·분류, 가로의 6개 이상 세기)은 배경을 위로 올려 잘라요. 아래 빈 곳은 바닥색으로 이어요.
+      const want = groundWanted(st.sc, W, H);
+      const crop = want != null && want * 100 < pct - 0.5;
+      if (crop) {
+        const kk = Math.max(W / 1600, (want * H) / gy);
+        Object.assign(bgPic.style, { top: (want * H - gy * kk).toFixed(1) + 'px', height: (1000 * kk).toFixed(1) + 'px' });
+        const end = want * H + (1000 - gy) * kk;
+        bgFloor.style.top = (end - FLOOR_FADE).toFixed(1) + 'px';
+        bgFloor.hidden = end >= H;
+        pct = want * 100;
+      } else { bgPic.style.top = bgPic.style.height = ''; bgFloor.hidden = true; }
       stage.style.setProperty('--ground', pct.toFixed(2) + '%');
       live.ground = { pct: +pct.toFixed(2), units: gy };
+      st.relayout?.();
       clampProps();
       layoutCount();
+    }
+    // 바닥선을 무대의 몇 % 에 둘지(null = 그림 그대로)
+    function groundWanted(sc, W, H) {
+      // 물 영역이 무대 아래까지 깊은 배경(beach-wide)의 물속 찾기는 세로에서 그림 그대로(올려 자르면 아래가 비어요)
+      if (sc.type === 'find' && H > W && (waterOf(sc.bg)?.[1] ?? 0) >= 900 && (sc.props || []).some(inWater)) return null;
+      if (sc.type === 'find') return W > H ? 0.64 : 0.58; // 세로는 빈 하늘이 절반을 넘지 않게
+      if (sc.type === 'sort') return W > H ? 0.64 : 0.62;
+      if (sc.type === 'count' && (sc.n | 0) >= 6 && W > H && H < 600) return (H - 84) / H; // 두 줄(64px)이 모두 땅 위
+      return null;
+    }
+    // 배경의 맨 아래 바닥 면 색(그림 SVG 에서 읽어요)
+    function floorColor() {
+      const svg = bgPic.querySelector('svg');
+      if (!svg) return null;
+      for (const e of [...svg.querySelectorAll('path,rect')].reverse()) {
+        if (e.closest('defs,clipPath,mask,pattern')) continue;
+        let b; try { b = e.getBBox(); } catch { continue; }
+        if (b.width < 1590 || b.y < 500 || b.y + b.height < 999) continue;
+        const fill = e.getAttribute('fill') || '';
+        const id = /url\(#([^)]+)\)/.exec(fill)?.[1];
+        if (!id) return fill || null;
+        return svg.querySelector('#' + CSS.escape(id) + ' stop:last-of-type')?.getAttribute('stop-color') || null;
+      }
+      return null;
     }
     // 소품이 무대 밖으로 잘리지 않게: 눈에 보이는 몸통이 무대 안(양옆 1%)에 들어오도록 x 를 자동으로 보정해요(margin-left).
     // 아이폰 세로처럼 좁은 무대에서 가장자리 소품(종려나무·강아지·로켓)이 잘리는 걸 막아요. 작가 데이터는 그대로.
@@ -178,7 +254,7 @@ export default {
       const f = sr.width / W || 1;
       const pad = Math.max(2, W * 0.01);
       const els = [...propsEl.querySelectorAll('.prop')];
-      for (const el of els) { el.style.removeProperty('margin-left'); delete el.dataset.shift; }
+      for (const el of els) { el.style.removeProperty('margin-left'); el.style.removeProperty('margin-top'); delete el.dataset.shift; }
       for (const el of els) {
         if (/\b(gone|landing|fx-\w+)\b/.test(el.className)) continue;
         const b = visRect(el, w.id);
@@ -188,6 +264,9 @@ export default {
         if (b.w / f > W - 2 * pad) dx = W / 2 - (l + r) / 2;
         else if (l < pad) dx = pad - l;
         else if (r > W - pad) dx = W - pad - r;
+        // 땅에 서지 않는 소품이 아래로 잘리면 위로 올려요
+        const under = (b.y + b.h - sr.top) / f - (stage.clientHeight - 2);
+        if (under > 0.5 && !el.matches('.ground,.find-spot')) el.style.marginTop = (-under).toFixed(1) + 'px';
         if (Math.abs(dx) > 0.5) { el.style.marginLeft = dx.toFixed(1) + 'px'; el.dataset.shift = String(Math.round(dx)); }
       }
     }
@@ -305,9 +384,16 @@ export default {
           if (fit >= 64 || rows === Math.min(3, n)) { best = { rows, sizes, cs: Math.max(64, Math.min(csMax, rowCap(rows), fit)), span: [lo, hi] }; break; }
         }
       }
+      // 땅에 서는 것들이 주인공·로켓에 막혀 두 줄이 될 때: 발밑 앞쪽(바닥선 아래) 전체 폭에 한 줄. 누를 곳 64px 이 나올 때만.
+      let front = false;
+      if (grounded && (squeezed || best.rows > 1)) {
+        const fit = (hi - lo - COUNT_GAP * (n - 1)) / n;
+        const cs = Math.min(csMax, fit, H - 2 - gy); // 상자 윗변이 바닥선 아래라 바닥에 선 주인공·로켓과 안 겹쳐요
+        if (cs >= 64) { best = { rows: 1, sizes: [n], cs, span: [lo, hi] }; front = true; squeezed = false; bgOver = false; }
+      }
       overlay.style.setProperty('--cs', best.cs.toFixed(1) + 'px');
       box.style.gap = rowGap + 'px';
-      box.style.bottom = (H - bottomOf(best.rows, best.cs, rowGap)).toFixed(1) + 'px';
+      box.style.bottom = (front ? 2 : H - bottomOf(best.rows, best.cs, rowGap)).toFixed(1) + 'px';
       const pw = Math.min(W, Math.max(best.span[1] - best.span[0], best.cs));
       Object.assign(box.style, { left: (best.span[0] + (best.span[1] - best.span[0] - pw) / 2).toFixed(1) + 'px', width: pw.toFixed(1) + 'px', right: 'auto' });
       if (countCfg.sizes?.join() !== best.sizes.join()) {
@@ -320,7 +406,7 @@ export default {
           box.append(row);
         });
       }
-      live.count = { oneRowCs: Math.round(oneRowCs), rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed, bgOver, bgShapes: bgObs.length, floorPx: Math.round(gy) };
+      live.count = { oneRowCs: Math.round(oneRowCs), rows: best.rows, cs: Math.round(best.cs), span: best.span.map(Math.round), squeezed, front, bgOver, bgShapes: bgObs.length, floorPx: Math.round(gy) };
     }
     // 보기 카드 크기: 보기 칸(남은 공간)에 비례. 세로는 3장이 한 줄, 가로(낮은 화면)는 3장이 한 열.
     function layoutTray() {
@@ -402,36 +488,108 @@ export default {
       await wait(FX_MS[fx], signal);
     }
 
+    // onCorrect.to 가 숫자(도착 x%)면 target 이 그 자리까지 달려가 바로 서요. 갈 거리가 무대 폭 30% 보다 짧으면
+    // 먼저 뒤로 물러났다가 달려요(실제로 달리는 거리는 언제나 30% 이상).
+    async function drive(el, pct) {
+      const sr = rectOf(stage), f = sr.width / (stage.clientWidth || sr.width) || 1, W = sr.width / f;
+      const b = bodyRect(el, w.id);
+      const bw = b.w / f, cur = (b.x - sr.left) / f + bw / 2;
+      const goal = Math.max(bw / 2 + 4, Math.min(W - bw / 2 - 4, (pct / 100) * W));
+      const dir = goal >= cur ? 1 : -1;
+      const start = Math.abs(goal - cur) >= W * 0.31 ? cur : goal - dir * W * 0.31;
+      const peek = el.querySelector(':scope > .peek'), inner = el.querySelector('.inner');
+      el.style.zIndex = '3';
+      const move = (a, z, ms, easing) => peek.animate([{ translate: `${(a - cur).toFixed(1)}px 0px` }, { translate: `${(z - cur).toFixed(1)}px 0px` }], { duration: T(ms), easing, fill: 'forwards' });
+      if (start !== cur) { move(cur, start, 600, 'ease-in-out'); await wait(600, signal); }
+      puffs(el);
+      move(start, goal, 1400, 'cubic-bezier(.45,0,.25,1)');
+      await wait(1400, signal);
+      anim(inner, 'a-bounce', 700);
+      st.drove = { k: el.dataset.k, run: +(Math.abs(goal - start) / W).toFixed(2), at: +(goal / W).toFixed(2) };
+      await wait(300, signal);
+    }
+
+    // enter: 밖에서 들어와 자리 잡고 장면 끝까지 남는 그림(가까운 쪽 가장자리에서). { pic, x, y, s, ground?, k? }
+    // 분류를 끝내고 고쳐진 것(enter + 같은 k 의 swap)이 주인공: 가운데에 무대 폭 34%(높이 70% 안)로 키워요
+    function enlarge(el) {
+      const W = stage.clientWidth, H = stage.clientHeight;
+      el.style.left = '50%';
+      if (!el.classList.contains('ground')) el.style.top = '46%';
+      const b = bodyRect(el, w.id);
+      if (!b.w || !b.h) return;
+      const fk = Math.min((W * 0.34) / b.w, (H * 0.7) / b.h);
+      if (fk > 1.01) el.style.height = (el.offsetHeight * fk).toFixed(1) + 'px';
+    }
+    async function enterProp(e, big) {
+      const el = makeProp({ ...e, k: e.k || e.pic }, st.sc);
+      el.classList.add('entered');
+      propsEl.append(el);
+      if (big) { el.classList.add('big'); enlarge(el); }
+      fitHits();
+      clampProps();
+      const sr = rectOf(stage), r = rectOf(el);
+      const f = sr.width / (stage.clientWidth || sr.width) || 1;
+      const dx = (Number(e.x) < 50 ? sr.left - (r.left + r.width) : sr.right - r.left) / f;
+      el.querySelector('.peek').animate([{ translate: `${dx.toFixed(1)}px 0px` }, { translate: '0px 0px' }], { duration: T(900), easing: 'cubic-bezier(.25,.9,.35,1.12)', fill: 'backwards' });
+      await wait(900, signal);
+      anim(el.querySelector('.inner'), 'a-bounce', 700);
+      sparkle(el, 6);
+      await wait(350, signal);
+      return el;
+    }
+
     // 정답 뒤 장면이 움직여요. ctx: { kind: 'pick'|'count'|'say', el?, id?, items? }
     // onCorrect: board = 고른 그림이 to 로 날아가 들어감 / pop = 숨은 소품(target)이 튀어나옴(to 가 있으면 이어서 to 로 들어감)
     //            jump = target 이 폴짝(to 가 있으면 이어서 to 로 들어감) / fx = 받은 쪽(to, 없으면 target)에 go·launch·splash·grow·fill
-    // onCorrect 가 없으면 엔진 기본: 정답 소품이 무대에 있으면 jump(숨어 있으면 pop), 없으면 고른 카드가 무대 가운데로 날아감
+    //            enter = 새 그림이 밖에서 들어와 남음(anim 이 있으면 들어온 다음에 anim)
+    // onCorrect 가 없거나 anim·enter 가 없으면(say·swap·also 만) 엔진 기본: 정답 소품이 무대에 있으면 jump(숨어 있으면 pop), 없으면 고른 카드가 무대 가운데로 날아감
     async function show(sc, ctx) {
       const oc = sc.onCorrect && typeof sc.onCorrect === 'object' ? sc.onCorrect : null;
       const answerProp = ctx.id != null ? (findK(ctx.id) || findPic(ctx.id)) : null;
+      const en = oc?.enter && typeof oc.enter === 'object' && oc.enter.pic ? oc.enter : null;
+      // 들어오는 그림은 먼저 무대에 올려요(to·also·swap 이 그 k 를 쓸 수 있게). 들어오는 동안 다른 연출은 기다려요.
+      const enterK = en ? String(en.k || en.pic) : null;
+      // 정답 연출이 시작되면 말하기 효과의 기울임은 0도로
+      propsEl.classList.remove('fx-splash');
+      const repair = ctx.kind === 'sort' && !!en && String(oc.swap?.k) === enterK;
+      // 분류: 마지막 물건이 들어간 뒤 빈 선반을 지우고 통을 키워요(들어오는 것이 있으면 통은 그대로, 고치기면 통은 사라짐)
+      if (ctx.kind === 'sort') await st.sortStage?.clear({ repair, enter: !!en });
+      const entering = en ? enterProp(en, repair) : null;
+      entering?.catch(() => {});
       let a = oc && SHOW_ANIMS.includes(oc.anim) ? oc.anim : null;
       let actor = null, dest = null;
-      const fx = FX.includes(oc?.fx) ? oc.fx : (ctx.kind === 'say' && FX.includes(sc.fx) ? sc.fx : null);
+      let fx = FX.includes(oc?.fx) ? oc.fx : (ctx.kind === 'say' && FX.includes(sc.fx) ? sc.fx : null);
+      const driveTo = typeof oc?.to === 'number' ? oc.to : null;
       if (oc) {
         if (a === 'board') dest = findK(oc.to) || findK(oc.target);
         if (a === 'pop') actor = findK(oc.target) || answerProp || propsEl.querySelector('.prop.hid');
         if (a === 'jump') actor = findK(oc.target) || answerProp || findK(oc.to);
         if (a === 'pop' || a === 'jump') { const t = findK(oc.to); dest = t && t !== actor ? t : null; }
-      } else if (answerProp) { a = answerProp.classList.contains('hid') ? 'pop' : 'jump'; actor = answerProp; }
-      else if (ctx.kind === 'pick') a = 'land';
-      else if (ctx.kind === 'count') a = 'cheer';
+      }
+      // anim 이 없으면(onCorrect 없음, say 만 있음 등) 기본 연출. fx 만 적은 세기·말하기는 fx 가 연출이에요(고르기는 카드도 날아와요).
+      if (!a && !en && driveTo == null && (!fx || ctx.kind === 'pick')) {
+        if (answerProp) { a = answerProp.classList.contains('hid') ? 'pop' : 'jump'; actor = answerProp; }
+        else if (ctx.kind === 'pick') a = 'land';
+        else a = 'cheer';
+      }
       if (a === 'board' && !dest) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       if ((a === 'pop' || a === 'jump') && !actor) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       let fxTarget = null;
-      if (fx) fxTarget = dest || findK(oc?.target) || findK(oc?.to) || actor || propsEl.querySelector('.prop.is-host') || biggest();
+      if (fx) fxTarget = dest || findK(oc?.target) || findK(oc?.to) || actor || (enterK && findK(enterK)) || propsEl.querySelector('.prop.is-host') || biggest();
+      // 도착 자리(to: x)가 있으면 그 소품은 달려가요: 화면 밖으로 떠나는 go 는 하지 않아요
+      const driver = driveTo == null ? null : findK(oc.target) || actor || fxTarget || propsEl.querySelector('.prop:not(.is-host)');
+      if (driver && fx === 'go') fx = null;
       // also: 정답 뒤 다른 소품도 함께 움직여요 [{ k, anim?, to? }] (예: 소방차가 오면 나무 위 고양이가 내려와 소방차 옆으로)
-      const alsoList = (Array.isArray(oc?.also) ? oc.also : []).filter((x) => x && x.k != null);
-      const info = { anim: a, actor: actor?.dataset.k || null, to: dest?.dataset.k || null, fx: fx || null, fxTarget: fxTarget?.dataset.k || null, say: !!oc?.say,
+      const alsoList = (Array.isArray(oc?.also) ? oc.also : []).filter((x) => x && x.k != null && !(driver && String(x.k) === driver.dataset.k && x.to != null));
+      const info = { anim: a || (en ? 'enter' : driver ? 'drive' : null), drive: driver?.dataset.k || null, enter: enterK, swap: !!oc?.swap, actor: actor?.dataset.k || null, to: dest?.dataset.k || null, fx: fx || null, fxTarget: fxTarget?.dataset.k || null, say: !!oc?.say,
         also: alsoList.map((x) => ({ k: String(x.k), anim: x.anim || null, to: x.to != null ? String(x.to) : null, found: !!findK(x.k) && (x.to == null || !!findK(x.to)) })) };
+      if (entering) await entering;
       setLive({ show: info });
       ev('show', { scene: st.index, ...info });
 
-      const alsoP = Promise.all(alsoList.map((x, i) => runAlso(x, i)));
+      const rideP = Promise.all(alsoList.filter((x) => x.anim === 'ride' && x.to != null).map((x, i) => runRide(x, i)));
+      rideP.catch(() => {});
+      const alsoP = Promise.all(alsoList.filter((x) => !(x.anim === 'ride' && x.to != null)).map((x, i) => runAlso(x, i)));
       alsoP.catch(() => {});
 
       // 무대 소품 actor 가 dest 로 들어가요(탐)
@@ -462,6 +620,7 @@ export default {
         await wait(450, signal);
       } else if (a === 'pop') {
         actor.classList.remove('hid'); actor.classList.add('popped');
+        actor.style.zIndex = '3'; // 옆 소품의 가림보다 앞
         anim(actor.querySelector('.inner'), 'a-jump', 700);
         await wait(800, signal);
         if (dest) await ride(actor);
@@ -484,6 +643,8 @@ export default {
         propsEl.querySelectorAll('.prop .inner').forEach((el, i) => setTimeout(() => anim(el, 'a-jump', 800), T(i * 90)));
         await wait(600, signal);
       }
+      await guard(rideP, signal); // 다 탄 뒤에 출발
+      if (driver) await drive(driver, driveTo);
       if (fx) await runFx(fxTarget, fx);
       await guard(alsoP, signal);
       // swap: 연출이 다 끝난 뒤 소품 k 의 그림을 pic 으로 바꾸고 작게 pop
@@ -495,10 +656,49 @@ export default {
           const inner = el.querySelector('.inner');
           if (inner) { setArt(inner, pic(String(sw.pic))); paintRiders(); anim(inner, 'a-bounce', 600); }
           sparkle(el, 6);
+          if (el.classList.contains('big')) enlarge(el);
           fitHits();
           await wait(450, signal);
         }
       }
+      // 검사용: 연출이 끝난 화면에서 나온 친구가 가림에 덮인 비율, 들어온 그림이 무대 안에 보이는 비율
+      const out = [...propsEl.querySelectorAll('.prop.popped:not(.gone)')].map((el) => ({ k: el.dataset.k, covered: +coveredRatio(el, w.id).toFixed(2) }));
+      const came = enterK ? findK(enterK) : null;
+      const rode = [...propsEl.querySelectorAll('.passenger, .prop.gone[data-rode]')].map((el) => el.dataset.rode);
+      ev('after-show', { scene: st.index, rode, popped: out, drove: st.drove, enter: enterK ? { k: enterK, shown: came && !came.classList.contains('gone') ? +shownRatio(came, stage, w.id).toFixed(2) : 0 } : null });
+    }
+    // also 의 ride: 소품이 탈것(to)에 올라타요. 창이 있는 버스에 동물이면 창에, 아니면 탈것 그림 위에 작게 앉아
+    // 탈것의 .peek 안으로 옮겨가요(그 뒤로 fx go 등 탈것이 움직이면 같이 움직임).
+    async function runRide(x, i) {
+      const el = findK(x.k), dest = findK(x.to);
+      if (!el || !dest || el === dest) return;
+      await wait(150 + i * 250, signal);
+      el.dataset.rode = String(x.k);
+      el.style.zIndex = '3';
+      const peek = el.querySelector(':scope > .peek'), inner = el.querySelector('.inner');
+      const win = hasWindows(busIdOf(dest)) && el.dataset.pic !== 'host' && isFriend(el.dataset.pic);
+      const R = rectOf(el), A = bodyRect(el, w.id), D = bodyRect(dest, w.id), P = rectOf(dest.querySelector(':scope > .peek'));
+      const f = rectOf(stage).width / (stage.clientWidth || 1) || 1;
+      const k = win ? 0.4 : Math.min(1, (D.h * 0.75) / A.h, (D.w * 0.55) / A.w);
+      const bx = (A.x + A.w / 2 - R.left) / R.width, by = (A.y + A.h - R.top) / R.height; // 몸통 발치(상자 비율)
+      const tx = D.x + D.w * (win ? 0.5 : 0.7), ty = D.y + D.h * (win ? 0.5 : 0.82);
+      const dx = (tx - (A.x + A.w / 2)) / f, dy = (ty - (A.y + A.h)) / f;
+      peek.style.transformOrigin = `${bx * 100}% ${by * 100}%`;
+      peek.animate([{ translate: '0px 0px', scale: '1' }, { translate: `${(dx / 2).toFixed(1)}px ${(Math.min(0, dy) - (A.h / f) * 0.5).toFixed(1)}px`, scale: String((1 + k) / 2) }, { translate: `${dx.toFixed(1)}px ${dy.toFixed(1)}px`, scale: String(k) }],
+        { duration: T(900), easing: 'ease-in-out', fill: 'forwards' });
+      await wait(900, signal);
+      el.classList.add('gone');
+      if (win) addRider(dest, el.dataset.pic);
+      else {
+        const s = R.width * k, art = inner.cloneNode(true);
+        art.className = 'ride-art' + (inner.classList.contains('flip') ? ' flip' : '');
+        dest.querySelector(':scope > .peek').append(h('div', { class: 'passenger', 'data-rode': String(x.k), style: {
+          left: ((tx - bx * s - P.left) / P.width) * 100 + '%', top: ((ty - by * s - P.top) / P.height) * 100 + '%',
+          width: (s / P.width) * 100 + '%', height: (s / P.height) * 100 + '%' } }, art));
+      }
+      anim(dest.querySelector('.inner'), 'a-bounce', 700);
+      sparkle(dest, 6);
+      await wait(350, signal);
     }
     // also 한 칸: to 가 있으면 그 소품 옆(바닥선 위)으로 걸어가고, 없으면 anim 으로 신나게 움직여요
     async function runAlso(x, i) {
@@ -513,7 +713,7 @@ export default {
         let tx = fromLeft ? D.x - A.w * 0.5 : D.x + D.w + A.w * 0.5;
         tx = Math.max(sr.left + A.w / 2 + 4, Math.min(sr.right - A.w / 2 - 4, tx));
         const dx = tx - (A.x + A.w / 2), dy = D.y + D.h - (A.y + A.h);
-        el.style.zIndex = '3';
+        el.style.zIndex = el.classList.contains('find-spot') ? '11' : '3';
         const ms = T(950);
         el.querySelector('.peek')?.animate([{ translate: '0px 0px' }, { translate: `${dx.toFixed(1)}px ${(dy - 0).toFixed(1)}px` }], { duration: ms, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' });
         anim(inner, 'a-jump', 800);
@@ -545,9 +745,13 @@ export default {
       if (ctx.kind === 'count') overlay.querySelector('.count-rows')?.classList.add('done');
       const showing = show(sc, ctx);
       showing.catch(() => {});
-      await say(praise);
+      if (praise) await say(praise);
+      // onCorrect.go: 통이 대사와 함께 떠나요(연출로 선반을 치우고 통을 키운 뒤)
+      const leave = ctx.kind === 'sort' && Array.isArray(sc.onCorrect?.go) ? guard(showing, signal).then(() => st.sortStage?.depart(sc.onCorrect.go)) : null;
+      leave?.catch(() => {});
       if (sc.onCorrect?.say) { mood('talk'); await say(sc.onCorrect.say); mood('happy'); }
       await guard(showing, signal);
+      if (leave) await guard(leave, signal);
       mood('idle');
     }
 
@@ -656,7 +860,20 @@ export default {
     }
 
     // ---- 유형 ----
+    // find·sort 에 넘기는 판 상태
+    const env = () => ({ stage, propsEl, overlay, hostEl, signal, st, w, L, say, mood, setLive, setReplay, idler, correct, fitHits, sparkle, paintRiders,
+      rideIn: (bin, rid) => { if (isFriend(rid)) addRider(bin, rid, true); },
+      willRide: (busPic, rid) => hasWindows(busPic) && isFriend(rid),
+      // 물 영역(무대 px, {top,bottom}) — 배경에 물가가 있을 때만
+      waterBand: () => {
+        const band = waterOf(st.sc?.bg), W = bgPic.clientWidth, H = bgPic.clientHeight;
+        if (!band || !W || !H) return null;
+        const k = Math.max(W / 1600, H / 1000), y = (v) => bgPic.offsetTop + (H - 1000 * k) / 2 + v * k;
+        return { top: y(band[0]), bottom: y(band[1]) };
+      } });
     const TYPES = {
+      find: (sc) => findType(env(), sc),
+      sort: (sc) => sortType(env(), sc),
       async story(sc) {
         setLive({ phase: 'narrate' });
         setReplay(() => say(sc.say));
@@ -912,15 +1129,26 @@ export default {
     }
 
     // 누르는 자리를 그림이 실제로 그려진 곳(SVG getBBox)에 맞춰요. 최소 64px.
+    // 숨은 소품은 가림 그림과 그 위로 살짝 보이는 부분을 합친 자리가 누르는 곳이에요.
     function fitHits() {
       for (const el of propsEl.querySelectorAll('.prop')) {
         const hit = el.querySelector(':scope > .hit');
         const svg = el.querySelector('.inner > svg');
         if (!hit || !svg) continue;
-        const b = bodyOf(svg, el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : ''));
+        let b = bodyOf(svg, el.dataset.pic + (el.dataset.pic === 'host' ? ':' + w.id : ''));
         if (!b) continue;
         const flip = el.querySelector('.inner.flip');
-        Object.assign(hit.style, { left: (flip ? 100 - b.cx : b.cx) + '%', top: b.cy + '%', width: `max(64px, ${Math.min(100, b.w * 0.92).toFixed(1)}%)`, height: `max(64px, ${Math.min(100, b.h * 0.92).toFixed(1)}%)` });
+        if (flip) b = { ...b, cx: 100 - b.cx };
+        const cover = el.classList.contains('hid') && el.querySelector(':scope > .cover > svg');
+        const c = cover && bodyOf(cover, 'cover:' + el.dataset.cover);
+        if (c) {
+          const peek = -(parseFloat(el.style.getPropertyValue('--peek-y')) || -20);
+          const l = Math.min(b.cx - b.w / 2, c.cx - c.w / 2), r = Math.max(b.cx + b.w / 2, c.cx + c.w / 2);
+          const t = Math.min(b.cy - b.h / 2 - peek, c.cy - c.h / 2), bt = c.cy + c.h / 2;
+          b = { cx: (l + r) / 2, cy: (t + bt) / 2, w: r - l, h: bt - t };
+        }
+        const max = c ? 130 : 100;
+        Object.assign(hit.style, { left: b.cx + '%', top: b.cy + '%', width: `max(64px, ${Math.min(max, b.w * 0.92).toFixed(1)}%)`, height: `max(64px, ${Math.min(max, b.h * 0.92).toFixed(1)}%)` });
       }
     }
 
@@ -930,13 +1158,19 @@ export default {
       tray.innerHTML = '';
       overlay.innerHTML = '';
       overlay.style.removeProperty('--cs');
-      countCfg = null; live.count = null;
+      countCfg = null; live.count = null; live.sort = null; live.water = null; st.relayout = null; st.sortStage = null; st.drove = null;
       propsEl.className = 'props';
       propsEl.style.removeProperty('--fx');
       st.sc = sc; st.index = i; st.queued = null; st.tapped = new Set();
       // 세기 장면은 셀 물건과 같아 보이는 큰 장식(별 등)이 없는 배경으로(art scene(bg,{decor:false}))
       const noDecor = sc.type === 'count';
-      bgEl.innerHTML = sceneArt(sc.bg, noDecor ? { decor: false } : undefined);
+      // 보기 칸이 없는 유형은 세로에서 무대를 크게(style.css .no-tray)
+      stage.parentElement.classList.toggle('no-tray', sc.type === 'find' || sc.type === 'sort');
+      bgPic.innerHTML = sceneArt(sc.bg, noDecor ? { decor: false } : undefined);
+      bgFloor.style.setProperty('--floor', floorColor() || '#E8E4DC');
+      // 가로 화면에서 보기 칸이 비는 유형은 무대를 넓게
+      stage.parentElement.classList.toggle('no-tray-l', sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length));
+      hostEl.style.left = hostEl.style.top = hostEl.style.width = '';
       propsEl.innerHTML = '';
       for (const pr of sc.props || []) propsEl.append(makeProp(pr, sc));
       // 주인공이 무대에 소품으로 나오면 구석 안내 캐릭터는 숨겨요(한 화면에 두 번 나오지 않게)
