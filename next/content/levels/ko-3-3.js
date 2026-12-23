@@ -73,6 +73,25 @@ export default {
     {
       bg: 'market',
       props: [
+        { pic: 'truck', x: 14, y: 84, s: 1.0, ground: true },
+        { pic: 'balloon', x: 86, y: 28, s: 0.7 },
+      ],
+      say: '돼지를 태운 트럭이 달려요. 잔치 마당으로 가요!',
+      type: 'write',
+      letter: 'ㄷ',
+      name: '이건 디귿이에요.',
+      word: '돼지',
+      pic: 'pig',
+      mover: 'truck',
+      look: 'road',
+      ask: '잔치 가는 길을 따라가 볼까?',
+      hint: '손가락을 대고 살살 움직여요.',
+      praise: '꿀꿀! 돼지가 좋대요. 잘 달렸어요!',
+      onCorrect: { anim: 'jump', target: 'truck', say: '저기 잔치 마당이 보여요!' },
+    },
+    {
+      bg: 'market',
+      props: [
         { pic: 'host', x: 9, y: 84, s: 0.7, ground: true },
         { pic: 'pig', x: 34, y: 84, s: 0.75, ground: true, tap: { say: ['꿀꿀! 잔치에 다 왔어.', '풍선이 꼭 있어야 해.'], anim: 'jump' } },
         { pic: 'balloon', k: 'b1', x: 52, y: 40, s: 0.6 },

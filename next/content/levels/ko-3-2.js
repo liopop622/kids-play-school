@@ -41,6 +41,25 @@ export default {
     {
       bg: 'market',
       props: [
+        { pic: 'truck', x: 14, y: 84, s: 1.0, ground: true },
+        { pic: 'rabbit', x: 88, y: 84, s: 0.6, ground: true },
+      ],
+      say: '트럭이 과일을 가지러 가요. 부릉부릉 달려 볼까요?',
+      type: 'write',
+      letter: 'ㅌ',
+      name: '이건 티읕이에요.',
+      word: '트럭',
+      pic: 'truck',
+      mover: 'truck',
+      look: 'road',
+      ask: '손가락으로 트럭 길을 따라가 볼까?',
+      hint: '반짝이는 곳부터 따라가요.',
+      praise: '덜컹덜컹! 트럭 운전을 참 잘했어요!',
+      onCorrect: { anim: 'jump', target: 'truck', say: '트럭이 과일 있는 데에 왔어요!' },
+    },
+    {
+      bg: 'market',
+      props: [
         { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
         { pic: 'apple', x: 38, y: 84, s: 0.6, ground: true, hideBehind: 'bush', peek: 0.2, coverS: 1.15, found: '사과다! 빨갛고 동그란 사과예요.' },
         { pic: 'banana', x: 62, y: 84, s: 0.6, ground: true, hideBehind: 'box', peek: 0.2, coverS: 1.15, found: '바나나다! 노랗고 길쭉한 바나나예요.' },

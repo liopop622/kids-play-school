@@ -69,6 +69,25 @@ export default {
     {
       bg: 'beach',
       props: [
+        { pic: 'boat-duck', k: 'boat', x: 16, y: 56, s: 1.0 },
+        { pic: 'turtle', x: 86, y: 86, s: 0.5, ground: true },
+      ],
+      say: 'Duck is on the boat. The sea makes a path!',
+      type: 'write',
+      letter: 'd',
+      name: 'This is D.',
+      word: 'duck',
+      pic: 'duck',
+      mover: 'boat',
+      look: 'water',
+      ask: 'Can you help the boat go?',
+      hint: 'Start at the sparkle.',
+      praise: 'Quack, quack! Good sailing!',
+      onCorrect: { anim: 'jump', target: 'boat', say: 'Duck is closer to Mommy now.' },
+    },
+    {
+      bg: 'beach',
+      props: [
         { pic: 'boat-duck', k: 'boat', x: 16, y: 55, s: 1.1 },
         { pic: 'duck', x: 84, y: 84, s: 1.0, ground: true, k: 'mom' },
         { pic: 'turtle', x: 12, y: 88, s: 0.5, ground: true },

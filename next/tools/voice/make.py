@@ -29,6 +29,8 @@ SR_OUT, KBPS = 24000, 48
 SPOKEN = {
     # 'Doldol': 'Dole-dole',
     'Snip, snip! Party!': 'Snip, snip, snip! It is a party!',  # 맨 끝 낱말 빼먹음 (M1 R1)
+    # 자음 이름은 소리 나는 대로 적어야 또렷해요 (M2 R11)
+    '디귿이에요': '디그시에요', '티읕이에요': '티으시에요', '키읔이에요': '키으기에요',
     'Let us say it together!': "Let's say it together!",  # 'it'을 자주 빼먹음 (라운드 2)
 }
 CFG_VER = 3

@@ -86,6 +86,25 @@ export default {
       type: 'story',
     },
     {
+      bg: 'farm-rain',
+      props: [
+        { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
+        { pic: 'umbrella', x: 84, y: 84, s: 0.7, ground: true },
+      ],
+      say: '빗방울이 톡톡톡! 우산을 가지러 가요.',
+      type: 'write',
+      letter: 'ㅜ',
+      name: '이건 우예요.',
+      word: '우산',
+      pic: 'umbrella',
+      mover: 'host',
+      look: 'road',
+      ask: '빗길을 손가락으로 따라가 볼까?',
+      hint: '손가락으로 천천히 밀어 줘요.',
+      praise: '첨벙! 빗길도 씩씩하게 갔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '우산을 활짝! 이제 안 젖어요!' },
+    },
+    {
       bg: 'farm-cloudy',
       props: [
         { pic: 'host', x: 14, y: 84, s: 0.75, ground: true },

@@ -70,11 +70,12 @@ function judgeLayout(dev, vp, st, sc, rep) {
   if (S.y + S.h > vp.height + 1 || S.x < -1 || S.x + S.w > vp.width + 1) rep.fail(`${at} 무대가 화면 밖으로 잘려요 (${S.x},${S.y} ${S.w}x${S.h})`);
   // 큰 가로 화면은 크게 (play.js sizeUnits)
   const big = !portrait && vp.width >= 701 && vp.height >= 701;
-  const f = !big ? 0.3 : sc.type === 'pick' ? 0.44 : sc.type === 'count' && sc.choices?.length ? 0.38 : ['count', 'find', 'sort', 'letter', 'trace'].includes(sc.type) ? 0.3 : 0.4;
+  const f = !big ? 0.3 : sc.type === 'pick' ? 0.44 : sc.type === 'count' && sc.choices?.length ? 0.38 : ['count', 'find', 'sort', 'letter', 'trace', 'write'].includes(sc.type) ? 0.3 : 0.4;
   // 글자 맞추기는 글자판 자리를 내려고 엔진이 소품을 줄일 수 있어요(st.u)
   const u = sc.type === 'spell' && st.u ? st.u : Math.max(64, Math.min(S.h * f, S.w * 0.36));
   for (const p of st.props) {
     if (sc.type === 'trace' && [sc.mover, sc.to].includes(p.k)) continue; // 길 위의 탈것·도착지는 길 폭에 맞춰요
+    if (sc.type === 'write' && (sc.mover === p.k || p.h <= Math.max(48, ((sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1) * u) + 3)) continue; // 글자를 안 가리게 줄일 수 있어요
     const s = (sc.props || []).find((x) => String(x.k || x.pic) === p.k)?.s || 1;
     const want = Math.max(48, s * u);
     if (Math.abs(p.h - want) > 3) rep.fail(`${at} 소품 '${p.k}' 크기 ${p.h}px (s=${s} → ${want.toFixed(0)}px 이어야 해요)`);
@@ -116,6 +117,19 @@ export function newTypes(sc) {
       for (let j = i + 1; j < boxes.length; j++) if (over(b, boxes[j], 2)) out.push('떠다니는 글자끼리 겹쳐요');
     });
     if (h && over(R(sign), h, 14)) out.push('팻말이 주인공과 겹쳐요');
+    return out;
+  }
+  if (sc.type === 'write') {
+    const wr = window.__QA.scene()?.write;
+    if (!wr) return ['글자가 없어요'];
+    if (wr.width < 52) out.push(`길 폭 ${wr.width}px (52 이상)`);
+    const r = wr.width / 2, pts = wr.lines.flat();
+    if (pts.some(([x, y]) => x - r < -1 || x + r > vw + 1 || y - r < -1 || y + r > vh + 1)) out.push('글자가 화면 밖으로 나가요');
+    const bars = [...document.querySelectorAll('.bar .btn, .bar .stat, .bar .dots')].filter((e) => !e.closest('[hidden]') && R(e).width).map(R);
+    if (pts.some(([x, y]) => bars.some((c) => over({ left: x - r, right: x + r, top: y - r, bottom: y + r }, c)))) out.push('글자가 위쪽 띠와 겹쳐요');
+    const things = [['주인공', h], ['팻말', R(document.querySelector('.write-sign'))],
+      ...(window.__QA.stage()?.props || []).filter((p) => p.k !== sc.mover).map((p) => [`소품 '${p.k}'`, { left: p.body.x, top: p.body.y, right: p.body.x + p.body.w, bottom: p.body.y + p.body.h }])];
+    for (const [name, o] of things) if (o && pts.some(([x, y]) => Math.hypot(Math.max(o.left + 8 - x, 0, x - o.right + 8), Math.max(o.top + 8 - y, 0, y - o.bottom + 8)) < r - 4)) out.push(`글자가 ${name}와 겹쳐요`);
     return out;
   }
   const t = window.__QA.scene()?.trace;
@@ -418,8 +432,8 @@ export default async function run({ browser, url, sink, part }) {
               if (cover > 0.25) { rep.fail(`${at}: 탈것이 주인공을 ${Math.round(cover * 100)}% 가려요 (25% 이하)`); bad++; }
             }
           }
-          if (c.sc.type === 'letter' || c.sc.type === 'trace') for (const m of await page.evaluate(newTypes, c.sc)) { rep.fail(`${at}: ${m}`); bad++; }
-          if (!['find', 'sort', 'count', 'pick', 'spell', 'letter', 'trace'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
+          if (['letter', 'trace', 'write'].includes(c.sc.type)) for (const m of await page.evaluate(newTypes, c.sc)) { rep.fail(`${at}: ${m}`); bad++; }
+          if (!['find', 'sort', 'count', 'pick', 'spell', 'letter', 'trace', 'write'].includes(c.sc.type)) for (const m of await goButton(page, vp, seen)) { rep.fail(`${at}: ${m}`); bad++; }
         }
       } catch (e) { rep.fail(`[${dev}] 소품 잘림 검사가 멈췄어요: ${e.message.split('\n')[0]}`); }
       await ctx.close();

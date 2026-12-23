@@ -86,6 +86,25 @@ export default {
     {
       bg: 'farm',
       props: [
+        { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
+        { pic: 'basket-apple', x: 86, y: 84, s: 0.6, ground: true },
+      ],
+      say: '소가 사과를 더 달래요. 사과 바구니를 가지러 가요!',
+      type: 'write',
+      letter: 'ㅅ',
+      name: '이건 시옷이에요.',
+      word: '사과',
+      pic: 'apple',
+      mover: 'host',
+      look: 'road',
+      ask: '손가락으로 사과 길을 따라가 볼까?',
+      hint: '반짝이는 곳부터 따라가요.',
+      praise: '우와! 두 갈래 길을 다 갔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '바구니를 싣고 소한테 왔어요!' },
+    },
+    {
+      bg: 'farm',
+      props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'cow', x: 44, y: 84, s: 1.0, ground: true },
         { pic: 'basket-apple', k: 'basket', x: 68, y: 84, s: 0.7, ground: true },

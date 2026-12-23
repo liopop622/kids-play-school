@@ -2,7 +2,8 @@
 import { Report, STRICT, MS } from './lib.mjs';
 import { collect, levelTexts, QUESTION_TYPES } from './collect.mjs';
 
-const TYPES_NOW = new Set(['story', 'pick', 'say', 'count', 'find', 'sort', 'spell', 'letter', 'trace']);   // 엔진이 지금 돌리는 유형
+import { STROKES } from '../../src/strokes.js';
+const TYPES_NOW = new Set(['story', 'pick', 'say', 'count', 'find', 'sort', 'spell', 'letter', 'trace', 'write']);   // 엔진이 지금 돌리는 유형
 const CATS = new Set(['vehicle', 'animal', 'food', 'body', 'color', 'shape', 'thing']);
 const ANIMS = new Set(['bounce', 'jump', 'wiggle', 'shake', 'spin', 'go']);
 const FX = new Set(['go', 'launch', 'splash', 'grow', 'fill']);
@@ -72,11 +73,11 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
   const tg = lv.tags || {};
   if (!['ko', 'en', 'num'].includes(tg.subject) || ![1, 2, 3].includes(tg.stage) || !Array.isArray(tg.items)) rep.fail(`${at}: tags {subject, stage 1~3, items[]} 필요`);
   const sc = lv.scenes || [];
-  // 글자 찾기·길 긋기(짧은 놀이)가 섞인 판은 장면이 8개까지
-  const mixed = sc.some((s) => s.type === 'letter' || s.type === 'trace');
+  // 글자 찾기·길 긋기·글자 따라 그리기(짧은 놀이)가 섞인 판은 장면이 8개까지
+  const mixed = sc.some((s) => ['letter', 'trace', 'write'].includes(s.type));
   if (mixed ? sc.length < 6 || sc.length > 8 : sc.length !== 6) rep.fail(`${at}: 장면 ${sc.length}개 (${mixed ? '6~8개' : '정확히 6개'})`);
-  // letter·trace 는 중간에 섞는 짧은 놀이라 문제 수(3~4)에서 빼고 세요
-  const q = sc.filter((s) => QUESTION_TYPES.has(s.type) && s.type !== 'letter' && s.type !== 'trace').length;
+  // letter·trace·write 는 중간에 섞는 짧은 놀이라 문제 수(3~4)에서 빼고 세요
+  const q = sc.filter((s) => QUESTION_TYPES.has(s.type) && !['letter', 'trace', 'write'].includes(s.type)).length;
   if (q < 3 || q > 4) rep.fail(`${at}: 문제 장면 ${q}개 (3~4개)`);
   sc.forEach((s, i) => {
     const a = `${at} 장면${i + 1}(${s.type})`;
@@ -231,6 +232,15 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
       if (!['road', 'water', 'stars'].includes(s.look)) rep.fail(`${a}: look '${s.look}' (road·water·stars)`);
       for (const k of ['mover', 'to']) if (isStr(s[k]) && !ks.has(s[k])) rep.fail(`${a}: ${k} '${s[k]}' 인 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
       if (s.mover === s.to) rep.fail(`${a}: mover 와 to 가 같아요`);
+      const m = ks.get(s.mover);
+      if (m && (m.hideBehind || m.on != null)) rep.fail(`${a}: mover 는 숨거나 타 있으면 안 돼요`);
+    }
+    if (s.type === 'write') {
+      for (const k of ['name', 'word', 'pic', 'ask', 'hint', 'praise', 'mover', 'letter']) if (!isStr(s[k])) rep.fail(`${a}: ${k} 없음`);
+      if (isStr(s.letter) && !Object.hasOwn(STROKES, s.letter)) rep.fail(`${a}: letter '${s.letter}' 는 strokes.js 에 없는 글자 (${Object.keys(STROKES).join(' ')})`);
+      else if (isStr(s.letter) && /[a-z]/.test(s.letter) !== (w.lang === 'en')) rep.fail(`${a}: letter '${s.letter}' 가 월드 언어(${w.lang})와 달라요`);
+      if (!['road', 'water', 'stars'].includes(s.look)) rep.fail(`${a}: look '${s.look}' (road·water·stars)`);
+      if (isStr(s.mover) && !ks.has(s.mover)) rep.fail(`${a}: mover '${s.mover}' 인 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
       const m = ks.get(s.mover);
       if (m && (m.hideBehind || m.on != null)) rep.fail(`${a}: mover 는 숨거나 타 있으면 안 돼요`);
     }

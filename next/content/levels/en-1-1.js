@@ -85,6 +85,25 @@ export default {
     {
       bg: 'under-sea',
       props: [
+        { pic: 'host', x: 12, y: 50, s: 0.8 },
+        { pic: 'crab', x: 86, y: 86, s: 0.6, ground: true },
+      ],
+      say: 'Crab wants to show you his path. It is round!',
+      type: 'write',
+      letter: 'c',
+      name: 'This is C.',
+      word: 'crab',
+      pic: 'crab',
+      mover: 'host',
+      look: 'water',
+      ask: 'Can you follow it with your finger?',
+      hint: 'Start at the sparkle.',
+      praise: 'Splash! What a nice curve!',
+      onCorrect: { anim: 'jump', target: 'host', say: 'Snip, snip! Crab claps for you.' },
+    },
+    {
+      bg: 'under-sea',
+      props: [
         { pic: 'host', k: 'host', x: 46, y: 50, s: 1.0 },
         { pic: 'fish', x: 22, y: 40, s: 0.6 },
         { pic: 'crab', x: 76, y: 86, s: 0.7, ground: true },

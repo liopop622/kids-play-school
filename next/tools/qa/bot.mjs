@@ -104,7 +104,7 @@ export class Bot {
   async idleGiveUp(idx, t0) {
     await this.waitFor(`장면${idx + 1} 3번 다시 말한 뒤 주인공이 대신 보여 주기(giveup)`, ({ i, t0 }) => window.__QA.log().events.some((e) => e.ev === 'giveup' && e.scene === i), { i: idx, t0 }, 10000);
     // 앞 giveup 과 이번 giveup 사이의 reprompt 만 셈(빠른 배율·부하에서 t0 가 흔들려도 맞게)
-    const n = await this.q(({ i }) => { const ev = window.__QA.log().events; const gi = ev.findIndex((e) => e.ev === 'giveup' && e.scene === i); let from = 0; for (let k = gi - 1; k >= 0; k--) if (ev[k].ev === 'giveup') { from = k + 1; break; } return ev.slice(from, gi).filter((e) => e.ev === 'reprompt').length; }, { i: idx });
+    const n = await this.q(({ i }) => { const ev = window.__QA.log().events; const gi = ev.findLastIndex((e) => e.ev === 'giveup' && e.scene === i); let from = 0; for (let k = gi - 1; k >= 0; k--) if (ev[k].ev === 'giveup') { from = k + 1; break; } return ev.slice(from, gi).filter((e) => e.ev === 'reprompt').length; }, { i: idx });
     if (n !== 3) throw new BotError(`${this.label}: 장면${idx + 1} 다시 말하기가 ${n}번 (정확히 3번 뒤 넘어가야 해요)`);
   }
 
@@ -123,7 +123,7 @@ export class Bot {
 
   // 정답 연출 확인: 문제 장면마다 'show' 기록이 있어야 하고, onCorrect 를 적었으면 그대로 해야 해요.
   async checkShow(i, sc, t0) {
-    if (!['pick', 'count', 'say', 'find', 'sort', 'spell', 'letter', 'trace'].includes(sc.type)) return;
+    if (!['pick', 'count', 'say', 'find', 'sort', 'spell', 'letter', 'trace', 'write'].includes(sc.type)) return;
     const shows = await this.q(({ i, t0 }) => window.__QA.log().events.filter((e) => e.ev === 'show' && e.scene === i), { i, t0 });
     const at = `${this.label}: 장면${i + 1}(${sc.type})`;
     if (!shows.length) throw new BotError(`${at} 정답 뒤 장면 연출(show)이 없었어요`);
@@ -140,7 +140,7 @@ export class Bot {
     if (!oc) return;
     const prob = [];
     if (oc.enter && s.enter !== String(oc.enter.k || oc.enter.pic)) prob.push(`enter ${s.enter} (적힌 값 ${oc.enter.k || oc.enter.pic})`);
-    if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && ['say', 'spell', 'letter', 'trace'].includes(sc.type))) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
+    if (oc.anim && s.anim !== oc.anim && !(oc.anim === 'board' && ['say', 'spell', 'letter', 'trace', 'write'].includes(sc.type))) prob.push(`anim ${s.anim} (적힌 값 ${oc.anim})`);
     if (oc.anim === 'board' && s.to !== String(oc.to ?? oc.target)) prob.push(`board 목표 ${s.to} (적힌 값 ${oc.to ?? oc.target})`);
     if (oc.anim === 'pop' && oc.target && s.actor !== String(oc.target)) prob.push(`pop 소품 ${s.actor} (적힌 값 ${oc.target})`);
     if ((oc.anim === 'pop' || oc.anim === 'jump') && typeof oc.to === 'string' && oc.to !== oc.target && s.to !== String(oc.to)) prob.push(`탈 곳 ${s.to} (적힌 값 ${oc.to})`);
@@ -316,6 +316,37 @@ export class Bot {
     await this.waitFor(`장면${i + 1} 길 끝까지 감`, (i) => { const s = window.__QA.scene(); return window.__QA.screen() !== 'play' || s.index !== i || s.trace?.progress >= 0.9 || s.phase === 'praise'; }, i, 6000);
   }
 
+  // 글자 따라 그리기. correct: 획마다 긋고 떼기. wrong: 마지막 점부터 누르기(대자마자 안 끝남) → 손 안 떼고 삐뚤빼뚤 계속.
+  // idle: 가만히 → 3번 권하고 주인공이 그림(별 없음)
+  async write(i, sc, t0) {
+    if (this.path === 'idle') { await this.idleGiveUp(i, t0); return; }
+    const info = () => this.q(() => window.__QA.scene()?.write);
+    const at = `${this.label}: 장면${i + 1}(write ${sc.letter})`;
+    const first = await info();
+    const L = first.lines, half = first.width / 2, m = this.page.mouse;
+    const jitter = this.path === 'wrong' ? half * 0.6 : 0;
+    if (this.path === 'wrong') {
+      await m.move(...L[0][L[0].length - 1]); await m.down(); await sleep(120); await m.up();
+      const c = await info();
+      if (c.stroke > 0 || c.at > 0.6) throw new BotError(`${at} 획 끝을 바로 눌렀는데 ${c.stroke + 1}번째 획 ${Math.round(c.at * 100)}% 까지 갔어요`);
+    }
+    let down = false;
+    for (let s = 0; s < L.length; s++) {
+      await this.waitFor(`장면${i + 1} ${s + 1}번째 획 차례`, ({ s, i }) => { const c = window.__QA.scene(); return c.index === i && c.write?.stroke === s && !c.write.busy; }, { s, i }, 6000);
+      const P = L[s];
+      await m.move(...P[0]);
+      if (!down) { await m.down(); down = true; }
+      for (let k = 0; k < P.length; k++) {
+        const j = jitter && k > 0 && k < P.length - 1 ? (k % 2 ? jitter : -jitter) : 0;
+        await m.move(P[k][0] + j * 0.7, P[k][1] + j * 0.7, { steps: 2 });
+        await sleep(16);
+      }
+      await this.waitFor(`장면${i + 1} ${s + 1}번째 획 끝`, ({ s, i }) => { const c = window.__QA.scene(); return window.__QA.screen() !== 'play' || c.index !== i || c.write?.done || c.write?.stroke > s; }, { s, i }, 6000);
+      if (this.path !== 'wrong') { await m.up(); down = false; }
+    }
+    if (down) await m.up();
+  }
+
   // 판 하나를 끝까지. 돌려줌: { problems, starsExpected }
   async playLevel(lv) {
     let starsExpected = 1; // 판 끝 별
@@ -370,6 +401,11 @@ export class Bot {
         await this.checkRules(` 장면${i + 1}`);
         await this.trace(i, sc, t0);
         if (this.path === 'idle') gaveScenes++; else starsExpected++;
+      } else if (type === 'write') {
+        await this.phase(i, ['ask']);
+        await this.checkRules(` 장면${i + 1}`);
+        await this.write(i, sc, t0);
+        if (this.path === 'idle') gaveScenes++; else starsExpected++;
       } else if (type === 'find' || type === 'sort' || type === 'spell') {
         await this.phase(i, ['ask']);
         await this.checkRules(` 장면${i + 1}`);
@@ -408,8 +444,15 @@ export class Bot {
         if (this.happy) { starsExpected++; }
         if (this.path === 'wrong') {
           // 조용함 → 한 번 더 권함 → 또 조용 → 넘어감(별 없음)
-          // 장면이 시작된 때(t0)부터 셈: 빠른 배율에선 봇이 보기 전에 듣기가 끝나 있기도 해요
-          const listens = () => this.q((t0) => window.__QA.log().events.filter((e) => e.ev === 'listen-start' && e.t >= t0).length, t0);
+          // 마지막 say-skip 에서 앞 장면의 기록이 나올 때까지 거슬러 셈: 빠른 배율에선 봇이 보기 전에 듣기가 끝나 있기도 해서 시각으로는 못 세요
+          const listens = () => this.q(() => {
+            const evs = window.__QA.log().events;
+            let k = evs.findLastIndex((e) => e.ev === 'say-skip'), n = 0;
+            if (k < 0) k = evs.length;
+            const before = ['shown', 'after-show', 'written', 'traced', 'star', 'giveup', 'complete', 'say-skip'];
+            while (--k >= 0 && !before.includes(evs[k].ev)) if (evs[k].ev === 'listen-start') n++;
+            return n;
+          });
           await this.waitFor(`장면${i + 1} 두 번 들어 보고 넘어감`, (i) => window.__QA.screen() !== 'play' || window.__QA.scene()?.index !== i || window.__QA.scene()?.phase === 'skip', i, 20000);
           const n = await listens();
           if (n < 1 || n > 2) throw new BotError(`${this.label}: 장면${i + 1} 소리가 없을 때 ${n}번 들었어요 (한 번 더 권하고 넘어가야 해서 최대 2번)`);

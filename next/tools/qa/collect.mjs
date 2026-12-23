@@ -20,6 +20,7 @@ export function levelTexts(lv) {
   (lv.scenes || []).forEach((s, i) => {
     const w = `장면${i + 1}`;
     add(w + '.say', s.say); add(w + '.ask', s.ask); add(w + '.hint', s.hint); add(w + '.praise', s.praise); add(w + '.word', s.word);
+    if (s.type === 'write') add(w + '.name', s.name);
     add(w + '.onCorrect.say', s.onCorrect?.say);
     // 글자 찾기의 글자는 names 의 말로 읽어요
     if (s.type === 'letter') Object.entries(s.names || {}).forEach(([k, t]) => add(`${w}.names.${k}`, t));
@@ -31,4 +32,4 @@ export function levelTexts(lv) {
   });
   return out;
 }
-export const QUESTION_TYPES = new Set(['pick', 'say', 'count', 'spell', 'sort', 'find', 'letter', 'trace']);
+export const QUESTION_TYPES = new Set(['pick', 'say', 'count', 'spell', 'sort', 'find', 'letter', 'trace', 'write']);

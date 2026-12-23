@@ -1,5 +1,5 @@
 // 이야기 플레이: 장면 6개, 위쪽 진행 점, 다시 듣기, 집 버튼은 길게 눌러야 나감.
-// 문제 유형: story · pick · say · count · find · sort(findsort.js) · spell(spell.js) · letter(letter.js) · trace(trace.js).
+// 문제 유형: story · pick · say · count · find · sort(findsort.js) · spell(spell.js) · letter(letter.js) · trace(trace.js) · write(write.js).
 // 공통 반응: 정답 = 칭찬 + 장면 움직임(onCorrect) + 별 1개 / 오답 = 흔들림 + "다시 해 볼까?"(감점 없음)
 //           2번 틀리면 정답 반짝 / 8초 무반응이면 문제 다시 말하기(최대 3번)
 // 무대: 세로는 화면 높이 약 62%, 보기 칸은 남은 공간 가운데. 소품 크기는 무대에 비례(style.css --u).
@@ -19,6 +19,7 @@ import { findType, sortType } from './findsort.js';
 import { spellType } from './spell.js';
 import { letterType } from './letter.js';
 import { traceType } from './trace.js';
+import { writeType } from './write.js';
 import { seatAt, seatStyle, isWheel, spinWheel, WHEEL_MS } from '../seats.js';
 
 export const IDLE_MS = 8000;
@@ -288,7 +289,7 @@ export default {
     // 큰 가로 화면은 캐릭터를 크게: 이야기·말하기 40%, 보기 카드가 있는 고르기 44%·세기 38%(그 무대는 카드 위까지라 낮아요).
     const wide = () => innerWidth > innerHeight && innerWidth >= 701 && innerHeight > 500;
     // '다음'·말하기 버튼이 나오는 장면(무대를 아래까지 쓰고 버튼은 화면 아래 가운데, style.css .over-tray)
-    const goScene = (sc) => !['find', 'sort', 'count', 'pick', 'spell', 'letter', 'trace'].includes(sc.type);
+    const goScene = (sc) => !['find', 'sort', 'count', 'pick', 'spell', 'letter', 'trace', 'write'].includes(sc.type);
     function sizeUnits(W, H) {
       const big = wide() && (goScene(st.sc) || innerHeight >= 701);
       let f = 0.3;
@@ -387,7 +388,7 @@ export default {
       const zone = goZone();
       const water = waterBand();
       for (const el of els) {
-        if (/\b(gone|landing|trace-spot|fx-\w+)\b/.test(el.className)) continue; // trace-spot: trace.js 가 길에 놓아요
+        if (/\b(gone|landing|trace-spot|write-aside|fx-\w+)\b/.test(el.className)) continue; // trace.js·write.js 가 직접 놓아요
         const b = visRect(el, w.id);
         if (!b.w) continue;
         const l = (b.x - sr.left) / f, r = l + b.w / f;
@@ -849,7 +850,7 @@ export default {
         else if (ctx.kind === 'pick') a = 'land';
         else a = 'cheer';
       }
-      if (a === 'board' && (!dest || ['spell', 'letter', 'trace'].includes(ctx.kind))) a = ctx.kind === 'pick' ? 'land' : 'cheer';
+      if (a === 'board' && (!dest || ['spell', 'letter', 'trace', 'write'].includes(ctx.kind))) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       if ((a === 'pop' || a === 'jump') && !actor) a = ctx.kind === 'pick' ? 'land' : 'cheer';
       let fxTarget = null;
       if (fx) fxTarget = dest || findK(oc?.target) || findK(oc?.to) || actor || (enterK && findK(enterK)) || propsEl.querySelector('.prop.is-host') || biggest();
@@ -1205,6 +1206,7 @@ export default {
       spell: (sc) => spellType({ ...env(), tray, fitHits, clampProps }, sc),
       letter: (sc) => letterType({ ...env(), chooseLoop, temp }, sc),
       trace: (sc) => traceType(env(), sc),
+      write: (sc) => writeType(env(), sc),
       async story(sc) {
         setLive({ phase: 'narrate' });
         setReplay(() => say(sc.say));
@@ -1523,11 +1525,11 @@ export default {
       // 세기 장면은 셀 물건과 같아 보이는 큰 장식(별 등)이 없는 배경으로(art scene(bg,{decor:false}))
       const noDecor = sc.type === 'count';
       // 보기 칸이 없는 유형은 세로에서 무대를 크게(style.css .no-tray)
-      const wideStage = ['find', 'sort', 'letter', 'trace'].includes(sc.type);
+      const wideStage = ['find', 'sort', 'letter', 'trace', 'write'].includes(sc.type);
       stage.parentElement.classList.toggle('no-tray', wideStage);
       stage.parentElement.classList.toggle('spell', sc.type === 'spell'); // 조각 자리(style.css .play-wrap.spell)
       // 가로 화면에서 보기 칸이 비는 유형은 무대를 넓게
-      stage.parentElement.classList.toggle('no-tray-l', (sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length)) || sc.type === 'letter' || sc.type === 'trace');
+      stage.parentElement.classList.toggle('no-tray-l', (sc.type === 'count' && !(Array.isArray(sc.choices) && sc.choices.length)) || sc.type === 'letter' || sc.type === 'trace' || sc.type === 'write');
       // 이야기·말하기: '다음'·말하기 버튼은 늘 화면 아래 가운데(폰 가로만 오른쪽 칸). style.css .over-tray
       stage.parentElement.classList.toggle('over-tray', goScene(sc));
       hostEl.style.left = hostEl.style.top = hostEl.style.width = '';

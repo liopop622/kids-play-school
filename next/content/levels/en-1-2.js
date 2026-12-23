@@ -68,6 +68,25 @@ export default {
     {
       bg: 'under-sea',
       props: [
+        { pic: 'turtle', x: 14, y: 50, s: 0.8 },
+        { pic: 'fish', x: 86, y: 30, s: 0.5 },
+      ],
+      say: 'Turtle swims down to look for Mommy. Swim, turtle!',
+      type: 'write',
+      letter: 't',
+      name: 'This is T.',
+      word: 'turtle',
+      pic: 'turtle',
+      mover: 'turtle',
+      look: 'water',
+      ask: 'Can you help Turtle swim this way?',
+      hint: 'Push with your finger.',
+      praise: 'You did it! Good swimming!',
+      onCorrect: { anim: 'jump', target: 'turtle', say: 'Turtle swims on. Paddle, paddle!' },
+    },
+    {
+      bg: 'under-sea',
+      props: [
         { pic: 'host', x: 18, y: 50, s: 1.0 },
         { pic: 'octopus', x: 66, y: 84, s: 0.7, ground: true, hideBehind: 'rock', peek: 0.12, coverS: 1.2 },
       ],

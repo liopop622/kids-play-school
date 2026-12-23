@@ -69,6 +69,25 @@ export default {
     {
       bg: 'town-road',
       props: [
+        { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
+        { pic: 'tree', x: 88, y: 80, s: 0.9, ground: true },
+      ],
+      say: '강아지가 창밖을 봐요. 어? 길이 기역 모양이에요!',
+      type: 'write',
+      letter: 'ㄱ',
+      name: '이건 기역이에요.',
+      word: '강아지',
+      pic: 'dog',
+      mover: 'host',
+      look: 'road',
+      ask: '손가락으로 따라가 볼까?',
+      hint: '반짝이는 곳부터 따라가요.',
+      praise: '부릉부릉! 끝까지 잘 달렸어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '강아지가 신나서 꼬리를 흔들어요. 멍멍!' },
+    },
+    {
+      bg: 'town-road',
+      props: [
         { pic: 'host', x: 18, y: 84, s: 1.0, ground: true },
         { pic: 'cat', x: 64, y: 84, s: 0.7, ground: true, hideBehind: 'box', peek: 0.06, coverS: 1.15 },
       ],
