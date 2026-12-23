@@ -84,6 +84,25 @@ export default {
     {
       bg: 'farm',
       props: [
+        { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
+        { pic: 'chick', x: 86, y: 86, s: 0.45, ground: true },
+      ],
+      say: '아기 병아리 소리예요. 소리 나는 쪽으로 가요!',
+      type: 'write',
+      letter: 'ㅏ',
+      name: '이건 아예요.',
+      word: '아기',
+      pic: 'chick',
+      mover: 'host',
+      look: 'road',
+      ask: '아기한테 가는 길을 따라가 볼까?',
+      hint: '손가락을 대고 살살 움직여요.',
+      praise: '빵빵! 살금살금 잘 왔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '삐약! 아기 병아리가 반가워해요.' },
+    },
+    {
+      bg: 'farm',
+      props: [
         { pic: 'host', x: 9, y: 84, s: 0.7, ground: true },
         { pic: 'hen', x: 50, y: 72, s: 1.1 },
         { pic: 'chick', x: 29, y: 84, s: 0.45, k: 'c1', ground: true },

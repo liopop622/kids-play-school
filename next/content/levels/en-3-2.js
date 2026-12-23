@@ -70,6 +70,25 @@ export default {
     {
       bg: 'island',
       props: [
+        { pic: 'pig', x: 14, y: 84, s: 0.9, ground: true },
+        { pic: 'basket-apple', x: 86, y: 84, s: 0.7, ground: true },
+      ],
+      say: 'Pig wants one more bite. Walk to the apples, Pig!',
+      type: 'write',
+      letter: 'p',
+      name: 'This is P.',
+      word: 'pig',
+      pic: 'pig',
+      mover: 'pig',
+      look: 'road',
+      ask: 'Can you walk with Pig on this path?',
+      hint: 'Push with your finger.',
+      praise: 'Oink! You walked so well!',
+      onCorrect: { anim: 'jump', target: 'pig', say: 'Munch, munch! A red apple for Pig.' },
+    },
+    {
+      bg: 'island',
+      props: [
         { pic: 'pig', x: 20, y: 84, s: 0.9, ground: true },
         { pic: 'basket-apple', x: 40, y: 84, s: 0.7, ground: true },
         { pic: 'bird', x: 89, y: 84, s: 0.8, ground: true },

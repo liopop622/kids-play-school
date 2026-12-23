@@ -86,6 +86,25 @@ export default {
     {
       bg: 'market',
       props: [
+        { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
+        { pic: 'cookie', x: 86, y: 86, s: 0.55, ground: true },
+      ],
+      say: '곰 아저씨가 쿠키를 더 구웠대요. 쿠키를 가지러 가요!',
+      type: 'write',
+      letter: 'ㅋ',
+      name: '이건 키읔이에요.',
+      word: '쿠키',
+      pic: 'cookie',
+      mover: 'host',
+      look: 'road',
+      ask: '쿠키 길을 손가락으로 따라가 볼까?',
+      hint: '손가락으로 천천히 밀어 줘요.',
+      praise: '킁킁! 쿠키 있는 데까지 잘 왔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '따끈따끈 쿠키를 실었어요!' },
+    },
+    {
+      bg: 'market',
+      props: [
         { pic: 'host', x: 9, y: 84, s: 0.7, ground: true },
         { pic: 'bear', x: 30, y: 84, s: 0.7, ground: true },
         { pic: 'cookie', x: 54, y: 84, s: 0.55, ground: true },

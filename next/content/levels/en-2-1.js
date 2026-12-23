@@ -86,6 +86,25 @@ export default {
     {
       bg: 'reef',
       props: [
+        { pic: 'bus-red', x: 14, y: 70, s: 1.0 },
+        { pic: 'shell', x: 86, y: 84, s: 0.9, ground: true },
+      ],
+      say: 'The big red bus drives to school. Hold on, fish!',
+      type: 'write',
+      letter: 'b',
+      name: 'This is B.',
+      word: 'bus',
+      pic: 'bus-red',
+      mover: 'bus-red',
+      look: 'water',
+      ask: 'Can you drive the bus with your finger?',
+      hint: 'Push with your finger.',
+      praise: 'Beep, beep! Great driving!',
+      onCorrect: { anim: 'jump', target: 'bus-red', say: 'School is very near now!' },
+    },
+    {
+      bg: 'reef',
+      props: [
         { pic: 'host', x: 12, y: 42, s: 0.9 },
         { pic: 'bus-red', x: 20, y: 70, s: 0.9 },
         { pic: 'shell', x: 86, y: 84, s: 1.3, ground: true, k: 'school' },

@@ -86,6 +86,25 @@ export default {
     {
       bg: 'reef',
       props: [
+        { pic: 'fish-red', x: 14, y: 50, s: 0.7 },
+        { pic: 'shell', x: 86, y: 84, s: 0.6, ground: true },
+      ],
+      say: 'Red Fish is going to the party. Swim with Red!',
+      type: 'write',
+      letter: 'r',
+      name: 'This is R.',
+      word: 'red',
+      pic: 'fish-red',
+      mover: 'fish-red',
+      look: 'water',
+      ask: 'Can you follow the way with your finger?',
+      hint: 'Start at the sparkle.',
+      praise: 'Wow! Red Fish made it!',
+      onCorrect: { anim: 'jump', target: 'fish-red', say: 'Red Fish is at the party. Hooray!' },
+    },
+    {
+      bg: 'reef',
+      props: [
         { pic: 'host', x: 14, y: 44, s: 1.0 },
         { pic: 'fish-red', x: 38, y: 40, s: 0.6 },
         { pic: 'fish-blue', x: 60, y: 30, s: 0.6 },

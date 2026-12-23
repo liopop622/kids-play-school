@@ -86,6 +86,25 @@ export default {
       type: 'story',
     },
     {
+      bg: 'farm-rain',
+      props: [
+        { pic: 'host', x: 12, y: 84, s: 0.8, ground: true },
+        { pic: 'cloud-rain', x: 84, y: 18, s: 0.8 },
+      ],
+      say: '구름이 빗방울을 뿌려요. 구름 아래 길을 달려요!',
+      type: 'write',
+      letter: 'ㄱ',
+      name: '이건 기역이에요.',
+      word: '구름',
+      pic: 'cloud',
+      mover: 'host',
+      look: 'road',
+      ask: '빗길을 손가락으로 따라가 볼까?',
+      hint: '손가락으로 천천히 밀어 줘요.',
+      praise: '첨벙! 빗길도 씩씩하게 갔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '빵빵이 바퀴에서 물이 튀어요!' },
+    },
+    {
       bg: 'farm-cloudy',
       props: [
         { pic: 'host', x: 14, y: 84, s: 0.75, ground: true },

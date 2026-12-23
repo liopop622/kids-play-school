@@ -61,6 +61,25 @@ export default {
     {
       bg: 'reef',
       props: [
+        { pic: 'fish-yellow', k: 'baby', x: 14, y: 55, s: 0.45 },
+        { pic: 'seaweed', x: 88, y: 84, s: 0.7, ground: true },
+      ],
+      say: 'Little Yellow Fish swims on. Swim and look for Mommy!',
+      type: 'write',
+      letter: 'f',
+      name: 'This is F.',
+      word: 'fish',
+      pic: 'fish-yellow',
+      mover: 'baby',
+      look: 'water',
+      ask: 'Can you help the little fish swim?',
+      hint: 'Go slow with your finger.',
+      praise: 'Swish, swish! What a good helper!',
+      onCorrect: { anim: 'jump', target: 'baby', say: 'The little fish swims to the rocks.' },
+    },
+    {
+      bg: 'reef',
+      props: [
         { pic: 'host', x: 10, y: 40, s: 0.8 },
         { pic: 'turtle', x: 24, y: 84, s: 0.65, ground: true, hideBehind: 'rock', peek: 0.3, coverS: 1.15, found: 'A turtle. That is not Mommy. Bye bye, turtle!' },
         { pic: 'octopus', x: 52, y: 84, s: 0.65, ground: true, hideBehind: 'bush-sea', peek: 0.15, coverS: 1.1, found: 'An octopus. That is not Mommy. Bye bye!' },

@@ -69,6 +69,25 @@ export default {
     {
       bg: 'island',
       props: [
+        { pic: 'key', x: 16, y: 70, s: 0.8 },
+        { pic: 'crab', x: 86, y: 86, s: 0.6, ground: true },
+      ],
+      say: 'The key wants to spin. Round and round it goes!',
+      type: 'write',
+      letter: 'o',
+      name: 'This is O.',
+      word: 'open',
+      pic: 'box',
+      mover: 'key',
+      look: 'stars',
+      ask: 'Can you make a big circle?',
+      hint: 'Go slow with your finger.',
+      praise: 'Whee! Round and round! So nice!',
+      onCorrect: { anim: 'jump', target: 'key', say: 'The key is ready. Now to the box!' },
+    },
+    {
+      bg: 'island',
+      props: [
         { pic: 'turtle', x: 12, y: 86, s: 0.7, ground: true },
         { pic: 'key', x: 50, y: 78, s: 0.7 },
         { pic: 'crab', x: 86, y: 86, s: 0.7, ground: true },
