@@ -67,7 +67,7 @@ export default {
       pic: 'duck',
       mover: 'host',
       look: 'stars',
-      ask: '오리처럼 굽은 길을 따라가 볼까?',
+      ask: '오리들이랑 별길을 따라가 볼까?',
       hint: '손가락으로 천천히 밀어 줘요.',
       praise: '삐삐! 구불 길을 살랑살랑 갔어요!',
       onCorrect: { anim: 'jump', target: 'host', say: '오리들이 꽥꽥! 신이 났어요.' },
