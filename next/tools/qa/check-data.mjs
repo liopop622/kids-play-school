@@ -238,7 +238,7 @@ function checkLevel(lv, id, w, r, rep, label, catOf) {
     if (s.type === 'write') {
       for (const k of ['name', 'word', 'pic', 'ask', 'hint', 'praise', 'mover', 'letter']) if (!isStr(s[k])) rep.fail(`${a}: ${k} 없음`);
       if (isStr(s.letter) && !Object.hasOwn(STROKES, s.letter)) rep.fail(`${a}: letter '${s.letter}' 는 strokes.js 에 없는 글자 (${Object.keys(STROKES).join(' ')})`);
-      else if (isStr(s.letter) && /[a-z]/.test(s.letter) !== (w.lang === 'en')) rep.fail(`${a}: letter '${s.letter}' 가 월드 언어(${w.lang})와 달라요`);
+      else if (isStr(s.letter) && !/^[1-9]$/.test(s.letter) && /[a-z]/.test(s.letter) !== (w.lang === 'en')) rep.fail(`${a}: letter '${s.letter}' 가 월드 언어(${w.lang})와 달라요`);
       if (!['road', 'water', 'stars'].includes(s.look)) rep.fail(`${a}: look '${s.look}' (road·water·stars)`);
       if (isStr(s.mover) && !ks.has(s.mover)) rep.fail(`${a}: mover '${s.mover}' 인 소품(k)이 없어요 (있는 것: ${[...ks.keys()].join(', ') || '없음'})`);
       const m = ks.get(s.mover);

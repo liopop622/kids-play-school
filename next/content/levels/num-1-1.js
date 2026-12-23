@@ -57,6 +57,25 @@ export default {
     {
       bg: 'launch-pad',
       props: [
+        { pic: 'host', k: 'host', x: 14, y: 84, s: 0.8, ground: true },
+        { pic: 'rocket', x: 90, y: 82, s: 0.9, ground: true },
+      ],
+      say: '로켓은 하나예요. 하늘에 숫자 일 별길이 떴어요!',
+      type: 'write',
+      letter: '1',
+      name: '이건 숫자 일이에요.',
+      word: '하나',
+      pic: 'rocket',
+      mover: 'host',
+      look: 'stars',
+      ask: '삐삐랑 별길을 따라가 볼까?',
+      hint: '반짝이는 곳부터 따라가요.',
+      praise: '삐삐! 쭉 내려왔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '별길이 반짝! 로켓도 반짝!' },
+    },
+    {
+      bg: 'launch-pad',
+      props: [
         { pic: 'host', x: 8, y: 84, s: 0.8, ground: true },
         { pic: 'rocket', x: 93, y: 82, s: 0.95, ground: true },
       ],

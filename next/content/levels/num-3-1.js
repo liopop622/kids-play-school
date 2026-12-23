@@ -65,6 +65,25 @@ export default {
     {
       bg: 'star-field',
       props: [
+        { pic: 'host', k: 'host', x: 14, y: 84, s: 0.8, ground: true },
+        { pic: 'train', x: 90, y: 84, s: 0.8, ground: true },
+      ],
+      say: '팔 번 기찻길이 별빛으로 나타났어요!',
+      type: 'write',
+      letter: '8',
+      name: '이건 숫자 팔이에요.',
+      word: '여덟',
+      pic: 'train',
+      mover: 'host',
+      look: 'stars',
+      ask: '기차가 갈 길을 먼저 가 볼까?',
+      hint: '반짝이는 곳부터 따라가요.',
+      praise: '칙칙! 빙글빙글 길을 다 돌았어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '이 길로 기차가 가면 되겠어요!' },
+    },
+    {
+      bg: 'star-field',
+      props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'train', x: 42, y: 84, s: 1.0, ground: true, tap: { say: ['칙칙! 이제 힘이 나요.', '친구들이 다 모였어요.', '별빛 길을 달릴 거예요.'], anim: 'bounce' } },
         { pic: 'num-7', x: 66, y: 36, s: 0.7, tap: { say: ['이건 숫자 칠이에요.', '병아리는 일곱 마리!'], anim: 'spin' } },

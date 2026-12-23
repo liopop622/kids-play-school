@@ -77,6 +77,25 @@ export default {
     {
       bg: 'star-field',
       props: [
+        { pic: 'host', k: 'host', x: 14, y: 84, s: 0.8, ground: true },
+        { pic: 'bear', x: 90, y: 84, s: 0.65, ground: true },
+      ],
+      say: '곰의 소풍 자리는 구 번! 별길을 따라가요.',
+      type: 'write',
+      letter: '9',
+      name: '이건 숫자 구예요.',
+      word: '아홉',
+      pic: 'bear',
+      mover: 'host',
+      look: 'stars',
+      ask: '친구들이랑 소풍 길을 가 볼까?',
+      hint: '손가락을 대고 살살 움직여요.',
+      praise: '삐삐! 동그라미 돌고 쭉 내려왔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '저기 돗자리가 보여요!' },
+    },
+    {
+      bg: 'star-field',
+      props: [
         { pic: 'host', x: 14, y: 84, s: 0.9, ground: true },
         { pic: 'bear', x: 40, y: 84, s: 0.8, ground: true, tap: { say: ['고마워! 짐이 다 정리됐어.', '여기에 자리를 펼게.', '같이 앉자.'], anim: 'jump' } },
         { pic: 'cookie', x: 62, y: 84, s: 0.5, ground: true, tap: { say: ['바삭바삭 쿠키예요.', '달콤한 냄새가 나요.', '아직 먹지 말아요.'], anim: 'spin' } },

@@ -81,6 +81,25 @@ export default {
     },
     {
       bg: 'moon-town',
+      props: [
+        { pic: 'host', k: 'host', x: 14, y: 84, s: 0.8, ground: true },
+        { pic: 'bear', x: 90, y: 84, s: 0.65, ground: true },
+      ],
+      say: '쿠키 다섯! 달에 숫자 오 별길이 생겼어요.',
+      type: 'write',
+      letter: '5',
+      name: '이건 숫자 오예요.',
+      word: '다섯',
+      pic: 'cookie',
+      mover: 'host',
+      look: 'stars',
+      ask: '곰돌이 생일 길을 따라가 볼까?',
+      hint: '손가락을 대고 살살 움직여요.',
+      praise: '와! 별길 끝까지 갔어요!',
+      onCorrect: { anim: 'jump', target: 'host', say: '길 끝에 빨간 것이 보여요. 뭘까요?' },
+    },
+    {
+      bg: 'moon-town',
       // 세는 동안 가운데를 비우고, 정답 뒤 곰이 케이크 옆으로 와요(얼굴은 안 가림)
       props: [
         { pic: 'host', x: 7, y: 84, s: 0.65, ground: true },
