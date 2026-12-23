@@ -48,6 +48,7 @@ export async function writeType(env, sc) {
   if (!mover || !data) return; // 데이터 검사가 잡아요
   const look = ['road', 'water', 'stars'].includes(sc.look) ? sc.look : 'road';
   const unit = data.map(sample);
+  const digit = /^[0-9]$/.test(sc.letter);
   const n = unit.length;
   const xs = unit.flat().map((q) => q[0]), ys = unit.flat().map((q) => q[1]);
   const bx = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
@@ -170,8 +171,11 @@ export async function writeType(env, sc) {
       else if (look === 'water') html += path('t-mark', 5, d, 'stroke-dasharray="22 30"');
       else {
         const gap = Math.max(1, Math.round((rw * 0.9) / STEP)), r = rw * 0.17;
+        const placed = [];
         for (let i = gap; i < pts.length - 3; i += gap) {
           const [x, y] = pts[i];
+          // 숫자의 길이 겹치는 곳(3·6·8·9)에는 별을 하나만
+          if (digit) { if (placed.some(([a, b]) => Math.hypot(x - a, y - b) < r * 1.8)) continue; placed.push([x, y]); }
           const star = Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.48 : r; return `${(x + Math.cos(a) * rr).toFixed(1)},${(y + Math.sin(a) * rr).toFixed(1)}`; }).join(' ');
           html += `<polygon class="t-star" data-len="${i * STEP}" points="${star}"/>`;
         }
@@ -236,7 +240,12 @@ export async function writeType(env, sc) {
   function aim() {
     const { pts } = strokes[cur];
     let best = idxAt(p), bd = Infinity;
-    for (let i = best, to = idxAt(p + Math.max(rw * 2, 100)); i <= to; i++) { const d = Math.hypot(pts[i][0] - finger.x, pts[i][1] - finger.y); if (d < bd) { bd = d; best = i; } }
+    for (let i = best, to = idxAt(p + Math.max(rw * 2, 100)); i <= to; i++) {
+      const d = Math.hypot(pts[i][0] - finger.x, pts[i][1] - finger.y);
+      if (d < bd) { bd = d; best = i; }
+      // 숫자는 길이 제 자신과 만나요(6·8·9·3). 가까운 점을 이미 찾았는데 길이 손가락에서 멀어지면 거기서 멈춰, 건너편 가지로 넘어가지 않게.
+      else if (digit && bd < rw * 0.6 && d > bd + rw * 0.35) break;
+    }
     return { len: best * STEP, d: bd };
   }
   function tick(now) {
