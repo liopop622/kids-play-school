@@ -274,6 +274,17 @@ function balloon() {
   return K.svg(s);
 }
 
+// 우산: 빨강·노랑 칸 우산, 파란 갈고리 손잡이
+function umbrella() {
+  const K = kit3('p6umbrella');
+  let s = shadow(K, 104, 178, 40);
+  s += ln('M100 24 L100 156 C100 178 130 178 130 156', K.down('blue'), 10) + rc(96, 8, 8, 20, 4, K.down('blue'));
+  s += pa('M12 100 C14 48 54 20 100 20 C146 20 186 48 188 100 C176 88 158 88 146 100 C134 88 114 88 100 100 C86 88 66 88 54 100 C42 88 24 88 12 100 Z', K.down('red'));
+  s += pa('M54 100 C58 58 76 30 100 20 C124 30 142 58 146 100 C134 88 114 88 100 100 C86 88 66 88 54 100 Z', K.down('yellow'));
+  s += gloss(44, 58, 15, 7, -44, 0.85) + gloss(88, 46, 6, 12, 18, 0.7);
+  return K.svg(s);
+}
+
 function basket() {
   const K = kit3('p6basket');
   let s = shadow(K, 100, 175, 82);
@@ -519,6 +530,6 @@ function shell() {
 
 export const PICS6 = {
   airplane, boat, firetruck, rocket, train, truck, 'bus-blue': busBlue, 'bus-red': busRed,
-  apple, banana, cake, 'cake-full': cakeFull, cookie, strawberry, ball, balloon, basket, 'basket-empty': () => basketEmpty(), 'basket-star': basketStar, box, house, star,
+  apple, banana, cake, 'cake-full': cakeFull, cookie, strawberry, ball, balloon, umbrella, basket, 'basket-empty': () => basketEmpty(), 'basket-star': basketStar, box, house, star,
   bush, cloud, 'cloud-big': cloud, moon, 'moon-sad': moonSad, 'moon-sleep': moonSleep, palm, rock, seaweed, shell, sun, tree, wave,
 };
