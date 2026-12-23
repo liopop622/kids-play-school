@@ -82,7 +82,7 @@ export default {
       look: 'road',
       ask: '손가락으로 따라가 볼까?',
       hint: '반짝이는 곳부터 따라가요.',
-      praise: '부릉! 기역 길을 잘 달렸어요!',
+      praise: '부릉부릉! 끝까지 잘 달렸어요!',
       onCorrect: { anim: 'jump', target: 'host', say: '강아지가 신나서 꼬리를 흔들어요. 멍멍!' },
     },
     {

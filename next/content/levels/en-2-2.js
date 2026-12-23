@@ -99,7 +99,7 @@ export default {
       look: 'water',
       ask: 'Can you follow the way with your finger?',
       hint: 'Start at the sparkle.',
-      praise: 'Wow! Red Fish made it!',
+      praise: 'Red Fish swims so fast!',
       onCorrect: { anim: 'jump', target: 'fish-red', say: 'Red Fish is at the party. Hooray!' },
     },
     {

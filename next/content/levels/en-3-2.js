@@ -83,7 +83,7 @@ export default {
       look: 'road',
       ask: 'Can you walk with Pig on this path?',
       hint: 'Push with your finger.',
-      praise: 'Oink! You walked so well!',
+      praise: 'Yay! You walked with Pig!',
       onCorrect: { anim: 'jump', target: 'pig', say: 'Munch, munch! A red apple for Pig.' },
     },
     {

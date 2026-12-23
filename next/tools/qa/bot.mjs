@@ -104,7 +104,7 @@ export class Bot {
   async idleGiveUp(idx, t0) {
     await this.waitFor(`장면${idx + 1} 3번 다시 말한 뒤 주인공이 대신 보여 주기(giveup)`, ({ i, t0 }) => window.__QA.log().events.some((e) => e.ev === 'giveup' && e.scene === i), { i: idx, t0 }, 10000);
     // 앞 giveup 과 이번 giveup 사이의 reprompt 만 셈(빠른 배율·부하에서 t0 가 흔들려도 맞게)
-    const n = await this.q(({ i }) => { const ev = window.__QA.log().events; const gi = ev.findIndex((e) => e.ev === 'giveup' && e.scene === i); let from = 0; for (let k = gi - 1; k >= 0; k--) if (ev[k].ev === 'giveup') { from = k + 1; break; } return ev.slice(from, gi).filter((e) => e.ev === 'reprompt').length; }, { i: idx });
+    const n = await this.q(({ i }) => { const ev = window.__QA.log().events; const gi = ev.findLastIndex((e) => e.ev === 'giveup' && e.scene === i); let from = 0; for (let k = gi - 1; k >= 0; k--) if (ev[k].ev === 'giveup') { from = k + 1; break; } return ev.slice(from, gi).filter((e) => e.ev === 'reprompt').length; }, { i: idx });
     if (n !== 3) throw new BotError(`${this.label}: 장면${idx + 1} 다시 말하기가 ${n}번 (정확히 3번 뒤 넘어가야 해요)`);
   }
 
@@ -444,8 +444,15 @@ export class Bot {
         if (this.happy) { starsExpected++; }
         if (this.path === 'wrong') {
           // 조용함 → 한 번 더 권함 → 또 조용 → 넘어감(별 없음)
-          // 장면이 시작된 때(t0)부터 셈: 빠른 배율에선 봇이 보기 전에 듣기가 끝나 있기도 해요
-          const listens = () => this.q((t0) => window.__QA.log().events.filter((e) => e.ev === 'listen-start' && e.t >= t0).length, t0);
+          // 마지막 say-skip 에서 앞 장면의 기록이 나올 때까지 거슬러 셈: 빠른 배율에선 봇이 보기 전에 듣기가 끝나 있기도 해서 시각으로는 못 세요
+          const listens = () => this.q(() => {
+            const evs = window.__QA.log().events;
+            let k = evs.findLastIndex((e) => e.ev === 'say-skip'), n = 0;
+            if (k < 0) k = evs.length;
+            const before = ['shown', 'after-show', 'written', 'traced', 'star', 'giveup', 'complete', 'say-skip'];
+            while (--k >= 0 && !before.includes(evs[k].ev)) if (evs[k].ev === 'listen-start') n++;
+            return n;
+          });
           await this.waitFor(`장면${i + 1} 두 번 들어 보고 넘어감`, (i) => window.__QA.screen() !== 'play' || window.__QA.scene()?.index !== i || window.__QA.scene()?.phase === 'skip', i, 20000);
           const n = await listens();
           if (n < 1 || n > 2) throw new BotError(`${this.label}: 장면${i + 1} 소리가 없을 때 ${n}번 들었어요 (한 번 더 권하고 넘어가야 해서 최대 2번)`);

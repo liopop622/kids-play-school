@@ -80,7 +80,7 @@ export default {
       pic: 'box',
       mover: 'key',
       look: 'stars',
-      ask: 'Can you make a big circle?',
+      ask: 'Let us make a big, big circle!',
       hint: 'Go slow with your finger.',
       praise: 'Whee! Round and round! So nice!',
       onCorrect: { anim: 'jump', target: 'key', say: 'The key is ready. Now to the box!' },

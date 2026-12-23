@@ -80,9 +80,9 @@ export default {
       pic: 'duck',
       mover: 'boat',
       look: 'water',
-      ask: 'Can you sail the boat with your finger?',
+      ask: 'Can you help the boat go?',
       hint: 'Start at the sparkle.',
-      praise: 'Quack! You are a good sailor!',
+      praise: 'Quack, quack! Good sailing!',
       onCorrect: { anim: 'jump', target: 'boat', say: 'Duck is closer to Mommy now.' },
     },
     {
