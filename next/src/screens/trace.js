@@ -6,16 +6,15 @@
 import { h, tap, anim } from '../ui.js';
 import * as audio from '../audio.js';
 import { bodyRect, bodyOf } from '../bbox.js';
-import { T, wait } from '../timing.js';
+import { wait } from '../timing.js';
 import { ev } from '../qalog.js';
 import { common } from './findsort.js';
+import { aside, handDemo, oneFinger } from './follow.js';
 
 export const GOAL = 0.9;      // 이만큼 가면 성공
 const MAX_TILT = 20;
 const STEP = 4;               // 길 위 점 간격(px)
 const NS = 'http://www.w3.org/2000/svg';
-const HAND = '<svg viewBox="0 0 100 100"><path d="M38 6c6 0 9 4 9 10v28l4-1c2-6 14-6 15 1 4-4 13-2 13 5 6-3 13 1 13 8v14c0 17-11 27-27 27H53c-10 0-16-4-22-12L13 62c-4-6 4-13 10-8l8 8V16c0-6 2-10 7-10z" fill="#FFE0C2" stroke="#7A4A2B" stroke-width="4" stroke-linejoin="round"/></svg>';
-
 // 길 모양: u(0~1, 출발→도착) → [앞으로 간 비율, 옆으로 벗어난 양(-1~1)]
 function shape(kind, u, tall) {
   if (kind === 'hill') return [u, -Math.sin(Math.PI * u)];
@@ -57,7 +56,7 @@ export async function traceType(env, sc) {
   svg.setAttribute('aria-hidden', 'true');
   propsEl.prepend(svg);
 
-  let pts = [], total = 1, rw = 96, box = 120, p = 0, done = false, flipX = false, fill = null, demoing = null, spoken = 0;
+  let pts = [], total = 1, rw = 96, box = 120, p = 0, done = false, flipX = false, fill = null;
   const idxAt = (len) => Math.max(0, Math.min(pts.length - 1, Math.round(len / STEP)));
   const at = (len) => pts[idxAt(len)];
 
@@ -126,38 +125,17 @@ export async function traceType(env, sc) {
     Object.assign(goal.style, { left: (gx - gs / 2).toFixed(1) + 'px', top: gtop.toFixed(1) + 'px', height: gs.toFixed(1) + 'px' });
     mover.style.height = box.toFixed(1) + 'px';
     place();
-    aside(W, H);
+    const others = [...propsEl.querySelectorAll('.prop:not(.trace-spot):not(.gone)')];
+    if (others.length) {
+      const sr = stage.getBoundingClientRect(), f = sr.width / W || 1;
+      const rel = (el) => { const b = bodyRect(el, w.id); return { l: (b.x - sr.left) / f, t: (b.y - sr.top) / f, w: b.w / f, h: b.h / f }; };
+      const taken = [goal, ...(hostEl.hidden ? [] : [hostEl])].map((el) => (el === hostEl ? { l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : rel(el)));
+      const first = pts[0];
+      taken.push({ l: first[0] - box / 2, t: first[1] - box * 0.6, w: box, h: box * 0.8 });
+      aside({ stage, others, w, pts, rw, taken, W, H });
+    }
     fitHit();
     setLive({ trace: live() });
-  }
-
-  // 나머지 소품(장식·서 있는 주인공)은 길을 덮지 않는 가까운 자리로
-  function aside(W, H) {
-    const others = [...propsEl.querySelectorAll('.prop:not(.trace-spot):not(.gone)')];
-    if (!others.length) return;
-    const sr = stage.getBoundingClientRect(), f = sr.width / W || 1;
-    const rel = (el) => { const b = bodyRect(el, w.id); return { l: (b.x - sr.left) / f, t: (b.y - sr.top) / f, w: b.w / f, h: b.h / f }; };
-    const taken = [goal, ...(hostEl.hidden ? [] : [hostEl])].map((el) => (el === hostEl ? { l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : rel(el)));
-    const first = pts[0];
-    taken.push({ l: first[0] - box / 2, t: first[1] - box * 0.6, w: box, h: box * 0.8 });
-    for (const el of others) {
-      el.style.translate = '';
-      const b = rel(el);
-      const cost = (l, t) => {
-        let c = 0;
-        for (let i = 0; i < pts.length; i += 3) { const [x, y] = pts[i]; const dx = Math.max(l - x, 0, x - l - b.w), dy = Math.max(t - y, 0, y - t - b.h); if (Math.hypot(dx, dy) < rw / 2) c += 100; }
-        for (const o of taken) c += Math.max(0, Math.min(l + b.w, o.l + o.w) - Math.max(l, o.l)) * Math.max(0, Math.min(t + b.h, o.t + o.h) - Math.max(t, o.t)) / 20;
-        return c;
-      };
-      let best = { l: b.l, t: b.t, c: cost(b.l, b.t), d: 0 };
-      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) {
-        const l = 4 + ((W - b.w - 8) * i) / 8, t = 4 + ((H - b.h - 8) * j) / 8;
-        const c = cost(l, t), d = Math.hypot(l - b.l, t - b.t);
-        if (c < best.c - 1 || (c <= best.c + 1 && d < best.d)) best = { l, t, c, d };
-      }
-      el.style.translate = `${(best.l - b.l).toFixed(1)}px ${(best.t - b.t).toFixed(1)}px`;
-      taken.push({ l: best.l, t: best.t, w: b.w, h: b.h });
-    }
   }
 
   const d = (list) => 'M' + list.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
@@ -235,7 +213,7 @@ export async function traceType(env, sc) {
   }
 
   // ---- 손가락 ----
-  let finger = null, pointer = null, raf = 0, last = 0;
+  let finger = null, raf = 0, last = 0;
   // 손가락에서 가장 가까운 길 위 점(앞쪽만). 바로 앞 구간(길 폭 2배) 안을 먼저 봐요(고리에서 길을 건너뛰지 않게).
   function aim() {
     const nearest = (from, to) => {
@@ -259,59 +237,41 @@ export async function traceType(env, sc) {
     if (p >= total * GOAL) return arrive();
     raf = requestAnimationFrame(tick);
   }
-  const point = (e) => { const r = stage.getBoundingClientRect(), f = r.width / (stage.clientWidth || 1) || 1; return { x: (e.clientX - r.left) / f, y: (e.clientY - r.top) / f }; };
-  function down(e) {
-    if (pointer != null || done || ui.over || !ready || e.button > 0 || e.target.closest('.stage-host')) return; // 두 번째 손가락은 무시
-    e.preventDefault();
-    pointer = e.pointerId;
-    finger = point(e);
-    try { stage.setPointerCapture(e.pointerId); } catch { /* */ }
-    stopDemo();
-    ui.pause();
-    ev('tap', { id: 'trace', drag: true });
-    last = performance.now();
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-  const move = (e) => { if (e.pointerId === pointer) finger = point(e); };
-  function up(e) {
-    if (e.pointerId !== pointer) return;
-    if (e.type === 'pointerup' && finger) finger = point(e);
-    pointer = null;
-    finger = null;
-    cancelAnimationFrame(raf);
-    raf = 0;
-    if (!done) { setLive({ trace: live() }); ui.arm(); }
-  }
-  stage.addEventListener('pointerdown', down);
-  stage.addEventListener('pointermove', move);
-  stage.addEventListener('pointerup', up);
-  stage.addEventListener('pointercancel', up);
-  const block = (e) => e.preventDefault(); // 긋는 동안 화면이 밀리지 않게(iOS)
-  stage.addEventListener('touchmove', block, { passive: false });
+  const release = oneFinger(stage, {
+    down: {
+      can: (e) => !done && !ui.over && ready && !(e.button > 0) && !e.target.closest('.stage-host'),
+      run(q) {
+        finger = q;
+        stopDemo();
+        ui.pause();
+        ev('tap', { id: 'trace', drag: true });
+        last = performance.now();
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+    },
+    move: (q) => { finger = q; },
+    up() {
+      finger = null;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (!done) { setLive({ trace: live() }); ui.arm(); }
+    },
+  });
   const off = () => {
     cancelAnimationFrame(raf);
     stopDemo();
-    stage.removeEventListener('pointerdown', down);
-    stage.removeEventListener('pointermove', move);
-    stage.removeEventListener('pointerup', up);
-    stage.removeEventListener('pointercancel', up);
-    stage.removeEventListener('touchmove', block);
+    release();
     stage.classList.remove('tracing');
   };
   signal.addEventListener('abort', off, { once: true });
 
   // ---- 시범: 손가락 그림이 길을 한 번 지나가요 ----
-  function stopDemo() { demoing?.cancel(); overlay.querySelector('.trace-hand')?.remove(); demoing = null; }
+  const hand = handDemo(overlay);
+  function stopDemo() { hand.stop(); }
   function demo() {
     if (done || finger) return;
-    stopDemo();
-    const hand = h('div', { class: 'trace-hand', html: HAND });
-    overlay.append(hand);
     const from = idxAt(p), n = 30;
-    const frames = Array.from({ length: n + 1 }, (_, k) => { const q = pts[Math.round(from + ((pts.length - 1 - from) * k) / n)]; return { translate: `${(q[0] - 27).toFixed(1)}px ${(q[1] - 5).toFixed(1)}px` }; });
-    demoing = hand.animate(frames, { duration: T(2400), easing: 'ease-in-out', fill: 'forwards' });
-    const mine = demoing;
-    mine.finished.then(() => { if (demoing === mine) stopDemo(); }, () => {});
+    hand.play(Array.from({ length: n + 1 }, (_, k) => pts[Math.round(from + ((pts.length - 1 - from) * k) / n)]));
   }
 
   // 주인공이 혼자 데려가요

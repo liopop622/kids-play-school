@@ -59,8 +59,9 @@ function walk(world, lang, node, where, key = '') {
       for (const [ch, t] of Object.entries(v || {})) add(world, lang, t, `${w}.${ch}`);
       continue;
     }
+    // 글자 따라 그리기: name(글자 이름 문장)은 읽어요
     if (typeof v === 'string') {
-      if (SPOKEN.has(k)) add(world, lang, v, w);
+      if (SPOKEN.has(k) || (k === 'name' && node.type === 'write')) add(world, lang, v, w);
       else if (!SILENT.has(k)) unknown.push(w + ' = ' + JSON.stringify(v));
     } else walk(world, lang, v, w, k);
   }

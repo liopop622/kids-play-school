@@ -716,6 +716,22 @@ body.speaking :is(.stage-host > .host-art, .prop.is-host .inner, .passenger[data
 .prop.trace-mover.fx-go > .peek { transition: transform 1.25s cubic-bezier(.55,0,.85,.35); }
 .prop.trace-mover > .hit { transform: translate(-50%, -50%); }
 .trace-hand { position: absolute; left: 0; top: 0; width: 76px; height: 76px; z-index: 4; filter: drop-shadow(0 4px 6px rgba(43,36,64,.4)); pointer-events: none !important; }
+/* 글자 따라 그리기(write.js): 옅은 글자 전체 → 지금 획만 밝게 → 마친 획은 색 */
+.write-road.road .t-ghost { stroke: #DCD9E8; } .write-road.water .t-ghost { stroke: #D3EEFA; } .write-road.stars .t-ghost { stroke: #D5CFF2; }
+.write-road.road .t-done { stroke: #FFA630; } .write-road.water .t-done { stroke: #1F6FD6; } .write-road.stars .t-done { stroke: #8D5BE8; }
+.write-road { filter: drop-shadow(0 5px 6px rgba(43,36,64,.35)); }
+.write-road .t-edge { stroke: #fff; opacity: 1; filter: none; }
+.write-road.done { animation: write-pop .8s cubic-bezier(.3,1.6,.5,1) 1; filter: drop-shadow(0 0 14px #FFD83C) drop-shadow(0 0 4px #FFD83C); }
+@keyframes write-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.write-start { position: absolute; z-index: 2; box-sizing: border-box; border-radius: 50%; border: 6px solid var(--gold); box-shadow: 0 0 0 3px #fff, 0 0 16px 6px rgba(255,201,60,.8); pointer-events: none !important; animation: write-blink 1s ease-in-out infinite; }
+.write-start[hidden] { display: none; }
+@keyframes write-blink { 0%, 100% { transform: scale(.88); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+.write-sign { position: absolute; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.write-sign .sign-pic { width: var(--sw, 72px); height: var(--sw, 72px); padding: 8px; border: 4px solid #6E431F; border-radius: 16px; background: #FFF6DD; box-shadow: 0 5px 0 rgba(43,36,64,.28); }
+.write-sign::after { content: ''; width: calc(var(--sw, 72px) * .2); height: calc(var(--sw, 72px) * .3); background: #8A5A2E; border: 3px solid #6E431F; border-top: 0; border-radius: 0 0 6px 6px; }
+.write-sign .sign-pic > svg { width: 100%; height: 100%; display: block; }
+.write-sign.got .sign-pic { background: var(--gold); box-shadow: 0 0 0 4px #fff, 0 0 18px 6px rgba(255,201,60,.85); }
+.write-dot { position: absolute; width: 90px; height: 90px; transform: translate(-50%, -50%); pointer-events: none; }
 .letter-art .letter-char.jamo { font-size: calc(var(--d) * .78); }
 .letter-art .letter-char.lower { font-size: calc(var(--d) * .66); }
 .letter-float.star .letter-char.jamo { font-size: calc(var(--d) * .6); }
