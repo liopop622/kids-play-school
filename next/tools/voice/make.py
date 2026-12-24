@@ -14,12 +14,11 @@
 import argparse, glob, hashlib, json, os, subprocess, sys, tempfile, time
 import numpy as np
 
-VOICE = {  # 월드별 나레이터: (목소리 스타일, 말 빠르기 — Supertonic 기본 1.05, 작을수록 느림)
-    'ko': ('F2', 0.90),   # 빵빵 마을 · 꼬마 버스 빵빵이: 밝은 여자 목소리
-    'en': ('F4', 0.85),   # 영어 바다 · 돌고래 돌돌이: 밝은 영어 목소리 (영어로만)
-    'num': ('M1', 0.90),  # 숫자 우주 · 로봇 삐삐: 가벼운 남자 목소리
-}
-STEPS = 16          # 품질 단계 (높을수록 좋고 느림)
+import engines
+
+# 월드별 나레이터(엔진·목소리·빠르기)는 voices.json 에서 바꿔요. 바꾸면 그 월드 문장만 다시 만들어져요.
+VOICE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voices.json')))
+STEPS = engines.STEPS
 LUFS = -16.0        # 음량 표준화 목표 (모바일 음성 표준 근처)
 PEAK_DB = -2.0      # 샘플 피크 상한
 LEAD_MS, TAIL_MS = 40, 120   # 다듬은 뒤 앞뒤에 남길 무음
@@ -40,8 +39,16 @@ OUT = os.path.join(NEXT, 'voice')
 
 
 def cfg_sig(world):
-    v, s = VOICE[world]
-    return f'{CFG_VER}|{v}|{s}|{STEPS}|{LUFS}|{PEAK_DB}|{LEAD_MS}|{TAIL_MS}|{SR_OUT}|{KBPS}'
+    c = VOICE[world]
+    v, s = c['voice'], c['speed']
+    pre = '' if c['engine'] == 'supertonic2' else c['engine'] + '|'  # 2는 예전 지문과 같아야 다시 만들지 않아요
+    return pre + f'{CFG_VER}|{v}|{s}|{STEPS}|{LUFS}|{PEAK_DB}|{LEAD_MS}|{TAIL_MS}|{SR_OUT}|{KBPS}'
+
+
+def is_locked(st, world):
+    """승인된 녹음은 목소리(엔진·음성·빠르기)가 그대로인 한 --force 로도 다시 만들지 않아요."""
+    c = VOICE[world]
+    return bool(st) and st.get('status') == 'approved' and st.get('voice') == [c['engine'], c['voice'], c['speed']]
 
 
 def spoken(text):
@@ -50,11 +57,13 @@ def spoken(text):
     return text
 
 
-def variants(text, lang):
+def variants(text, lang, engine='supertonic2'):
     """읽을 문장 후보. Supertonic 2는 영어 문장 맨 앞의 짧은 감탄("Splash!", "Yes!", "Beep, beep!")이나
     반복 낱말을 빼먹는 일이 잦아요. 그래서 원문과 함께 '!'/'?' 뒤를 쉼표로 이은 판도 후보로 번갈아 만들어요
     (화면 글자·키는 그대로, 소리만 조금 덜 끊어 읽음). 받아쓰기 점수로 더 나은 쪽을 골라요."""
     import re
+    if engine != 'supertonic2':
+        return [text]  # SPOKEN 과 쉼표 판은 Supertonic 2 의 버릇에 맞춘 것
     t = spoken(text)
     out = [t]
     if lang == 'en' and re.search(r'[!?]\s+\S', t):
@@ -172,8 +181,10 @@ def trim_and_level(w, sr):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--model', required=True)
-    ap.add_argument('--helper', required=True)
+    ap.add_argument('--model', default='', help='Supertonic 2 모델 폴더')
+    ap.add_argument('--model3', default='', help='Supertonic 3 모델 폴더')
+    ap.add_argument('--helper', default='', help='supertonic 저장소의 py 폴더')
+    ap.add_argument('--paid-chars', type=int, default=0, help='유료 엔진에 보낼 글자 상한. 사용자가 승인한 만큼만 적어요')
     ap.add_argument('--only', default='')
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--prune', action='store_true')
@@ -210,14 +221,31 @@ def main():
     for p in parts:
         manifest.update(json.load(open(p)))
     shard = tuple(int(x) for x in a.shard.split('/')) if a.shard else None
-    part_path = os.path.join(OUT, f'manifest.part-{shard[0]}.json') if shard else None
-    part = json.load(open(part_path)) if part_path and os.path.exists(part_path) else {}
+    part_path = os.path.join(OUT, f'manifest.part-{shard[0] if shard else "main"}.json')
+    part = json.load(open(part_path)) if os.path.exists(part_path) else {}
     if shard:
         lines = [l for l in lines if int(l['key'].split('_')[1], 16) % shard[1] == shard[0]]
 
-    sys.path.insert(0, a.helper)
+    st_path = os.path.join(OUT, 'status.json')
+    status = json.load(open(st_path)) if os.path.exists(st_path) else {}
+
+    def todo(l):
+        key, sig = l['key'], cfg_sig(l['world'])
+        if only and l['world'] not in only or is_locked(status.get(key), l['world']):
+            return None
+        m = manifest.get(key)
+        fresh = os.path.exists(os.path.join(OUT, key + '.mp3')) and m and m.get('cfg') == sig and m.get('text') == l['text']
+        if fresh and status.get(key, {}).get('status') == 'regenerate' and status[key].get('sha1') == m.get('sha1'):
+            fresh = False
+        redo = a.redo_cer is not None and fresh and (m.get('cer') or 0) > a.redo_cer
+        return 'redo' if redo else None if fresh and not a.force else 'new'
+
+    paid = [l for l in lines if VOICE[l['world']]['engine'] in engines.PAID and todo(l)]
+    chars = sum(len(l['text']) for l in paid)
+    if chars > a.paid_chars:
+        raise SystemExit(f'유료 엔진으로 만들 문장 {len(paid)}개, {chars}자예요. 사용자 승인을 받은 뒤 --paid-chars {int(chars * 1.1) + 1} (재시도 여유 10%) 를 붙여 다시 실행하세요.')
+
     import soundfile as sf
-    from helper import load_text_to_speech, load_voice_style
     from math import gcd
     from scipy.signal import resample_poly
     checker = None
@@ -225,46 +253,45 @@ def main():
         sys.path.insert(0, HERE)
         from asr_check import Checker
         checker = Checker(a.whisper)
-    tts = None
-    styles = {}
+    loaded = {}
+    failed = []
     made = 0
     t0 = time.time()
     with tempfile.TemporaryDirectory() as tmp:
         for l in lines:
             key, world, text, lang = l['key'], l['world'], l['text'], l['lang']
-            if only and world not in only:
-                continue
             if world == 'en' and lang != 'en':
                 raise SystemExit(f'영어 월드에 한국어 목소리 요청: {text}')
             mp3 = os.path.join(OUT, key + '.mp3')
             sig = cfg_sig(world)
             m = manifest.get(key)
-            fresh = os.path.exists(mp3) and m and m.get('cfg') == sig and m.get('text') == text
-            redo = a.redo_cer is not None and fresh and (m.get('cer') or 0) > a.redo_cer
-            if fresh and not a.force and not redo:
+            job = todo(l)
+            if not job:
                 continue
-            if tts is None:
-                tts = load_text_to_speech(os.path.join(a.model, 'onnx'))
-            v, speed = VOICE[world]
-            if v not in styles:
-                styles[v] = load_voice_style([os.path.join(a.model, 'voice_styles', v + '.json')])
+            redo = job == 'redo'
+            eng, v, speed = (VOICE[world][k] for k in ('engine', 'voice', 'speed'))
+            if eng not in loaded:
+                loaded[eng] = engines.load(eng, a.helper, a.model, a.model3, a.paid_chars)
+            rerec = status.get(key, {}).get('status') == 'regenerate' and m
             # 후보 여러 개 중 가장 좋은 것 고르기. 씨앗은 키에서 정해져서 같은 문장 → 같은 결과.
             # Supertonic 은 씨앗에 따라 문장 앞부분을 거의 무음으로 빼먹는 일이 있어서,
             # (1) 말소리 구간 비율·긴 공백, (2) --whisper 가 있으면 받아쓰기 글자 오류율(CER)로 점수를 매겨요.
             base = int(key.split('_')[1], 16) & 0x7fffffff
             best = None
             short = len(norm_chars(text)) <= 3   # 1~3글자 낱말은 받아쓰기가 못 믿을 만해서 기준을 느슨하게
-            first = (m.get('seed_try', 0) + 1) if redo else 0
-            for tries in range(first, first + a.tries):
-                np.random.seed((base + tries * 7919) & 0x7fffffff)
-                vs = variants(text, lang)
+            first = (m.get('seed_try', 0) + 1) if redo or rerec else 0
+            for tries in range(first, first + (1 if eng in engines.PAID else a.tries)):  # 유료는 한 번만
+                vs = variants(text, lang, eng)
                 say_text = vs[tries % len(vs)]
-                wav, dur = tts(say_text, lang, styles[v], STEPS, speed)
-                w = wav[0, :int(tts.sample_rate * float(dur[0]))].astype(np.float64)
+                try:
+                    w, sr = loaded[eng].say(say_text, lang, v, speed, base + tries * 7919)
+                except RuntimeError as e:
+                    print(f'  !! {key} {e}', flush=True)
+                    continue
                 if not (np.max(np.abs(w)) > 0.03):
                     continue
-                gg = gcd(SR_OUT, tts.sample_rate)
-                w = resample_poly(w, SR_OUT // gg, tts.sample_rate // gg)
+                gg = gcd(SR_OUT, sr)
+                w = resample_poly(w, SR_OUT // gg, sr // gg)
                 act, gap = activity(w, SR_OUT)
                 w = trim_and_level(w, SR_OUT)
                 sc = max(0.0, 0.55 - act) * 2 + max(0.0, gap - 0.7)
@@ -280,6 +307,7 @@ def main():
                     break
             if best is None:
                 print(f'  !! 실패: {key} {text}', flush=True)
+                failed.append(l)
                 continue
             sc, tries, w, c, hyp, act, gap, say_text = best
             if redo and sc >= m.get('score', 9):
@@ -289,19 +317,22 @@ def main():
             sf.write(tw, w.astype(np.float32), SR_OUT, subtype='FLOAT')
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tw, '-ac', '1',
                             '-c:a', 'libmp3lame', '-b:a', f'{KBPS}k', mp3], check=True)
-            manifest[key] = {'text': text, 'world': world, 'cfg': sig, 'seed_try': tries, 'score': round(sc, 3),
+            manifest[key] = {'ver': (m or {}).get('ver', 1) + 1 if m else 1, 'text': text, 'world': world, 'cfg': sig, 'seed_try': tries, 'score': round(sc, 3),
                              'cer': None if c is None else round(c, 3), 'asr': hyp, 'active': round(act, 2), 'gap': round(gap, 2),
                              'sha1': hashlib.sha1(open(mp3, 'rb').read()).hexdigest()[:12]}
             if say_text != text:
                 manifest[key]['spoken'] = say_text
             made += 1
-            if shard:
-                part[key] = manifest[key]
-                with open(part_path + '.tmp', 'w') as f:
-                    json.dump(part, f, ensure_ascii=False)
-                os.replace(part_path + '.tmp', part_path)
+            part[key] = manifest[key]
+            with open(part_path + '.tmp', 'w') as f:
+                json.dump(part, f, ensure_ascii=False)
+            os.replace(part_path + '.tmp', part_path)
             print(f'  {key}  {text}  [시도 {tries + 1}, 점수 {sc:.2f}' + ('' if c is None else f', CER {c:.2f} → {hyp}') + ']', flush=True)
 
+    if failed:  # 다시 돌리면 이 문장들만 다시 시도해요
+        with open(os.path.join(OUT, 'failed.json'), 'w') as f:
+            json.dump(failed, f, ensure_ascii=False, indent=1)
+        print(f'실패 {len(failed)}개 → next/voice/failed.json')
     if shard:
         print(f'묶음 {a.shard} 끝: 새로 {made}개 ({time.time() - t0:.0f}s)')
         return
@@ -317,8 +348,9 @@ def main():
         json.dump(index, f, indent=0, sort_keys=True); f.write('\n')
     with open(man_path, 'w') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=0, sort_keys=True); f.write('\n')
-    for p in parts:
-        os.remove(p)
+    for p in {*parts, part_path}:
+        if os.path.exists(p):
+            os.remove(p)
     missing = sorted(wanted - set(index))
     print(f'새로 {made}개 ({time.time() - t0:.0f}s), 모두 {len(index)}개, 빠진 문장 {len(missing)}개')
     for k in missing[:20]:

@@ -1,0 +1,322 @@
+[
+ {
+  "key": "ko_a24ee6e2",
+  "world": "ko",
+  "lang": "ko",
+  "type": "긴 이야기",
+  "text": "어머나! 친구들이 파티에 가야 해요. 그런데 너무 멀어서 걱정이에요. 빵빵이가 도와줄까요?",
+  "from": "ko-1-1.scenes[0].say"
+ },
+ {
+  "key": "ko_fe58bd6d",
+  "world": "ko",
+  "lang": "ko",
+  "type": "안내·인사",
+  "text": "또 왔구나! 오늘도 같이 놀자!",
+  "from": "lines.ko.welcomeBack"
+ },
+ {
+  "key": "ko_38d8bee1",
+  "world": "ko",
+  "lang": "ko",
+  "type": "어른용 안내",
+  "text": "어른이 들어가는 곳이에요. 숫자를 들은 순서대로 누르세요.",
+  "from": "lines.ko.gate"
+ },
+ {
+  "key": "ko_76931c89",
+  "world": "ko",
+  "lang": "ko",
+  "type": "짧은 질문",
+  "text": "손가락으로 따라가 볼까?",
+  "from": "ko-1-1.scenes[4].ask"
+ },
+ {
+  "key": "ko_215723bc",
+  "world": "ko",
+  "lang": "ko",
+  "type": "오답 격려",
+  "text": "다시 해 볼까?",
+  "from": "lines.ko.retry"
+ },
+ {
+  "key": "ko_40eff7b8",
+  "world": "ko",
+  "lang": "ko",
+  "type": "정답 칭찬",
+  "text": "빵빵! 태우기 솜씨가 멋져요!",
+  "from": "ko-2-3.scenes[3].praise"
+ },
+ {
+  "key": "ko_6caf42f2",
+  "world": "ko",
+  "lang": "ko",
+  "type": "의성어 짹짹·씽씽",
+  "text": "짹짹! 버스가 씽씽 달려요.",
+  "from": "ko-1-1.scenes[3].props[2].tap.say[1]"
+ },
+ {
+  "key": "ko_ed2afc22",
+  "world": "ko",
+  "lang": "ko",
+  "type": "의성어 삐뽀삐뽀",
+  "text": "빵빵이는 사다리가 없어요. 어쩌지? 멀리서 삐뽀삐뽀 소리가 나요!",
+  "from": "ko-1-2.scenes[1].say"
+ },
+ {
+  "key": "ko_45698956",
+  "world": "ko",
+  "lang": "ko",
+  "type": "의태어 데굴데굴",
+  "text": "배가 불러요! 이제 공놀이해요. 데굴데굴, 뻥! 어? 덤불이 바스락해요.",
+  "from": "ko-1-3.scenes[5].say"
+ },
+ {
+  "key": "ko_7a8b2d40",
+  "world": "ko",
+  "lang": "ko",
+  "type": "의태어 둥실둥실",
+  "text": "배가 둥실둥실 왔어요. 이제 바다를 건너요!",
+  "from": "ko-1-2.scenes[5].onCorrect.say"
+ },
+ {
+  "key": "ko_c86aada4",
+  "world": "ko",
+  "lang": "ko",
+  "type": "의성어 후드득",
+  "text": "후드득! 비가 와요. 그래도 괜찮아요. 모두 따뜻해요!",
+  "from": "ko-2-1.scenes[4].say"
+ },
+ {
+  "key": "ko_18a710f2",
+  "world": "ko",
+  "lang": "ko",
+  "type": "의성어 첨벙",
+  "text": "첨벙! 빗길도 씩씩하게 갔어요!",
+  "from": "ko-2-1.scenes[5].praise"
+ },
+ {
+  "key": "ko_a76a6919",
+  "world": "ko",
+  "lang": "ko",
+  "type": "자음 이름 기역",
+  "text": "이건 기역이에요.",
+  "from": "ko-1-1.scenes[4].name"
+ },
+ {
+  "key": "ko_c9c159e9",
+  "world": "ko",
+  "lang": "ko",
+  "type": "자음 이름 키읔(받침)",
+  "text": "이건 키읔이에요.",
+  "from": "ko-3-1.scenes[5].name"
+ },
+ {
+  "key": "ko_a1e4fbd7",
+  "world": "ko",
+  "lang": "ko",
+  "type": "자음 소리 스~·브~",
+  "text": "브~, 바나나! 스~ 소리가 아니에요.",
+  "from": "ko-2-2.scenes[3].items[1].say"
+ },
+ {
+  "key": "ko_32fa6aed",
+  "world": "ko",
+  "lang": "ko",
+  "type": "자음 소리 드~, 겹받침 닭·볏",
+  "text": "드~, 드~, 닭! 빨간 볏이 있어요.",
+  "from": "ko-3-3.scenes[1].hint"
+ },
+ {
+  "key": "ko_f2849d82",
+  "world": "ko",
+  "lang": "ko",
+  "type": "낱말 하나",
+  "text": "사과",
+  "from": "ko-2-2.scenes[5].word"
+ },
+ {
+  "key": "num_f3793b92",
+  "world": "num",
+  "lang": "ko",
+  "type": "긴 이야기",
+  "text": "삐삐! 오늘은 로켓 타고 달에 가요. 친구들도 같이 가요! 몇 명이나 탈까요?",
+  "from": "num-1-1.scenes[0].say"
+ },
+ {
+  "key": "num_7a14df07",
+  "world": "num",
+  "lang": "ko",
+  "type": "숫자 세기",
+  "text": "하나, 둘, 셋, 넷, 다섯. 병아리도 탔어요!",
+  "from": "num-1-1.scenes[2].onCorrect.say"
+ },
+ {
+  "key": "num_747b0e9c",
+  "world": "num",
+  "lang": "ko",
+  "type": "숫자 이름과 세는 말",
+  "text": "맞았어요! 숫자 칠, 일곱 마리!",
+  "from": "num-2-1.scenes[3].praise"
+ },
+ {
+  "key": "num_aa57c362",
+  "world": "num",
+  "lang": "ko",
+  "type": "번호 읽기",
+  "text": "삼 번 집, 오 번 집. 배달 완료!",
+  "from": "num-2-1.scenes[4].onCorrect.say"
+ },
+ {
+  "key": "num_5866722f",
+  "world": "num",
+  "lang": "ko",
+  "type": "숫자 이름",
+  "text": "이건 숫자 일이에요.",
+  "from": "num-1-1.scenes[3].name"
+ },
+ {
+  "key": "num_d25da2d7",
+  "world": "num",
+  "lang": "ko",
+  "type": "힌트",
+  "text": "하나씩 짚으며 같이 세어 봐요.",
+  "from": "num-1-1.scenes[2].hint"
+ },
+ {
+  "key": "num_7cde3253",
+  "world": "num",
+  "lang": "ko",
+  "type": "의태어 통통·데굴데굴",
+  "text": "통통! 데굴데굴!",
+  "from": "num-2-2.scenes[1].props[3].tap.say[1]"
+ },
+ {
+  "key": "num_2b347dd0",
+  "world": "num",
+  "lang": "ko",
+  "type": "의성어 칙칙폭폭",
+  "text": "칙칙폭폭! 기차가 돼지를 만났어요. 모두 반가워요!",
+  "from": "num-3-1.scenes[6].onCorrect.say"
+ },
+ {
+  "key": "num_6e679153",
+  "world": "num",
+  "lang": "ko",
+  "type": "정답 칭찬",
+  "text": "삐삐! 힘찬 목소리 최고!",
+  "from": "num-1-3.scenes[2].praise"
+ },
+ {
+  "key": "num_184a7a7e",
+  "world": "num",
+  "lang": "ko",
+  "type": "조용한 말투",
+  "text": "쉿, 달님이 졸려요. 쿨쿨.",
+  "from": "num-1-2.scenes[4].props[3].tap.say[0]"
+ },
+ {
+  "key": "num_867a2654",
+  "world": "num",
+  "lang": "ko",
+  "type": "따라 말하기",
+  "text": "로켓, 발사!",
+  "from": "num-2-2.scenes[6].word"
+ },
+ {
+  "key": "en_263ba2ce",
+  "world": "en",
+  "lang": "en",
+  "type": "Long story",
+  "text": "Oh no! Little Duck is on the island. Mommy is far away. The sun is going down. She wants to go home. Can you help her? Listen to her. Quack, quack!",
+  "from": "en-3-1.scenes[0].say"
+ },
+ {
+  "key": "en_ccfb07e5",
+  "world": "en",
+  "lang": "en",
+  "type": "Several short sentences",
+  "text": "Zoom! Hello, plane! You bring more friends. Fly down and play with us. Wave, wave, wave!",
+  "from": "en-1-3.scenes[3].onCorrect.say"
+ },
+ {
+  "key": "en_307e08c1",
+  "world": "en",
+  "lang": "en",
+  "type": "Wrong answer",
+  "text": "Try again!",
+  "from": "lines.en.retry"
+ },
+ {
+  "key": "en_5b5b0e9a",
+  "world": "en",
+  "lang": "en",
+  "type": "Say-along cue",
+  "text": "Say it with me!",
+  "from": "lines.en.sayCue"
+ },
+ {
+  "key": "en_c1244a18",
+  "world": "en",
+  "lang": "en",
+  "type": "Short question",
+  "text": "Where is the boat?",
+  "from": "en-1-1.scenes[2].ask"
+ },
+ {
+  "key": "en_c48976c9",
+  "world": "en",
+  "lang": "en",
+  "type": "Exclamation",
+  "text": "A fish! Hi, fish!",
+  "from": "en-1-1.scenes[1].props[1].found"
+ },
+ {
+  "key": "en_9572bc04",
+  "world": "en",
+  "lang": "en",
+  "type": "Letter name",
+  "text": "This is S.",
+  "from": "en-1-3.scenes[1].name"
+ },
+ {
+  "key": "en_b5bda71f",
+  "world": "en",
+  "lang": "en",
+  "type": "Single word",
+  "text": "turtle",
+  "from": "en-1-2.scenes[4].word"
+ },
+ {
+  "key": "en_6ac995ac",
+  "world": "en",
+  "lang": "en",
+  "type": "Praise",
+  "text": "Wow! Good helping!",
+  "from": "en-2-1.scenes[3].praise"
+ },
+ {
+  "key": "en_3c4dc1ea",
+  "world": "en",
+  "lang": "en",
+  "type": "Contrast",
+  "text": "Big fish follow Whale. Little fish follow Crab.",
+  "from": "en-2-3.scenes[2].say"
+ },
+ {
+  "key": "en_be63b39a",
+  "world": "en",
+  "lang": "en",
+  "type": "Hint",
+  "text": "It is long and yellow. A banana!",
+  "from": "en-3-2.scenes[3].hint"
+ },
+ {
+  "key": "en_7e0d8952",
+  "world": "en",
+  "lang": "en",
+  "type": "Character line",
+  "text": "I am late for school!",
+  "from": "en-2-1.scenes[0].props[1].tap.say[2]"
+ }
+]

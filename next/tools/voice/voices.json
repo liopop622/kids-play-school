@@ -1,0 +1,5 @@
+{
+  "ko": { "character": "빵빵이", "lang": "ko", "engine": "supertonic2", "voice": "F2", "speed": 0.9 },
+  "en": { "character": "돌돌이", "lang": "en", "engine": "supertonic2", "voice": "F4", "speed": 0.85 },
+  "num": { "character": "삐삐", "lang": "ko", "engine": "supertonic2", "voice": "M1", "speed": 0.9 }
+}
