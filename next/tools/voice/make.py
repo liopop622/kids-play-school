@@ -45,10 +45,10 @@ def cfg_sig(world):
     return pre + f'{CFG_VER}|{v}|{s}|{STEPS}|{LUFS}|{PEAK_DB}|{LEAD_MS}|{TAIL_MS}|{SR_OUT}|{KBPS}'
 
 
-def is_locked(st, world):
-    """승인된 녹음은 목소리(엔진·음성·빠르기)가 그대로인 한 --force 로도 다시 만들지 않아요."""
+def is_locked(st, world, m):
+    """승인된 바로 그 녹음은 목소리(엔진·음성·빠르기)가 그대로인 한 --force 로도 다시 만들지 않아요."""
     c = VOICE[world]
-    return bool(st) and st.get('status') == 'approved' and st.get('voice') == [c['engine'], c['voice'], c['speed']]
+    return bool(st and m) and st.get('status') == 'approved' and st.get('sha1') == m.get('sha1') and st.get('voice') == [c['engine'], c['voice'], c['speed']]
 
 
 def spoken(text):
@@ -231,7 +231,7 @@ def main():
 
     def todo(l):
         key, sig = l['key'], cfg_sig(l['world'])
-        if only and l['world'] not in only or is_locked(status.get(key), l['world']):
+        if only and l['world'] not in only or is_locked(status.get(key), l['world'], manifest.get(key)):
             return None
         m = manifest.get(key)
         fresh = os.path.exists(os.path.join(OUT, key + '.mp3')) and m and m.get('cfg') == sig and m.get('text') == l['text']

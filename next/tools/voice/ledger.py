@@ -24,7 +24,7 @@ def main():
     man, status = load('manifest.json', {}), load('status.json', {})
     cast = json.load(open(os.path.join(HERE, 'voices.json')))
     if a.cmd == 'import':
-        n, rows = 0, list(csv.DictReader(open(a.csv, encoding='utf-8-sig')))
+        n, stale, rows = 0, [], list(csv.DictReader(open(a.csv, encoding='utf-8-sig')))
         bad = [r['dialogue_id'] for r in rows if r['status'] not in ST]
         if bad:
             raise SystemExit(f'모르는 status: {bad[:10]}')
@@ -35,11 +35,16 @@ def main():
                 continue
             if (r['status'], r['review_note']) == (old.get('status'), old.get('note', '')):
                 continue
+            if r['version'] != version(m):  # CSV 를 뽑은 뒤 다시 녹음됨 → 들어 보지 않은 소리를 승인하지 않아요
+                stale.append(k)
+                continue
             # 지금 녹음을 만든 목소리를 함께 적어요. 승인은 그 녹음에만 해당해요.
             status[k] = {'status': r['status'], 'note': r['review_note'], 'sha1': m['sha1'], 'voice': voice_of(m['cfg'])}
             n += 1
         json.dump(status, open(os.path.join(OUT, 'status.json'), 'w'), ensure_ascii=False, indent=1, sort_keys=True)
         print(f'바뀐 상태 {n}개 저장')
+        if stale:
+            print(f'건너뜀 {len(stale)}개: CSV 를 뽑은 뒤 다시 녹음됐어요. 새로 export 해서 들어 보세요. {stale[:10]}')
         return
     lines = json.loads(subprocess.run(['node', os.path.join(HERE, 'lines.mjs')], capture_output=True, text=True, check=True).stdout)
     if a.visible:
@@ -58,9 +63,13 @@ def main():
             where = l['from'][0]
             w.writerow({'dialogue_id': k, 'story_id': where.split('.')[0].split(':')[0], 'place': ' / '.join(l['from']), 'language': l['lang'],
                         'character_id': cast[l['world']]['character'], 'text': l['text'], 'chars': len(l['text']), 'engine': eng, 'voice_id': voice,
-                        'version': f"v{(m or {}).get('ver', 1):02d}", 'status': st, 'audio_path': f'next/voice/{k}.mp3' if m else '',
+                        'version': version(m), 'status': st, 'audio_path': f'next/voice/{k}.mp3' if m else '',
                         'review_note': s.get('note', ''), 'asr': (m or {}).get('asr', ''), 'cer': (m or {}).get('cer', '')})
     print(f'{len(lines)}줄 → {a.csv}')
+
+
+def version(m):
+    return f"v{(m or {}).get('ver', 1):02d}"
 
 
 def voice_of(cfg):

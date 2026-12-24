@@ -53,6 +53,7 @@ from scipy.signal import resample_poly
 from asr_check import Checker
 eng = engines.load(a.engine, a.helper, a.model, a.model, a.paid_chars)
 ck = Checker(a.whisper, a.threads) if a.whisper else None
+os.makedirs(a.out, exist_ok=True)
 log = open(os.path.join(a.out, f'log-{a.engine}{"-voices" if a.voices else ""}-{i}.jsonl'), 'a')
 for s, voice, path in jobs:
     base, best, tries = int(s['key'].split('_')[1], 16), None, []
