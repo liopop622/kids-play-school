@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>놀이 학교 목소리 오디션</title>
+<meta name="claude:search" content="유아 놀이 사이트의 음성 합성(TTS) 엔진을 이름을 가린 채 같은 대사로 비교해 듣는 오디션 페이지. 문장마다 A와 B를 재생하고, 이상한 녹음을 표시하고, 주인공별로 별점을 주고, 마음에 드는 목소리를 골라 결과를 복사한다. 노랑, 청록, 보라의 넓은 색면을 쓴다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17141f);--ink:light-dark(#231c38,#f4f0ff);--sub:light-dark(#5f5775,#b5acc9);--line:light-dark(#ded8ea,#3a3349);--soft:light-dark(#f5f2fa,#221d2e);--hot:light-dark(#b8330a,#ff9b73);--c:#ffc93c;--on:#231c38}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-w=en]{--c:#2ec9c3}[data-w=num]{--c:#b59cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.in{max-width:860px;margin:0 auto;padding-inline:16px}
+header{background:var(--c);color:var(--on);padding:24px 0 0;transition:background .2s}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:34px}h2{font-size:25px}
+header p{margin:8px 0 18px;max-width:36em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--soft)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav button{padding:0 16px;border-radius:12px 12px 0 0;background:rgb(255 255 255/.45);font-weight:600}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:22px 60px}
+.note{color:var(--sub);margin:6px 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row small{color:var(--sub);font-size:13px;display:block}
+.plays{display:flex;gap:8px}
+.clip{display:grid;gap:4px;justify-items:center}
+.play{width:64px;height:52px;background:var(--c);color:var(--on);font:400 21px Jua,sans-serif}
+.play.on{background:var(--ink);color:var(--bg)}
+.odd{min-height:36px;padding:0 8px;font-size:13px;background:none;color:var(--sub)}
+.odd[aria-pressed=true]{background:var(--hot);color:var(--bg);font-weight:700}
+.rate{margin-top:26px;padding:18px;border-radius:16px;background:var(--soft)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.crit:first-of-type{border:0}
+.stars{display:flex;align-items:center;gap:4px}.stars b{width:26px;font:400 20px Jua,sans-serif}
+.stars button{width:44px;background:var(--bg);border:1px solid var(--line)}
+.stars button[aria-pressed=true]{background:var(--c);color:var(--on);border-color:transparent;font-weight:700}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0 28px}
+.voice{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--soft)}
+.voice b{flex:1}.voice .play{width:44px;height:44px}
+.like{padding:0 10px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.like[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{padding:0 20px;min-height:52px;background:var(--ink);color:var(--bg);font-weight:700}
+textarea{width:100%;height:220px;margin-top:14px;font:14px/1.5 monospace;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+ul{padding-left:20px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}nav button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>놀이 학교 목소리 오디션</h1>
+<p>같은 대사를 엔진마다 하나씩 녹음했어요. 이름은 가려 두었으니 들리는 대로 골라 주세요.</p>
+<nav id="tabs"></nav>
+</div></header>
+<main class="in" id="main">불러오는 중이에요.</main>
+<script type="module">
+const NAME={supertonic2:'Supertonic 2',supertonic3:'Supertonic 3',chirp3hd:'Google Chirp 3 HD'};
+const CRIT=[['pron','발음이 정확해요'],['tone','억양이 자연스러워요'],['kid','아이에게 친근해요'],['cast','이 주인공답고 한결같아요']];
+const TABS=[['ko','빵빵이'],['en','돌돌이'],['num','삐삐'],['voices','목소리 고르기'],['result','결과']];
+const KEY='kps.audition',root=document.documentElement;
+const main=document.getElementById('main'),say=t=>{main.textContent=t};
+const get=async(f,label)=>{const r=await fetch(f);if(!r.ok)throw Error(f);if(!label)return r.json();
+ const rd=r.body.getReader(),parts=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say(`${label} ${(n/1e6).toFixed(1)}MB 받았어요.`)}
+ return JSON.parse(await new Blob(parts).text())};
+const fail=()=>{say('음성을 받지 못했어요. 인터넷 연결을 확인하고 페이지를 다시 열어 주세요.')};
+let D,pack;try{D=await get('data.json');pack=await get('pack-lines.json','녹음')}catch(e){fail();throw e}
+const urls={};let voicesIn=false;
+const url=f=>urls[f]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(pack[f]),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
+const ENG=['supertonic2','supertonic3','chirp3hd'].filter(e=>D.lines[e]);
+// 주인공마다 A·B 순서를 다르게 섞어요. 엔진이 늘어도 이미 매긴 점수는 엔진 이름으로 저장돼 있어 그대로예요.
+const ORDER=ENG.length>2?{ko:[1,2,0],en:[2,0,1],num:[0,1,2]}:{ko:[1,0],en:[0,1],num:[1,0]};
+const order=w=>ORDER[w].map(i=>ENG[i]);
+let S={odd:{},score:{},voices:{},tab:'ko'};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const h=self.claude?.hot;h?.snapshot?.(()=>S);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const audio=new Audio();let on=null;
+const stop=()=>{audio.pause();on?.classList.remove('on');on=null};
+audio.onended=audio.onerror=stop;
+function play(label,src,aria){const b=el('button',{className:'play',type:'button',textContent:label,ariaLabel:aria});
+ b.onclick=()=>{if(on===b)return stop();stop();on=b;b.classList.add('on');audio.src=url(src);audio.play().catch(()=>{if(on===b)stop()})};return b}
+const toggle=(cls,text,get,set)=>{const b=el('button',{className:cls,type:'button',textContent:text,ariaPressed:String(!!get())});
+ b.onclick=()=>{set(!get());b.ariaPressed=String(!!get());save()};return b};
+function compare(w){
+ const o=order(w),rows=D.samples.filter(s=>s.world===w);
+ const box=el('div',{},el('h2',{textContent:D.cast[w].character+' 대사 '+rows.length+'개'}),
+  el('p',{className:'note',textContent:o.map((_,i)=>'ABC'[i]).join('와 ')+'를 번갈아 들어 보세요. 발음이 틀리거나 말이 빠진 녹음은 "이상해요"를 눌러 주세요.'}));
+ for(const s of rows)box.append(el('div',{className:'row'},el('div',{},el('small',{textContent:s.type}),s.text),
+  el('div',{className:'plays'},...o.map((e,i)=>{const L='ABC'[i],k=e+':'+s.key;return el('div',{className:'clip'},play(L,D.lines[e][s.key],L+' 듣기: '+s.text),
+   toggle('odd','이상해요',()=>S.odd[k],v=>{v?S.odd[k]=1:delete S.odd[k]}))}))));
+ const r=el('section',{className:'rate'},el('h2',{textContent:'다 듣고 별점 주기'}),el('p',{className:'note',textContent:'1점은 아쉬워요, 5점은 아주 좋아요.'}));
+ for(const [c,t] of CRIT)r.append(el('div',{className:'crit'},el('div',{textContent:t}),...o.map((e,i)=>{
+  const st=el('div',{className:'stars'},el('b',{textContent:'ABC'[i]}));
+  const bs=[1,2,3,4,5].map(n=>{const b=el('button',{type:'button',textContent:n,ariaLabel:`${t}, ${'ABC'[i]} ${n}점`});
+   b.onclick=()=>{((S.score[w]??={})[e]??={})[c]=n;save();mark()};return b});
+  const mark=()=>bs.forEach((b,j)=>b.ariaPressed=String(S.score[w]?.[e]?.[c]===j+1));mark();st.append(...bs);return st})));
+ box.append(r);return box}
+function pickVoices(){
+ const box=el('div',{},el('h2',{textContent:'주인공마다 어울리는 목소리'}),el('p',{className:'note',textContent:'1과 2는 서로 다른 대사예요. 마음에 들면 "좋아요"를 누르세요. 여러 개 골라도 돼요.'}));
+ for(const w of ['ko','en','num']){const c=D.cast[w];
+  for(const e of ['supertonic3','chirp3hd','supertonic2'])if(D.voices[w]?.[e]){
+   box.append(el('h3',{textContent:`${c.character} · ${NAME[e]}`}),el('div',{className:'voices'},...Object.entries(D.voices[w][e]).map(([v,fs])=>{
+    const list=()=>((S.voices[w]??={})[e]??=[]);const d=el('div',{className:'voice'},el('b',{textContent:v+(c[e]===v?' (비교에 쓴 목소리)':'')}),
+     ...fs.map((f,i)=>play(String(i+1),f,`${v} 대사 ${i+1} 듣기`)),toggle('like','좋아요',()=>list().includes(v),y=>{const l=list();y?l.push(v):l.splice(l.indexOf(v),1)}));
+    d.dataset.w=w;return d})))}}
+ return box}
+function result(){
+ const need=[];for(const w of ['ko','en','num'])for(const e of ENG)for(const [c] of CRIT)if(!S.score[w]?.[e]?.[c])need.push(w);
+ const box=el('div',{},el('h2',{textContent:'결과 보내기'}));
+ const left=[...new Set(need)].map(w=>D.cast[w].character);
+ box.append(el('p',{className:'note',textContent:left.length?`아직 별점이 빠진 주인공이 있어요: ${left.join(', ')}. 지금까지 한 것만 보내도 돼요.`:'별점을 모두 매겼어요. 복사해서 대화방에 붙여 넣어 주세요.'}));
+ const text='목소리 오디션 결과\n'+JSON.stringify({score:S.score,odd:Object.keys(S.odd),voices:S.voices});
+ const ta=el('textarea',{value:text,readOnly:true,ariaLabel:'결과 글'});
+ const b=el('button',{className:'go',type:'button',textContent:'결과 복사'});
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='복사했어요'}catch{ta.focus();ta.select();b.textContent='아래 글을 길게 눌러 복사하세요'}};
+ const u=el('div'),r=el('button',{className:'like',type:'button',textContent:'A와 B의 정체 보기'});
+ r.onclick=()=>u.replaceChildren(el('ul',{},...['ko','en','num'].map(w=>el('li',{textContent:D.cast[w].character+': '+order(w).map((e,i)=>'ABC'[i]+' '+NAME[e]).join(', ')}))));
+ box.append(b,ta,el('p',{},r),u);return box}
+function draw(){stop();const t=S.tab;root.dataset.w=['en','num'].includes(t)?t:'ko';
+ document.getElementById('tabs').replaceChildren(...TABS.map(([id,n])=>{const b=el('button',{type:'button',textContent:n,ariaPressed:String(id===t)});b.onclick=()=>{S.tab=id;save();draw()};return b}));
+ if(t==='voices'&&!voicesIn){get('pack-voices.json','목소리 후보').then(p=>{Object.assign(pack,p);voicesIn=true;if(S.tab===t)draw()},fail);return}
+ main.replaceChildren(t==='voices'?pickVoices():t==='result'?result():compare(t))}
+const start=d=>{if(d&&d.score)S={...S,...d};draw()};
+h?.ready?h.ready(start):start(h?.data);
+</script>
+</body>
+</html>

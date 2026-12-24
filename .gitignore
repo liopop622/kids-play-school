@@ -3,3 +3,4 @@ production/reviews/*-quality/
 production/playtests/*/check/
 production/playtests/*/shots/
 production/playtests/*/video/
+next/voice/failed.json

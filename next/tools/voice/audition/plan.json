@@ -1,0 +1,13 @@
+{
+ "cast": {
+  "ko": { "character": "빵빵이", "speed": 0.9, "supertonic2": "F2", "supertonic3": "F2", "chirp3hd": "Leda", "try": ["ko_ed2afc22", "ko_40eff7b8"] },
+  "en": { "character": "돌돌이", "speed": 0.85, "supertonic2": "F4", "supertonic3": "F4", "chirp3hd": "Zephyr", "try": ["en_ccfb07e5", "en_6ac995ac"] },
+  "num": { "character": "삐삐", "speed": 0.9, "supertonic2": "M1", "supertonic3": "M1", "chirp3hd": "Puck", "try": ["num_f3793b92", "num_6e679153"] }
+ },
+ "voices": {
+  "supertonic2": ["F1", "F2", "F3", "F4", "F5", "M1", "M2", "M3", "M4", "M5"],
+  "supertonic3": ["F1", "F2", "F3", "F4", "F5", "M1", "M2", "M3", "M4", "M5"],
+  "chirp3hd": ["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]
+ },
+ "weights": { "pron": 30, "tone": 25, "kid": 20, "cast": 15, "ops": 10 }
+}
